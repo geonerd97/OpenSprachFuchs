@@ -342,10 +342,10 @@ function lessonHTML() {
   const pct = Math.round(100 * L.done / Math.max(1, L.total));
   const left = L.kind === "blitz" ? Math.max(0, L.endsAt - Date.now()) : 0;
   const bar = L.kind === "blitz"
-    ? `<div class="bar blitz" role="timer" aria-label="Verbleibende Zeit"><i id="blitzBar" style="width:${100 * left / BLITZ_MS}%"></i></div><span class="timer" id="blitzTime">${Math.ceil(left / 1000)} s</span>`
-    : `<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct, 3)}%"></i></div>`;
+    ? `<div class="barwrap"><div class="bar blitz" role="timer" aria-label="Verbleibende Zeit"><i id="blitzBar" style="width:${100 * left / BLITZ_MS}%"></i></div>${comboChip()}</div><span class="timer" id="blitzTime">${Math.ceil(left / 1000)} s</span>`
+    : `<div class="barwrap"><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct, 3)}%"></i></div>${comboChip()}</div>`;
   return `<div class="lesson"><div class="l-top"><button class="iconbtn" data-act="quit" aria-label="Lektion beenden">${I.x(26)}</button>
-      ${bar}${comboChip()}
+      ${bar}
       <button class="iconbtn mutebtn ${listenPaused() ? "on" : ""}" data-act="mute" title="${listenPaused() ? `Hören pausiert bis ${pauseUntilText()}. Tippen zum Einschalten` : "Hören für 1 Stunde pausieren"}"
         aria-label="${listenPaused() ? "Hören wieder einschalten" : "Hören für 1 Stunde pausieren"}">${listenPaused() ? I.speakerOff(24) : I.speaker(24)}</button>
       <span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span></div>
