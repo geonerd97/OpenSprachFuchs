@@ -152,6 +152,9 @@ svg { flex-shrink: 0; }
 .l-top { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1rem 16px .5rem; display: flex; align-items: center; gap: 1rem; }
 /* No overflow:hidden on the track: in the Android WebView a clipped, rounded bar next to the animated combo chip
    dropped out of the picture mid-lesson (issue #29). The fill stays inside through max-width instead. */
+/* The combo chip hangs below the end of the bar instead of taking its width in the row (issue #62). */
+.barwrap { flex: 1 1 4rem; min-width: 4rem; position: relative; }
+.barwrap .combo { position: absolute; right: 0; top: calc(100% + 3px); font-size: .85rem; line-height: 1; }
 .bar { flex: 1 1 4rem; min-width: 4rem; height: 16px; background: var(--line); border-radius: 99px; }
 .bar > i { display: block; height: 100%; max-width: 100%; background: var(--good); border-radius: 99px; transition: width .4s ease-out; }
 .l-main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding-inline: 16px; padding-block: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1.4rem; }
