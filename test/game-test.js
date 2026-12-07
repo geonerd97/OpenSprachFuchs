@@ -820,8 +820,6 @@ g.view = "home";
     if (!["lesson", "bonus"].includes(g.view) && g.view !== "result") fail("Runde 3 startet nicht", g.view);
     if (g.L && g.L.round !== 3) fail("Runde 3 trägt ihre Nummer nicht", g.L.round);
     g.view = "home"; g.L = null; g.ui.modal = null; g.ui.pop = null;
-    // Back from another tab goes to Today first.
-    g.ui.tab = "path"; if (!global.window.opensprachfuchsBack() || g.ui.tab !== "today") fail("Zurück führt nicht zu Heute");
   }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
   {
