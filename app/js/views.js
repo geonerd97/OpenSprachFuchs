@@ -14,6 +14,13 @@ const I = {
   trophy: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm10 4v3a2 2 0 0 0 1-1.7V7h-1ZM6 7v1.3A2 2 0 0 0 7 10V7H6Z"/></svg>`,
   gear: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>`,
   chev: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+  today: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>`,
+  route: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M8.2 5H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.8"/></svg>`,
+  repeat: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9a4 4 0 0 1 4-4h11M16 2l3 3-3 3M20 13v2a4 4 0 0 1-4 4H5M8 22l-3-3 3-3"/></svg>`,
+  users: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>`,
+  user: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
+  quiet: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 13.7-5.6M20 12v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M3 3l18 18"/></svg>`,
+  play: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>`,
 };
 
 /* ---------- Rendering ---------- */
@@ -47,7 +54,10 @@ function render() {
   const modalBefore = shownOnce.modal || null;
   syncHearts(); syncDay();
   if (view === "home" && !UNITS.length) view = "langs";
-  if (app.classList) app.classList.toggle("nolisten", !!C.noListen); // packs without speech output: no speaker buttons
+  // Packs without speech output and rounds without sound (quietLesson): no speaker buttons.
+  if (app.classList) app.classList.toggle("nolisten", !!C.noListen || quietNow());
+  // Light by default; dark follows the system unless chosen in the settings (docs/farben-und-darkmode.md).
+  try { const th = st.settings.theme; if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); else document.documentElement.removeAttribute("data-theme"); } catch (e) {}
   const lock = (view === "home" || view === "stats") && UNITS.length ? kidsLock() : "";
   if (lock) app.innerHTML = kidsLockHTML(lock);
   else if (view === "home") app.innerHTML = homeHTML();
@@ -62,7 +72,6 @@ function render() {
   else if (view === "stats") app.innerHTML = statsHTML();
   if (ui.modal) { const html = modalHTML(); app.insertAdjacentHTML("beforeend", changed("modal", ui.modal) ? html : html.replace('class="scrim"', 'class="scrim still"')); }
   else changed("modal", null);
-  if (view === "home" && ui.tab === "path" && !lock) drawTrails();
   restoreFocus(focused, caret, modalBefore);
   if (view === "lesson" && L.cur && L.cur.type === "type" && !L.checked) {
     const t = document.getElementById("typeInput"); if (t) { t.value = L.typed || ""; t.focus(); }
@@ -87,50 +96,13 @@ function restoreFocus(focused, caret, modalBefore) {
   if (modal && modal.hasAttribute && !modal.hasAttribute("tabindex")) modal.setAttribute("tabindex", "-1");
   if (!focusFrom(focused, caret) && modal && !modal.contains(document.activeElement)) modal.focus({ preventScroll: true });
 }
-/* ---------- The trail between the lesson nodes (issue #23) ----------
-   The nodes sit on a sine curve, so a straight line between them looks wrong. After every render the real
-   centres are measured and drawn as one dotted line per unit, which therefore follows whatever shape the path
-   has. Two pieces: up to the first locked node in the unit's colour, the rest in grey. The SVG is the first
-   child of .nodes and all nodes are painted over it, so the line disappears behind them. */
-const rnd = x => Math.round(x * 10) / 10;
-/** A smooth line through all points (Catmull-Rom as cubic Béziers), so it touches every node centre. */
-function curveThrough(p) {
-  if (p.length < 2) return "";
-  let d = `M${rnd(p[0].x)} ${rnd(p[0].y)}`;
-  for (let i = 0; i < p.length - 1; i++) {
-    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
-    d += ` C${rnd(b.x + (c.x - a.x) / 6)} ${rnd(b.y + (c.y - a.y) / 6)}, ${rnd(c.x - (e.x - b.x) / 6)} ${rnd(c.y - (e.y - b.y) / 6)}, ${rnd(c.x)} ${rnd(c.y)}`;
-  }
-  return d;
-}
-function drawTrails() {
-  let boxes = [];
-  try { boxes = document.querySelectorAll(".nodes"); } catch (e) { return; }
-  for (const box of boxes) {
-    const svg = box.querySelector && box.querySelector(".trail");
-    if (!svg || !box.getBoundingClientRect) continue;
-    const b = box.getBoundingClientRect();
-    const pts = [...box.querySelectorAll(".node:not(.mnode)")].map(n => {
-      const r = n.getBoundingClientRect();
-      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, locked: n.classList.contains("locked") };
-    });
-    if (pts.length < 2 || !b.width) { svg.innerHTML = ""; continue; }
-    let cut = pts.findIndex(p => p.locked);
-    if (cut < 0) cut = pts.length;
-    svg.setAttribute("viewBox", `0 0 ${rnd(b.width)} ${rnd(b.height)}`);
-    svg.setAttribute("width", rnd(b.width)); svg.setAttribute("height", rnd(b.height));
-    // The segment into the first locked node is grey, so the line shows how far the way is open.
-    svg.innerHTML = `<path class="t-open" d="${curveThrough(pts.slice(Math.max(cut - 1, 0)))}"/><path class="t-done" d="${curveThrough(pts.slice(0, cut))}"/>`;
-  }
-}
 // Colours from a pack go into style attributes, where esc() is not enough: only #rgb … #rrggbbaa (issue #32).
 const cssColor = (v, fallback = "#2456E8") => /^#[0-9a-f]{3,8}$/i.test(String(v)) ? v : fallback;
-const pathOff = i => Math.round(Math.sin(i * 1.3) * 58);
 const MASTER_COLORS = [null, ["#C9803F", "#8F5A24"], ["#AEB8C6", "#7C8798"], ["var(--gold)", "var(--gold-deep)"]];
-function masteryNodeHTML(u, ui_, off) {
+function masteryNodeHTML(u, ui_) {
   const m = masteryOf(u.id), t = Math.min(m + 1, 3), [c, cd] = MASTER_COLORS[t];
-  return `<button class="node mnode ${off > 0 ? "left" : "right"}" style="--c:${c};--cd:${cd}" data-act="master" data-u="${ui_}" title="Einheit meistern: ${MEDAL_NAMES[t]} (freiwillig${m >= 3 ? ", Wiederholung" : ""})"
-    aria-label="${esc(u.title)}: ${MEDAL_NAMES[t]} ${m >= 3 ? "wiederholen" : "erreichen"}, freiwillig">${I.trophy(26)}</button>`;
+  return `<div class="node-wrap master-wrap"><button class="node mnode" style="--c:${c};--cd:${cd}" data-act="master" data-u="${ui_}" title="Einheit meistern: ${MEDAL_NAMES[t]} (freiwillig${m >= 3 ? ", Wiederholung" : ""})"
+    aria-label="${esc(u.title)}: ${MEDAL_NAMES[t]} ${m >= 3 ? "wiederholen" : "erreichen"}, freiwillig">${I.trophy(24)}</button></div>`;
 }
 function heartsLabel() { return st.settings.hearts ? st.hearts : "∞"; }
 function ring(reached) {
@@ -139,68 +111,125 @@ function ring(reached) {
     <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${reached ? 0 : c}" transform="rotate(-90 32 32)"/>
     <g transform="translate(20 20)" style="color:var(--gold)">${reached ? I.check(24) : I.star(24)}</g></svg>`;
 }
-function homeHTML() {
-  const streak = shownStreak(), goal = st.dayLessons >= 1, mistakes = cs().mistakes.length;
-  let nextH = "";
-  if (st.settings.hearts && st.hearts < MAX_HEARTS) { const m = Math.ceil((REGEN_MS - (Date.now() - st.heartsTs)) / 60000); nextH = `Nächstes Herz in ${Math.max(1, m)} Min.`; }
-  let gi = 0, nth = 0;
-  const level = shownLevel(), perLevel = UNITS.filter(x => x.level === level).length;
-  const units = UNITS.map((u, ui_) => {
+/* The path (tab "Lernweg"): one card per unit with its ten lessons as a grid of tiles, then its mini game (the bonus
+   station, games.js) and, once finished, the optional mastery. The fox stands in the unit with the next step. */
+function pathUnitsHTML() {
+  let nth = 0;
+  const level = shownLevel(), perLevel = UNITS.filter(x => x.level === level).length, step = nextStep();
+  return UNITS.map((u, ui_) => {
     if (u.level !== level) return "";
     nth++;
     const open = unitUnlocked(ui_), d = done(u.id), ls = lessonsFor(u);
+    const sound = !C.noListen && (canListen() || canSpeak());
     const lessonNodes = ls.map((lesson, li) => {
-      const off = pathOff(gi++);
       const state = !open || li > d ? "locked" : li === d ? "current" : "done";
-      const icon = state === "locked" ? I.lock(26) : state === "done" ? I.check(30) : li === ls.length - 1 ? I.trophy(30) : I.star(30);
+      const icon = state === "locked" ? I.lock(20) : state === "done" ? I.check(24) : li === ls.length - 1 ? I.trophy(24) : I.play(24);
       const id = `${ui_}-${li}`;
       const pop = ui.pop === id && state !== "locked" ? `<div class="pop" role="dialog" style="--c:${cssColor(u.c[0])}"><h3>${lesson.name}</h3><p>${lesson.desc} Lektion ${li + 1} von ${ls.length}.</p>
-        <button class="btn wide" data-act="start" data-u="${ui_}" data-l="${li}">${state === "done" ? "Wiederholen +10 XP" : "Starten +10 XP"}</button></div>` : "";
-      return `<div class="node-wrap ${state}" style="transform:translateX(${off}px);--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">${state === "current" && ui.pop !== id ? foxHTML(off > 0 ? "left" : "right") : ""}
-        ${state === "current" && ui.pop !== id ? `<span class="start-tag">START</span>` : ""}
-        ${state === "current" ? `<span class="ring">` : ""}<button class="node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state}" aria-label="${esc(u.title)}, ${lesson.name}${state === "locked" ? ", gesperrt" : ""}">${icon}</button>${state === "current" ? "</span>" : ""}${state === "done" && li === ls.length - 1 ? masteryNodeHTML(u, ui_, off) : ""}</div>${pop}`;
+        <button class="btn wide" data-act="start" data-u="${ui_}" data-l="${li}">${state === "done" ? "Wiederholen +10 XP" : "Starten +10 XP"}</button>
+        ${sound ? `<button class="btn ghost wide" data-act="start" data-u="${ui_}" data-l="${li}" data-q="1">${I.quiet(18)} Ohne Ton: lesen &amp; tippen</button>` : ""}</div>` : "";
+      return `<div class="node-wrap ${state}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">${state === "current" ? `<span class="ring">` : ""}<button class="node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state}" aria-label="${esc(u.title)}, ${lesson.name}, Lektion ${li + 1}${state === "locked" ? ", gesperrt" : ""}">${icon}</button>${state === "current" ? "</span>" : ""}</div>${pop}`;
     }).join("");
-    const nodes = lessonNodes + bonusNodeHTML(u, ui_, open, pathOff(gi++));
-    return `<section><div class="unit-head ${open ? "" : "locked"}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">
+    const nodes = lessonNodes + bonusNodeHTML(u, ui_, open) + (open && d >= ls.length ? masteryNodeHTML(u, ui_) : "");
+    const here = step && step.u === ui_;
+    return `<section class="unit ${open ? "" : "locked"}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}"><div class="unit-head ${open ? "" : "locked"}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">
       <div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} Wörter">${esc(C.code)} – Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div><div class="unit-side"><span class="cefr" title="Niveau nach GER">${esc(u.level)}</span>${masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : ""}
         ${open && done(u.id) >= ls.length ? `<button class="wordsbtn" data-act="master" data-u="${ui_}" title="Einheit meistern">Meistern</button>` : ""}
         ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">Wörter</button>`
         : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Einstufungstest: Einheiten überspringen">Test</button>`}</div></div>
-      <div class="nodes" style="--c:${cssColor(u.c[0])}"><svg class="trail" aria-hidden="true"></svg>${nodes}</div></section>`;
+      ${open ? `<div class="unit-bar" aria-hidden="true"><i style="width:${Math.round(100 * Math.min(d, ls.length) / ls.length)}%"></i></div>` : ""}
+      ${here ? `<div class="fox-row">${foxHTML("left")}</div>` : ""}
+      <div class="nodes">${nodes}</div></section>`;
   }).join("");
+}
+function homeHTML() {
+  const mistakes = cs().mistakes.length, ws = weekStreak();
+  let nextH = "";
+  if (st.settings.hearts && st.hearts < MAX_HEARTS) { const m = Math.ceil((REGEN_MS - (Date.now() - st.heartsTs)) / 60000); nextH = `Nächstes Herz in ${Math.max(1, m)} Min.`; }
   return `<header class="topbar"><div class="topbar-in">
       <div class="brand"><span class="brand-mark">${logoHTML()}</span><span class="name">OpenSprachFuchs</span></div>
       <div class="stats"><button class="langchip" data-act="courses" title="Du lernst ${esc(C.name)}. Sprache wechseln" aria-label="Sprache wechseln, aktuell ${esc(C.name)}">${esc(C.code)}${I.chev(14)}</button>
-        <span class="stat flame ${streak ? "" : "off"}" title="Tage in Folge">${I.flame(22)}${streak}</span>
+        <span class="stat flame ${ws ? "" : "off"}" title="Wochen in Folge mit erreichtem Wochenziel">${I.flame(22)}${ws}<small>Wo.</small></span>
         <span class="stat xp" title="Gesamt-XP">${I.bolt(22)}${st.xp}</span>
         <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">💎${st.gems}</button>
         <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(22)}${heartsLabel()}</button></div></div></header>
-    <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { goal, mistakes, nextH, units })}</main>
+    <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
     <nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
-      <span class="tab-ico" aria-hidden="true">${t.em}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav>`;
+      <span class="tab-ico" aria-hidden="true">${t.ico(24)}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav>`;
 }
-/* Home is split into tabs, switched in the bar at the bottom, so no page gets too long. */
+/* Home is split into tabs, switched in the bar at the bottom, so no page gets too long. The shop opens from the gems. */
 const TABS = [
-  { id: "path", em: "🗺️", name: "Lernweg", badge: () => false }, // updates show as a notice on the path itself
-  { id: "practice", em: "🏋️", name: "Üben", badge: () => false },
-  { id: "friends", em: "👥", name: "Freunde", badge: () => friends.gifts > 0 || friends.list.some(f => f.status === "incoming") },
-  { id: "shop", em: "💎", name: "Shop", badge: () => false },
-  { id: "profile", em: "👤", name: "Profil", badge: () => acct.status === "gone" },
+  { id: "today", ico: I.today, name: "Heute", badge: () => false },
+  { id: "path", ico: I.route, name: "Lernweg", badge: () => false }, // updates show as a notice on the path itself
+  { id: "practice", ico: I.repeat, name: "Üben", badge: () => false },
+  { id: "friends", ico: I.users, name: "Freunde", badge: () => friends.gifts > 0 || friends.list.some(f => f.status === "incoming") },
+  { id: "profile", ico: I.user, name: "Profil", badge: () => acct.status === "gone" },
 ];
-function tabHTML(tab, { goal, mistakes, nextH, units }) {
+/* ---------- Today: the week, three short rounds and the memory ---------- */
+function weekHTML() {
+  const goal = weekGoal(), days = weekDays(), today = dayStr(), cnt = weekCount(), ws = weekStreak(), reached = cnt >= goal;
+  const left = days.slice(days.indexOf(today)).filter(k => !learnedOn(k)).length;
+  const cells = days.map((k, i) => `<span class="wd ${learnedOn(k) ? "on" : ""} ${k === today ? "today" : ""}"><i aria-hidden="true">${learnedOn(k) ? I.check(14) : ""}</i><small>${WEEKDAYS[i]}</small></span>`).join("");
+  const line = reached ? "Wochenziel geschafft. Jeder weitere Tag ist ein Bonus."
+    : cnt + left < goal ? "Diese Woche wird es knapp. Kein Problem: Am Montag geht es neu los."
+    : `Diese Woche ${cnt} von ${goal} Lerntagen. Pausentage gehören dazu.`;
+  return `<div class="panel week" aria-label="Wochen-Serie: ${ws} ${ws === 1 ? "Woche" : "Wochen"}, diese Woche ${cnt} von ${goal} Tagen">
+    <div class="week-head"><span class="week-flame ${ws ? "" : "off"}" aria-hidden="true">${I.flame(34)}<b>${ws}</b></span>
+      <div><h3>${ws === 1 ? "1 Woche" : `${ws} Wochen`} in Folge</h3><p class="muted">${line}</p></div></div>
+    <div class="wdays" aria-hidden="true">${cells}</div>
+    <div class="goalrow"><span class="muted">Wochenziel</span><span class="stepper"><button class="iconbtn" data-act="weekgoal" data-d="-1" aria-label="Wochenziel: ein Tag weniger" ${goal <= 1 ? "disabled" : ""}>−</button>
+      <b>${goal} ${goal === 1 ? "Tag" : "Tage"}</b><button class="iconbtn" data-act="weekgoal" data-d="1" aria-label="Wochenziel: ein Tag mehr" ${goal >= 7 ? "disabled" : ""}>+</button></span></div></div>`;
+}
+function roundsInfo() {
+  const step = nextStep(), apply = applyStep(), due = dueWords().length, known = knownCount();
+  const gameName = i => { const k = bonusKind(i); return k === "story" ? `Geschichte: ${storyFor(UNITS[i].id).title}` : GAME_INFO[k].name; };
+  const dlg = apply.kind === "dialog" ? dialogsFor(CODE).find(d => d.id === apply.id) : null;
+  return [
+    { n: 1, name: "Auffrischen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort verblasst" : "Wörter verblassen"}, gemischt` : "Gemischt aus allen Einheiten" },
+    { n: 2, name: !step ? "Training" : step.kind === "lesson" ? "Neu" : "Spiel", ok: true,
+      desc: !step ? "Alles geschafft: gemischt üben" : step.kind === "lesson" ? `${UNITS[step.u].title} · Lektion ${step.l + 1}` : `${UNITS[step.u].title} · ${gameName(step.u)}` },
+    { n: 3, name: "Anwenden", ok: true, desc: apply.kind === "game" ? `Minispiel · ${gameName(apply.u)}` : dlg ? `Gespräch · ${dlg.title}` : "Blitzrunde · 60 Sek." },
+  ];
+}
+function todayHTML() {
+  const r = roundsToday(), rounds = roundsInfo(), next = rounds.find(x => x.ok && !r.done.includes(x.n));
+  const cards = rounds.map(x => { const fin = r.done.includes(x.n), cur = next && next.n === x.n;
+    return `<button class="round ${fin ? "done" : ""} ${cur ? "next" : ""}" data-act="round" data-r="${x.n}" ${x.ok ? "" : "disabled"} aria-label="Runde ${x.n}: ${esc(x.name)}, ${esc(x.desc)}${fin ? ", geschafft" : ""}">
+      <span class="round-n" aria-hidden="true">${fin ? I.check(16) : x.n}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></button>`; }).join("");
+  const all = r.done.length >= rounds.filter(x => x.ok).length;
+  const step = nextStep(), mi = step ? step.u : Math.max(0, UNITS.length - 1), mu = UNITS[mi];
+  const tiles = mu ? mu.words.map(w => { const l = memLevel(w); return `<i class="m${l}" style="--l:${l}" title="${esc(w.t)}"><b></b></i>`; }).join("") : "";
+  const due = dueWords().length, sound = !C.noListen && (canListen() || canSpeak());
+  return `${noticesHTML()}
+    <div class="today-head"><h1>${["Guten Morgen", "Hallo", "Guten Abend"][new Date().getHours() < 11 ? 0 : new Date().getHours() < 18 ? 1 : 2]}!</h1>
+      <span class="pill">${Math.min(r.done.length, 3)} von 3 Runden</span></div>
+    <div class="rounds">${cards}</div>
+    ${next ? `<button class="btn wide go" data-act="round" data-r="${next.n}">Runde ${next.n} starten · etwa 3 Min.</button>
+      ${sound ? `<button class="linkbtn quietlink" data-act="round" data-r="${next.n}" data-q="1">${I.quiet(16)} Ohne Ton starten: nur lesen und tippen</button>` : ""}
+      ${r.done.length ? `<p class="muted">Tipp: Mit etwas Abstand zwischen den Runden bleibt mehr hängen, zum Beispiel morgens und abends.</p>` : ""}`
+      : `<div class="panel done-day"><h3>${all ? "Alle Runden geschafft!" : "Für heute bist du durch."}</h3><p class="muted">Morgen gibt es neue Runden. Wer mag, übt im Tab „Üben“ weiter.</p></div>`}
+    ${weekHTML()}
+    ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Dein Gedächtnis</h3><small>${esc(mu.title)}</small></div>
+      <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Gedächtnisstärke">${tiles}</div>
+      <div class="mlegend" aria-hidden="true"><small>neu</small>${[0, 1, 2, 3, 4, 5].map(l => `<i class="m${l}" style="--l:${l}"><b></b></i>`).join("")}<small>sicher</small></div>
+      <p class="muted">Jedes Feld ist ein Wort. Es füllt sich, je sicherer es sitzt, und verblasst wieder, wenn du es länger nicht wiederholst.</p>
+      <div class="memstats"><div><b>${knownCount()}</b><small>Wörter im Gedächtnis</small></div>
+        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>${due ? "verblassen gerade, auffrischen" : "verblassen gerade"}</small></button></div>
+      <button class="btn ghost wide" data-act="words" data-u="${mi}">Wörter der Einheit ansehen</button></div>` : ""}`;
+}
+function tabHTML(tab, { mistakes, nextH }) {
+  if (tab === "today") return todayHTML();
   if (tab === "practice") return `
-    <div class="panel"><h3>Tagesziel${st.freezes ? ` <small class="muted" style="font-weight:600">· 🧊 ${st.freezes} Serienschutz</small>` : ""}${Date.now() < (st.boostUntil || 0) ? ` <small style="color:var(--gold-deep)">· ⚡ Doppel-XP</small>` : ""}</h3><div class="goal">${ring(goal)}<div><p><strong>${Math.min(st.dayLessons, 1)} / 1 Lektion</strong> heute</p>
-      <p>${goal ? "Ziel erreicht. Deine Serie ist für heute gesichert." : "Schaff heute eine Lektion, damit deine Serie weiterläuft."}</p></div></div></div>
-    <div class="panel"><h3>Tagesaufgaben</h3><div class="quests">${todaysQuests().map(q => { const v = Math.min(questValue(q), q.goal), ok = st.quests.claimed.includes(q.id);
+    <div class="panel"><h3>Tagesaufgaben${st.freezes ? ` <small class="muted" style="font-weight:600">· 🧊 ${st.freezes} Serienschutz</small>` : ""}${Date.now() < (st.boostUntil || 0) ? ` <small style="color:var(--gold-deep)">· ⚡ Doppel-XP</small>` : ""}</h3><div class="quests">${todaysQuests().map(q => { const v = Math.min(questValue(q), q.goal), ok = st.quests.claimed.includes(q.id);
       return `<div class="quest ${ok ? "done" : ""}"><span>${esc(q.text)}</span><small>${ok ? "✓ erledigt" : `${v} / ${q.goal}`}</small><span class="meter"><i style="width:${100 * v / q.goal}%"></i></span></div>`; }).join("")}</div>
       <p class="muted">${st.quests.bonus ? "Alle geschafft, die Bonustruhe ist geöffnet." : `Je Aufgabe +10 XP und 5 💎. Alle drei öffnen eine Bonustruhe: +20 XP, 15 💎 und ${BONUS_HEARTS} Herzen.`}</p></div>
-    <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n ? `<p><strong>${n} ${n === 1 ? "Vokabel ist" : "Vokabeln sind"} heute zur Wiederholung fällig.</strong></p>` : ""; })()}<p class="muted">Wiederhole Vokabeln und Sätze aus allen freigeschalteten Einheiten. Fällige Wörter und deine Fehler kommen zuerst dran${mistakes ? ` (${mistakes} Fehler offen)` : ""}.${st.settings.hearts ? ` Beim Üben lädst du Herzen auf: +1 pro ${RIGHT_PER_HEART} richtige Antworten.` : ""}</p>
+    <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n ? `<p><strong>${n} ${n === 1 ? "Vokabel ist" : "Vokabeln sind"} heute zur Wiederholung fällig.</strong></p>` : ""; })()}<p class="muted">Wiederhole Vokabeln und Sätze aus allen freigeschalteten Einheiten, gemischt. Fällige Wörter und deine Fehler kommen zuerst dran${mistakes ? ` (${mistakes} Fehler offen)` : ""}.${st.settings.hearts ? ` Beim Üben lädst du Herzen auf: +1 pro ${RIGHT_PER_HEART} richtige Antworten.` : ""}</p>
       ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
-      ${listenPaused() ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
+      ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
       <button class="btn gold wide" data-act="vocab">Vokabeln üben</button>
       <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde (60 Sek.)${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button><button class="btn ghost wide" data-act="train">Gemischtes Training</button>
       <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter durchsuchen</button>
-      ${speakPaused() ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
+      ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
     ${dialogsHTML()}`;
   if (tab === "friends" && !kidsFriendsOff()) return friendsPanelHTML();
   if (tab === "shop") return `${avatarShopHTML()}<div class="panel"><h3>Shop</h3>${shopHTML()}</div>`;
@@ -211,6 +240,7 @@ function tabHTML(tab, { goal, mistakes, nextH, units }) {
       <button class="btn ghost" data-act="savename">Speichern</button></div>${ui.nameSaved ? `<p class="muted" role="status">Gespeichert.</p>` : ""}</div>
     <div class="panel"><h3>${esc(C.name)}</h3><p class="muted">${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen geschafft · ${st.xp} XP gesamt</p>
       <button class="btn wide" data-act="stats">Statistik & Abzeichen</button>
+      <button class="btn ghost wide" data-act="shop">💎 Shop & Fuchs-Garderobe</button>
       <button class="btn ghost wide" data-act="courses">Sprache wechseln</button>
       <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button></div>
     <div class="panel"><h3>Konto</h3><p class="muted">${accountLine()}</p>
@@ -221,7 +251,7 @@ function tabHTML(tab, { goal, mistakes, nextH, units }) {
       ${ui.decay.map(n => `<p class="muted">${esc((COURSES[n.code] || { name: n.code }).name)}: ${n.days} Tage Pause, deshalb ${n.lost === 1 ? "eine Lektion" : n.lost + " Lektionen"} zurück. Wiederhol sie, und du bist schnell wieder da.</p>`).join("")}
       <button class="btn ghost wide" data-act="dismissdecay">Verstanden</button></div>` : ""}
     ${levelsHTML()}
-    <div class="path">${units}</div>`;
+    <div class="path">${pathUnitsHTML()}</div>`;
 }
 
 // Transcription of a word or sentence (pack field tr, format 2): a reading aid under the text, e.g. for dialects.
@@ -330,13 +360,19 @@ function footerHTML() {
   const head = r.accents ? "Richtig! Achte auf die Akzente" : r.typo ? "Fast! Kleiner Tippfehler" : praise;
   const heard = ex.type === "speak" && r.given ? `<p>Verstanden: „${esc(r.given)}“</p>` : "";
   const combo = r.ok && L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge${L.comboNow ? ` · Combo-Bonus +${L.comboNow} XP` : ""}</p>` : "";
-  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${esc(correctText(ex))}</p>` : ""}${heard}${combo}`
-    : `<h3>Richtige Lösung:</h3><p>${esc(correctText(ex))}</p>${heard}`;
+  const why = explainAnswer(ex, r);
+  const whyHTML = why ? `<p class="why"><b>Warum?</b> ${esc(why)}</p>` : "";
+  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${esc(correctText(ex))}</p>` : ""}${heard}${whyHTML}${combo}`
+    : `<h3>Richtige Lösung:</h3><p>${esc(correctText(ex))}</p>${heard}${whyHTML}`;
   const t = targetOf(ex);
+  // After a word recalled from memory: how sure? It sets when the word comes back (rateConfidence in lesson.js).
+  const next = confidenceAsked() ? `<div class="conf" role="group" aria-label="Wie sicher warst du?"><span class="conf-q">Wie sicher warst du?</span>
+      ${["Geraten", "Überlegt", "Sofort"].map((n, c) => `<button class="btn ${c === 2 ? "good" : "ghost"}" ${c === 1 ? 'id="contBtn" ' : ""}data-act="conf" data-c="${c}">${n}<small>${c === 0 ? "wieder morgen" : whenText(confidenceDays(c))}</small></button>`).join("")}</div>`
+    : `<button class="btn ${r.ok ? "good" : "bad"}" id="contBtn" data-act="cont">Weiter</button>`;
   return `<footer class="l-foot ${r.ok ? "ok" : "bad"}"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${r.ok ? I.check(32) : I.x(30)}</span><div>${body}</div>
     ${t ? `<button class="iconbtn" data-act="say" data-t="${esc(t)}" aria-label="Lösung vorlesen">${I.speaker(22)}</button>` : ""}
     ${L.reported ? `<span class="muted">Gemeldet, danke!</span>` : `<button class="linkbtn" data-act="report">Fehler melden</button>`}</div>
-    <button class="btn ${r.ok ? "good" : "bad"}" id="contBtn" data-act="cont">Weiter</button></div></footer>`;
+    ${next}</div></footer>`;
 }
 function lessonHTML() {
   const pct = Math.round(100 * L.done / Math.max(1, L.total));
@@ -346,16 +382,22 @@ function lessonHTML() {
     : `<div class="barwrap"><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct, 3)}%"></i></div>${comboChip()}</div>`;
   return `<div class="lesson"><div class="l-top"><button class="iconbtn" data-act="quit" aria-label="Lektion beenden">${I.x(26)}</button>
       ${bar}
-      <button class="iconbtn mutebtn ${listenPaused() ? "on" : ""}" data-act="mute" title="${listenPaused() ? `Hören pausiert bis ${pauseUntilText()}. Tippen zum Einschalten` : "Hören für 1 Stunde pausieren"}"
-        aria-label="${listenPaused() ? "Hören wieder einschalten" : "Hören für 1 Stunde pausieren"}">${listenPaused() ? I.speakerOff(24) : I.speaker(24)}</button>
+      ${!C.noListen && L.kind !== "blitz" && !(L.cur && L.cur.type === "game") ? `<button class="iconbtn quietbtn ${L.quiet ? "on" : ""}" data-act="quiet" aria-pressed="${L.quiet}"
+        title="${L.quiet ? "Ton für diese Lektion wieder einschalten" : "Ton für diese Lektion aus: nur lesen und tippen"}" aria-label="Ohne Ton: nur lesen und tippen">${L.quiet ? I.quiet(22) : I.speaker(22)}<span>${L.quiet ? "Ohne Ton" : ""}</span></button>` : ""}
       <span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span></div>
-    <main class="l-main${changed("ex", L.cur) ? " enter" : ""}">${exerciseHTML(L.cur)}</main>${changed("foot", L.checked ? L.cur : null) && L.checked ? footerHTML().replace('class="l-foot', 'class="l-foot enter') : footerHTML()}</div>`;
+    <main class="l-main${changed("ex", L.cur) ? " enter" : ""}">${fromUnitHTML(L.cur)}${exerciseHTML(L.cur)}</main>${changed("foot", L.checked ? L.cur : null) && L.checked ? footerHTML().replace('class="l-foot', 'class="l-foot enter') : footerHTML()}</div>`;
+}
+/* Practice rounds mix the units (interleaving): each task says which unit it comes from. */
+function fromUnitHTML(ex) {
+  if (!ex || !L || L.kind !== "training" || ex.type === "intro") return "";
+  const key = ex.type === "match" ? "w:" + ex.pairs[0].id : ex.key, u = UNITS.find(x => x.id === KEY_UNIT[key]);
+  return u ? `<span class="from" style="--c:${cssColor(u.c[0])}">aus „${esc(u.title)}“</span>` : "";
 }
 const fmtTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 function resultHTML() {
   const r = result;
-  const line = r.streakUp ? `<strong style="color:var(--flame)">${r.streakUp} ${r.streakUp === 1 ? "Tag" : "Tage"}</strong> in Folge. Tagesziel erreicht, bis morgen!`
-    : r.goal ? "Tagesziel erreicht!" : "";
+  const line = r.weekUp ? `<strong style="color:var(--flame-ink)">Wochenziel geschafft!</strong> ${r.weekUp} ${r.weekUp === 1 ? "Woche" : "Wochen"} in Folge.`
+    : r.newDay ? `Lerntag ${weekCount()} von ${weekGoal()} diese Woche.` : "";
   return `<div class="center"><div class="card">${foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record))}
     <h1>${r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? "Vokabeln geübt!" : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
     ${r.heartsGained ? `<p class="stat heart" style="font-size:1.15rem;justify-content:center;font-weight:800">${I.heart(24)} +${r.heartsGained} ${r.heartsGained === 1 ? "Herz" : "Herzen"}</p>`
@@ -369,6 +411,8 @@ function resultHTML() {
     ${r.quests && r.quests.length ? `<div class="rewards">${r.quests.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}
     ${r.badges && r.badges.length ? `<div class="badge-new">${r.badges.map(b => `<span>${b.em} Neues Abzeichen: ${esc(b.name)}</span>`).join("")}</div>` : ""}
     ${r.parts && r.parts.length ? `<div class="badge-new">${r.parts.map(it => `<span>🦊 Geschenk für deinen Fuchs: ${esc(it.name)} <button class="linkbtn" data-act="avshow" data-cat="${it.cat}">Anprobieren</button></span>`).join("")}</div>` : ""}
+    ${r.round ? `<p class="pill">Runde ${r.round} von 3 geschafft</p>` : ""}
+    ${memoryGrowHTML(r.memory)}
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}+${r.xp}</b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
@@ -376,22 +420,25 @@ function resultHTML() {
     ${r.blitz ? `<button class="btn gold wide" data-act="blitz">Noch eine Blitzrunde</button>` : ""}
     ${r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Weiter auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}</div></div>`;
 }
-/* ---------- The streak screen ----------
-   After the first finished round of a day the streak grows by one. That gets its own small screen: the flame
-   comes up, the number rolls from yesterday's to today's, and underneath stand the shared streaks with friends
-   that are running right now. Only shown when the streak really went up (result.streakUp), and the animations
-   stop under "Bewegung reduzieren" like all the others. */
-function streakWord(n) {
-  if (n === 1) return "Der Anfang ist gemacht. Morgen geht es weiter!";
-  if (n === 7) return "Eine ganze Woche am Stück. Stark!";
-  if (n === 30) return "Ein ganzer Monat ohne Lücke!";
-  if (n === 100) return "Hundert Tage. Das ist eine Hausnummer!";
-  if (n % 50 === 0) return `${n} Tage am Stück — unglaublich!`;
-  if (n < 7) return "Eine Lektion am Tag reicht, damit sie weiterwächst.";
-  return "Schön dranbleiben: Morgen eine Lektion, dann bleibt sie stehen.";
+/* Which words grew in this round and when they come back: the spaced repetition made visible. */
+function memoryGrowHTML(m) {
+  if (!m || !m.rows.length) return "";
+  const seg = (b, a) => [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < b + 1 ? "was" : i < a + 1 ? "new" : ""}"></i>`).join("");
+  return `<div class="memgrow"><h3>${m.grown ? `${m.grown} ${m.grown === 1 ? "Wort ist" : "Wörter sind"} gewachsen` : "So kommen die Wörter wieder"}</h3>
+    ${m.rows.map(x => `<div class="mrow"><span><b>${esc(x.t)}</b><small>${esc(x.de)}</small></span><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span><small class="when">${whenText(x.days)}</small></div>`).join("")}
+    <p class="muted"><span class="key was"></span> vorher <span class="key new"></span> dazugewonnen</p></div>`;
 }
+/* ---------- The week screen ----------
+   After the first finished round of a day the week grows by one learning day. That gets its own small screen: the
+   flame comes up and the number rolls on (days of this week, or the weeks in a row once the week goal is reached),
+   with the week's days below and the shared daily streaks with friends that are running. Shown when the round added a
+   learning day (result.newDay); the animations stop under "Bewegung reduzieren" like all the others. */
 function streakHTML() {
-  const n = (result && result.streakUp) || st.streak || 1;
+  const goal = weekGoal(), cnt = weekCount(), ws = weekStreak(), up = !!(result && result.weekUp);
+  const n = up ? ws : Math.max(1, cnt), days = weekDays(), today = dayStr();
+  const line = up ? (ws === 1 ? "Die erste Woche mit Wochenziel. Weiter so!" : "Dein Rhythmus hält. Stark!")
+    : cnt >= goal ? "Wochenziel schon erreicht, heute ist ein Bonustag."
+    : `Noch ${goal - cnt} ${goal - cnt === 1 ? "Lerntag" : "Lerntage"} bis zum Wochenziel. Pausentage sind erlaubt.`;
   const pairs = friends.list.filter(f => f.status === "accepted" && pairStreak(f) > 0).sort((a, b) => pairStreak(b) - pairStreak(a));
   const shown = pairs.slice(0, 5);
   return `<div class="center"><div class="card">
@@ -401,12 +448,12 @@ function streakHTML() {
       <span class="roll" aria-hidden="true">${n > 1 ? `<i class="old">${n - 1}</i>` : ""}<i class="new">${n}</i></span>
       <span class="spark s1" aria-hidden="true">✨</span><span class="spark s2" aria-hidden="true">⭐</span><span class="spark s3" aria-hidden="true">✨</span>
     </div>
-    <h1>${n} ${n === 1 ? "Tag" : "Tage"} in Folge!</h1>
-    <p class="muted" style="font-size:1.05rem">${streakWord(n)}</p>
-    ${result && result.freezeUsed ? `<p class="muted">🧊 ${result.freezeUsed === 1 ? "Ein Serienschutz hat" : result.freezeUsed + " Serienschutze haben"} die Lücke geschlossen.</p>` : ""}
+    <h1>${up ? `${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge!` : `Lerntag ${cnt} von ${goal} diese Woche`}</h1>
+    <p class="muted" style="font-size:1.05rem">${line}</p>
+    <div class="wdays big" aria-hidden="true">${days.map((k, i) => `<span class="wd ${learnedOn(k) ? "on" : ""} ${k === today ? "today" : ""}"><i>${learnedOn(k) ? I.check(14) : ""}</i><small>${WEEKDAYS[i]}</small></span>`).join("")}</div>
     ${shown.length ? `<div class="pairs"><h3>Gemeinsam mit Freunden</h3><div class="friends">${shown.map(f => `<div class="friend">
       <span><b>${esc(friendName(f))}</b><small>${friendLearnedToday(f) ? "hat heute auch gelernt ✓" : "heute noch nicht"}</small></span>
-      <span class="pair-streak">🔥 ${pairStreak(f)}</span></div>`).join("")}</div>
+      <span class="pair-streak">🔥 ${pairStreak(f)} ${pairStreak(f) === 1 ? "Tag" : "Tage"}</span></div>`).join("")}</div>
       ${pairs.length > shown.length ? `<p class="muted">und ${pairs.length - shown.length} weitere</p>` : ""}</div>` : ""}
     <button class="btn wide" id="contBtn" data-act="home">Weiter</button></div></div>`;
 }
@@ -435,7 +482,8 @@ function statsHTML() {
   const sel = ui.bar != null ? days[ui.bar] : days[13];
   return `<main class="stats-page"><button class="iconbtn back" data-act="home">← Zurück</button><h1>Statistik</h1>
     <div class="kpis"><div class="kpi"><small>Gesamt-XP</small><b>${st.xp}</b></div><div class="kpi"><small>Lektionen</small><b>${st.lessons}</b></div>
-      <div class="kpi"><small>Längste Serie</small><b>${Math.max(st.bestStreak || 0, shownStreak())} ${Math.max(st.bestStreak || 0, shownStreak()) === 1 ? "Tag" : "Tage"}</b></div><div class="kpi"><small>Genauigkeit</small><b>${acc}</b></div></div>
+      <div class="kpi"><small>Wochen-Serie (Rekord)</small><b>${weekStreak()} (${Math.max(st.bestWeeks || 0, weekStreak())})</b></div>
+      <div class="kpi"><small>Tage am Stück (Rekord)</small><b>${shownStreak()} (${Math.max(st.bestStreak || 0, shownStreak())})</b></div><div class="kpi"><small>Genauigkeit</small><b>${acc}</b></div></div>
     <section class="chart"><div class="chart-head"><h2>XP der letzten 14 Tage</h2><small>${week} XP in den letzten 7 Tagen · Skala bis ${top} XP</small></div>
       <div class="plot">${bars}</div><div class="xlabels" aria-hidden="true">${xl}</div><p class="chart-note" aria-live="polite">${label(sel)}</p></section>
     <section style="display:grid;gap:.8rem"><h2>Sprachen</h2><div class="langs">${langs}</div></section>
@@ -621,7 +669,11 @@ function modalHTML() {
     <p class="muted">XP, Serie und die freigeschalteten Lektionen aller Sprachen werden zurückgesetzt, auch im gesicherten Spielstand.</p>
     <button class="btn bad wide" data-act="doreset">Alles löschen</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   const tg = (k, label, sub) => `<div class="toggle"><span>${label}<small>${sub}</small></span><button class="sw" role="switch" aria-checked="${st.settings[k]}" data-act="toggle" data-k="${k}" aria-label="${label}"></button></div>`;
+  const theme = st.settings.theme || "", goal = weekGoal();
   return modal("Einstellungen", `<div>
+    <div class="toggle"><span>Darstellung<small>Hell ist zum Lesen meist angenehmer, dunkel abends</small></span><span class="seg" role="group" aria-label="Darstellung">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, n]) =>
+      `<button class="${theme === v ? "on" : ""}" data-act="theme" data-v="${v}" aria-pressed="${theme === v}">${n}</button>`).join("")}</span></div>
+    <div class="toggle"><span>Wochenziel<small>An so vielen Tagen pro Woche lernen, damit die Serie hält</small></span><span class="stepper"><button class="iconbtn" data-act="weekgoal" data-d="-1" aria-label="Ein Tag weniger" ${goal <= 1 ? "disabled" : ""}>−</button><b>${goal}</b><button class="iconbtn" data-act="weekgoal" data-d="1" aria-label="Ein Tag mehr" ${goal >= 7 ? "disabled" : ""}>+</button></span></div>
     ${tg("sound", "Soundeffekte", "Töne bei richtig und falsch")}
     ${tg("audio", "Aussprache", hasTTS() ? "Wörter und Sätze vorlesen (Sprachausgabe des Handys)" : "Keine Sprachausgabe verfügbar")}
     ${tg("listen", "Hörübungen", "Übungen, bei denen du nur zuhörst")}
@@ -717,9 +769,10 @@ const FOX_HELLO = { en: "Let's go!", fr: "Allez, on y va!", es: "¡Vamos!", it: 
 function foxLine() {
   const due = dueWords().length;
   if (due) return `${due} ${due === 1 ? "Vokabel ist" : "Vokabeln sind"} fällig. Tipp mich an!`;
-  const streak = shownStreak(), lines = [FOX_HELLO[CODE] || "Los geht's!", "Ich glaub an dich!", "Eine Lektion am Tag reicht schon!", "Du schaffst das!", "Auf zur nächsten Lektion!"];
-  if (streak > 1) lines.push(`🔥 ${streak} Tage in Folge!`);
-  if (st.dayLessons >= 1) lines.push("Tagesziel geschafft, stark!");
+  const lines = [FOX_HELLO[CODE] || "Los geht's!", "Ich glaub an dich!", "Drei kurze Runden reichen schon!", "Du schaffst das!", "Auf zur nächsten Lektion!"];
+  const ws = weekStreak();
+  if (ws > 1) lines.push(`🔥 ${ws} Wochen in Folge!`);
+  if (weekCount() >= weekGoal()) lines.push("Wochenziel geschafft, stark!");
   if (dueWords().length) lines.push(`${dueWords().length} Vokabeln wollen wiederholt werden.`);
   if (st.hearts < 3 && st.settings.hearts) lines.push("Üben füllt deine Herzen auf ❤️");
   const seed = [...dayStr()].reduce((a, ch) => a + ch.charCodeAt(0), 0);

@@ -51,7 +51,7 @@ for (const code of codes) {
     }
   }
   // Every tab of the home screen and the word list of every unit must render without throwing.
-  for (const tab of ["path", "practice", "friends", "shop", "profile"]) { g.ui.tab = tab; const h = g.homeHTML(); if (!h.includes('class="tabbar"')) fail("Tab-Leiste fehlt", tab); }
+  for (const tab of ["today", "path", "practice", "friends", "shop", "profile"]) { g.ui.tab = tab; const h = g.homeHTML(); if (!h.includes('class="tabbar"')) fail("Tab-Leiste fehlt", tab); }
   g.ui.tab = "path";
   for (let u = 0; u < g.UNITS().length; u++) { g.ui.modal = "words"; g.ui.wu = u; g.modalHTML(); }
   g.ui.modal = null;
@@ -153,8 +153,8 @@ for (const code of codes) {
   g.ui.tab = "shop"; if (!g.homeHTML().includes('data-act="buy"')) fail("Shop-Tab ohne Angebote");
   g.ui.tab = "friends"; if (!g.homeHTML().includes("Konto anlegen")) fail("Freunde-Tab ohne Konto zeigt keinen Hinweis");
   g.ui.tab = "practice";
-  if (!global.window.opensprachfuchsBack() || g.ui.tab !== "path") fail("Zurück wechselt nicht zum Lernweg");
-  if (global.window.opensprachfuchsBack()) fail("Zurück auf dem Lernweg sollte die App verlassen");
+  if (!global.window.opensprachfuchsBack() || g.ui.tab !== "today") fail("Zurück wechselt nicht zu Heute");
+  if (global.window.opensprachfuchsBack()) fail("Zurück auf Heute sollte die App verlassen");
 }
 
 // Level tabs: the path shows one level (25 units each), the tab switches it, started units stay open.
@@ -744,15 +744,19 @@ g.view = "home";
   if (same.ui.appUpdate || store["opensprachfuchs-update"]) fail("App-Update angeboten, obwohl die Version aktuell ist");
   if (!/neueste Version \(0\.0\.2\)/.test(same.ui.updateNote || "")) fail("Manuelle Prüfung meldet nichts", same.ui.updateNote);
   same.ui.modal = "settings"; if (!same.modalHTML().includes("neueste Version")) fail("Ergebnis der Prüfung fehlt in den Einstellungen");
-  // The streak screen: the first finished round of a day raises the streak and gets its own screen, with the
-  // shared streaks that are running underneath. A second round on the same day must not show it again.
+  // The week screen: the first finished round of a day adds a learning day to the week and gets its own screen, with
+  // the shared (daily) streaks with friends underneath. A second round on the same day must not show it again.
   {
     const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const lastMonday = (() => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7 - 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
     g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false;
     g.st.lastDay = day(1); g.st.streak = 4; g.st.day = day(0); g.st.dayLessons = 0;
+    g.st.history = {}; g.st.weeks = { [lastMonday]: 1 }; g.st.weeksV = 1; g.st.settings.weekGoal = 1;
     g.view = "home"; g.startLesson(0, 0); answerAll(g);
-    if (g.view !== "result" || g.result.streakUp !== 5) fail("Serie nach der ersten Runde des Tages nicht gewachsen", g.view, g.result && g.result.streakUp);
+    if (g.view !== "result" || !g.result.newDay || g.result.weekUp !== 2) fail("Wochenziel nach der ersten Runde nicht erreicht", g.view, g.result && g.result.weekUp);
+    if (!g.resultHTML().includes("Wochenziel geschafft!")) fail("Ergebnis nennt das Wochenziel nicht");
     if (!g.resultHTML().includes('data-act="resultdone"')) fail("Weiter auf dem Ergebnis führt nicht weiter");
+    if (!g.homeHTML().includes("2<small>Wo.</small>")) fail("Kopfzeile zeigt die Wochen-Serie nicht");
     g.st.friends = { 1: "Anna" };
     g.friends.list = [
       { id: 1, status: "accepted", code: "AAAA-1111", streak: 12, streakDay: day(0), lastDay: day(0) },
@@ -760,25 +764,101 @@ g.view = "home";
       { id: 3, status: "incoming", code: "CCCC-3333", streak: 0, streakDay: null, lastDay: null },
     ];
     g.click("resultdone");
-    if (g.view !== "streak") fail("Serien-Bildschirm wird nicht gezeigt", g.view);
+    if (g.view !== "streak") fail("Wochen-Bildschirm wird nicht gezeigt", g.view);
     const h = g.streakHTML();
-    if (!h.includes("5 Tage in Folge!") || !h.includes(">4<") || !h.includes(">5<")) fail("Flamme zählt nicht von 4 auf 5");
+    if (!h.includes("2 Wochen in Folge!") || !h.includes(">1<") || !h.includes(">2<")) fail("Flamme zählt nicht von 1 auf 2 Wochen");
     if (!h.includes("Anna") || !h.includes("🔥 12")) fail("Laufende gemeinsame Serie fehlt");
-    if (h.includes("BBBB") || h.includes("CCCC")) fail("Abgelaufene Serie oder offene Anfrage auf dem Serien-Bildschirm");
+    if (h.includes("BBBB") || h.includes("CCCC")) fail("Abgelaufene Serie oder offene Anfrage auf dem Wochen-Bildschirm");
     g.click("home");
-    if (g.view !== "home") fail("Weiter vom Serien-Bildschirm führt nicht zum Lernweg", g.view);
-    // Second round on the same day: no streak screen.
+    if (g.view !== "home") fail("Weiter vom Wochen-Bildschirm führt nicht zurück", g.view);
+    // Second round on the same day: no week screen.
     g.startLesson(0, 1); answerAll(g);
-    if (g.result.streakUp) fail("Serie wächst zweimal am selben Tag", g.result.streakUp);
+    if (g.result.newDay || g.result.weekUp) fail("Lerntag zählt zweimal am selben Tag");
     g.click("resultdone");
-    if (g.view !== "home") fail("Serien-Bildschirm kommt ohne gewachsene Serie", g.view);
-    // Day one: the screen says "1 Tag" and shows no old number.
-    g.st.lastDay = null; g.st.streak = 0; g.st.dayLessons = 0;
+    if (g.view !== "home") fail("Wochen-Bildschirm kommt ohne neuen Lerntag", g.view);
+    // Goal not reached yet: the screen counts the days of the week and shows no old number.
+    g.st.history = {}; g.st.weeks = {}; g.st.settings.weekGoal = 3;
     g.startLesson(0, 2); answerAll(g);
-    if (g.result.streakUp !== 1) fail("Erster Tag zählt nicht", g.result.streakUp);
+    if (!g.result.newDay || g.result.weekUp) fail("Erster Lerntag der Woche falsch gezählt", g.result.newDay, g.result.weekUp);
     g.click("resultdone");
-    if (!g.streakHTML().includes("1 Tag in Folge!") || g.streakHTML().includes('class="old"')) fail("Erster Tag zeigt eine alte Zahl");
+    const h1 = g.streakHTML();
+    if (!h1.includes("Lerntag 1 von 3") || h1.includes('class="old"') || !h1.includes("Noch 2 Lerntage")) fail("Erster Lerntag zeigt Falsches");
+    if (g.weekStreak() !== 0) fail("Woche zählt vor dem Ziel");
     g.click("home");
+    // The goal: 1–7 days, set with the stepper.
+    for (let k = 0; k < 9; k++) g.click("weekgoal", { d: "1" });
+    if (g.st.settings.weekGoal !== 7) fail("Wochenziel über 7", g.st.settings.weekGoal);
+    for (let k = 0; k < 9; k++) g.click("weekgoal", { d: "-1" });
+    if (g.st.settings.weekGoal !== 1) fail("Wochenziel unter 1", g.st.settings.weekGoal);
+    if (!g.weekStreak()) fail("Gesenktes Wochenziel zählt die laufende Woche nicht");
+    // Migration: the first start with week streaks reads the past weeks from the history; a missing week breaks the run.
+    const mk = (mon, n) => { const out = {}; for (let k = 0; k < n; k++) { const d = new Date(mon + "T00:00:00"); d.setDate(d.getDate() + k); out[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`] = { lessons: 1 }; } return out; };
+    const minus = (mon, w) => { const d = new Date(mon + "T00:00:00"); d.setDate(d.getDate() - 7 * w); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    g.st.settings.weekGoal = 4; g.st.weeks = {}; g.st.weeksV = 0;
+    g.st.history = Object.assign(mk(lastMonday, 5), mk(minus(lastMonday, 1), 4), mk(minus(lastMonday, 2), 2), mk(minus(lastMonday, 3), 6));
+    g.syncWeeks();
+    if (g.weekStreak() !== 2 || Object.keys(g.st.weeks).length !== 3) fail("Wochen aus dem Verlauf falsch übernommen", g.weekStreak(), Object.keys(g.st.weeks));
+    // Merging two saves joins the weeks.
+    const m = g.mergeSaves({ weeks: { a: 1 }, savedAt: 1 }, { weeks: { b: 1 }, savedAt: 2 });
+    if (!m.weeks || !m.weeks.a || !m.weeks.b) fail("Zusammenführen verliert Wochen", m.weeks);
+  }
+  // Today: three rounds (refresh, new, apply). The round is noted as done, the next one is offered.
+  {
+    g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.st.rounds = null; g.view = "home"; g.ui.tab = "today";
+    const t0 = g.homeHTML();
+    if (!t0.includes('class="rounds"') || !t0.includes("Auffrischen") || !t0.includes("Anwenden") || !t0.includes('data-act="round"')) fail("Heute-Tab ohne Runden");
+    if (!t0.includes('class="mgrid"') || !t0.includes('data-act="weekgoal"')) fail("Heute-Tab ohne Gedächtnis oder Wochenziel");
+    g.click("round", { r: "2" });
+    if (g.view !== "lesson" || g.L.round !== 2) fail("Runde 2 startet nicht", g.view, g.L && g.L.round);
+    answerAll(g);
+    if (g.view === "lesson") fail("Runde 2 endet nicht");
+    if (!g.st.rounds.done.includes(2) || g.result.round !== 2) fail("Runde 2 nicht als geschafft vermerkt", g.st.rounds);
+    if (!g.resultHTML().includes("Runde 2 von 3 geschafft")) fail("Ergebnis nennt die Runde nicht");
+    g.view = "home"; g.ui.tab = "today";
+    if (!/round done[^"]*" data-act="round" data-r="2"/.test(g.homeHTML())) fail("Geschaffte Runde nicht abgehakt");
+    g.click("round", { r: "3" });
+    if (!["lesson", "bonus"].includes(g.view) && g.view !== "result") fail("Runde 3 startet nicht", g.view);
+    if (g.L && g.L.round !== 3) fail("Runde 3 trägt ihre Nummer nicht", g.L.round);
+    g.view = "home"; g.L = null;
+    // Back from another tab goes to Today first.
+    g.ui.tab = "path"; if (!global.window.opensprachfuchsBack() || g.ui.tab !== "today") fail("Zurück führt nicht zu Heute");
+  }
+  // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
+  {
+    g.setCourse("fr"); g.st.course = "fr"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "path";
+    g.st.courses.fr = { progress: {}, mistakes: [] };
+    g.click("start", { u: "0", l: "5", q: "1" });
+    if (g.view !== "lesson" || !g.L.quiet) fail("Lektion ohne Ton startet nicht still");
+    const kinds = [g.L.cur, ...g.L.queue].map(x => x.type);
+    if (kinds.some(k => ["listen", "listenWord", "speak"].includes(k))) fail("Ohne Ton noch Hör- oder Sprechaufgaben", kinds.join());
+    g.click("quiet");
+    if (g.L.quiet) fail("Ton lässt sich nicht wieder einschalten");
+    g.click("quiet");
+    if (!g.L.quiet || !g.lessonHTML().includes("quietbtn on")) fail("Schalter Ohne Ton fehlt in der Lektion");
+    answerAll(g);
+    g.view = "home";
+    g.click("start", { u: "0", l: "5" });
+    if (g.L.quiet) fail("Ohne Ton bleibt für die nächste Lektion an");
+    g.view = "home"; g.L = null;
+  }
+  // How sure? After a word typed from memory the answer sets the next repetition; elaborated feedback says why.
+  {
+    g.setCourse("en"); g.st.course = "en"; g.view = "home";
+    g.startTraining(false);
+    const w = g.UNITS()[0].words[0], key = "w:" + w.id;
+    g.L.cur = { type: "type", word: true, key, src: w.de, answers: [w.t] };
+    g.L.checked = true; g.L.res = { ok: true }; g.L.queue = [g.L.cur];
+    g.srs()[key] = { box: 2, due: Date.now() + 2 * 864e5 };
+    if (!g.confidenceAsked() || !g.footerHTML().includes('data-act="conf"')) fail("Sicherheitsfrage fehlt");
+    g.click("conf", { c: "0" });
+    if (g.srs()[key].box !== 1) fail("„Geraten“ holt das Wort nicht morgen wieder", g.srs()[key]);
+    if (g.confidenceAsked()) fail("Sicherheitsfrage zweimal für dasselbe Wort");
+    const ex = { type: "type", answers: ["the red car"] }, why = given => g.explainAnswer(ex, { ok: false, given });
+    if (!/Reihenfolge/.test(why("the car red"))) fail("Reihenfolge nicht erklärt", why("the car red"));
+    if (!/fehlt/.test(why("the red"))) fail("Fehlendes Wort nicht erklärt", why("the red"));
+    if (!/Endung/.test(why("the red cars"))) fail("Endung nicht erklärt", why("the red cars"));
+    if (why("")) fail("Leere Antwort bekommt eine Erklärung");
+    g.view = "home"; g.L = null;
   }
 
   // Merging two saves keeps the streak with its own last learning day (issue #35).

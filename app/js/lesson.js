@@ -2,7 +2,17 @@
 /* ---------- Lesson flow ----------
    Every round (lesson, practice, test, blitz, dialogue, mastery) runs through beginLesson() and ends in finish(). */
 /* ---------- Lesson flow ---------- */
-let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "path" }, result = null;
+let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "today" }, result = null;
+/* Options for the next round, set just before it starts: which of today's rounds it is (1–3) and whether it runs
+   without sound (quiet: no listening, no speaking, those tasks become reading and typing). beginLesson takes them. */
+let nextOpts = {};
+function startRound(r, quiet) {
+  nextOpts = { round: r, quiet: !!quiet };
+  if (r === 1) startTraining(dueWords().length >= 4);
+  else if (r === 2) { const s = nextStep(); if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u); }
+  else { const a = applyStep(); if (a.kind === "game") startBonus(a.u); else if (a.kind === "dialog") startDialog(a.id); else startBlitz(); }
+  nextOpts = {};
+}
 
 function startLesson(ui_, li) {
   syncHearts();
@@ -58,6 +68,7 @@ function blitzAnswer(i) {
   if (!L || L.checked) return;
   const ex = L.cur; L.sel = i;
   const ok = i === ex.ans;
+  noteBefore(ex);
   L.checked = true; L.res = { ok, given: givenText(ex) };
   trackAnswer(ex, ok);
   if (ok) { L.score++; L.done++; L.right++; sfx("good"); srsUpdate(ex.key, true); comboHit(ex); }
@@ -110,11 +121,15 @@ function startMaster(u) {
 }
 function beginLesson(o) {
   ui.pop = null; ui.modal = null;
-  L = Object.assign(o, { total: o.queue.filter(x => x.type !== "intro").length, done: 0, right: 0, mistakes: 0, startedAt: Date.now(), cur: null, checked: false, res: null });
+  L = Object.assign(o, { total: o.queue.filter(x => x.type !== "intro").length, done: 0, right: 0, mistakes: 0, startedAt: Date.now(), cur: null, checked: false, res: null,
+    round: nextOpts.round || 0, quiet: !!nextOpts.quiet, before: {}, rated: {} });
+  nextOpts = {};
+  if (L.quiet) L.queue = L.queue.map(quietTask);
   nextExercise(); view = "lesson"; render(); window.scrollTo(0, 0);
 }
 function nextExercise() {
   L.cur = L.queue.shift(); L.checked = false; L.res = null; L.sel = null; L.picked = []; L.typed = ""; L.hint = null; L.mic = ""; L.heard = null;
+  if (L.quiet) L.cur = quietTask(L.cur);
   if (L.cur && L.cur.type === "speak" && !canSpeak()) L.cur = degradeSpeak(L.cur);
   if (L.cur && L.cur.type === "dialog") startDialogTurns();
   if (L.cur && L.cur.type === "match") {
@@ -223,6 +238,7 @@ function check(skip) {
   if (!skip && !answerReady()) return;
   const ex = L.cur, res = skip ? { ok: false } : evaluate(ex), c = cs();
   res.given = skip ? "(übersprungen)" : givenText(ex);
+  noteBefore(ex);
   L.checked = true; L.res = res; L.reported = false;
   trackAnswer(ex, res.ok);
   if (res.ok) {
@@ -241,6 +257,98 @@ function check(skip) {
     } else L.done++;
   }
   save(); render();
+}
+/* ---------- What a round did to the memory ----------
+   The box of each word before its first answer in the round, so the result can show which words grew and when they
+   come back (the Leitner intervals made visible). */
+function noteBefore(ex) {
+  for (const w of exWords(ex)) { const k = "w:" + w.id; if (!(k in L.before)) L.before[k] = srs()[k] ? srs()[k].box : -1; }
+}
+function memoryResult() {
+  const now = Date.now(), byKey = {};
+  for (const w of ALL_WORDS) byKey["w:" + w.id] = w;
+  const rows = Object.entries(L.before || {}).map(([k, b]) => { const e = srs()[k], w = byKey[k];
+    return w && { t: w.t, de: w.de, b: Math.max(-1, b), a: e ? e.box : -1, days: e ? Math.ceil((e.due - now) / 864e5) : 0 }; }).filter(Boolean);
+  const grown = rows.filter(r => r.a > r.b).sort((x, y) => y.a - x.a);
+  return { grown: grown.length, rows: grown.concat(rows.filter(r => r.a <= r.b)).slice(0, 6) };
+}
+const whenText = d => d <= 0 ? "heute noch" : d === 1 ? "morgen" : `in ${d} Tagen`;
+/* ---------- How sure were you? ----------
+   After a right answer to a word that is asked from memory (typed in, or any word in a practice round) the learner says
+   how sure they were. That sets the next repetition: "Geraten" comes back tomorrow, "Überlegt" keeps the normal step,
+   "Sofort" skips one step ahead. Each word is rated once per round. */
+function confidenceAsked() {
+  const ex = L && L.cur, r = L && L.res;
+  if (!ex || !L.checked || !r || !r.ok || r.typo || !ex.key || !ex.key.startsWith("w:") || L.rated[ex.key]) return false;
+  if (!["lesson", "training"].includes(L.kind)) return false;
+  return (ex.type === "type" && ex.word) || (L.kind === "training" && (ex.type === "choice" || ex.type === "pic"));
+}
+function confidenceDays(c) {
+  const e = srs()[L.cur.key];
+  if (!e) return 1;
+  const box = c === 0 ? 1 : c === 2 ? Math.min(e.box + 1, SRS_DAYS.length - 1) : e.box;
+  return SRS_DAYS[box];
+}
+function rateConfidence(c) {
+  if (!confidenceAsked()) { cont(); return; }
+  const key = L.cur.key, e = srs()[key];
+  if (e && c !== 1) { e.box = c === 0 ? 1 : Math.min(e.box + 1, SRS_DAYS.length - 1); e.due = Date.now() + SRS_DAYS[e.box] * 864e5; }
+  L.rated[key] = c; save(); cont();
+}
+/* ---------- A lesson without sound ----------
+   Listening and speaking can be switched off for the current round only: what is left of them becomes reading and
+   typing (the German sentence to type in the language; dialects without typing build it from tiles instead). */
+function quietTask(ex) {
+  if (!ex) return ex;
+  if (ex.type === "listen" || ex.type === "speak") {
+    if (!C.noTyping) return Object.assign({}, ex, { type: "type", word: false, src: ex.de, tiles: undefined });
+    return ex.type === "speak" ? degradeSpeak(ex) : degradeAudio(ex);
+  }
+  return degradeAudio(ex);
+}
+function quietLesson(on) {
+  if (!L) return;
+  L.quiet = on;
+  if (on) {
+    stopSpeaking();
+    try { if (APP && window.AndroidBridge.stopListening) window.AndroidBridge.stopListening(); } catch (e) {}
+    L.queue = L.queue.map(quietTask);
+    if (!L.checked) { L.cur = quietTask(L.cur); L.picked = []; L.sel = null; L.mic = ""; L.heard = null; }
+  }
+  render();
+}
+const quietNow = () => !!(L && L.quiet);
+/* ---------- Why was it wrong? ----------
+   Elaborated feedback for typed and built answers: the answer is compared word by word with the nearest solution, and
+   only what can be told for sure is said: accents, a missing or extra ending, the article, the word order, one wrong,
+   missing or extra word. Otherwise nothing (the solution alone is shown, as before). */
+function explainAnswer(ex, res) {
+  if (!ex || !res || !["type", "bank", "listen"].includes(ex.type)) return "";
+  const given = res.given || "";
+  if (!given.trim() || given === "(übersprungen)") return "";
+  const g = norm(given), sols = (ex.answers || []).map(norm);
+  if (!sols.length) return "";
+  const best = sols.reduce((a, b) => lev(plain(b), plain(g)) < lev(plain(a), plain(g)) ? b : a);
+  const A = best.split(" "), G = g.split(" "), q = x => `„${x}“`;
+  if (A.length === G.length) {
+    const diff = A.map((x, i) => i).filter(i => A[i] !== G[i]);
+    if (!diff.length) return "";
+    if (diff.length > 1 && [...A].sort().join(" ") === [...G].sort().join(" ")) return "Die Wörter stimmen, nur die Reihenfolge nicht.";
+    if (diff.every(i => plain(A[i]) === plain(G[i]))) return `Achte auf die Akzente: ${diff.map(i => q(A[i])).join(", ")} statt ${diff.map(i => q(G[i])).join(", ")}.`;
+    if (diff.length === 1) {
+      const a = A[diff[0]], b = G[diff[0]];
+      if (a.startsWith(b) && a.length - b.length <= 3) return `Die Endung fehlt: ${q(a)} statt ${q(b)}.`;
+      if (b.startsWith(a) && b.length - a.length <= 3) return `Eine Endung zu viel: ${q(a)} statt ${q(b)}.`;
+      const art = x => !!C.art && C.art.test(x + " ");
+      if (art(a) && art(b)) return `Achte auf den Artikel: ${q(a)} statt ${q(b)}.`;
+      if (a.length >= 4 && lev(plain(a), plain(b)) <= 2) return `Fast: Ein, zwei Buchstaben sind anders, ${q(a)} statt ${q(b)}.`;
+      return `Ein Wort passt nicht: ${q(a)} statt ${q(b)}.`;
+    }
+  }
+  const missing = A.filter(x => !G.includes(x)), extra = G.filter(x => !A.includes(x));
+  if (G.length < A.length && !extra.length && missing.length <= 2) return `Es fehlt ${missing.map(q).join(" und ")}.`;
+  if (G.length > A.length && !missing.length && extra.length <= 2) return `${extra.map(q).join(" und ")} gehört nicht in den Satz.`;
+  return "";
 }
 function cont() {
   if (!L || !L.checked) return;
@@ -262,7 +370,10 @@ function finish() {
   if (boosted) xp *= 2;
   let gems = L.kind === "bonus" ? (bonusFirst ? BONUS_GEMS : 0) : L.kind === "lesson" ? 5 + (perfect ? 3 : 0) : L.kind === "placement" ? 10 : L.kind === "master" ? (L.replay ? 2 : 5 + 3 * L.level) : L.kind === "dialog" ? 4 : L.kind === "blitz" ? Math.floor(L.score / 5) : 2;
   st.xp += xp; st.dayLessons++; st.lessons++;
+  const weeksBefore = weekStreak(), weekDaysBefore = weekCount();
   const rec = dayRec(); rec.xp += xp; rec.lessons++;
+  syncWeeks();
+  if (L.round) { const r = roundsToday(); if (!r.done.includes(L.round)) r.done.push(L.round); }
   // Never move this back: a bought pause protection (shop) puts it into the future and must survive a round.
   cs().last = Math.max(cs().last || 0, Date.now());
   // When this course was played and where it grew, so that a merge keeps progress made after a take-back (mergeCuts).
@@ -319,7 +430,8 @@ function finish() {
     streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, parts,
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
     comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
-    unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1 };
+    unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1,
+    round: L.round, memory: memoryResult(), newDay: weekCount() > weekDaysBefore, weekUp: weekStreak() > weeksBefore ? weekStreak() : 0 };
   sfx("win"); view = "result"; L = null; render(); confetti(); reportDay(); reportLearningDay();
 }
 

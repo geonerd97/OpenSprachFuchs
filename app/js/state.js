@@ -8,8 +8,8 @@ const STORE = "opensprachfuchs-state";
 const LESSONS_PER_UNIT = 10, MAX_HEARTS = 5, REGEN_MS = 40 * 60 * 1000, BONUS_HEARTS = 2;
 const DEF = { gems: 20, freezes: 0, boostUntil: 0, history: {}, bestStreak: 0, badges: {}, perfect: 0, placementPassed: false, xp: 0, streak: 0,
   lastDay: null, day: null, dayLessons: 0, hearts: MAX_HEARTS, heartsTs: 0, course: "", courses: {}, lessons: 0, listenOffUntil: 0, speakOffUntil: 0,
-  onboarded: false, friends: {}, dayReported: "", reportQueue: [],
-  settings: { sound: true, audio: true, hearts: true, listen: true, decay: true, speak: true, reminder: false, reminderTime: "19:00", updates: true } };
+  onboarded: false, friends: {}, dayReported: "", reportQueue: [], weeks: {}, weeksV: 0, bestWeeks: 0, rounds: null,
+  settings: { sound: true, audio: true, hearts: true, listen: true, decay: true, speak: true, reminder: false, reminderTime: "19:00", updates: true, weekGoal: 4 } };
 function fromSaved(saved) {
   const s = Object.assign(JSON.parse(JSON.stringify(DEF)), saved || {});
   s.settings = Object.assign({}, DEF.settings, (saved && saved.settings) || {});
@@ -50,6 +50,8 @@ function mergeSaves(x, y) {
   const qo = older.quests, qn = newer.quests;
   m.quests = qo && qn && qo.day === qn.day ? mergeValue(qo, qn) : (qo && qn ? (qo.day > qn.day ? qo : qn) : qn || qo);
   if (m.quests && qo && qn && qo.day === qn.day) m.quests.ids = qn.ids;
+  const ro = older.rounds, rn = newer.rounds; // today's rounds: joined on the same day, otherwise the later day
+  m.rounds = ro && rn ? (ro.day === rn.day ? { day: rn.day, done: [...new Set([...(ro.done || []), ...(rn.done || [])])] } : ro.day > rn.day ? ro : rn) : rn || ro || null;
   if (older.day !== newer.day) m.dayLessons = (older.day || "") > (newer.day || "") ? older.dayLessons : newer.dayLessons;
   // The streak belongs to its last learning day (issue #35): the larger number alone would bring a lost streak back.
   const [early, late] = (older.lastDay || "") > (newer.lastDay || "") ? [newer, older] : [older, newer];
@@ -172,6 +174,38 @@ function streakUntil() {
   const d = new Date(st.lastDay + "T00:00:00");
   d.setDate(d.getDate() + 1 + (st.freezes || 0));
   return dayStr(d);
+}
+/* ---------- Week streak ----------
+   The streak the app shows counts weeks: a week counts once rounds were finished on at least weekGoal() days
+   (Monday to Sunday, 1–7, default 4). Reached weeks are noted in st.weeks by their Monday, so changing the goal later
+   does not rewrite the past, and merging two saves simply joins them. The daily streak (st.streak) keeps running
+   underneath for the shared streaks with friends, the Android widget and the badges. */
+const WEEK_GOAL = 4, WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const weekGoal = () => Math.min(7, Math.max(1, Math.round(st.settings.weekGoal || WEEK_GOAL)));
+function mondayOf(d = new Date()) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+function weekDays(monday = mondayOf()) { return Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return dayStr(d); }); }
+const learnedOn = k => ((st.history || {})[k] || {}).lessons > 0;
+const weekCount = (monday = mondayOf()) => weekDays(monday).filter(learnedOn).length;
+/** Notes this week once its goal is reached; on the first start with week streaks also the past weeks from the history. */
+function syncWeeks() {
+  const w = st.weeks || (st.weeks = {});
+  if (!st.weeksV) {
+    for (const k of Object.keys(st.history || {})) {
+      const m = mondayOf(new Date(k + "T00:00:00")), key = dayStr(m);
+      if (!w[key] && weekCount(m) >= weekGoal()) w[key] = 1;
+    }
+    st.weeksV = 1;
+  }
+  const key = dayStr(mondayOf());
+  if (!w[key] && weekCount() >= weekGoal()) w[key] = 1;
+  st.bestWeeks = Math.max(st.bestWeeks || 0, weekStreak());
+}
+/** Weeks in a row with the goal reached. The running week only adds once reached; until Sunday it breaks nothing. */
+function weekStreak() {
+  const w = st.weeks || {}, mon = mondayOf();
+  let n = w[dayStr(mon)] ? 1 : 0;
+  for (let i = 1; i < 530; i++) { const m = new Date(mon); m.setDate(m.getDate() - 7 * i); if (w[dayStr(m)]) n++; else break; }
+  return n;
 }
 function syncHearts() {
   if (st.hearts >= MAX_HEARTS) { st.hearts = MAX_HEARTS; return; }
@@ -365,5 +399,33 @@ function buy(id) {
   st.gems -= it.price; it.buy(); save();
   ui.shopMsg = `${it.name} gekauft.`;
   return true;
+}
+/* ---------- Today's three rounds ----------
+   A day is three short rounds instead of one long session: 1 Auffrischen (due words and mistakes, mixed from all open
+   units), 2 Neu (the next lesson, or the unit's mini game once its lessons are done), 3 Anwenden (a conversation or the
+   mini game of a finished unit, by the day; without either the blitz round). Finished rounds are kept per day. */
+function roundsToday() { if (!st.rounds || st.rounds.day !== dayStr()) st.rounds = { day: dayStr(), done: [] }; return st.rounds; }
+/** The next step on the path: a lesson, or the mini game of the first open unit that is not complete yet. */
+function nextStep() {
+  const i = UNITS.findIndex((u, k) => unitUnlocked(k) && !unitComplete(k));
+  if (i < 0) return null;
+  const d = done(UNITS[i].id);
+  return d < lessonsOf(UNITS[i]) ? { kind: "lesson", u: i, l: d } : { kind: "bonus", u: i };
+}
+const daySeed = () => [...dayStr()].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+function applyStep() {
+  const fin = cs().dialogs || {}, all = typeof dialogsFor === "function" ? dialogsFor(CODE) : [], open = all.filter(d => !fin[d.id]);
+  const games = UNITS.map((u, i) => i).filter(i => bonusDone(UNITS[i].id)), seed = daySeed();
+  if (games.length && (seed % 2 || !all.length)) return { kind: "game", u: games[seed % games.length] };
+  if (all.length) return { kind: "dialog", id: (open.length ? open[0] : all[seed % all.length]).id };
+  return { kind: "blitz" };
+}
+const knownCount = () => Object.values(srs()).filter(e => e.box >= 1).length;
+/* The strength of a word in memory, 0 (new) to 5 (sure): from its Leitner box; a due word has faded one step. */
+function memLevel(w) {
+  const e = srs()["w:" + w.id];
+  if (!e) return wordKnown(w) ? 1 : 0;
+  const l = Math.min(5, e.box + 1);
+  return e.box > 0 && e.due <= Date.now() ? l - 1 : l;
 }
 const courseDone = code => unitsFor(code).reduce((a, u) => a + Math.min(done(u.id, code), lessonsOf(u)), 0);

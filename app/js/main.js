@@ -38,7 +38,12 @@ function act(a, ds) {
       if (ds.state === "locked") { ui.shake = ds.id; sfx("bad"); render(); setTimeout(() => { ui.shake = null; }, 400); return; }
       sfx("tap"); ui.pop = ui.pop === ds.id ? null : ds.id; render(); return;
     }
-    case "start": startLesson(+ds.u, +ds.l); return;
+    case "start": nextOpts = { quiet: ds.q === "1" }; startLesson(+ds.u, +ds.l); nextOpts = {}; return;
+    case "round": ui.pop = null; startRound(+ds.r, ds.q === "1"); return;
+    case "quiet": quietLesson(!L.quiet); return;
+    case "conf": rateConfidence(+ds.c); return;
+    case "weekgoal": st.settings.weekGoal = Math.min(7, Math.max(1, weekGoal() + +ds.d)); syncWeeks(); save(); sfx("tap"); render(); return;
+    case "theme": st.settings.theme = ds.v || ""; save(); render(); return;
     case "bonus": startBonus(+ds.u); return;
     case "installvoice": window.AndroidBridge.installVoice(); return;
     case "install": if (ui.installPrompt) { ui.installPrompt.prompt(); ui.installPrompt = null; render(); } return;
@@ -158,7 +163,7 @@ function act(a, ds) {
     case "closemodal": ui.modal = null; ui.pinFor = null; ui.parentUntil = 0; render(); return;
     case "resultdone": {
       // Die erste Runde des Tages hat die Serie erhöht: erst der Serien-Bildschirm, dann der Lernweg.
-      if (!result || !result.streakUp) { view = "home"; render(); scrollToCurrent(); return; }
+      if (!result || !result.newDay) { view = "home"; render(); scrollToCurrent(); return; }
       view = "streak"; render(); window.scrollTo(0, 0);
       loadFriends().then(() => { if (view === "streak") render(); }); // die gemeinsamen Serien von eben
       return;
@@ -218,10 +223,11 @@ document.addEventListener("keydown", e => {
   if (view !== "lesson" || !L) return;
   const inText = e.target.tagName === "TEXTAREA";
   if (e.key === "Enter" && !e.shiftKey) {
-    if (!inText && e.target.closest && e.target.closest("button") && !L.checked) return; // let focused buttons activate
+    if (!inText && e.target.closest && e.target.closest("button") && (!L.checked || e.target.closest('[data-act="conf"]'))) return; // let focused buttons activate
     e.preventDefault(); if (L.checked) cont(); else check(false); return;
   }
   if (e.key === "Escape") { ui.modal = "quit"; render(); return; }
+  if (L.checked && !inText && /^[1-3]$/.test(e.key) && confidenceAsked()) { rateConfidence(+e.key - 1); return; }
   if (inText || L.checked) return;
   const ex = L.cur;
   if (ex.type === "dialog" && /^[1-3]$/.test(e.key)) { dialogPick(+e.key - 1); return; }
@@ -255,17 +261,15 @@ function openUrl(url) {
 
 setInterval(() => { if (view === "home" && !ui.modal && !ui.pop && st.settings.hearts && st.hearts < MAX_HEARTS) render(); }, 60000);
 // The trail is measured from the rendered nodes, so it has to be drawn again when the page changes width.
-let trailTimer = 0;
 /* Full screen height for lessons and result pages: the real window height, set from script (dvh/flex on #app broke the fixed tab bar in the Android WebView). */
 const setAppH = () => { if (document.documentElement && document.documentElement.style) document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); };
 setAppH();
 if (window.addEventListener) window.addEventListener("resize", setAppH);
-if (window.addEventListener) window.addEventListener("resize", () => { clearTimeout(trailTimer); trailTimer = setTimeout(() => { if (view === "home" && ui.tab === "path") drawTrails(); }, 150); });
 window.opensprachfuchsBack = () => {
   if (ui.modal) { ui.modal = null; ui.pinFor = null; ui.parentUntil = 0; render(); return true; }
   if (ui.pop) { ui.pop = null; render(); return true; }
   if (view === "lesson") { ui.modal = "quit"; render(); return true; }
-  if (view === "home" && ui.tab !== "path") { ui.tab = "path"; render(); window.scrollTo(0, 0); return true; }
+  if (view === "home" && ui.tab !== "today") { ui.tab = "today"; render(); window.scrollTo(0, 0); return true; }
   if (view === "signin") { view = st.onboarded ? "home" : "welcome"; render(); return true; }
   if (!["home", "welcome", "langs", "newkey"].includes(view)) { view = "home"; L = null; render(); scrollToCurrent(); return true; }
   return false;
@@ -276,7 +280,7 @@ if (!st.onboarded) {
   try { stored = localStorage.getItem(ACCOUNT_KEY); } catch (e) {}
   if (stored) st.onboarded = true; else view = "welcome";
 }
-checkBadges(); checkAvatarMilestones();
+checkBadges(); checkAvatarMilestones(); syncWeeks();
 ui.decay = applyDecay();
 syncReminder(); reportDay();
 render(); scrollToCurrent(); appStarted = true; checkVoice();

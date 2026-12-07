@@ -46,7 +46,9 @@ function stopSpeaking() {
 
 /* Listening can be paused for an hour; audio-only tasks then turn into reading tasks with the same answer. */
 const LISTEN_PAUSE_MS = 60 * 60 * 1000;
-const listenPaused = () => Date.now() < (st.listenOffUntil || 0);
+// A round without sound (quietLesson in lesson.js, loaded later) counts as paused while it runs.
+const quietRound = () => typeof quietNow === "function" && quietNow();
+const listenPaused = () => Date.now() < (st.listenOffUntil || 0) || quietRound();
 /* The voice for the current language: "ok", "missing", "none" or "loading"; checked when the language changes and again
    once the speech engine has started. In the app the phone's speech engine answers, in a browser its list of voices
    (a voice of the same language counts; while the list is still empty nothing is known yet and "ok" stands).
@@ -97,7 +99,7 @@ const pauseUntilText = () => clockText(st.listenOffUntil);
 /* Speaking: the phone's speech recognition listens once; the result arrives in window.opensprachfuchsSpeech. */
 let speechBroken = false;
 const speechSupported = () => !speechBroken && APP && !!(window.AndroidBridge.canRecognize && window.AndroidBridge.canRecognize());
-const speakPaused = () => Date.now() < (st.speakOffUntil || 0);
+const speakPaused = () => Date.now() < (st.speakOffUntil || 0) || quietRound();
 // noListen also turns off speaking: a language without a voice has no speech recognition either.
 const canSpeak = () => speechSupported() && !C.noListen && st.settings.speak !== false && !speakPaused();
 function degradeSpeak(ex) {
