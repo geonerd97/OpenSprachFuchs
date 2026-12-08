@@ -125,7 +125,7 @@ function pathUnitsHTML() {
       const state = !open || li > d ? "locked" : li === d ? "current" : "done";
       const icon = state === "locked" ? I.lock(20) : state === "done" ? I.check(24) : li === ls.length - 1 ? I.trophy(24) : I.play(24);
       const id = `${ui_}-${li}`;
-      const pop = ui.pop === id && state !== "locked" ? `<div class="pop" role="dialog" style="--c:${cssColor(u.c[0])}"><h3>${lesson.name}</h3><p>${lesson.desc} Lektion ${li + 1} von ${ls.length}.</p>
+      const pop = ui.pop === id && state !== "locked" ? `<div class="node-pop" role="dialog" style="--c:${cssColor(u.c[0])}"><h3>${lesson.name}</h3><p>${lesson.desc} Lektion ${li + 1} von ${ls.length}.</p>
         <button class="btn wide" data-act="start" data-u="${ui_}" data-l="${li}">${state === "done" ? "Wiederholen +10 XP" : "Starten +10 XP"}</button>
         ${sound ? `<button class="btn ghost wide" data-act="start" data-u="${ui_}" data-l="${li}" data-q="1">${I.quiet(18)} Ohne Ton: lesen &amp; tippen</button>` : ""}</div>` : "";
       return `<div class="node-wrap ${state}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">${state === "current" ? `<span class="ring">` : ""}<button class="node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state}" aria-label="${esc(u.title)}, ${lesson.name}, Lektion ${li + 1}${state === "locked" ? ", gesperrt" : ""}">${icon}</button>${state === "current" ? "</span>" : ""}</div>${pop}`;

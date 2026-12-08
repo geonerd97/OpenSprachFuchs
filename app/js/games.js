@@ -259,7 +259,7 @@ function bonusNodeHTML(u, ui_, open) {
   const ready = open && done(u.id) >= lessonsOf(u), kind = bonusKind(ui_), info = GAME_INFO[kind], fin = bonusDone(u.id), id = `${ui_}-b`;
   const state = !ready ? "locked" : fin ? "done" : "current";
   const next = UNITS[ui_ + 1];
-  const pop = ui.pop === id && ready ? `<div class="pop" role="dialog" style="--c:var(--gold)"><h3>${info.em} ${kind === "story" ? esc(storyFor(u.id).title) : info.name}</h3>
+  const pop = ui.pop === id && ready ? `<div class="node-pop" role="dialog" style="--c:var(--gold)"><h3>${info.em} ${kind === "story" ? esc(storyFor(u.id).title) : info.name}</h3>
     <p>${info.desc}${!fin && next ? " Danach öffnet sich die nächste Einheit." : ""}</p>
     <button class="btn wide" data-act="bonus" data-u="${ui_}">${fin ? `Nochmal spielen +${BONUS_REPLAY_XP} XP` : `Spielen +${BONUS_XP} XP · ${BONUS_GEMS} 💎`}</button></div>` : "";
   const icon = state === "locked" ? I.lock(26) : `<span aria-hidden="true">${info.em}</span>`;

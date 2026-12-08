@@ -25,7 +25,7 @@ app.addEventListener("input", e => {
 });
 app.addEventListener("click", e => {
   const el = e.target.closest("[data-act]");
-  if (view === "home" && ui.pop && !e.target.closest(".pop") && !(el && el.dataset.act === "node")) { ui.pop = null; if (!el) { render(); return; } }
+  if (view === "home" && ui.pop && !e.target.closest(".node-pop") && !(el && el.dataset.act === "node")) { ui.pop = null; if (!el) { render(); return; } }
   if (!el) return;
   const a = el.dataset.act, ds = el.dataset;
   if (a === "closemodal" && e.target !== el) return; // clicks inside the modal box bubble to the scrim
