@@ -181,7 +181,7 @@ function roundsInfo() {
   const gameName = i => { const k = bonusKind(i); return k === "story" ? `Geschichte: ${storyFor(UNITS[i].id).title}` : GAME_INFO[k].name; };
   const dlg = apply.kind === "dialog" ? dialogsFor(CODE).find(d => d.id === apply.id) : null;
   return [
-    { n: 1, name: "Auffrischen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort verblasst" : "Wörter verblassen"}, gemischt` : "Gemischt aus allen Einheiten" },
+    { n: 1, name: "Auffrischen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} zum Wiederholen, gemischt` : "Gemischt aus allen Einheiten" },
     { n: 2, name: !step ? "Training" : step.kind === "lesson" ? "Neu" : "Spiel", ok: true,
       desc: !step ? "Alles geschafft: gemischt üben" : step.kind === "lesson" ? `${UNITS[step.u].title} · Lektion ${step.l + 1}` : `${UNITS[step.u].title} · ${gameName(step.u)}` },
     { n: 3, name: "Anwenden", ok: true, desc: apply.kind === "game" ? `Minispiel · ${gameName(apply.u)}` : dlg ? `Gespräch · ${dlg.title}` : "Blitzrunde · 60 Sek." },
@@ -204,11 +204,11 @@ function todayHTML() {
       ${sound ? `<button class="linkbtn quietlink" data-act="round" data-r="${next.n}" data-q="1">${I.quiet(16)} Ohne Ton</button>` : ""}`
       : `<div class="panel done-day"><h3>${all ? "Alle Runden geschafft!" : "Für heute fertig"}</h3></div>`}
     ${weekHTML()}
-    ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Dein Gedächtnis</h3><small>${esc(mu.title)}</small></div>
-      <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Gedächtnisstärke">${tiles}</div>
+    ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Vokabeln</h3><small>${esc(mu.title)}</small></div>
+      <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Lernstand">${tiles}</div>
       <div class="mlegend" aria-hidden="true"><small>neu</small>${[0, 1, 2, 3, 4, 5].map(l => `<i class="m${l}" style="--l:${l}"><b></b></i>`).join("")}<small>sicher</small></div>
       <div class="memstats"><button data-act="words" data-u="${mi}"><b>${knownCount()}</b><small>Wörter gelernt</small></button>
-        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>${due ? "auffrischen" : "verblassen"}</small></button></div></div>` : ""}`;
+        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>zum Wiederholen</small></button></div></div>` : ""}`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
   if (tab === "today") return todayHTML();
