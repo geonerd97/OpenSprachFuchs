@@ -280,6 +280,8 @@ button.langchip:hover { border-color: var(--accent); color: var(--accent); }
 .quest.done .meter i { background: var(--good); }
 .quest small { color: var(--ink-2); font-variant-numeric: tabular-nums; font-weight: 700; }
 .quest.done small { color: var(--good); }
+.quest small.reward { display: block; color: var(--gold-deep); font-weight: 700; font-size: .8rem; }
+.quest.done small.reward { color: var(--ink-2); }
 .rewards { display: grid; gap: .4rem; width: 100%; }
 .rewards span { background: var(--gold-soft); color: var(--ink); border-radius: 12px; padding: .45rem .8rem; font-weight: 700; }
 .tr { display: block; font-size: .78em; font-weight: 600; opacity: .72; letter-spacing: .01em; }

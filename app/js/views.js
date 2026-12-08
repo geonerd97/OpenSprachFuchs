@@ -214,8 +214,8 @@ function tabHTML(tab, { mistakes, nextH }) {
   if (tab === "today") return todayHTML();
   if (tab === "practice") return `
     <div class="panel"><h3>Tagesaufgaben${st.freezes ? ` <small class="muted" style="font-weight:600">· 🧊 ${st.freezes} Serienschutz</small>` : ""}${Date.now() < (st.boostUntil || 0) ? ` <small style="color:var(--gold-deep)">· ⚡ Doppel-XP</small>` : ""}</h3><div class="quests">${todaysQuests().map(q => { const v = Math.min(questValue(q), q.goal), ok = st.quests.claimed.includes(q.id);
-      return `<div class="quest ${ok ? "done" : ""}"><span>${esc(q.text)}</span><small>${ok ? "✓ erledigt" : `${v} / ${q.goal}`}</small><span class="meter"><i style="width:${100 * v / q.goal}%"></i></span></div>`; }).join("")}</div>
-      ${st.quests.bonus ? `<p class="muted">Bonustruhe geöffnet ✓</p>` : ""}</div>
+      return `<div class="quest ${ok ? "done" : ""}"><span>${esc(q.text)}<small class="reward">+10 XP & 5 💎</small></span><small>${ok ? "✓ erledigt" : `${v} / ${q.goal}`}</small><span class="meter"><i style="width:${100 * v / q.goal}%"></i></span></div>`; }).join("")}</div>
+      <p class="muted">3/3: +20 XP, 15 💎 und ${BONUS_HEARTS} Herzen.${st.quests.bonus ? " ✓" : ""}</p></div>
     <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n || mistakes ? `<p class="muted">${n ? `${n} fällig` : ""}${n && mistakes ? " · " : ""}${mistakes ? `${mistakes} ${mistakes === 1 ? "Fehler" : "Fehler"} offen` : ""}</p>` : ""; })()}
       ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
