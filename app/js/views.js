@@ -177,14 +177,13 @@ function weekHTML() {
     <div class="wdays" aria-hidden="true">${cells}</div></div>`;
 }
 function roundsInfo() {
-  const step = nextStep(), apply = applyStep(), due = dueWords().length, known = knownCount();
+  const step = nextStep(), due = dueWords().length, known = knownCount();
   const gameName = i => { const k = bonusKind(i); return k === "story" ? `Geschichte: ${storyFor(UNITS[i].id).title}` : GAME_INFO[k].name; };
-  const dlg = apply.kind === "dialog" ? dialogsFor(CODE).find(d => d.id === apply.id) : null;
   return [
-    { n: 1, name: "Wiederholen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} zum Wiederholen, gemischt` : "Gemischt aus allen Einheiten" },
+    { n: 1, name: "Wiederholen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} · zuordnen, puzzeln, tippen` : "Zuordnen, puzzeln, tippen" },
     { n: 2, name: !step ? "Training" : step.kind === "lesson" ? "Neu" : "Spiel", ok: true,
       desc: !step ? "Alles geschafft: gemischt üben" : step.kind === "lesson" ? `${UNITS[step.u].title} · Lektion ${step.l + 1}` : `${UNITS[step.u].title} · ${gameName(step.u)}` },
-    { n: 3, name: "Anwenden", ok: true, desc: apply.kind === "game" ? `Minispiel · ${gameName(apply.u)}` : dlg ? `Gespräch · ${dlg.title}` : "Blitzrunde · 60 Sek." },
+    { n: 3, name: "Anwenden", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : C.noListen ? (C.noTyping ? "Sätze bauen" : "Sätze schreiben") : C.noTyping ? "Sätze hören und sprechen" : "Sätze schreiben, hören, sprechen" },
   ];
 }
 function todayHTML() {
@@ -296,8 +295,8 @@ function exerciseHTML(ex) {
         <div class="bank">${ex.opts.map((o, i) => `<button class="tile ${L.sel === i ? "sel" : ""}" data-act="sel" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
     case "speak": {
       const state = L.mic || "idle";
-      const msg = state === "listening" ? "Ich höre zu … sprich jetzt." : state === "error" ? micErrText(L.micErr) : "Tippe aufs Mikrofon und sprich den Satz nach.";
-      return `<div class="tag">Sprechen</div><h2>Sprich diesen Satz</h2>${bubble(ex.text, CODE)}<p class="hint">${esc(ex.de)}</p>
+      const msg = state === "listening" ? "Ich höre zu … sprich jetzt." : state === "error" ? micErrText(L.micErr) : `Tippe aufs Mikrofon und sprich ${ex.word ? "das Wort" : "den Satz"} nach.`;
+      return `<div class="tag">Sprechen</div><h2>Sprich ${ex.word ? "dieses Wort" : "diesen Satz"}</h2>${bubble(ex.text, CODE)}<p class="hint">${esc(ex.de)}</p>
         <div class="listen-row"><button class="speak big mic ${state === "listening" ? "on" : ""}" data-act="mic" aria-label="Aufnahme starten">${I.mic(44)}</button></div>
         <p class="muted" style="text-align:center;margin:0" role="status">${msg}</p>
         <div class="row" style="justify-content:center"><button class="btn ghost" data-act="nospeak">Kann gerade nicht sprechen</button></div>`;

@@ -104,6 +104,7 @@ const speakPaused = () => Date.now() < (st.speakOffUntil || 0) || quietRound();
 const canSpeak = () => speechSupported() && !C.noListen && st.settings.speak !== false && !speakPaused();
 function degradeSpeak(ex) {
   if (!ex || ex.type !== "speak") return ex;
+  if (ex.fallback) return ex.fallback;
   return Object.assign({}, ex, { type: "bank", src: ex.de, srcLang: "de", tiles: makeTiles(ex.target, "t", { sentences: ALL_SENTS }) });
 }
 function pauseSpeaking() {

@@ -401,9 +401,9 @@ function buy(id) {
   return true;
 }
 /* ---------- Today's three rounds ----------
-   A day is three short rounds instead of one long session: 1 Wiederholen (due words and mistakes, mixed from all open
-   units), 2 Neu (the next lesson, or the unit's mini game once its lessons are done), 3 Anwenden (a conversation or the
-   mini game of a finished unit, by the day; without either the blitz round). Finished rounds are kept per day. */
+   A day is three short rounds instead of one long session: 1 Wiederholen (known words, due ones and mistakes
+   first: matching, sentence tiles, typing, hearing and saying single words), 2 Neu (the next lesson, or the unit's
+   mini game once its lessons are done), 3 Anwenden (whole sentences: writing, hearing and saying). Finished rounds are kept per day. */
 function roundsToday() { if (!st.rounds || st.rounds.day !== dayStr()) st.rounds = { day: dayStr(), done: [] }; return st.rounds; }
 /** The next step on the path: a lesson, or the mini game of the first open unit that is not complete yet. */
 function nextStep() {
@@ -411,14 +411,6 @@ function nextStep() {
   if (i < 0) return null;
   const d = done(UNITS[i].id);
   return d < lessonsOf(UNITS[i]) ? { kind: "lesson", u: i, l: d } : { kind: "bonus", u: i };
-}
-const daySeed = () => [...dayStr()].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-function applyStep() {
-  const fin = cs().dialogs || {}, all = typeof dialogsFor === "function" ? dialogsFor(CODE) : [], open = all.filter(d => !fin[d.id]);
-  const games = UNITS.map((u, i) => i).filter(i => bonusDone(UNITS[i].id)), seed = daySeed();
-  if (games.length && (seed % 2 || !all.length)) return { kind: "game", u: games[seed % games.length] };
-  if (all.length) return { kind: "dialog", id: (open.length ? open[0] : all[seed % all.length]).id };
-  return { kind: "blitz" };
 }
 const knownCount = () => Object.values(srs()).filter(e => e.box >= 1).length;
 /* The strength of a word in memory, 0 (new) to 5 (sure): from its Leitner box; a due word has faded one step. */

@@ -168,7 +168,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
     b.st.settings.audio = true; b.st.course = "ksh"; b.view = "home"; b.ui.tab = "path"; b.ui.modal = null;
     b.click("pickcourse", { c: "ksh" });
     const h = b.homeHTML();
-    ok(h.includes("Keine Stimme für Kölsch") && h.includes("Dein Browser") && !h.includes('data-act="installvoice"'), "Browser: Hinweis ohne Stimme falsch");
+    ok(h.includes("Keine Stimme für Kölsch") && !h.includes("Speech Services") && !h.includes('data-act="installvoice"'), "Browser: Hinweis ohne Stimme falsch");
     b.click("pickcourse", { c: "en" });
     ok(!b.homeHTML().includes("Keine Stimme"), "Browser: Hinweis trotz englischer Stimme");
     global.speechSynthesis.getVoices = () => [];

@@ -8,9 +8,9 @@ let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "t
 let nextOpts = {};
 function startRound(r, quiet) {
   nextOpts = { round: r, quiet: !!quiet };
-  if (r === 1) startTraining(dueWords().length >= 4);
+  if (r === 1) startPractice(REVIEW_PLAN);
   else if (r === 2) { const s = nextStep(); if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u); }
-  else { const a = applyStep(); if (a.kind === "game") startBonus(a.u); else if (a.kind === "dialog") startDialog(a.id); else startBlitz(); }
+  else startPractice(APPLY_PLAN, true);
   nextOpts = {};
 }
 
@@ -30,6 +30,15 @@ function startTraining(vocab, refill) {
   const p = { words: knownOr(open.flatMap(u => u.words)), sentences: open.flatMap(u => u.sentences), used: new Set(), prefer: new Set([...cs().mistakes, ...due]) };
   const kinds = refill ? REFILL_PLAN : vocab ? VOCAB_PLAN : shuffle(MIX_PLAN);
   beginLesson({ kind: "training", vocab: !!vocab || !!refill, refill: !!refill, queue: withIntros(kinds.map(k => generate(k, p)).filter(Boolean), p.sentences) });
+}
+/* Rounds 1 and 3 of the day: known words, due ones and mistakes first; round 3 takes sentences from units whose words have all been introduced. */
+function startPractice(plan, sentencesFirst) {
+  const open = openUnits(), ready = open.filter(u => done(u.id) >= NEW_WORD_LESSONS);
+  const due = dueWords().map(w => "w:" + w.id);
+  const words = knownOr(open.flatMap(u => u.words));
+  const sentences = (sentencesFirst && ready.length ? ready : open).flatMap(u => u.sentences);
+  const p = { words, sentences, used: new Set(), prefer: new Set([...cs().mistakes, ...due]) };
+  beginLesson({ kind: "training", vocab: !sentencesFirst, queue: withIntros(plan.map(k => generate(k, p)).filter(Boolean), sentences) });
 }
 const PLACEMENT_PLAN = ["bank", "typeSent", "listenWord", "bankRev", "gap", "type", "listen", "choiceRev", "typeSent", "bankRev", "type", "bank"];
 const PLACEMENT_MAX = 3;
@@ -300,6 +309,7 @@ function rateConfidence(c) {
    typing (the German sentence to type in the language; dialects without typing build it from tiles instead). */
 function quietTask(ex) {
   if (!ex) return ex;
+  if (ex.fallback) return degradeAudio(ex.fallback);
   if (ex.type === "listen" || ex.type === "speak") {
     if (!C.noTyping) return Object.assign({}, ex, { type: "type", word: false, src: ex.de, tiles: undefined });
     return ex.type === "speak" ? degradeSpeak(ex) : degradeAudio(ex);

@@ -22,13 +22,17 @@ const LESSON = {
 const LESSONS = [LESSON.newWords, LESSON.newWords, LESSON.newWords, LESSON.newWords,
   LESSON.mixed, LESSON.words, LESSON.listen, LESSON.sentences, LESSON.write, LESSON.final];
 const lessonsFor = u => LESSONS;
+const NEW_WORD_LESSONS = LESSONS.filter(l => l === LESSON.newWords).length;
 const REFILL_PLAN = ["choice", "choiceRev", "listenWord", "pic", "type", "match", "choiceRev", "type"];
 const RIGHT_PER_HEART = 6; // practice rounds: +1 heart per 6 right answers
 const VOCAB_PLAN = ["choice", "choiceRev", "type", "match", "listenWord", "pic", "type", "choiceRev", "choice", "type", "listenWord", "match"];
 const MIX_PLAN = ["bank", "bankRev", "choice", "choiceRev", "gap", "listen", "typeSent", "type", "match", "bank", "listenWord", "speak"];
 // Mastery rounds: harder tasks, more typing and speaking.
+// Today's rounds: 1 repeats known words (match, build, type, hear, say), 3 uses whole sentences (write, hear, say).
+const REVIEW_PLAN = ["match", "bank", "type", "listenWord", "speakWord", "bankRev", "type", "match", "bank", "listenWord", "type", "speakWord"];
+const APPLY_PLAN = ["typeSent", "listen", "speak", "typeSent", "listen", "speak", "typeSent", "listen", "typeSent", "speak"];
 const MASTER_PLAN = ["typeSent", "type", "bankRev", "speak", "gap", "typeSent", "listen", "type", "bankRev", "typeSent", "gap", "type"];
-const FALLBACK = { speak: ["bank"], pic: ["choice"], listen: ["bank"], listenWord: ["choiceRev"], gap: ["bank", "choice"], match: ["choice"], typeSent: ["bank"], type: ["choice"], bankRev: ["bank"], bank: ["choice"], choiceRev: ["choice"], choice: [] };
+const FALLBACK = { speakWord: ["type"], speak: ["bank"], pic: ["choice"], listen: ["bank"], listenWord: ["choiceRev"], gap: ["bank", "choice"], match: ["choice"], typeSent: ["bank"], type: ["choice"], bankRev: ["bank"], bank: ["choice"], choiceRev: ["choice"], choice: [] };
 
 /* ---------- Helpers ---------- */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -114,6 +118,15 @@ const GEN = {
     if (!short.length) return null;
     const z = takeFrom(p, short, "s");
     return { type: "speak", text: z.t, de: z.de, answers: [z.t, ...z.tAlt], target: z.t, key: "s:" + z.id };
+  },
+  speakWord: p => {
+    if (!canSpeak()) return null;
+    const w = takeFrom(p, p.words, "w"), key = "w:" + w.id, answers = [w.t, ...w.alt];
+    // Without a microphone (quiet round, speaking paused) the same word is typed, or picked where the pack has no typing.
+    const fallback = C.noTyping ? { type: "choice", rev: false, item: w, opts: shuffle([w, ...distractWords(p, w, 3, "t")]), key }
+      : { type: "type", word: true, item: w, src: w.de, answers, target: w.t, key };
+    if (fallback.opts) fallback.ans = fallback.opts.indexOf(w);
+    return { type: "speak", word: true, text: w.t, de: w.de, answers, target: w.t, key, fallback };
   },
   listen: p => {
     if (!canListen()) return null;

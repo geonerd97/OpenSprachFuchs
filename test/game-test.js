@@ -689,6 +689,21 @@ g.view = "home";
     if (!a.L.checked || a.L.res.ok) fail("App: falsch gesprochener Satz angenommen");
     a.L.cur = Object.assign({}, sp); a.L.checked = false; a.pauseSpeaking();
     if (a.L.cur.type !== "bank") fail("App: Sprechen pausieren wandelt die Aufgabe nicht um");
+    // A single word to say (round 1): recognised like a sentence; paused or quiet it becomes typing that word.
+    a.st.speakOffUntil = 0; const sw = a.generate("speakWord", pool);
+    if (!sw || sw.type !== "speak" || !sw.word || !sw.key.startsWith("w:")) fail("App: kein Wort zum Sprechen erzeugt");
+    else {
+      a.st.speakOffUntil = 0; a.L.cur = Object.assign({}, sw); a.L.checked = false; a.L.mic = ""; a.L.heard = null;
+      if (!a.exerciseHTML(a.L.cur).includes("Sprich dieses Wort")) fail("App: Wort-Sprechübung sagt nicht „Wort“");
+      a.startRecognition(); global.window.opensprachfuchsSpeech({ type: "result", texts: [sw.target.toLowerCase()] });
+      if (!a.L.checked || !a.L.res.ok) fail("App: richtig gesprochenes Wort abgelehnt", sw.target);
+      a.L.cur = Object.assign({}, sw); a.L.checked = false; a.pauseSpeaking();
+      if (a.L.cur.type !== "type" || !a.L.cur.word || a.L.cur.target !== sw.target) fail("App: Wort sprechen wird pausiert nicht zum Tippen", a.L.cur.type);
+    }
+    a.st.speakOffUntil = 0;
+    a.st.rounds = null; a.view = "home"; a.startRound(3);
+    if (!a.L || ![a.L.cur, ...a.L.queue].some(x => x.type === "speak" && !x.word)) fail("App: Runde 3 ohne Sätze zum Sprechen");
+    a.L = null; a.view = "home";
   }
   // Issue #5: in a dialogue the partner's next line waits for your own line (queued), it does not talk over it.
   {
@@ -816,9 +831,25 @@ g.view = "home";
     if (!g.resultHTML().includes("Runde 2 von 3 geschafft")) fail("Ergebnis nennt die Runde nicht");
     g.view = "home"; g.ui.tab = "today";
     if (!/round done[^"]*" data-act="round" data-r="2"/.test(g.homeHTML())) fail("Geschaffte Runde nicht abgehakt");
+    // Round 3 uses whole sentences: writing, hearing, saying; no conversation, game or blitz round.
     g.click("round", { r: "3" });
-    if (!["lesson", "bonus"].includes(g.view) && g.view !== "result") fail("Runde 3 startet nicht", g.view);
-    if (g.L && g.L.round !== 3) fail("Runde 3 trägt ihre Nummer nicht", g.L.round);
+    if (g.view !== "lesson" || g.L.kind !== "training" || g.L.round !== 3) fail("Runde 3 startet nicht als Übung", g.view, g.L && g.L.kind);
+    const t3 = [g.L.cur, ...g.L.queue].filter(x => x.type !== "intro");
+    if (!t3.length || t3.some(x => !["type", "listen", "speak", "bank"].includes(x.type) || x.word)) fail("Runde 3 nicht nur Sätze schreiben/hören/sprechen", t3.map(x => x.type + (x.word ? ":w" : "")).join());
+    for (const k of ["type", "listen"]) if (!t3.some(x => x.type === k)) fail("Runde 3 ohne", k);
+    answerAll(g);
+    if (!g.st.rounds.done.includes(3)) fail("Runde 3 nicht als geschafft vermerkt", g.st.rounds);
+    // Round 1 repeats single words: matching, sentence tiles, typing, hearing and saying words.
+    g.view = "home"; g.click("round", { r: "1" });
+    if (g.view !== "lesson" || g.L.round !== 1) fail("Runde 1 startet nicht", g.view);
+    const t1 = [g.L.cur, ...g.L.queue].filter(x => x.type !== "intro");
+    const k1 = new Set(t1.map(x => x.type === "choice" ? (x.audio ? "listenWord" : "choice") : x.type === "type" || x.type === "speak" ? x.type + (x.word ? "Word" : "") : x.type));
+    for (const k of ["match", "bank", "typeWord", "listenWord"]) if (!k1.has(k)) fail("Runde 1 ohne", k, [...k1].join());
+    if (k1.has("choice") || k1.has("typeSent") || k1.has("speak")) fail("Runde 1 mit falschen Aufgaben", [...k1].join());
+    g.quietLesson(true);
+    const q1 = [g.L.cur, ...g.L.queue];
+    if (q1.some(x => x.type === "speak" || x.audio || x.type === "listen")) fail("Runde 1 ohne Ton hört oder spricht noch");
+    if (!q1.some(x => x.type === "type" && x.word && x.item)) fail("Gesprochenes Wort wird ohne Ton nicht getippt");
     g.view = "home"; g.L = null; g.ui.modal = null; g.ui.pop = null;
   }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
