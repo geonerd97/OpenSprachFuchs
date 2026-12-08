@@ -145,11 +145,14 @@ svg { flex-shrink: 0; }
 /* Lesson */
 .lesson { min-height: 100vh; min-height: var(--app-h, 100vh); display: flex; flex-direction: column; }
 .l-top { max-width: 1000px; width: 100%; margin: 0 auto; padding: 1rem 16px .5rem; display: flex; align-items: center; gap: 1rem; }
+@media (max-width: 420px) { .l-top { gap: .55rem; padding-inline: 12px; } }
 /* No overflow:hidden on the track: in the Android WebView a clipped, rounded bar next to the animated combo chip
    dropped out of the picture mid-lesson (issue #29). The fill stays inside through max-width instead. */
-/* The combo chip hangs below the end of the bar instead of taking its width in the row (issue #62). */
+/* The combo chip no longer sits in the bar's own space (issue #62), but in a fixed slot of the row. */
 .barwrap { flex: 1 1 4rem; min-width: 4rem; position: relative; }
-.barwrap .combo { position: absolute; right: 0; top: calc(100% + 3px); font-size: .85rem; line-height: 1; }
+/* The combo chip has a fixed slot in the row (next to sound and hearts), so the bar keeps its width when it appears. */
+.combo-slot { flex: none; width: 2.9em; margin-left: -.3rem; font-size: .95rem; display: flex; justify-content: flex-end; }
+.combo-slot .combo { line-height: 1; }
 .bar { flex: 1 1 4rem; min-width: 4rem; height: 16px; background: var(--line); border-radius: 99px; }
 .bar > i { display: block; height: 100%; max-width: 100%; background: var(--good); border-radius: 99px; transition: width .4s ease-out; }
 .l-main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding-inline: 16px; padding-block: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1.4rem; }

@@ -378,8 +378,8 @@ function lessonHTML() {
   const pct = Math.round(100 * L.done / Math.max(1, L.total));
   const left = L.kind === "blitz" ? Math.max(0, L.endsAt - Date.now()) : 0;
   const bar = L.kind === "blitz"
-    ? `<div class="barwrap"><div class="bar blitz" role="timer" aria-label="Verbleibende Zeit"><i id="blitzBar" style="width:${100 * left / BLITZ_MS}%"></i></div>${comboChip()}</div><span class="timer" id="blitzTime">${Math.ceil(left / 1000)} s</span>`
-    : `<div class="barwrap"><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct, 3)}%"></i></div>${comboChip()}</div>`;
+    ? `<div class="barwrap"><div class="bar blitz" role="timer" aria-label="Verbleibende Zeit"><i id="blitzBar" style="width:${100 * left / BLITZ_MS}%"></i></div></div><span class="combo-slot">${comboChip()}</span><span class="timer" id="blitzTime">${Math.ceil(left / 1000)} s</span>`
+    : `<div class="barwrap"><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(pct, 3)}%"></i></div></div><span class="combo-slot">${comboChip()}</span>`;
   return `<div class="lesson"><div class="l-top"><button class="iconbtn" data-act="quit" aria-label="Lektion beenden">${I.x(26)}</button>
       ${bar}
       ${!C.noListen && L.kind !== "blitz" && !(L.cur && L.cur.type === "game") ? `<button class="iconbtn quietbtn ${L.quiet ? "on" : ""}" data-act="quiet" aria-pressed="${L.quiet}"
