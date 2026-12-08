@@ -181,7 +181,7 @@ function roundsInfo() {
   const gameName = i => { const k = bonusKind(i); return k === "story" ? `Geschichte: ${storyFor(UNITS[i].id).title}` : GAME_INFO[k].name; };
   const dlg = apply.kind === "dialog" ? dialogsFor(CODE).find(d => d.id === apply.id) : null;
   return [
-    { n: 1, name: "Auffrischen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} zum Wiederholen, gemischt` : "Gemischt aus allen Einheiten" },
+    { n: 1, name: "Wiederholen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} zum Wiederholen, gemischt` : "Gemischt aus allen Einheiten" },
     { n: 2, name: !step ? "Training" : step.kind === "lesson" ? "Neu" : "Spiel", ok: true,
       desc: !step ? "Alles geschafft: gemischt üben" : step.kind === "lesson" ? `${UNITS[step.u].title} · Lektion ${step.l + 1}` : `${UNITS[step.u].title} · ${gameName(step.u)}` },
     { n: 3, name: "Anwenden", ok: true, desc: apply.kind === "game" ? `Minispiel · ${gameName(apply.u)}` : dlg ? `Gespräch · ${dlg.title}` : "Blitzrunde · 60 Sek." },

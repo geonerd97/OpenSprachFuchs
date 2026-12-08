@@ -401,7 +401,7 @@ function buy(id) {
   return true;
 }
 /* ---------- Today's three rounds ----------
-   A day is three short rounds instead of one long session: 1 Auffrischen (due words and mistakes, mixed from all open
+   A day is three short rounds instead of one long session: 1 Wiederholen (due words and mistakes, mixed from all open
    units), 2 Neu (the next lesson, or the unit's mini game once its lessons are done), 3 Anwenden (a conversation or the
    mini game of a finished unit, by the day; without either the blitz round). Finished rounds are kept per day. */
 function roundsToday() { if (!st.rounds || st.rounds.day !== dayStr()) st.rounds = { day: dayStr(), done: [] }; return st.rounds; }

@@ -806,7 +806,7 @@ g.view = "home";
   {
     g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.st.rounds = null; g.view = "home"; g.ui.tab = "today";
     const t0 = g.homeHTML();
-    if (!t0.includes('class="rounds"') || !t0.includes("Auffrischen") || !t0.includes("Anwenden") || !t0.includes('data-act="round"')) fail("Heute-Tab ohne Runden");
+    if (!t0.includes('class="rounds"') || !t0.includes("Wiederholen") || !t0.includes("Anwenden") || !t0.includes('data-act="round"')) fail("Heute-Tab ohne Runden");
     if (!t0.includes('class="mgrid"') || !t0.includes('class="wdays"')) fail("Heute-Tab ohne Gedächtnis oder Woche");
     g.click("round", { r: "2" });
     if (g.view !== "lesson" || g.L.round !== 2) fail("Runde 2 startet nicht", g.view, g.L && g.L.round);
