@@ -31,7 +31,7 @@ async function friendCall(method, path, body, okNote) {
   friends.busy = false;
   const msg = { not_found: "Zu diesem Code gibt es niemanden. Stimmt er?", self: "Das ist dein eigener Code.", exists: "Ihr seid schon befreundet oder es gibt schon eine Anfrage.",
     limit: `Mehr als ${MAX_FRIENDS} Freunde gehen nicht, bei dir oder deinem Gegenüber.`, already_sent: "Heute hast du schon ein Geschenk geschickt.", rate_limited: "Zu viele Versuche. Warte bitte eine Minute." };
-  if (r.status === 0) friends.note = "Keine Verbindung. Bitte versuch es gleich noch einmal.";
+  if (r.status === 0) friends.note = "Keine Verbindung.";
   else if (r.status >= 400) friends.note = msg[r.data.error] || "Das hat nicht geklappt.";
   else friends.note = okNote || "";
   await loadFriends();
@@ -45,7 +45,7 @@ async function addFriend(codeInput, name) {
   if (r.status !== 200) return false;
   st.friends = st.friends || {};
   if (name.trim()) st.friends[r.data.id] = name.trim().slice(0, 30);
-  friends.note = r.data.status === "accepted" ? "Ihr seid jetzt befreundet." : "Anfrage geschickt. Sobald sie angenommen ist, zählt eure gemeinsame Serie.";
+  friends.note = r.data.status === "accepted" ? "Ihr seid jetzt befreundet." : "Anfrage geschickt.";
   save(); render();
   return true;
 }

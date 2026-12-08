@@ -125,15 +125,15 @@ function pathUnitsHTML() {
       const state = !open || li > d ? "locked" : li === d ? "current" : "done";
       const icon = state === "locked" ? I.lock(20) : state === "done" ? I.check(24) : li === ls.length - 1 ? I.trophy(24) : I.play(24);
       const id = `${ui_}-${li}`;
-      const pop = ui.pop === id && state !== "locked" ? `<div class="node-pop" role="dialog" style="--c:${cssColor(u.c[0])}"><h3>${lesson.name}</h3><p>${lesson.desc} Lektion ${li + 1} von ${ls.length}.</p>
-        <button class="btn wide" data-act="start" data-u="${ui_}" data-l="${li}">${state === "done" ? "Wiederholen +10 XP" : "Starten +10 XP"}</button>
-        ${sound ? `<button class="btn ghost wide" data-act="start" data-u="${ui_}" data-l="${li}" data-q="1">${I.quiet(18)} Ohne Ton: lesen &amp; tippen</button>` : ""}</div>` : "";
+      const pop = ui.pop === id && state !== "locked" ? `<div class="node-pop" role="dialog" style="--c:${cssColor(u.c[0])}"><h3>${lesson.name}</h3><p>Lektion ${li + 1} von ${ls.length}</p>
+        <button class="btn wide" data-act="start" data-u="${ui_}" data-l="${li}">${state === "done" ? "Wiederholen" : "Starten"}</button>
+        ${sound ? `<button class="btn ghost wide" data-act="start" data-u="${ui_}" data-l="${li}" data-q="1">${I.quiet(18)} Ohne Ton</button>` : ""}</div>` : "";
       return `<div class="node-wrap ${state}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">${state === "current" ? `<span class="ring">` : ""}<button class="node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state}" aria-label="${esc(u.title)}, ${lesson.name}, Lektion ${li + 1}${state === "locked" ? ", gesperrt" : ""}">${icon}</button>${state === "current" ? "</span>" : ""}</div>${pop}`;
     }).join("");
     const nodes = lessonNodes + bonusNodeHTML(u, ui_, open) + (open && d >= ls.length ? masteryNodeHTML(u, ui_) : "");
     const here = step && step.u === ui_;
     return `<section class="unit ${open ? "" : "locked"}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}"><div class="unit-head ${open ? "" : "locked"}" style="--c:${cssColor(u.c[0])};--cd:${cssColor(u.c[1])}">
-      <div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} Wörter">${esc(C.code)} – Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2><p>${esc(u.desc)}</p></div><div class="unit-side"><span class="cefr" title="Niveau nach GER">${esc(u.level)}</span>${masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : ""}
+      <div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} Wörter">Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2></div><div class="unit-side">${masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : ""}
         ${open && done(u.id) >= ls.length ? `<button class="wordsbtn" data-act="master" data-u="${ui_}" title="Einheit meistern">Meistern</button>` : ""}
         ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">Wörter</button>`
         : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Einstufungstest: Einheiten überspringen">Test</button>`}</div></div>
@@ -170,15 +170,11 @@ function weekHTML() {
   const goal = weekGoal(), days = weekDays(), today = dayStr(), cnt = weekCount(), ws = weekStreak(), reached = cnt >= goal;
   const left = days.slice(days.indexOf(today)).filter(k => !learnedOn(k)).length;
   const cells = days.map((k, i) => `<span class="wd ${learnedOn(k) ? "on" : ""} ${k === today ? "today" : ""}"><i aria-hidden="true">${learnedOn(k) ? I.check(14) : ""}</i><small>${WEEKDAYS[i]}</small></span>`).join("");
-  const line = reached ? "Wochenziel geschafft. Jeder weitere Tag ist ein Bonus."
-    : cnt + left < goal ? "Diese Woche wird es knapp. Kein Problem: Am Montag geht es neu los."
-    : `Diese Woche ${cnt} von ${goal} Lerntagen. Pausentage gehören dazu.`;
+  const line = reached ? "Wochenziel geschafft ✓" : cnt + left < goal ? "Am Montag geht es neu los." : `${cnt} von ${goal} Tagen`;
   return `<div class="panel week" aria-label="Wochen-Serie: ${ws} ${ws === 1 ? "Woche" : "Wochen"}, diese Woche ${cnt} von ${goal} Tagen">
     <div class="week-head"><span class="week-flame ${ws ? "" : "off"}" aria-hidden="true">${I.flame(34)}<b>${ws}</b></span>
       <div><h3>${ws === 1 ? "1 Woche" : `${ws} Wochen`} in Folge</h3><p class="muted">${line}</p></div></div>
-    <div class="wdays" aria-hidden="true">${cells}</div>
-    <div class="goalrow"><span class="muted">Wochenziel</span><span class="stepper"><button class="iconbtn" data-act="weekgoal" data-d="-1" aria-label="Wochenziel: ein Tag weniger" ${goal <= 1 ? "disabled" : ""}>−</button>
-      <b>${goal} ${goal === 1 ? "Tag" : "Tage"}</b><button class="iconbtn" data-act="weekgoal" data-d="1" aria-label="Wochenziel: ein Tag mehr" ${goal >= 7 ? "disabled" : ""}>+</button></span></div></div>`;
+    <div class="wdays" aria-hidden="true">${cells}</div></div>`;
 }
 function roundsInfo() {
   const step = nextStep(), apply = applyStep(), due = dueWords().length, known = knownCount();
@@ -204,52 +200,46 @@ function todayHTML() {
     <div class="today-head"><h1>${["Guten Morgen", "Hallo", "Guten Abend"][new Date().getHours() < 11 ? 0 : new Date().getHours() < 18 ? 1 : 2]}!</h1>
       <span class="pill">${Math.min(r.done.length, 3)} von 3 Runden</span></div>
     <div class="rounds">${cards}</div>
-    ${next ? `<button class="btn wide go" data-act="round" data-r="${next.n}">Runde ${next.n} starten · etwa 3 Min.</button>
-      ${sound ? `<button class="linkbtn quietlink" data-act="round" data-r="${next.n}" data-q="1">${I.quiet(16)} Ohne Ton starten: nur lesen und tippen</button>` : ""}
-      ${r.done.length ? `<p class="muted">Tipp: Mit etwas Abstand zwischen den Runden bleibt mehr hängen, zum Beispiel morgens und abends.</p>` : ""}`
-      : `<div class="panel done-day"><h3>${all ? "Alle Runden geschafft!" : "Für heute bist du durch."}</h3><p class="muted">Morgen gibt es neue Runden. Wer mag, übt im Tab „Üben“ weiter.</p></div>`}
+    ${next ? `<button class="btn wide go" data-act="round" data-r="${next.n}">Runde ${next.n} starten</button>
+      ${sound ? `<button class="linkbtn quietlink" data-act="round" data-r="${next.n}" data-q="1">${I.quiet(16)} Ohne Ton</button>` : ""}`
+      : `<div class="panel done-day"><h3>${all ? "Alle Runden geschafft!" : "Für heute fertig"}</h3></div>`}
     ${weekHTML()}
     ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Dein Gedächtnis</h3><small>${esc(mu.title)}</small></div>
       <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Gedächtnisstärke">${tiles}</div>
       <div class="mlegend" aria-hidden="true"><small>neu</small>${[0, 1, 2, 3, 4, 5].map(l => `<i class="m${l}" style="--l:${l}"><b></b></i>`).join("")}<small>sicher</small></div>
-      <p class="muted">Jedes Feld ist ein Wort. Es füllt sich, je sicherer es sitzt, und verblasst wieder, wenn du es länger nicht wiederholst.</p>
-      <div class="memstats"><div><b>${knownCount()}</b><small>Wörter im Gedächtnis</small></div>
-        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>${due ? "verblassen gerade, auffrischen" : "verblassen gerade"}</small></button></div>
-      <button class="btn ghost wide" data-act="words" data-u="${mi}">Wörter der Einheit ansehen</button></div>` : ""}`;
+      <div class="memstats"><button data-act="words" data-u="${mi}"><b>${knownCount()}</b><small>Wörter gelernt</small></button>
+        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>${due ? "auffrischen" : "verblassen"}</small></button></div></div>` : ""}`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
   if (tab === "today") return todayHTML();
   if (tab === "practice") return `
     <div class="panel"><h3>Tagesaufgaben${st.freezes ? ` <small class="muted" style="font-weight:600">· 🧊 ${st.freezes} Serienschutz</small>` : ""}${Date.now() < (st.boostUntil || 0) ? ` <small style="color:var(--gold-deep)">· ⚡ Doppel-XP</small>` : ""}</h3><div class="quests">${todaysQuests().map(q => { const v = Math.min(questValue(q), q.goal), ok = st.quests.claimed.includes(q.id);
       return `<div class="quest ${ok ? "done" : ""}"><span>${esc(q.text)}</span><small>${ok ? "✓ erledigt" : `${v} / ${q.goal}`}</small><span class="meter"><i style="width:${100 * v / q.goal}%"></i></span></div>`; }).join("")}</div>
-      <p class="muted">${st.quests.bonus ? "Alle geschafft, die Bonustruhe ist geöffnet." : `Je Aufgabe +10 XP und 5 💎. Alle drei öffnen eine Bonustruhe: +20 XP, 15 💎 und ${BONUS_HEARTS} Herzen.`}</p></div>
-    <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n ? `<p><strong>${n} ${n === 1 ? "Vokabel ist" : "Vokabeln sind"} heute zur Wiederholung fällig.</strong></p>` : ""; })()}<p class="muted">Wiederhole Vokabeln und Sätze aus allen freigeschalteten Einheiten, gemischt. Fällige Wörter und deine Fehler kommen zuerst dran${mistakes ? ` (${mistakes} Fehler offen)` : ""}.${st.settings.hearts ? ` Beim Üben lädst du Herzen auf: +1 pro ${RIGHT_PER_HEART} richtige Antworten.` : ""}</p>
+      ${st.quests.bonus ? `<p class="muted">Bonustruhe geöffnet ✓</p>` : ""}</div>
+    <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n || mistakes ? `<p class="muted">${n ? `${n} fällig` : ""}${n && mistakes ? " · " : ""}${mistakes ? `${mistakes} ${mistakes === 1 ? "Fehler" : "Fehler"} offen` : ""}</p>` : ""; })()}
       ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
       <button class="btn gold wide" data-act="vocab">Vokabeln üben</button>
-      <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde (60 Sek.)${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button><button class="btn ghost wide" data-act="train">Gemischtes Training</button>
-      <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter durchsuchen</button>
+      <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button><button class="btn ghost wide" data-act="train">Gemischt üben</button>
+      <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter</button>
       ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
     ${dialogsHTML()}`;
   if (tab === "friends" && !kidsFriendsOff()) return friendsPanelHTML();
   if (tab === "shop") return `${avatarShopHTML()}<div class="panel"><h3>Shop</h3>${shopHTML()}</div>`;
   if (tab === "profile") return `
     <div class="panel"><h3>👤 ${st.myName ? esc(st.myName) : "Dein Name"}</h3>
-      <p class="muted">Bleibt auf deinem Handy (und verschlüsselt in deiner Sicherung). Freunde sehen ihn nur, wenn sie deinen QR-Code scannen.</p>
       <div class="row"><input id="myName" class="search" value="${esc(st.myName || "")}" placeholder="z. B. Anna" maxlength="${MAX_MY_NAME}" autocomplete="off" aria-label="Dein Name">
       <button class="btn ghost" data-act="savename">Speichern</button></div>${ui.nameSaved ? `<p class="muted" role="status">Gespeichert.</p>` : ""}</div>
-    <div class="panel"><h3>${esc(C.name)}</h3><p class="muted">${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen geschafft · ${st.xp} XP gesamt</p>
-      <button class="btn wide" data-act="stats">Statistik & Abzeichen</button>
-      <button class="btn ghost wide" data-act="shop">💎 Shop & Fuchs-Garderobe</button>
-      <button class="btn ghost wide" data-act="courses">Sprache wechseln</button>
-      <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button></div>
-    <div class="panel"><h3>Konto</h3><p class="muted">${accountLine()}</p>
-      <button class="btn ghost wide" data-act="account">Konto & Freundescode</button></div>
-    <div class="panel">${kidsOn() ? `<p class="muted">👧 Kindermodus ist an${kidsMinutesLeft() !== null ? ` · heute noch ${kidsMinutesLeft()} Min. Spielzeit` : ""}.</p>` : ""}<button class="btn ghost wide" data-act="settings">${I.gear(18)} Einstellungen</button><button class="btn ghost wide" data-act="privacy">Datenschutz</button></div>`;
+    <div class="panel"><h3>${esc(C.name)}</h3><p class="muted">${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen · ${st.xp} XP</p>
+      <button class="btn wide" data-act="stats">Statistik</button>
+      <button class="btn ghost wide" data-act="shop">💎 Shop</button>
+      <button class="btn ghost wide" data-act="account">Konto</button>
+      <button class="btn ghost wide" data-act="settings">${I.gear(18)} Einstellungen</button>
+      ${kidsOn() ? `<p class="muted">👧 Kindermodus an${kidsMinutesLeft() !== null ? ` · noch ${kidsMinutesLeft()} Min.` : ""}</p>` : ""}</div>`;
   return `${noticesHTML()}
     ${ui.decay && ui.decay.length ? `<div class="panel" role="status" style="border-color:var(--gold)"><h3>Lange nicht geübt</h3>
-      ${ui.decay.map(n => `<p class="muted">${esc((COURSES[n.code] || { name: n.code }).name)}: ${n.days} Tage Pause, deshalb ${n.lost === 1 ? "eine Lektion" : n.lost + " Lektionen"} zurück. Wiederhol sie, und du bist schnell wieder da.</p>`).join("")}
-      <button class="btn ghost wide" data-act="dismissdecay">Verstanden</button></div>` : ""}
+      ${ui.decay.map(n => `<p class="muted">${esc((COURSES[n.code] || { name: n.code }).name)}: ${n.lost === 1 ? "eine Lektion" : n.lost + " Lektionen"} zurück</p>`).join("")}
+      <button class="btn ghost wide" data-act="dismissdecay">OK</button></div>` : ""}
     ${levelsHTML()}
     <div class="path">${pathUnitsHTML()}</div>`;
 }
@@ -344,14 +334,14 @@ function footerHTML() {
   if (ex && ex.type === "dialog") return L.checked
     ? `<footer class="l-foot ok"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${I.check(32)}</span><div><h3>Gespräch geschafft!</h3>${L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge</p>` : ""}</div></div>
       <button class="btn good" id="contBtn" data-act="cont">Weiter</button></div></footer>`
-    : `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">Wähle die passende Antwort. Unterstrichene Wörter kannst du antippen.</p></div></footer>`;
-  if (ex && ex.type === "intro") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">${ex.sent ? "Unterstrichene Wörter kannst du antippen." : "Hör es dir an und merk es dir."}</p>
+    : `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">Wähle die passende Antwort.</p></div></footer>`;
+  if (ex && ex.type === "intro") return `<footer class="l-foot"><div class="l-foot-in"><span></span>
     <button class="btn good" id="contBtn" data-act="cont">Weiter</button></div></footer>`;
   if (L.kind === "blitz") return `<footer class="l-foot ${L.checked ? (L.res.ok ? "ok" : "bad") : ""}"><div class="l-foot-in"><p style="margin:0;font-weight:800">Punkte: ${L.score}
     <span class="muted" style="font-weight:600">· Rekord in ${esc(C.name)}: ${cs().blitzBest || 0}</span></p>
     ${L.checked && !L.res.ok ? `<p style="margin:0;font-weight:700">${esc(correctText(ex))}</p>` : ""}</div></footer>`;
   if (!L.checked) {
-    if (ex.type === "match") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted">Tippe ein deutsches Wort und dann seine Übersetzung.</p></div></footer>`;
+    if (ex.type === "match") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted">Finde die Paare.</p></div></footer>`;
     return `<footer class="l-foot"><div class="l-foot-in"><button class="btn ghost" data-act="skip">Überspringen</button>
       <button class="btn good" id="checkBtn" data-act="check" ${answerReady() ? "" : "disabled"}>Prüfen</button></div></footer>`;
   }
@@ -438,7 +428,7 @@ function streakHTML() {
   const n = up ? ws : Math.max(1, cnt), days = weekDays(), today = dayStr();
   const line = up ? (ws === 1 ? "Die erste Woche mit Wochenziel. Weiter so!" : "Dein Rhythmus hält. Stark!")
     : cnt >= goal ? "Wochenziel schon erreicht, heute ist ein Bonustag."
-    : `Noch ${goal - cnt} ${goal - cnt === 1 ? "Lerntag" : "Lerntage"} bis zum Wochenziel. Pausentage sind erlaubt.`;
+    : `Noch ${goal - cnt} ${goal - cnt === 1 ? "Lerntag" : "Lerntage"} bis zum Wochenziel.`;
   const pairs = friends.list.filter(f => f.status === "accepted" && pairStreak(f) > 0).sort((a, b) => pairStreak(b) - pairStreak(a));
   const shown = pairs.slice(0, 5);
   return `<div class="center"><div class="card">
@@ -475,7 +465,7 @@ function statsHTML() {
   const us = cs().unitStats || {};
   const ranked = UNITS.map(u => ({ u, e: us[u.id] })).filter(x => x.e && x.e.r + x.e.w >= 5).map(x => ({ ...x, a: x.e.r / (x.e.r + x.e.w) })).sort((a, b) => b.a - a.a);
   const row = x => `<div class="uacc"><span>${esc(x.u.title)}</span><span class="meter"><i style="width:${Math.round(100 * x.a)}%"></i></span><b>${Math.round(100 * x.a)} %</b></div>`;
-  const unitsBlock = ranked.length < 2 ? `<p class="muted">Sobald du in mindestens zwei Einheiten geübt hast, siehst du hier deine stärksten und schwächsten Themen.</p>`
+  const unitsBlock = ranked.length < 2 ? `<p class="muted">Noch zu wenig geübt.</p>`
     : `<h3 style="font-size:1rem">Am sichersten</h3><div class="units-acc">${ranked.slice(0, 3).map(row).join("")}</div>
        <h3 style="font-size:1rem">Mehr üben</h3><div class="units-acc">${ranked.slice(-3).reverse().filter(x => !ranked.slice(0, 3).includes(x)).map(row).join("") || `<p class="muted">Alles im grünen Bereich.</p>`}</div>`;
   const badges = BADGES.map(b => `<div class="bdg ${st.badges && st.badges[b.id] ? "" : "off"}"><span class="em" aria-hidden="true">${b.em}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join("");
@@ -492,14 +482,14 @@ function statsHTML() {
 }
 function failHTML() {
   if (ui.fail === "master") return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Noch nicht gemeistert</h1>
-    <p class="muted">Für ${MEDAL_NAMES[ui.ml + 1]} ${MASTER_ALLOWED[ui.ml] === 0 ? "ist kein einziger Fehler" : `sind höchstens ${MASTER_ALLOWED[ui.ml]} Fehler`} erlaubt. Versuch es gleich noch einmal, die Aufgaben sind jedes Mal andere.</p>
-    <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Noch einmal</button><button class="btn ghost wide" data-act="home">Zurück zum Lernpfad</button></div></div>`;
+    <p class="muted">Für ${MEDAL_NAMES[ui.ml + 1]} ${MASTER_ALLOWED[ui.ml] === 0 ? "ist kein einziger Fehler" : `sind höchstens ${MASTER_ALLOWED[ui.ml]} Fehler`} erlaubt.</p>
+    <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Noch einmal</button><button class="btn ghost wide" data-act="home">Zurück</button></div></div>`;
   if (ui.fail === "placement") return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Test nicht bestanden</h1>
-    <p class="muted">Du hattest ${PLACEMENT_MAX} Fehler. Kein Problem: Übe die Einheiten davor weiter oder versuch den Test später noch einmal.</p>
-    <button class="btn wide" data-act="home">Zurück zum Lernpfad</button></div></div>`;
+    <p class="muted">${PLACEMENT_MAX} Fehler. Versuch es später noch einmal.</p>
+    <button class="btn wide" data-act="home">Zurück</button></div></div>`;
   return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Keine Herzen mehr</h1>
-    <p class="muted">Lade sie mit Vokabeln wieder auf: +1 Herz pro ${RIGHT_PER_HEART} richtige Antworten. Außerdem kommt alle ${REGEN_MS / 60000} Minuten ein Herz von selbst zurück, und in den Einstellungen kannst du Herzen ganz abschalten.</p>
-    <button class="btn heartbtn wide" data-act="refill">Herzen auffüllen</button><button class="btn ghost wide" data-act="home">Zurück zum Lernpfad</button></div></div>`;
+    <p class="muted">+1 Herz pro ${RIGHT_PER_HEART} richtige Antworten beim Üben.</p>
+    <button class="btn heartbtn wide" data-act="refill">Herzen auffüllen</button><button class="btn ghost wide" data-act="home">Zurück</button></div></div>`;
 }
 function modalHTML() {
   if (ui.modal === "pin") return pinModalHTML();
@@ -514,21 +504,19 @@ function modalHTML() {
         <span class="dots" title="${box < 0 ? "noch nicht geübt" : "Lernstand " + Math.min(box, 5) + " von 5"}">${dots}</span></div>`; }).join("");
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${whole ? `Alle Wörter (${esc(C.name)})` : esc(units[0].title)}</h2>
       <input id="wordSearch" class="search" type="search" placeholder="Suchen, auf Deutsch oder ${esc(C.name)}" autocomplete="off" aria-label="Wörter durchsuchen">
-      <p class="muted">Alle Vokabeln dieser Einheit. Die Punkte zeigen, wie gut ein Wort sitzt: Jede richtige Antwort bringt es eine Stufe weiter und verlängert die Pause bis zur nächsten Wiederholung.</p>
       <div class="wlist">${rows || `<p class="muted">Noch keine Einheit freigeschaltet.</p>`}</div><p class="muted" id="wordNone" hidden>Kein Wort gefunden.</p>
       <button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;
   }
   if (ui.modal === "placement") {
     const [first, target] = placementRange(ui.pu), a = UNITS[first], b = UNITS[target];
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Einstufungstest</h2>
-      <p class="muted">${PLACEMENT_PLAN.length} Aufgaben aus ${first === target ? `der Einheit „${esc(b.title)}“` : `den Einheiten „${esc(a.title)}“ bis „${esc(b.title)}“`}.
-      Mit höchstens ${PLACEMENT_MAX - 1} Fehlern sind alle Einheiten bis „${esc(b.title)}“ freigeschaltet. Herzen kostet der Test nicht.</p>
+      <p class="muted">${PLACEMENT_PLAN.length} Aufgaben, höchstens ${PLACEMENT_MAX - 1} Fehler. Danach ist alles bis „${esc(b.title)}“ offen.</p>
       <button class="btn wide" data-act="startplacement">Test starten</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }
   if (ui.modal === "report") {
     const ex = L.cur;
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Fehler melden</h2>
-      <p class="muted">Stimmt eine Übersetzung nicht, fehlt eine richtige Lösung oder klingt etwas komisch? Die Meldung geht ohne Bezug zu deinem Konto an das Projekt und wird als öffentliches Issue auf GitHub gesammelt, damit die Inhalte korrigiert werden können. Bitte nichts Persönliches in die Notiz schreiben.</p>
+      <p class="muted">Wird öffentlich auf GitHub gesammelt, ohne Bezug zu deinem Konto. Bitte nichts Persönliches schreiben.</p>
       <div class="wlist"><div><small class="muted">Aufgabe</small><b style="display:block">${esc(promptText(ex))}</b></div>
         <div><small class="muted">Erwartet</small><b style="display:block">${esc(correctText(ex))}</b></div>
         ${L.res.given ? `<div><small class="muted">Deine Antwort</small><b style="display:block">${esc(L.res.given)}</b></div>` : ""}</div>
@@ -540,22 +528,19 @@ function modalHTML() {
       return `<div class="wrow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${i + 1}. ${esc(u.title)}</b><small>${state}</small></span>
         <button class="btn ghost" style="padding:.5rem .8rem;font-size:.75rem" data-act="resetfrom" data-u="${i}">Ab hier</button></div>`; }).join("");
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${esc(C.name)} zurücksetzen</h2>
-      <p class="muted">Wähle die Einheit, ab der du neu anfangen willst. Sie und alle Einheiten danach werden zurückgesetzt, die davor bleiben erhalten.</p>
+      <p class="muted">Ab welcher Einheit?</p>
       <div class="wlist">${rows}</div><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }
   if (ui.modal === "resetfrom") {
     const u = UNITS[ui.ru];
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Ab „${esc(u.title)}“ zurücksetzen?</h2>
-      <p class="muted">${ui.ru === 0 ? `Dein ganzer Fortschritt in ${esc(C.name)}` : `Einheit ${ui.ru + 1} und alle Einheiten danach in ${esc(C.name)}`} werden zurückgesetzt, samt Lernstufen der Vokabeln, Sonderstationen, Medaillen und offenen Fehlern dieser Einheiten.
-      XP, Serie, Abzeichen und die anderen Sprachen bleiben, wie sie sind.</p>
+      <p class="muted">${ui.ru === 0 ? `Dein ganzer Fortschritt in ${esc(C.name)}` : `Einheit ${ui.ru + 1} und alle Einheiten danach in ${esc(C.name)}`} werden zurückgesetzt. XP, Serie und andere Sprachen bleiben.</p>
       <button class="btn bad wide" data-act="doresetfrom">Zurücksetzen</button><button class="btn ghost wide" data-act="resetcourse">Andere Einheit wählen</button></div></div>`;
   }
   if (ui.modal === "master") {
     const u = UNITS[ui.mu], lvl = Math.min(masteryOf(u.id), 2), replay = masteryOf(u.id) >= 3;
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${MEDALS[lvl + 1]} ${MEDAL_NAMES[lvl + 1]}: ${esc(u.title)}</h2>
-      <p class="muted">12 schwerere Aufgaben aus dieser Einheit${C.noTyping ? (canSpeak() ? ", mit mehr Sprechen" : "") : `, mit mehr Tippen${canSpeak() ? " und Sprechen" : ""}`} und ohne Worthilfen.
-      Erlaubt ${MASTER_ALLOWED[lvl] === 0 ? "ist kein einziger Fehler" : `sind höchstens ${MASTER_ALLOWED[lvl]} Fehler`}. Herzen kostet es nicht.</p>
-      ${lvl || replay ? `<p class="muted">Bisher erreicht: ${MEDALS[masteryOf(u.id)]} ${MEDAL_NAMES[masteryOf(u.id)]}.${replay ? " Zur Wiederholung, es gibt weniger Edelsteine." : ""}</p>` : ""}
+      <p class="muted">12 schwere Aufgaben, ${MASTER_ALLOWED[lvl] === 0 ? "kein Fehler" : `höchstens ${MASTER_ALLOWED[lvl]} Fehler`} erlaubt.</p>
       <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Los geht's</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }
   if (ui.modal === "buypart") {
@@ -563,29 +548,27 @@ function modalHTML() {
     if (!it) return "";
     const short = it.price - (st.gems || 0);
     return modal(`${esc(it.name)} kaufen?`, `<div class="av-stage">${foxFigureHTML(110, Object.assign(avatarLook(), { [it.cat]: it.id }))}</div>
-      <p class="muted">Kostet 💎 ${it.price}, du hast 💎 ${st.gems || 0}. ${it.cat === "bg" ? "Der Hintergrund" : "Das Teil"} gehört dann für immer deinem Fuchs und lässt sich jederzeit an- und ausziehen. Beim Lernen hilft es nicht, es sieht nur gut aus.</p>
       ${short > 0 ? `<p class="muted"><b>Dir fehlen noch 💎 ${short}.</b></p>` : ""}
       <button class="btn good wide" data-act="doavbuy" ${short > 0 || ownsPart(it.id) ? "disabled" : ""}>Für 💎 ${it.price} kaufen</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button>`);
   }
   if (ui.modal === "shop") return modal("Shop", shopHTML() + `<button class="btn ghost wide" data-act="closemodal">Schließen</button>`);
   if (ui.modal === "courses") {
     const items = Object.entries(COURSES).map(([code, c]) => `<button class="course ${code === CODE ? "on" : ""}" data-act="pickcourse" data-c="${esc(code)}" style="--c:${cssColor(c.c)}">
-      <span class="code">${esc(c.code)}</span><span><b>${esc(c.name)}</b><small>${courseDone(code)} von ${lessonsTotal(code)} Lektionen · ${esc(c.note)}</small></span></button>`).join("");
-    return modal("Welche Sprache lernst du?", `<p class="muted">Jede Sprache hat ihren eigenen Lernpfad. XP, Serie und Herzen gelten für alle.</p><div class="courses">${items}</div>
-      <button class="btn ghost wide" data-act="managepacks">Sprachen herunterladen oder entfernen</button>`);
+      <span class="code">${esc(c.code)}</span><span><b>${esc(c.name)}</b><small>${courseDone(code)} von ${lessonsTotal(code)} Lektionen</small></span></button>`).join("");
+    return modal("Sprache wählen", `<div class="courses">${items}</div>
+      <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button>`);
   }
   if (ui.modal === "packs") return modal("Sprachen verwalten", packListHTML());
   if (ui.modal === "appupdate" && ui.appUpdate) {
     const u = ui.appUpdate, current = APP && window.AndroidBridge.appVersion ? window.AndroidBridge.appVersion() : "";
-    return modal(`🦊 Version ${esc(u.version)} ist da`, `<p class="muted">Du hast ${current ? `Version ${esc(current)}` : "eine ältere Version"}. Die neue installiert sich über die alte, dein Fortschritt bleibt erhalten.${u.pre ? " Es ist eine experimentelle Vorabversion." : ""}</p>
+    return modal(`🦊 Version ${esc(u.version)} ist da`, `<p class="muted">${current ? `Installiert: ${esc(current)}. ` : ""}Dein Fortschritt bleibt erhalten.</p>
       ${u.notes && u.notes.length ? `<div><b>Was ist neu</b><ul class="muted update-notes">${u.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
       <button class="btn good wide" data-act="openupdate">Herunterladen${u.size ? ` · ${(u.size / 1048576).toFixed(1).replace(".", ",")} MB` : ""}</button>
-      <p class="muted">Nach dem Download die Datei öffnen. Beim ersten Mal fragt Android, ob Installationen aus dieser Quelle erlaubt sind.</p>
       <button class="btn ghost wide" data-act="releasepage">Auf GitHub ansehen</button><button class="btn ghost wide" data-act="closemodal">Später</button>`);
   }
   if (ui.modal === "removepack") {
     const c = COURSES[ui.rp];
-    return modal(`${esc(c.name)} entfernen?`, `<p class="muted">Das Sprachpaket wird vom Gerät gelöscht. Dein Fortschritt in ${esc(c.name)} bleibt erhalten und ist wieder da, wenn du die Sprache neu herunterlädst.</p>
+    return modal(`${esc(c.name)} entfernen?`, `<p class="muted">Dein Fortschritt bleibt erhalten.</p>
       <button class="btn bad wide" data-act="doremovepack">Entfernen</button><button class="btn ghost wide" data-act="managepacks">Abbrechen</button>`);
   }
   if (ui.modal === "account") {
@@ -594,56 +577,52 @@ function modalHTML() {
         <b class="key">${ui.showKey ? esc(acct.key) : "••••-••••-••••-••••"}</b>
         <div class="row"><button class="btn ghost" data-act="togglekey">${ui.showKey ? "Verbergen" : "Anzeigen"}</button><button class="btn ghost" data-act="copykey">Kopieren</button></div>
         <button class="linkbtn" data-act="toggleqr">${ui.showQR ? "QR-Code verbergen" : "Als QR-Code zeigen"}</button>${ui.showQR ? qrBox() : ""}
-        <small class="muted">Mit dem Schlüssel holst du deinen Fortschritt auf ein neues Handy. Wer ihn kennt, hat Zugriff auf dein Konto. Gib ihn niemandem.</small></div>
+        <small class="muted">Gib ihn niemandem.</small></div>
       ${!st.keyChecked ? `<button class="btn ghost wide" data-act="keycheck">🔑 Prüfen, ob mein Schlüssel stimmt</button>` : `<p class="muted">🔑 Schlüssel geprüft und gesichert.</p>`}
-      ${acct.friendCode ? `<div class="keybox"><small class="muted">Dein Freundescode (darfst du weitergeben)</small><b class="key">${esc(acct.friendCode)}</b>
-        <div class="row"><button class="btn ghost" data-act="sharecode">Teilen</button><button class="btn ghost" data-act="newcode">Neuen Code erstellen</button></div></div>` : ""}
-      <p class="muted">${accountLine()}</p>` : `<p class="muted">${accountLine()} Mit einem Konto wird er verschlüsselt gesichert, und du kannst Freunde hinzufügen. Es braucht weder Namen noch E-Mail.</p>
+      ${acct.friendCode ? `<div class="keybox"><small class="muted">Dein Freundescode</small><b class="key">${esc(acct.friendCode)}</b>
+        <div class="row"><button class="btn ghost" data-act="sharecode">Teilen</button><button class="btn ghost" data-act="newcode">Neuer Code</button></div></div>` : ""}
+      <p class="muted">${accountLine()}</p>` : `<p class="muted">${accountLine()}</p>
       <button class="btn wide" data-act="createaccount">Konto anlegen</button>`}
       ${acct.note ? `<p class="muted" role="status">${esc(acct.note)}</p>` : ""}
-      <button class="btn ghost wide" data-act="gosignin">Mit einem anderen Schlüssel anmelden</button>
-      ${ok ? `<button class="btn ghost wide" data-act="signout">Auf diesem Gerät abmelden</button><button class="btn ghost wide" data-act="deleteaccount">Konto löschen</button>` : ""}
-      <button class="btn ghost wide" data-act="privacy">Datenschutz</button><button class="btn wide" data-act="closemodal">Schließen</button>`);
+      <button class="btn ghost wide" data-act="gosignin">Mit Schlüssel anmelden</button>
+      ${ok ? `<button class="btn ghost wide" data-act="signout">Abmelden</button><button class="btn ghost wide" data-act="deleteaccount">Konto löschen</button>` : ""}
+      <button class="btn wide" data-act="closemodal">Schließen</button>`);
   }
   if (ui.modal === "keycheck") return modal("🔑 Schlüssel prüfen", st.keyChecked ? `<p role="status">${esc(ui.keyMsg || "Dein Schlüssel ist gesichert.")}</p><button class="btn wide" data-act="closemodal">Fertig</button>` : `
-      <p class="muted">Schau auf deine Notiz (Zettel, Passwort-Manager …) und gib die <b>letzten vier Zeichen</b> deines Schlüssels ein.</p>
+      <p class="muted">Die <b>letzten vier Zeichen</b> deines Schlüssels:</p>
       <input id="keyEnd" class="search key" maxlength="6" placeholder="z. B. H3TV" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letzte vier Zeichen">
       ${ui.keyMsg ? `<p class="muted" role="status">${esc(ui.keyMsg)}</p>` : ""}
       <button class="btn wide" data-act="dokeycheck">Prüfen</button>
       <details><summary class="muted">Ich habe ihn nicht notiert</summary><div class="keybox" style="margin-top:.6rem"><b class="key">${esc(acct.key)}</b>
         <div class="row"><button class="btn ghost" data-act="copykey">Kopieren</button><button class="btn ghost" data-act="toggleqr">QR-Code</button></div>${ui.showQR ? qrBox() : ""}
-        <small class="muted">Jetzt aufschreiben oder im Passwort-Manager speichern, dann oben prüfen.</small></div></details>
+        <small class="muted">Jetzt notieren, dann oben prüfen.</small></div></details>
       <button class="btn ghost wide" data-act="closemodal">Später</button>`);
-  if (ui.modal === "signout") return modal("Abmelden?", `<p class="muted">Schlüssel und Fortschritt werden von diesem Gerät entfernt. Im Konto bleibt alles gesichert und kommt mit deinem Schlüssel zurück.
-      Hast du den Schlüssel notiert?</p><button class="btn bad wide" data-act="dosignout">Abmelden</button><button class="btn ghost wide" data-act="account">Abbrechen</button>`);
-  if (ui.modal === "deleteaccount") return modal("Konto löschen?", `<p class="muted">Dein gesicherter Spielstand, deine Freundschaften und gemeinsamen Serien werden sofort und endgültig vom Server gelöscht.
-      Auf diesem Gerät kannst du ohne Konto weiterspielen.</p>${acct.note ? `<p class="muted" role="status">${esc(acct.note)}</p>` : ""}
+  if (ui.modal === "signout") return modal("Abmelden?", `<p class="muted">Alles bleibt im Konto gesichert. Hast du deinen Schlüssel notiert?</p><button class="btn bad wide" data-act="dosignout">Abmelden</button><button class="btn ghost wide" data-act="account">Abbrechen</button>`);
+  if (ui.modal === "deleteaccount") return modal("Konto löschen?", `<p class="muted">Sicherung und Freundschaften werden endgültig vom Server gelöscht.</p>${acct.note ? `<p class="muted" role="status">${esc(acct.note)}</p>` : ""}
       <button class="btn bad wide" data-act="dodeleteaccount">Endgültig löschen</button><button class="btn ghost wide" data-act="account">Abbrechen</button>`);
   if (ui.modal === "privacy") return modal("Datenschutz", PRIVACY_HTML + `<button class="btn wide" data-act="closemodal">Schließen</button>`);
   if (ui.modal === "addfriend") {
     const pre = ui.addPrefill || {};
-    return modal("Freund hinzufügen", `<p class="muted">${pre.code ? `${pre.name ? `<b>${esc(pre.name)}</b> möchte` : "Jemand möchte"} mit dir lernen. Schick eine Anfrage, dann seid ihr befreundet, sobald sie angenommen ist.`
-        : "Scanne den QR-Code deines Freundes mit der Kamera-App oder gib seinen Freundescode ein. Den Namen siehst nur du."}</p>
+    return modal("Freund hinzufügen", `${pre.code ? `<p class="muted">${pre.name ? `<b>${esc(pre.name)}</b> möchte` : "Jemand möchte"} mit dir lernen.</p>` : ""}
       <input id="friendCode" class="search" value="${esc(pre.code || "")}" placeholder="Freundescode, z. B. 7KQM-X4D2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" aria-label="Freundescode">
       <input id="friendName" class="search" value="${esc(pre.name || "")}" placeholder="Name (nur auf deinen Geräten)" autocomplete="off" maxlength="30" aria-label="Name">
-      ${!acct.key || acct.status === "gone" ? `<p class="muted">Für Freunde brauchst du ein Konto. Es braucht weder Namen noch E-Mail.</p><button class="btn wide" data-act="account">Konto anlegen</button>`
-        : acct.status !== "ok" ? `<p class="muted">Gerade keine Verbindung. Versuch es gleich noch einmal.</p>` : ""}
+      ${!acct.key || acct.status === "gone" ? `<button class="btn wide" data-act="account">Konto anlegen</button>`
+        : acct.status !== "ok" ? `<p class="muted">Keine Verbindung.</p>` : ""}
       ${friends.note ? `<p class="muted" role="status">${esc(friends.note)}</p>` : ""}
-      <button class="btn wide" data-act="doaddfriend" ${friends.busy || acct.status !== "ok" ? "disabled" : ""}>Anfrage schicken</button><button class="btn ghost wide" data-act="closemodal">Schließen</button>`);
+      <button class="btn wide" data-act="doaddfriend" ${friends.busy || acct.status !== "ok" ? "disabled" : ""}>Anfrage schicken</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button>`);
   }
-  if (ui.modal === "myqr") return modal("Mein QR-Code", `<p class="muted">Lass deine Freunde diesen Code mit der Kamera-App scannen. Ihre App öffnet sich dann mit deinem Freundescode${st.myName ? " und deinem Namen" : ""}.</p>
+  if (ui.modal === "myqr") return modal("Mein QR-Code", `
       ${st.myName ? "" : `<div class="row"><input id="myName" class="search" placeholder="Dein Name (optional)" maxlength="${MAX_MY_NAME}" autocomplete="off" aria-label="Dein Name"><button class="btn ghost" data-act="savename">Übernehmen</button></div>`}
       <div class="qrbox">${qrSVG(friendLink(), 240, "QR-Code mit deinem Freundescode")}<b>${st.myName ? esc(st.myName) + " · " : ""}${esc(acct.friendCode)}</b></div>
       <button class="btn ghost wide" data-act="sharecode">Link teilen</button>
-      <small class="muted">Der Code enthält deinen Freundescode${st.myName ? " und deinen Namen" : ""}, nicht deinen geheimen Schlüssel. Einen neuen Freundescode bekommst du unter „Konto & Freundescode“.</small>
       <button class="btn wide" data-act="closemodal">Schließen</button>`);
   if (ui.modal === "friend") {
     const f = friends.list.find(x => String(x.id) === String(ui.fid));
     if (!f) return modal("Freund", `<p class="muted">Diese Freundschaft gibt es nicht mehr.</p><button class="btn wide" data-act="closemodal">Schließen</button>`);
     const incoming = f.status === "incoming";
-    return modal(incoming ? "Freundschaftsanfrage" : esc(friendName(f)), `${incoming ? `<p class="muted">Code ${esc(f.code)} möchte mit dir befreundet sein. Ihr seht dann, ob der andere heute gelernt hat, und habt eine gemeinsame Serie.</p>` : ""}
+    return modal(incoming ? "Freundschaftsanfrage" : esc(friendName(f)), `${incoming ? `<p class="muted">Code ${esc(f.code)} möchte mit dir lernen.</p>` : ""}
       ${f.status === "accepted" ? `<p>🔥 <b>${pairStreak(f)} ${pairStreak(f) === 1 ? "Tag" : "Tage"}</b> gemeinsame Serie</p>` : ""}
-      ${f.status === "outgoing" ? `<p class="muted">Deine Anfrage an Code ${esc(f.code)} wartet noch auf Antwort.</p>` : ""}
+      ${f.status === "outgoing" ? `<p class="muted">Wartet auf Antwort.</p>` : ""}
       ${f.status !== "outgoing" ? `<input id="friendName" class="search" value="${esc((st.friends || {})[f.id] || "")}" placeholder="Name (nur auf deinen Geräten)" autocomplete="off" maxlength="30" aria-label="Name">` : ""}
       ${friends.note ? `<p class="muted" role="status">${esc(friends.note)}</p>` : ""}
       ${incoming ? `<button class="btn good wide" data-act="acceptfriend" data-id="${f.id}">Annehmen</button><button class="btn ghost wide" data-act="removefriend" data-id="${f.id}">Ablehnen</button>`
@@ -656,43 +635,40 @@ function modalHTML() {
     <button class="btn ghost wide" data-act="home">Beenden</button></div></div>`;
   if (ui.modal === "hearts") {
     if (!st.settings.hearts) return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Herzen sind aus</h2>
-      <p class="muted">Fehler kosten gerade nichts. Du kannst die Herzen in den Einstellungen wieder einschalten.</p><button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;
+      <p class="muted">Einschalten in den Einstellungen.</p><button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;
     const m = st.hearts < MAX_HEARTS ? Math.max(1, Math.ceil((REGEN_MS - (Date.now() - st.heartsTs)) / 60000)) : 0;
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${st.hearts ? `Herzen: ${st.hearts} von ${MAX_HEARTS}` : "Keine Herzen mehr"}</h2>
       <p class="stat heart" style="font-size:1.3rem;gap:.15rem">${Array.from({ length: MAX_HEARTS }, (_, i) => `<span style="opacity:${i < st.hearts ? 1 : .25}">${I.heart(30)}</span>`).join("")}</p>
-      <p class="muted">Jeder Fehler in einer Lektion kostet ein Herz. Beim Üben lädst du sie wieder auf: +1 Herz pro ${RIGHT_PER_HEART} richtige Antworten.
-      ${m ? `Außerdem wächst in ${m} Min. ein Herz von selbst nach.` : "Du hast alle Herzen."}</p>
-      ${st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (8 Vokabeln)</button><button class="btn gold wide" data-act="vocab">Vokabeln üben (12 Aufgaben)</button>` : ""}
+      ${m ? `<p class="muted">Nächstes Herz in ${m} Min.</p>` : ""}
+      ${st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen</button>` : ""}
       <button class="btn ghost wide" data-act="closemodal">${st.hearts < MAX_HEARTS ? "Später" : "Schließen"}</button></div></div>`;
   }
   if (ui.modal === "reset") return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Fortschritt löschen?</h2>
-    <p class="muted">XP, Serie und die freigeschalteten Lektionen aller Sprachen werden zurückgesetzt, auch im gesicherten Spielstand.</p>
+    <p class="muted">Alle Sprachen, auch in der Sicherung.</p>
     <button class="btn bad wide" data-act="doreset">Alles löschen</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
-  const tg = (k, label, sub) => `<div class="toggle"><span>${label}<small>${sub}</small></span><button class="sw" role="switch" aria-checked="${st.settings[k]}" data-act="toggle" data-k="${k}" aria-label="${label}"></button></div>`;
+  const tg = (k, label, sub) => `<div class="toggle"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><button class="sw" role="switch" aria-checked="${st.settings[k]}" data-act="toggle" data-k="${k}" aria-label="${label}"></button></div>`;
   const theme = st.settings.theme || "", goal = weekGoal();
   return modal("Einstellungen", `<div>
-    <div class="toggle"><span>Darstellung<small>Hell ist zum Lesen meist angenehmer, dunkel abends</small></span><span class="seg" role="group" aria-label="Darstellung">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, n]) =>
+    <div class="toggle"><span>Darstellung</span><span class="seg" role="group" aria-label="Darstellung">${[["", "System"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, n]) =>
       `<button class="${theme === v ? "on" : ""}" data-act="theme" data-v="${v}" aria-pressed="${theme === v}">${n}</button>`).join("")}</span></div>
-    <div class="toggle"><span>Wochenziel<small>An so vielen Tagen pro Woche lernen, damit die Serie hält</small></span><span class="stepper"><button class="iconbtn" data-act="weekgoal" data-d="-1" aria-label="Ein Tag weniger" ${goal <= 1 ? "disabled" : ""}>−</button><b>${goal}</b><button class="iconbtn" data-act="weekgoal" data-d="1" aria-label="Ein Tag mehr" ${goal >= 7 ? "disabled" : ""}>+</button></span></div>
-    ${tg("sound", "Soundeffekte", "Töne bei richtig und falsch")}
-    ${tg("audio", "Aussprache", hasTTS() ? "Wörter und Sätze vorlesen (Sprachausgabe des Handys)" : "Keine Sprachausgabe verfügbar")}
-    ${tg("listen", "Hörübungen", "Übungen, bei denen du nur zuhörst")}
-    ${speechSupported() ? tg("speak", "Sprechübungen", "Sätze laut nachsprechen (Mikrofon)") : ""}
-    ${APP && window.AndroidBridge.setReminder ? `${tg("reminder", "Tägliche Erinnerung", "Benachrichtigung, wenn das Tagesziel noch offen ist")}
-      ${st.settings.reminder ? `<div class="toggle"><span>Uhrzeit<small>Wann die Erinnerung kommen soll</small></span><input id="reminderTime" class="time-input" type="time" value="${esc(st.settings.reminderTime)}" aria-label="Uhrzeit der Erinnerung"></div>` : ""}
+    <div class="toggle"><span>Wochenziel<small>Lerntage pro Woche</small></span><span class="stepper"><button class="iconbtn" data-act="weekgoal" data-d="-1" aria-label="Ein Tag weniger" ${goal <= 1 ? "disabled" : ""}>−</button><b>${goal}</b><button class="iconbtn" data-act="weekgoal" data-d="1" aria-label="Ein Tag mehr" ${goal >= 7 ? "disabled" : ""}>+</button></span></div>
+    ${tg("sound", "Soundeffekte")}
+    ${tg("audio", "Vorlesen", hasTTS() ? "" : "Keine Sprachausgabe verfügbar")}
+    ${tg("listen", "Hörübungen")}
+    ${speechSupported() ? tg("speak", "Sprechübungen") : ""}
+    ${APP && window.AndroidBridge.setReminder ? `${tg("reminder", "Tägliche Erinnerung")}
+      ${st.settings.reminder ? `<div class="toggle"><span>Uhrzeit</span><input id="reminderTime" class="time-input" type="time" value="${esc(st.settings.reminderTime)}" aria-label="Uhrzeit der Erinnerung"></div>` : ""}
       ${ui.reminderNote ? `<small class="muted" role="status">${esc(ui.reminderNote)}</small>` : ""}` : ""}
-    ${tg("decay", "Rückstufung bei Pause", `Nach ${DECAY_DAYS} Tagen ohne Üben geht es in der Sprache eine Lektion zurück`)}
-    ${tg("hearts", "Herzen", "Fehler kosten ein Herz")}
-    ${APP && CONFIG.GITHUB_REPO ? tg("updates", "Nach App-Updates suchen", "Beim Start bei GitHub nach einer neuen Version fragen (höchstens alle 6 Stunden)") : ""}</div>
+    ${tg("decay", "Rückstufung bei Pause", `Nach ${DECAY_DAYS} Tagen eine Lektion zurück`)}
+    ${tg("hearts", "Herzen")}
+    ${APP && CONFIG.GITHUB_REPO ? tg("updates", "Nach App-Updates suchen") : ""}</div>
     ${APP && CONFIG.GITHUB_REPO ? `<div style="display:grid;gap:.4rem">${ui.appUpdate ? `<button class="btn good wide" data-act="updateinfo">Version ${esc(ui.appUpdate.version)} herunterladen</button>`
       : `<button class="btn ghost wide" data-act="checkupdate">Jetzt nach Updates suchen</button>`}${ui.updateNote ? `<small class="muted" role="status">${esc(ui.updateNote)}</small>` : ""}</div>` : ""}
     <button class="btn wide" data-act="closemodal">Fertig</button>
     <button class="btn ghost wide" data-act="kidsettings">👧 Kindermodus${kidsOn() ? " (an)" : ""}</button>
-    <button class="btn ghost wide" data-act="account">Konto & Freundescode</button>
     <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button>
-    <button class="btn ghost wide" data-act="privacy">Datenschutz</button>
-    <button class="btn ghost wide" data-act="resetcourse">Fortschritt in ${esc(C.name)} zurücksetzen …</button><button class="btn ghost wide" data-act="reset">Alles zurücksetzen</button>
-    <p class="muted" style="text-align:center">OpenSprachFuchs ${APP && window.AndroidBridge.appVersion ? esc(window.AndroidBridge.appVersion()) : ""} · freie Software${!APP || /^0\./.test(window.AndroidBridge.appVersion ? window.AndroidBridge.appVersion() : "0.") ? " · experimentell" : ""}</p>`);
+    <div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="resetcourse">${esc(C.name)} zurücksetzen</button><button class="linkbtn" data-act="reset">Alles zurücksetzen</button></div>
+    <p class="muted" style="text-align:center">OpenSprachFuchs ${APP && window.AndroidBridge.appVersion ? esc(window.AndroidBridge.appVersion()) : ""} · <button class="linkbtn" data-act="privacy">Datenschutz</button></p>`);
 }
 
 /* ---------- Onboarding, languages, friends ---------- */
@@ -700,7 +676,6 @@ function shopHTML() {
   const rows = shopItems().map(it => `<div class="item"><span class="em" aria-hidden="true">${it.em}</span><span><b>${esc(it.name)}</b><small>${esc(it.desc)}</small>${it.note ? `<small>${esc(it.note)}</small>` : ""}</span>
     <button class="btn ${it.can && st.gems >= it.price ? "good" : ""}" data-act="buy" data-id="${it.id}" ${it.can && st.gems >= it.price ? "" : "disabled"}>💎 ${it.price}</button></div>`).join("");
   return `<p class="stat gem" style="font-size:1.2rem">💎 ${st.gems} Edelsteine</p>
-    <p class="muted">Edelsteine gibt es für Lektionen (5, fehlerfrei 8), Übungsrunden (2), Blitzrunden (1 pro 5 Punkte), Tagesaufgaben, Abzeichen und Geschenke von Freunden.</p>
     ${ui.shopMsg ? `<p role="status" style="margin:0;font-weight:800;color:var(--good)">${esc(ui.shopMsg)}</p>` : ""}
     <div class="shop">${rows}</div>`;
 }
@@ -726,7 +701,6 @@ function avatarShopHTML() {
       ${ms ? "" : `<button class="btn good" data-act="avbuy" data-id="${tryIt.id}">Kaufen</button>`}<button class="btn ghost" data-act="avtryoff">Zurück</button></div>`;
   }
   return `<div class="panel avshop"><h3>🦊 Dein Fuchs</h3>
-    <p class="muted">Kleide deinen Fuchs ein: Was du kaufst, gehört ihm für immer. Es ist nur zum Anschauen und bleibt auf deinem Gerät (und verschlüsselt in deiner Sicherung).</p>
     <div class="av-stage">${foxFigureHTML(120, shown)}</div>${bar}
     ${ui.avMsg ? `<p role="status" style="margin:0;font-weight:800;color:var(--good)">${esc(ui.avMsg)}</p>` : ""}
     <div class="av-cats" role="tablist" aria-label="Kategorien">${cats}</div>
@@ -746,7 +720,7 @@ function levelsHTML() {
       <b><span>${esc(LEVEL_NAMES[l] || l)}</span>${all ? " ✓" : ""}</b>${locked ? `<span class="lock">${I.lock(12)}</span>` : `<span class="meter"><i style="width:${100 * fin / idx.length}%"></i></span>`}</button>`;
   }).join("");
   const first = UNITS.findIndex(u => u.level === cur);
-  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">${esc(LEVEL_NAMES[cur] || cur)} ist noch gesperrt. Schließ die Einheiten davor ab oder spring mit dem Einstufungstest („Test“ an einer Einheit) direkt hierher.</p>` : "";
+  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">Noch gesperrt. Mit „Test“ an einer Einheit springst du direkt hierher.</p>` : "";
   return `<div class="levels" role="tablist" aria-label="Niveaustufen">${tabs}</div>${hint}`;
 }
 /* Conversations, grouped by category (restaurant, taxi, ...): a row per category with its progress; tapping it shows its dialogues. */
@@ -762,7 +736,7 @@ function dialogsHTML() {
     return `<button class="dgroup ${open ? "on" : ""}" data-act="dgroup" data-g="${esc(g)}" aria-expanded="${open}"><span class="em" aria-hidden="true">${esc(info.em || "")}</span>
       <span><b>${esc(info.title)}</b><small>${fin} / ${list.length} Gespräche${fin === list.length ? " ✓" : ""}</small></span>${I.chev(18)}</button>${items}`;
   }).join("");
-  return `<div class="panel"><h3>Gespräche</h3><p class="muted">Kleine Szenen aus dem Urlaub: Wähle im Gespräch die passende Antwort.</p>${rows}</div>`;
+  return `<div class="panel"><h3>Gespräche</h3>${rows}</div>`;
 }
 /* The fox from the logo: next to the current lesson on the path (tap it), cheering after every round, a bit sad when it didn't work out. */
 const FOX_HELLO = { en: "Let's go!", fr: "Allez, on y va!", es: "¡Vamos!", it: "Andiamo!", pt: "Vamos lá!", hr: "Idemo!", da: "Kom så!", tr: "Hadi gidelim!", nl: "Daar gaan we!" };
@@ -784,29 +758,27 @@ const foxHTML = side => { const look = avatarLook(); return `<button class="path
 const foxCheerHTML = big => `<div class="fox-cheer ${big ? "flip" : ""}" aria-hidden="true">${foxFigureHTML(136)}
   <span class="spark s1">✨</span><span class="spark s2">${big ? "🌟" : "⭐"}</span><span class="spark s3">✨</span>${big ? `<span class="spark s4">🎉</span>` : ""}</div>`;
 const foxSadHTML = () => `<div class="fox-sad" aria-hidden="true">${foxFigureHTML(120)}<span class="fox-say">Kopf hoch!</span></div>`;
-const qrBox = () => `<div class="qrbox">${qrSVG(acct.key, 200)}<small class="muted">Auf dem neuen Handy mit der Kamera-App scannen, den Text kopieren und bei „Mit Schlüssel anmelden“ einfügen. Zeig den Code niemandem.</small></div>`;
+const qrBox = () => `<div class="qrbox">${qrSVG(acct.key, 200)}<small class="muted">Zeig den Code niemandem.</small></div>`;
 const modal = (title, body) => `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${title}</h2>${body}</div></div>`;
 const brandHTML = () => `<div class="brand" style="justify-content:center"><span class="brand-mark">${logoHTML()}</span><span class="name">OpenSprachFuchs</span></div>`;
 function welcomeHTML() {
   return `<div class="center"><div class="card">${brandHTML()}<h1>Sprachen lernen, frei und ohne Werbung</h1>
-    <p class="muted" style="font-size:1.05rem">Für deinen Fortschritt bekommst du einen geheimen Schlüssel. Mehr braucht es nicht: keinen Namen, keine E-Mail, kein Passwort.</p>
+    <p class="muted" style="font-size:1.05rem">Kein Name, keine E-Mail, kein Passwort.</p>
     <button class="btn wide" data-act="createaccount">Los geht's</button>
     <button class="btn ghost wide" data-act="gosignin">Ich habe schon einen Schlüssel</button>
-    <button class="linkbtn" data-act="localonly">Ohne Konto spielen, nur auf diesem Gerät</button>
-    <button class="linkbtn" data-act="privacy">Datenschutz</button>
-    <p class="muted"><b>Experimentelle Version:</b> Es kann noch Fehler geben, und manches ändert sich noch.</p></div></div>`;
+    <button class="linkbtn" data-act="localonly">Ohne Konto spielen</button>
+    <button class="linkbtn" data-act="privacy">Datenschutz</button></div></div>`;
 }
 function newKeyHTML() {
   return `<div class="center"><div class="card">${brandHTML()}<h1>Dein Schlüssel</h1>
     <div class="keybox"><b class="key">${esc(acct.key)}</b><button class="btn ghost" data-act="copykey">Kopieren</button></div>
-    <p class="muted">Schreib ihn auf oder speichere ihn in deinem Passwort-Manager. Damit holst du deinen Fortschritt auf ein neues Handy.
-      Ohne Schlüssel lässt sich ein Konto nicht wiederherstellen, und wer ihn kennt, hat Zugriff darauf. Du findest ihn später unter Profil → Konto.</p>
-    ${acct.pending ? `<p class="muted">Gerade keine Verbindung: Das Konto wird angelegt, sobald du online bist.</p>` : ""}
+    <p class="muted">Schreib ihn auf. Ohne ihn ist dein Fortschritt auf einem neuen Handy verloren. Gib ihn niemandem.</p>
+    ${acct.pending ? `<p class="muted">Wird angelegt, sobald du online bist.</p>` : ""}
     <button class="btn wide" data-act="keydone">Ich habe ihn notiert</button></div></div>`;
 }
 function signInHTML() {
   return `<div class="center"><div class="card">${brandHTML()}<h1>Mit Schlüssel anmelden</h1>
-    <p class="muted">Gib den Schlüssel ein, den du beim ersten Start bekommen hast. Der gesicherte Fortschritt ersetzt den auf diesem Gerät.</p>
+    <p class="muted">Ersetzt den Fortschritt auf diesem Gerät.</p>
     <input id="keyInput" class="search key" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="Schlüssel">
     ${acct.note ? `<p class="muted" role="status">${esc(acct.note)}</p>` : ""}
     <button class="btn wide" data-act="dosignin" ${acct.busy ? "disabled" : ""}>Anmelden</button>
@@ -820,17 +792,16 @@ function packListHTML() {
       : !have ? `<button class="btn good" data-act="getpack" data-c="${esc(p.code)}">Laden · ${Math.max(1, Math.round(p.size / 1024))} KB</button>`
       : update ? `<button class="btn gold" data-act="getpack" data-c="${esc(p.code)}">Aktualisieren</button>`
       : `<button class="btn ghost" data-act="removepack" data-c="${esc(p.code)}" ${Object.keys(COURSES).length < 2 ? "disabled" : ""}>Entfernen</button>`;
-    return `<div class="item"><span class="code" style="--c:${cssColor(p.color)}">${esc(p.short)}</span><span><b>${esc(p.name)}</b><small>${esc(p.note)} · ${esc(p.units)} Einheiten, ${esc(p.words)} Wörter</small>${have && !update ? "<small>✓ auf dem Gerät</small>" : ""}</span>${btn}</div>`; };
+    return `<div class="item"><span class="code" style="--c:${cssColor(p.color)}">${esc(p.short)}</span><span><b>${esc(p.name)}</b><small>${esc(p.units)} Einheiten</small>${have && !update ? "<small>✓ auf dem Gerät</small>" : ""}</span>${btn}</div>`; };
   // Main languages and dialects stand in their own groups (field group of the index, packs/README.md).
   const groups = packGroups(PACK_INDEX.packs).map(g => `<section class="packgroup" data-group="${g.id}"><h3>${esc(g.title)}</h3><div class="shop packs">${g.packs.map(row).join("")}</div></section>`).join("");
-  return `<p class="muted">Jede Sprache ist ein kleines Paket, das auf dem Gerät bleibt. Neue Sprachen und Korrekturen kommen als Update.</p>
-    ${packs.error ? `<p class="muted" role="status">${esc(packs.error)}</p>` : ""}${groups}
+  return `${packs.error ? `<p class="muted" role="status">${esc(packs.error)}</p>` : ""}${groups}
     ${Object.keys(COURSES).length ? `<button class="btn ghost wide" data-act="closemodal">Schließen</button>` : ""}`;
 }
 function langsHTML() {
   if (!PACK_INDEX && !packs.loading && !packs.error) {
     packs.loading = true;
-    fetchPackIndex().catch(() => { packs.error = "Keine Verbindung. Zum Herunterladen einer Sprache braucht die App einmal Internet."; })
+    fetchPackIndex().catch(() => { packs.error = "Keine Verbindung. Zum Herunterladen braucht es einmal Internet."; })
       .then(() => { packs.loading = false; render(); });
   }
   return `<div class="center"><div class="card">${brandHTML()}<h1>Welche Sprache möchtest du lernen?</h1>${packListHTML()}</div></div>`;
@@ -838,47 +809,41 @@ function langsHTML() {
 function noticesHTML() {
   const ups = packUpdates(), out = [];
   if (noVoice() && st.settings.audio && !(st.voiceHidden || {})[CODE]) out.push(`<div class="panel notice"><h3>🔇 Keine Stimme für ${esc(C.name)}</h3>
-    <p class="muted">${!APP ? `Dein Browser hat keine Stimme für ${esc(C.name)}. Hörübungen werden zu Leseübungen.`
-      : `${voice.state === "missing" ? `Die Sprachausgabe deines Handys hat die Stimme für ${esc(C.name)} noch nicht heruntergeladen.` : `Die Sprachausgabe deines Handys kann kein ${esc(C.name)}.`}
-    Bis dahin werden Hörübungen zu Leseübungen. Fehlt die Sprache ganz, hilft oft die kostenlose App „Speech Services by Google“ oder RHVoice.`}</p>
+    <p class="muted">Hörübungen werden zu Leseübungen.${APP && voice.state !== "missing" ? " Tipp: „Speech Services by Google“ oder RHVoice." : ""}</p>
     ${APP ? `<button class="btn wide" data-act="installvoice">Stimme installieren</button>` : ""}
-    <div class="row" style="justify-content:flex-end"><button class="linkbtn" data-act="voicehide">Nicht mehr anzeigen</button></div></div>`);
+    <div class="row" style="justify-content:flex-end"><button class="linkbtn" data-act="voicehide">Ausblenden</button></div></div>`);
   if (WEB && !standalone() && !st.installHidden) out.push(`<div class="panel notice"><h3>📲 Als App installieren</h3>
-    <p class="muted">${IOS ? "Tippe in Safari auf „Teilen“ (Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“." : ui.installPrompt ? "" : "Wähle im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“."}
-    Dann startet OpenSprachFuchs wie eine App, auch ohne Internet${IOS ? ", und Safari löscht deinen Fortschritt nicht nach 7 Tagen ohne Nutzung" : ""}.</p>
-    ${IOS ? `<p class="muted" style="font-size:.85rem">Am besten gleich zu Beginn: Die App auf dem Home-Bildschirm hat ihren eigenen Speicher. Fortschritt aus Safari nimmst du nur mit einem Konto mit.</p>` : ""}
+    ${IOS ? `<p class="muted">Safari: „Teilen“ → „Zum Home-Bildschirm“. Sonst löscht Safari den Fortschritt nach 7 Tagen ohne Nutzung.</p>` : ui.installPrompt ? "" : `<p class="muted">Browser-Menü: „App installieren“</p>`}
     ${ui.installPrompt ? `<button class="btn wide" data-act="install">Installieren</button>` : ""}
-    <div class="row" style="justify-content:flex-end"><button class="linkbtn" data-act="installhide">Nicht mehr anzeigen</button></div></div>`);
-  if (ups.length) out.push(`<div class="panel notice"><h3>Neue Inhalte</h3><p class="muted">Für ${ups.map(c => esc(COURSES[c].name)).join(", ")} gibt es ein Update mit Verbesserungen.</p>
+    <div class="row" style="justify-content:flex-end"><button class="linkbtn" data-act="installhide">Ausblenden</button></div></div>`);
+  if (ups.length) out.push(`<div class="panel notice"><h3>Neue Inhalte</h3>
     ${ups.map(c => `<button class="btn gold wide" data-act="getpack" data-c="${esc(c)}" ${packs.busy ? "disabled" : ""}>${packs.busy === c ? "Lädt …" : `${esc(COURSES[c].name)} aktualisieren`}</button>`).join("")}</div>`);
   if (ui.appUpdate && !ui.updateHidden) out.push(`<div class="panel notice"><h3>🦊 Neue App-Version ${esc(ui.appUpdate.version)}</h3>
-    <p class="muted">Die neue Version installiert sich über die alte, dein Fortschritt bleibt erhalten.</p>
     <button class="btn wide" data-act="openupdate">Herunterladen${ui.appUpdate.size ? ` · ${(ui.appUpdate.size / 1048576).toFixed(1).replace(".", ",")} MB` : ""}</button>
     <div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="updateinfo">Was ist neu?</button><button class="linkbtn" data-act="dismissupdate">Später</button></div></div>`);
-  if (keyReminderDue()) out.push(`<div class="panel notice"><h3>🔑 Ist dein Schlüssel sicher?</h3>
-    <p class="muted">Ohne deinen Schlüssel ist dein Fortschritt auf einem neuen Handy verloren. Prüf kurz, ob du ihn richtig notiert hast.</p>
+  if (keyReminderDue()) out.push(`<div class="panel notice"><h3>🔑 Schlüssel notiert?</h3>
     <button class="btn wide" data-act="keycheck">Jetzt prüfen</button><button class="linkbtn" data-act="keylater">In einer Woche erinnern</button></div>`);
   if (acct.status === "gone") out.push(`<div class="panel notice"><h3>Konto nicht gefunden</h3><p class="muted">${accountLine()}</p><button class="btn ghost wide" data-act="account">Konto</button></div>`);
   return out.join("");
 }
 function friendsPanelHTML() {
-  if (acct.status === "none" || acct.status === "gone") return `<div class="panel"><h3>Freunde</h3><p class="muted">Mit einem Konto lernst du mit bis zu ${MAX_FRIENDS} Freunden: gemeinsame Serien und tägliche Geschenke.</p>
+  if (acct.status === "none" || acct.status === "gone") return `<div class="panel"><h3>Freunde</h3><p class="muted">Braucht ein Konto.</p>
     <button class="btn ghost wide" data-act="account">Konto anlegen</button></div>`;
   const rows = friends.list.map(f => {
     const name = esc(friendName(f));
     if (f.status === "incoming") return `<div class="friend"><span>👋 <b>Anfrage</b><small>Code ${esc(f.code)}</small></span><button class="btn good" data-act="friend" data-id="${f.id}">Ansehen</button></div>`;
     if (f.status === "outgoing") return `<div class="friend"><span><b>${name}</b><small>wartet auf Antwort</small></span><button class="iconbtn" data-act="friend" data-id="${f.id}" aria-label="Details">…</button></div>`;
     const s = pairStreak(f), me = st.lastDay === dayStr(), them = friendLearnedToday(f);
-    return `<div class="friend"><span><b>${name}</b><small>🔥 ${s} ${s === 1 ? "Tag" : "Tage"} gemeinsam · ${them ? "hat heute gelernt ✓" : "heute noch nicht"}${s && !(me && them) ? " · heute weitermachen!" : ""}</small></span>
+    return `<div class="friend"><span><b>${name}</b><small>🔥 ${s} · ${them ? "heute ✓" : "heute noch nicht"}</small></span>
       ${f.canGift ? `<button class="btn gold" data-act="gift" data-id="${f.id}" title="${GIFT_GEMS} Edelsteine schenken">🎁</button>` : ""}
       <button class="iconbtn" data-act="friend" data-id="${f.id}" aria-label="Details zu ${name}">…</button></div>`;
   }).join("");
   return `<div class="panel"><h3>Freunde${friends.list.length ? ` <small class="muted" style="font-weight:600">· ${friends.list.filter(f => f.status === "accepted").length} von ${MAX_FRIENDS}</small>` : ""}</h3>
     ${friends.gifts ? `<button class="btn gold wide" data-act="claimgifts">🎁 ${friends.gifts} ${friends.gifts === 1 ? "Geschenk" : "Geschenke"} öffnen</button>` : ""}
-    ${rows ? `<div class="friends">${rows}</div>` : `<p class="muted">Lernt zusammen: Wenn ihr beide an einem Tag eine Runde schafft, wächst eure gemeinsame Serie. Jeden Tag könnt ihr euch ${GIFT_GEMS} 💎 schenken.</p>`}
+    ${rows ? `<div class="friends">${rows}</div>` : `<p class="muted">Noch keine Freunde.</p>`}
     ${friends.note && !ui.modal ? `<p class="muted" role="status">${esc(friends.note)}</p>` : ""}
-    ${acct.friendCode ? `<button class="btn wide" data-act="myqr">📷 Mein QR-Code für Freunde</button>` : ""}
-    ${acct.status === "offline" ? `<p class="muted">Gerade keine Verbindung. Freunde brauchen Internet, alles andere geht auch offline.</p>` : ""}
+    ${acct.friendCode ? `<button class="btn wide" data-act="myqr">📷 Mein QR-Code</button>` : ""}
+    ${acct.status === "offline" ? `<p class="muted">Keine Verbindung.</p>` : ""}
     ${friends.list.length < MAX_FRIENDS ? `<button class="btn ghost wide" data-act="addfriend" ${acct.status !== "ok" ? "disabled" : ""}>Freund hinzufügen</button>` : ""}</div>`;
 }
 const PRIVACY_HTML = `<div class="privacy">

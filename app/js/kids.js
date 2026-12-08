@@ -113,12 +113,11 @@ function kidsUnlock() { const u = kidsUsed(); u.extraUntil = Date.now() + KIDS_E
 function pinModalHTML() {
   const forgot = ui.pinForgot;
   return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>🔒 Eltern-PIN</h2>
-    ${forgot ? `<p class="muted">${acct.key ? "Gib den Konto-Schlüssel ein. Dann geht der Kindermodus aus, und du kannst eine neue PIN festlegen."
-        : "Ohne Konto lässt sich die PIN nicht zurücksetzen. Dann hilft nur, die Daten der App in den Einstellungen des Handys zu löschen (der Fortschritt geht dabei verloren)."}</p>
+    ${forgot ? `<p class="muted">${acct.key ? "Mit dem Konto-Schlüssel geht der Kindermodus aus."
+        : "Ohne Konto nur durch Löschen der App-Daten (Fortschritt geht verloren)."}</p>
       ${acct.key ? `<input id="pinKey" class="search" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" aria-label="Konto-Schlüssel">
       <button class="btn wide" data-act="pinkeyok">Kindermodus ausschalten</button>` : ""}`
-    : `<p class="muted">Dieser Bereich ist für Eltern. Bitte die PIN eingeben.</p>
-      <input id="pinInput" class="search pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+    : `      <input id="pinInput" class="search pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
       <button class="btn wide" data-act="pinok">Weiter</button>
       <button class="linkbtn" data-act="pinforgot">PIN vergessen?</button>`}
     ${ui.pinMsg ? `<p class="muted" role="alert">${esc(ui.pinMsg)}</p>` : ""}
@@ -128,28 +127,26 @@ function kidsModalHTML() {
   const k = kids(), on = kidsOn(), msg = ui.kidsMsg ? `<p class="muted" role="status">${esc(ui.kidsMsg)}</p>` : "";
   const pins = (label) => `<input id="kidsPin" class="search pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN (4 Ziffern)" aria-label="${label}">
     <input id="kidsPin2" class="search pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN wiederholen" aria-label="PIN wiederholen">`;
-  if (!on) return modal("👧 Kindermodus", `<p class="muted">Im Kindermodus sind Einstellungen, Sprachen verwalten, Konto und App-Updates nur mit einer PIN erreichbar.
-      Dazu kannst du eine Spielzeit pro Tag und eine Schlafenszeit festlegen.</p>
+  if (!on) return modal("👧 Kindermodus", `<p class="muted">Einstellungen und Konto nur mit PIN, dazu Spielzeit und Schlafenszeit.</p>
     ${pins("Neue PIN")}<button class="btn good wide" data-act="kidson">Kindermodus einschalten</button>${msg}
     <button class="btn ghost wide" data-act="settings">Zurück</button>`);
-  const tg = (key, label, sub) => `<div class="toggle"><span>${label}<small>${sub}</small></span><button class="sw" role="switch" aria-checked="${!!k[key]}" data-act="kidstoggle" data-k="${key}" aria-label="${label}"></button></div>`;
+  const tg = (key, label, sub) => `<div class="toggle"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><button class="sw" role="switch" aria-checked="${!!k[key]}" data-act="kidstoggle" data-k="${key}" aria-label="${label}"></button></div>`;
   const left = kidsMinutesLeft();
-  return modal("👧 Kindermodus", `<p class="muted">Der Kindermodus ist an. Einstellungen, Sprachen verwalten, Konto und Updates brauchen die PIN.</p>
-    <div class="toggle"><span>Spielzeit pro Tag<small>${k.limit ? `Heute noch ${left} Min.` : "Ohne Grenze"}</small></span>
+  return modal("👧 Kindermodus", `    <div class="toggle"><span>Spielzeit pro Tag<small>${k.limit ? `Heute noch ${left} Min.` : "Ohne Grenze"}</small></span>
       <select id="kidsLimit" class="time-input" aria-label="Spielzeit pro Tag">${KIDS_LIMITS.map(m => `<option value="${m}" ${m === k.limit ? "selected" : ""}>${m ? m + " Min." : "unbegrenzt"}</option>`).join("")}</select></div>
-    ${tg("bed", "Schlafenszeit", "In dieser Zeit ist die App gesperrt")}
-    ${k.bed ? `<div class="toggle"><span>Von<small>Beginn der Sperre</small></span><input id="kidsBedFrom" class="time-input" type="time" value="${esc(k.bedFrom)}" aria-label="Schlafenszeit von"></div>
-      <div class="toggle"><span>Bis<small>Ende der Sperre</small></span><input id="kidsBedTo" class="time-input" type="time" value="${esc(k.bedTo)}" aria-label="Schlafenszeit bis"></div>` : ""}
-    ${tg("friends", "Freunde erlauben", "Freunde hinzufügen, Geschenke und gemeinsame Serien")}
+    ${tg("bed", "Schlafenszeit")}
+    ${k.bed ? `<div class="toggle"><span>Von</span><input id="kidsBedFrom" class="time-input" type="time" value="${esc(k.bedFrom)}" aria-label="Schlafenszeit von"></div>
+      <div class="toggle"><span>Bis</span><input id="kidsBedTo" class="time-input" type="time" value="${esc(k.bedTo)}" aria-label="Schlafenszeit bis"></div>` : ""}
+    ${tg("friends", "Freunde erlauben")}
     <details><summary>PIN ändern</summary>${pins("Neue PIN")}<button class="btn ghost wide" data-act="kidspin">Neue PIN speichern</button></details>
     ${msg}
     <button class="btn bad wide" data-act="kidsoff">Kindermodus ausschalten</button>
-    <button class="btn wide" data-act="settings">Zurück zu den Einstellungen</button>`);
+    <button class="btn wide" data-act="settings">Zurück</button>`);
 }
 function kidsLockHTML(lock) {
   const k = kids();
   return `<div class="center"><div class="card">${foxSadHTML()}
     <h1>${lock === "bed" ? "🌙 Schlafenszeit" : "Für heute ist Schluss!"}</h1>
-    <p class="muted">${lock === "bed" ? `Bis ${esc(k.bedTo)} Uhr schläft der Fuchs. Danach geht es weiter.` : `Deine ${k.limit} Minuten für heute sind um. Morgen geht es weiter, deine Serie wartet auf dich.`}</p>
+    <p class="muted">${lock === "bed" ? `Bis ${esc(k.bedTo)} Uhr.` : "Morgen geht es weiter."}</p>
     <button class="btn ghost wide" data-act="kidsunlock">Eltern: 30 Minuten freigeben</button></div></div>`;
 }

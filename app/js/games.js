@@ -7,10 +7,10 @@
 const BONUS_XP = 15, BONUS_GEMS = 5, BONUS_REPLAY_XP = 5;
 const GAME_KINDS = ["wordsearch", "scramble", "memory", "guess"];
 const GAME_INFO = {
-  story: { em: "📖", name: "Kurzgeschichte", desc: "Lies und hör eine kurze Geschichte, dann beantworte drei Fragen." },
+  story: { em: "📖", name: "Kurzgeschichte", desc: "Lesen, dann drei Fragen." },
   wordsearch: { em: "🔎", name: "Wortsuche", desc: "Finde die Wörter im Buchstabenraster." },
   scramble: { em: "🔤", name: "Buchstabensalat", desc: "Bring die Buchstaben in die richtige Reihenfolge." },
-  memory: { em: "🃏", name: "Memory", desc: "Deck die Karten auf und finde Wort und Übersetzung." },
+  memory: { em: "🃏", name: "Memory", desc: "Finde Wort und Übersetzung." },
   guess: { em: "❓", name: "Wortraten", desc: "Errate das Wort Buchstabe für Buchstabe." },
 };
 const storyFor = unitId => (C.stories || []).find(s => s.unit === unitId) || null;
@@ -197,7 +197,7 @@ function speechStop() { try { if (APP && window.AndroidBridge.stop) window.Andro
 function gameHTML() {
   const g = L.game, info = GAME_INFO[g.kind];
   if (g.kind !== "story" && !g.words.length) return `<div class="tag">${info.em} ${info.name}</div><h2>Diesmal nichts zu tun</h2>
-    <p class="muted">Für diese Einheit hat das Sprachpaket keine passenden Wörter für dieses Spiel. Die Station ist damit geschafft.</p>`;
+    <p class="muted">Station geschafft.</p>`;
   if (g.kind === "story") {
     const s = g.story;
     if (g.phase === "read") return `<div class="tag">${info.em} ${info.name}</div><h2>${esc(s.em || "📖")} ${esc(s.title)}</h2>
@@ -218,7 +218,6 @@ function gameHTML() {
       const cls = onWord(r, c) ? "found" : g.first && g.first[0] === r && g.first[1] === c ? "sel" : g.flash && g.flash.split(";").includes(`${r},${c}`) ? "flash" : "";
       return `<button class="ws-cell ${cls}" data-act="ws" data-r="${r}" data-c="${c}">${esc(ch)}</button>`; }).join("")).join("");
     return `<div class="tag">${info.em} ${info.name}</div><h2>Finde die Wörter</h2>
-      <p class="muted" style="margin:0">Tippe den <b>ersten</b> und dann den <b>letzten Buchstaben</b> eines Wortes. Die Wörter stehen waagerecht (von links nach rechts), senkrecht (von oben nach unten) oder diagonal.</p>
       <div class="ws-grid" style="--n:${g.N}">${cells}</div>
       <ul class="ws-list">${g.words.map((w, i) => `<li class="${g.found.has(i) ? "found" : ""}">${esc(w.de)}${g.found.has(i) ? ` = <b>${esc(w.t)}</b>` : ""}</li>`).join("")}</ul>`;
   }
@@ -248,7 +247,7 @@ function gameFooterHTML() {
     return `<footer class="l-foot ok"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${I.check(32)}</span><div><h3>Geschafft!</h3>
       <p>${first ? `+${BONUS_XP} XP und ${BONUS_GEMS} 💎` : `+${BONUS_REPLAY_XP} XP`}</p></div></div><button class="btn good" id="contBtn" data-act="cont">Weiter</button></div></footer>`;
   }
-  if (g.kind === "story" && g.phase === "read") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">Unterstrichene Wörter kannst du antippen.</p>
+  if (g.kind === "story" && g.phase === "read") return `<footer class="l-foot"><div class="l-foot-in"><span></span>
     <button class="btn good" data-act="storyquiz">Zu den Fragen</button></div></footer>`;
   const note = g.kind === "wordsearch" ? `${g.found.size} von ${g.words.length} gefunden. ${g.first ? "Jetzt den letzten Buchstaben antippen." : "Tippe den ersten Buchstaben eines Wortes."}`
     : g.kind === "memory" ? `${g.found.size} von ${g.words.length} Paaren` : g.kind === "story" ? "Wähle die passende Antwort." : GAME_INFO[g.kind].desc;
@@ -258,10 +257,9 @@ function gameFooterHTML() {
 function bonusNodeHTML(u, ui_, open) {
   const ready = open && done(u.id) >= lessonsOf(u), kind = bonusKind(ui_), info = GAME_INFO[kind], fin = bonusDone(u.id), id = `${ui_}-b`;
   const state = !ready ? "locked" : fin ? "done" : "current";
-  const next = UNITS[ui_ + 1];
   const pop = ui.pop === id && ready ? `<div class="node-pop" role="dialog" style="--c:var(--gold)"><h3>${info.em} ${kind === "story" ? esc(storyFor(u.id).title) : info.name}</h3>
-    <p>${info.desc}${!fin && next ? " Danach öffnet sich die nächste Einheit." : ""}</p>
-    <button class="btn wide" data-act="bonus" data-u="${ui_}">${fin ? `Nochmal spielen +${BONUS_REPLAY_XP} XP` : `Spielen +${BONUS_XP} XP · ${BONUS_GEMS} 💎`}</button></div>` : "";
+    <p>${info.desc}</p>
+    <button class="btn wide" data-act="bonus" data-u="${ui_}">${fin ? "Nochmal spielen" : "Spielen"}</button></div>` : "";
   const icon = state === "locked" ? I.lock(26) : `<span aria-hidden="true">${info.em}</span>`;
   return `<div class="node-wrap bonus-wrap ${state}" style="--c:var(--gold);--cd:var(--gold-deep)">
     ${state === "current" ? `<span class="ring" style="--c:var(--gold)">` : ""}<button class="node bonus-node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state === "locked" ? "locked" : "open"}"

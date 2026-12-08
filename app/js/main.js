@@ -304,7 +304,7 @@ window.opensprachfuchsLink = url => { handleFriendLink(url); };
 window.opensprachfuchsReminderOff = () => {
   if (!st.settings.reminder) return;
   st.settings.reminder = false; save();
-  ui.reminderNote = "Ohne Erlaubnis für Benachrichtigungen kann die Erinnerung nicht kommen. Du kannst sie in den Einstellungen des Handys erlauben.";
+  ui.reminderNote = "Benachrichtigungen sind in den Handy-Einstellungen nicht erlaubt.";
   render();
 };
 /* Back in the foreground (Android: onResume; browser: tab visible again): another device may have saved meanwhile. */

@@ -107,7 +107,7 @@ async function signIn(input) {
   const r = await api("GET", "account");
   if (r.status !== 200) {
     Object.assign(acct, before); storeAccount();
-    acct.note = r.status === 401 || r.status === 404 ? "Zu diesem Schlüssel gibt es kein Konto. Stimmt jedes Zeichen?" : "Keine Verbindung. Bitte versuch es gleich noch einmal.";
+    acct.note = r.status === 401 || r.status === 404 ? "Zu diesem Schlüssel gibt es kein Konto. Stimmt jedes Zeichen?" : "Keine Verbindung.";
     return false;
   }
   acct.friendCode = r.data.friendCode || ""; acct.status = "ok"; acct.note = "";
@@ -236,7 +236,7 @@ async function signOut() {
 async function newFriendCode() {
   const r = await api("POST", "account/friend-code");
   if (r.status === 200) { acct.friendCode = r.data.friendCode; acct.note = "Neuer Freundescode erstellt. Der alte gilt nicht mehr."; }
-  else acct.note = "Keine Verbindung. Bitte versuch es gleich noch einmal.";
+  else acct.note = "Keine Verbindung.";
 }
 /** Tells the backend the last day with a finished round; shared streaks with friends are counted from it. */
 async function reportLearningDay() {
@@ -319,7 +319,7 @@ async function checkAppUpdate(force = false) {
   } catch (e) {
     // 403/429: GitHub limits anonymous requests per address (60 per hour), which many phones in one mobile network share.
     const limited = /github (403|429)/.test(String(e && e.message));
-    if (force) { ui.updateNote = limited ? "GitHub erlaubt von diesem Anschluss gerade keine weiteren Abfragen. Versuch es in ein, zwei Stunden noch einmal." : "GitHub ist gerade nicht erreichbar. Versuch es später noch einmal."; render(); }
+    if (force) { ui.updateNote = limited ? "Zu viele Abfragen bei GitHub. Später noch einmal versuchen." : "GitHub nicht erreichbar."; render(); }
   }
 }
 /** Download button: the APK itself (the phone's browser downloads it), otherwise the release page. */

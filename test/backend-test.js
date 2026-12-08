@@ -109,7 +109,7 @@ function fakeD1() {
   ok(!anna.keyReminderDue(), "Schlüssel-Erinnerung zu früh");
   anna.st.keyCreated = "2020-01-01";
   ok(anna.keyReminderDue(), "Schlüssel-Erinnerung nach 3 Tagen fehlt");
-  anna.ui.tab = "path"; anna.view = "home"; ok(anna.homeHTML().includes("Ist dein Schlüssel sicher?"), "Erinnerung nicht im Lernweg");
+  anna.ui.tab = "path"; anna.view = "home"; ok(anna.homeHTML().includes("Schlüssel notiert?"), "Erinnerung nicht im Lernweg");
   ok(!anna.checkKeyEnd("XXXX") && !anna.st.keyChecked, "Falsche Zeichen angenommen");
   ok(anna.checkKeyEnd(anna.acct.key.slice(-4).toLowerCase()) && anna.st.keyChecked && !anna.keyReminderDue(), "Richtige Zeichen abgelehnt");
   ok(anna.qrMatrix(anna.acct.key).length === 21 && anna.qrSVG(anna.acct.key).startsWith("<svg"), "QR-Code fehlt");
