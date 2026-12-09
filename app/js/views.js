@@ -414,8 +414,7 @@ function memoryGrowHTML(m) {
   if (!m || !m.rows.length) return "";
   const seg = (b, a) => [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < b + 1 ? "was" : i < a + 1 ? "new" : ""}"></i>`).join("");
   return `<div class="memgrow"><h3>${m.grown ? `${m.grown} ${m.grown === 1 ? "Vokabel" : "Vokabeln"} gelernt` : "Vokabeln"}</h3>
-    ${m.rows.map(x => `<div class="mrow"><span><b>${esc(x.t)}</b><small>${esc(x.de)}</small></span><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span><small class="when">${whenText(x.days)}</small></div>`).join("")}
-    <p class="muted"><span class="key was"></span> vorher <span class="key new"></span> Lernfortschritt</p></div>`;
+    ${m.rows.map(x => `<div class="mrow"><b>${esc(x.t)}</b><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span></div>`).join("")}</div>`;
 }
 /* ---------- The week screen ----------
    After the first finished round of a day the week grows by one learning day. That gets its own small screen: the

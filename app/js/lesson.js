@@ -274,10 +274,10 @@ function noteBefore(ex) {
   for (const w of exWords(ex)) { const k = "w:" + w.id; if (!(k in L.before)) L.before[k] = srs()[k] ? srs()[k].box : -1; }
 }
 function memoryResult() {
-  const now = Date.now(), byKey = {};
+  const byKey = {};
   for (const w of ALL_WORDS) byKey["w:" + w.id] = w;
   const rows = Object.entries(L.before || {}).map(([k, b]) => { const e = srs()[k], w = byKey[k];
-    return w && { t: w.t, de: w.de, b: Math.max(-1, b), a: e ? e.box : -1, days: e ? Math.ceil((e.due - now) / 864e5) : 0 }; }).filter(Boolean);
+    return w && { t: w.t, b: Math.max(-1, b), a: e ? e.box : -1 }; }).filter(Boolean);
   const grown = rows.filter(r => r.a > r.b).sort((x, y) => y.a - x.a);
   return { grown: grown.length, rows: grown.concat(rows.filter(r => r.a <= r.b)).slice(0, 6) };
 }

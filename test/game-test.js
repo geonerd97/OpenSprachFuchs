@@ -829,6 +829,10 @@ g.view = "home";
     if (g.view === "lesson") fail("Runde 2 endet nicht");
     if (!g.st.rounds.done.includes(2) || g.result.round !== 2) fail("Runde 2 nicht als geschafft vermerkt", g.st.rounds);
     if (!g.resultHTML().includes("Runde 2 von 3 geschafft")) fail("Ergebnis nennt die Runde nicht");
+    // Issue #65: the result lists the words only in the language, without translation, day or legend.
+    const rh = g.resultHTML(), mg = rh.includes("memgrow") ? rh.slice(rh.indexOf("memgrow"), rh.indexOf("</div></div>", rh.indexOf("memgrow")) + 12) : "";
+    if (!mg || !mg.includes('class="mrow"')) fail("Ergebnis ohne Vokabeln");
+    else if (/<small|vorher|Lernfortschritt|morgen|heute noch|in \d+ Tagen/.test(mg)) fail("Ergebnis-Vokabeln nicht gekürzt", mg.slice(0, 300));
     g.view = "home"; g.ui.tab = "today";
     if (!/round done[^"]*" data-act="round" data-r="2"/.test(g.homeHTML())) fail("Geschaffte Runde nicht abgehakt");
     // Round 3 uses whole sentences: writing, hearing, saying; no conversation, game or blitz round.

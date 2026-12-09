@@ -599,13 +599,12 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .conf .btn small { font-size: .72rem; font-weight: 700; opacity: .85; }
 .conf .btn.ghost small { color: var(--ink-2); }
 
-/* Result: which words grew and when they come back. */
+/* Result: which words grew. */
 .memgrow { width: 100%; display: grid; gap: .5rem; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: .9rem 1rem; }
 .memgrow h3 { font-size: 1.1rem; }
-.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .7rem; align-items: center; }
-.mrow b { display: block; overflow-wrap: anywhere; } .mrow small { color: var(--ink-2); font-size: .8rem; }
-.mrow .when { grid-column: 1 / -1; margin-top: -.1rem; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; align-items: center; }
+.mrow b { overflow-wrap: anywhere; }
 .segs { display: grid; grid-template-columns: repeat(6, 12px); gap: 3px; }
-.segs i, .key { height: 12px; width: 12px; border-radius: 3px; background: var(--m0); display: inline-block; vertical-align: -1px; }
-.segs i.was, .key.was { background: var(--m4); }
-.segs i.new, .key.new { background: var(--lime); outline: 2px solid #17142B; outline-offset: -2px; }
+.segs i { height: 12px; width: 12px; border-radius: 3px; background: var(--m0); display: inline-block; vertical-align: -1px; }
+.segs i.was { background: var(--m4); }
+.segs i.new { background: var(--lime); outline: 2px solid #17142B; outline-offset: -2px; }
