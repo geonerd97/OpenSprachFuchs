@@ -93,12 +93,18 @@ function openPendingFriend() {
   ui.tab = "friends"; ui.modal = "addfriend"; render();
 }
 const sendGift = id => friendCall("POST", `friends/${id}/gift`, undefined, `Geschenk verschickt: ${GIFT_GEMS} 💎.`);
+/* Opening gifts is a small show (modal "gift" in views.js): the box wobbles while the server counts, then the lid
+   flies off and the gems burst out. The wobble lasts at least GIFT_SHAKE_MS so a fast answer does not skip it. */
+const GIFT_SHAKE_MS = 700;
 async function claimGifts() {
+  const t0 = Date.now();
+  ui.gift = { state: "shake", n: friends.gifts || 1, gems: 0 }; ui.modal = "gift"; render();
   const r = await friendCall("POST", "gifts/claim", undefined, "");
-  if (r.status === 200 && r.data.gifts > 0) {
-    const gems = r.data.gifts * GIFT_GEMS;
-    st.gems = (st.gems || 0) + gems; save();
-    friends.note = `🎁 ${r.data.gifts} ${r.data.gifts === 1 ? "Geschenk" : "Geschenke"} geöffnet: +${gems} 💎`;
-    sfx("win"); render();
-  }
+  if (!(r.status === 200 && r.data.gifts > 0)) { if (ui.modal === "gift") ui.modal = null; render(); return; }
+  const n = r.data.gifts, gems = n * GIFT_GEMS;
+  st.gems = (st.gems || 0) + gems; save();
+  friends.note = `🎁 ${n} ${n === 1 ? "Geschenk" : "Geschenke"} geöffnet: +${gems} 💎`;
+  const show = () => { if (ui.modal !== "gift") return; ui.gift = { state: "open", n, gems }; sfx("win"); render(); };
+  const left = GIFT_SHAKE_MS - (Date.now() - t0);
+  if (left > 0) setTimeout(show, left); else show();
 }

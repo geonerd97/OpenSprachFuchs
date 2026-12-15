@@ -3,14 +3,14 @@
    Every round (lesson, practice, test, blitz, dialogue, mastery) runs through beginLesson() and ends in finish(). */
 /* ---------- Lesson flow ---------- */
 let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "today" }, result = null;
-/* Options for the next round, set just before it starts: which of today's rounds it is (1–3) and whether it runs
-   without sound (quiet: no listening, no speaking, those tasks become reading and typing). beginLesson takes them. */
+/* Options for the next round, set just before it starts: whether it runs without sound (quiet: no listening, no
+   speaking, those tasks become reading and typing). beginLesson takes them. */
 let nextOpts = {};
-function startRound(r, quiet) {
-  nextOpts = { round: r, quiet: !!quiet };
-  if (r === 1) startPractice(REVIEW_PLAN);
-  else if (r === 2) { const s = nextStep(); if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u); }
-  else startPractice(APPLY_PLAN, true);
+/* The big button on Today: the current lesson of the path, its unit's mini game, or mixed practice once all is done. */
+function startNext(quiet) {
+  nextOpts = { quiet: !!quiet };
+  const s = nextStep();
+  if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u);
   nextOpts = {};
 }
 
@@ -24,21 +24,19 @@ function startLesson(ui_, li) {
   const queue = withIntros(lessonsFor(u)[li].plan.map(k => generate(k, p)).filter(Boolean), u.sentences);
   beginLesson({ kind: "lesson", unit: ui_, lesson: li, queue });
 }
-function startTraining(vocab, refill) {
+/* Known words of the current unit (todayUnit in views.js); with fewer than four, the known words of the open units before it join. */
+function unitWords(ui_) {
+  const u = UNITS[ui_], known = u.words.filter(wordKnown);
+  const pool = known.length >= 4 ? known : known.concat(openUnits().filter(x => x !== u).reverse().flatMap(x => x.words.filter(wordKnown)));
+  return pool.length >= 4 ? pool : u.words;
+}
+function startTraining(vocab, refill, unit) {
   const open = UNITS.filter((u, i) => unitUnlocked(i) && (done(u.id) > 0 || i === 0));
   const due = dueWords().map(w => "w:" + w.id);
-  const p = { words: knownOr(open.flatMap(u => u.words)), sentences: open.flatMap(u => u.sentences), used: new Set(), prefer: new Set([...cs().mistakes, ...due]) };
+  const words = unit === undefined ? knownOr(open.flatMap(u => u.words)) : unitWords(unit);
+  const p = { words, sentences: unit === undefined ? open.flatMap(u => u.sentences) : UNITS[unit].sentences, used: new Set(), prefer: new Set([...cs().mistakes, ...due]) };
   const kinds = refill ? REFILL_PLAN : vocab ? VOCAB_PLAN : shuffle(MIX_PLAN);
   beginLesson({ kind: "training", vocab: !!vocab || !!refill, refill: !!refill, queue: withIntros(kinds.map(k => generate(k, p)).filter(Boolean), p.sentences) });
-}
-/* Rounds 1 and 3 of the day: known words, due ones and mistakes first; round 3 takes sentences from units whose words have all been introduced. */
-function startPractice(plan, sentencesFirst) {
-  const open = openUnits(), ready = open.filter(u => done(u.id) >= NEW_WORD_LESSONS);
-  const due = dueWords().map(w => "w:" + w.id);
-  const words = knownOr(open.flatMap(u => u.words));
-  const sentences = (sentencesFirst && ready.length ? ready : open).flatMap(u => u.sentences);
-  const p = { words, sentences, used: new Set(), prefer: new Set([...cs().mistakes, ...due]) };
-  beginLesson({ kind: "training", vocab: !sentencesFirst, queue: withIntros(plan.map(k => generate(k, p)).filter(Boolean), sentences) });
 }
 const PLACEMENT_PLAN = ["bank", "typeSent", "listenWord", "bankRev", "gap", "type", "listen", "choiceRev", "typeSent", "bankRev", "type", "bank"];
 const PLACEMENT_MAX = 3;
@@ -57,9 +55,9 @@ function startPlacement(target) {
 /* Blitz round: 60 seconds of quick word tasks, one tap answers, the next task follows at once. */
 const BLITZ_MS = 60 * 1000, BLITZ_KINDS = ["choice", "choiceRev", "choice", "choiceRev", "pic"];
 let blitzTimer = 0;
-function startBlitz() {
+function startBlitz(unit) {
   const open = openUnits();
-  const p = { words: knownOr(open.flatMap(u => u.words)), sentences: [], used: new Set(), prefer: new Set(dueWords().map(w => "w:" + w.id)) };
+  const p = { words: unit === undefined ? knownOr(open.flatMap(u => u.words)) : unitWords(unit), sentences: [], used: new Set(), prefer: new Set(dueWords().map(w => "w:" + w.id)) };
   beginLesson({ kind: "blitz", pool: p, queue: [blitzTask(p)], score: 0, endsAt: Date.now() + BLITZ_MS });
   clearInterval(blitzTimer);
   blitzTimer = setInterval(blitzTick, 250);
@@ -131,13 +129,13 @@ function startMaster(u) {
 function beginLesson(o) {
   ui.pop = null; ui.modal = null;
   L = Object.assign(o, { total: o.queue.filter(x => x.type !== "intro").length, done: 0, right: 0, mistakes: 0, startedAt: Date.now(), cur: null, checked: false, res: null,
-    round: nextOpts.round || 0, quiet: !!nextOpts.quiet, before: {}, rated: {} });
+    quiet: !!nextOpts.quiet, before: {}, rated: {}, conf: 1 });
   nextOpts = {};
   if (L.quiet) L.queue = L.queue.map(quietTask);
   nextExercise(); view = "lesson"; render(); window.scrollTo(0, 0);
 }
 function nextExercise() {
-  L.cur = L.queue.shift(); L.checked = false; L.res = null; L.sel = null; L.picked = []; L.typed = ""; L.hint = null; L.mic = ""; L.heard = null;
+  L.cur = L.queue.shift(); L.checked = false; L.res = null; L.sel = null; L.picked = []; L.typed = ""; L.hint = null; L.mic = ""; L.heard = null; L.conf = 1;
   if (L.quiet) L.cur = quietTask(L.cur);
   if (L.cur && L.cur.type === "speak" && !canSpeak()) L.cur = degradeSpeak(L.cur);
   if (L.cur && L.cur.type === "dialog") startDialogTurns();
@@ -283,9 +281,10 @@ function memoryResult() {
 }
 const whenText = d => d <= 0 ? "heute noch" : d === 1 ? "morgen" : `in ${d} Tagen`;
 /* ---------- How sure were you? ----------
-   After a right answer to a word that is asked from memory (typed in, or any word in a practice round) the learner says
-   how sure they were. That sets the next repetition: "Geraten" comes back tomorrow, "Überlegt" keeps the normal step,
-   "Sofort" skips one step ahead. Each word is rated once per round. */
+   After a right answer to a word that is asked from memory (typed in, or any word in a practice round) the learner can
+   say how sure they were. "Weiter" keeps the normal step ("Überlegt", L.conf 1); picking "Geraten" brings the word back
+   tomorrow, "Sofort" skips one step ahead, applied with "Weiter". The choice never sits where "Weiter" is, so a reflex
+   tap there changes nothing. Each word is rated once per round. */
 function confidenceAsked() {
   const ex = L && L.cur, r = L && L.res;
   if (!ex || !L.checked || !r || !r.ok || r.typo || !ex.key || !ex.key.startsWith("w:") || L.rated[ex.key]) return false;
@@ -298,18 +297,17 @@ function confidenceDays(c) {
   const box = c === 0 ? 1 : c === 2 ? Math.min(e.box + 1, SRS_DAYS.length - 1) : e.box;
   return SRS_DAYS[box];
 }
-function rateConfidence(c) {
+function rateConfidence(c = 1) {
   if (!confidenceAsked()) { cont(); return; }
   const key = L.cur.key, e = srs()[key];
   if (e && c !== 1) { e.box = c === 0 ? 1 : Math.min(e.box + 1, SRS_DAYS.length - 1); e.due = Date.now() + SRS_DAYS[e.box] * 864e5; }
-  L.rated[key] = c; save(); cont();
+  L.rated[key] = c; L.conf = 1; save(); cont();
 }
 /* ---------- A lesson without sound ----------
    Listening and speaking can be switched off for the current round only: what is left of them becomes reading and
    typing (the German sentence to type in the language; dialects without typing build it from tiles instead). */
 function quietTask(ex) {
   if (!ex) return ex;
-  if (ex.fallback) return degradeAudio(ex.fallback);
   if (ex.type === "listen" || ex.type === "speak") {
     if (!C.noTyping) return Object.assign({}, ex, { type: "type", word: false, src: ex.de, tiles: undefined });
     return ex.type === "speak" ? degradeSpeak(ex) : degradeAudio(ex);
@@ -383,7 +381,6 @@ function finish() {
   const weeksBefore = weekStreak(), weekDaysBefore = weekCount();
   const rec = dayRec(); rec.xp += xp; rec.lessons++;
   syncWeeks();
-  if (L.round) { const r = roundsToday(); if (!r.done.includes(L.round)) r.done.push(L.round); }
   // Never move this back: a bought pause protection (shop) puts it into the future and must survive a round.
   cs().last = Math.max(cs().last || 0, Date.now());
   // When this course was played and where it grew, so that a merge keeps progress made after a take-back (mergeCuts).
@@ -441,7 +438,7 @@ function finish() {
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
     comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
     unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1,
-    round: L.round, memory: memoryResult(), newDay: weekCount() > weekDaysBefore, weekUp: weekStreak() > weeksBefore ? weekStreak() : 0 };
+    memory: memoryResult(), newDay: weekCount() > weekDaysBefore, weekUp: weekStreak() > weeksBefore ? weekStreak() : 0 };
   sfx("win"); view = "result"; L = null; render(); confetti(); reportDay(); reportLearningDay();
 }
 

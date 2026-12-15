@@ -8,7 +8,7 @@ const STORE = "opensprachfuchs-state";
 const LESSONS_PER_UNIT = 10, MAX_HEARTS = 5, REGEN_MS = 40 * 60 * 1000, BONUS_HEARTS = 2;
 const DEF = { gems: 20, freezes: 0, boostUntil: 0, history: {}, bestStreak: 0, badges: {}, perfect: 0, placementPassed: false, xp: 0, streak: 0,
   lastDay: null, day: null, dayLessons: 0, hearts: MAX_HEARTS, heartsTs: 0, course: "", courses: {}, lessons: 0, listenOffUntil: 0, speakOffUntil: 0,
-  onboarded: false, friends: {}, dayReported: "", reportQueue: [], weeks: {}, weeksV: 0, bestWeeks: 0, rounds: null,
+  onboarded: false, friends: {}, dayReported: "", reportQueue: [], weeks: {}, weeksV: 0, bestWeeks: 0,
   settings: { sound: true, audio: true, hearts: true, listen: true, decay: true, speak: true, reminder: false, reminderTime: "19:00", updates: true, weekGoal: 4 } };
 function fromSaved(saved) {
   const s = Object.assign(JSON.parse(JSON.stringify(DEF)), saved || {});
@@ -50,8 +50,6 @@ function mergeSaves(x, y) {
   const qo = older.quests, qn = newer.quests;
   m.quests = qo && qn && qo.day === qn.day ? mergeValue(qo, qn) : (qo && qn ? (qo.day > qn.day ? qo : qn) : qn || qo);
   if (m.quests && qo && qn && qo.day === qn.day) m.quests.ids = qn.ids;
-  const ro = older.rounds, rn = newer.rounds; // today's rounds: joined on the same day, otherwise the later day
-  m.rounds = ro && rn ? (ro.day === rn.day ? { day: rn.day, done: [...new Set([...(ro.done || []), ...(rn.done || [])])] } : ro.day > rn.day ? ro : rn) : rn || ro || null;
   if (older.day !== newer.day) m.dayLessons = (older.day || "") > (newer.day || "") ? older.dayLessons : newer.dayLessons;
   // The streak belongs to its last learning day (issue #35): the larger number alone would bring a lost streak back.
   const [early, late] = (older.lastDay || "") > (newer.lastDay || "") ? [newer, older] : [older, newer];
@@ -400,11 +398,6 @@ function buy(id) {
   ui.shopMsg = `${it.name} gekauft.`;
   return true;
 }
-/* ---------- Today's three rounds ----------
-   A day is three short rounds instead of one long session: 1 Wiederholen (known words, due ones and mistakes
-   first: matching, sentence tiles, typing, hearing and saying single words), 2 Neu (the next lesson, or the unit's
-   mini game once its lessons are done), 3 Anwenden (whole sentences: writing, hearing and saying). Finished rounds are kept per day. */
-function roundsToday() { if (!st.rounds || st.rounds.day !== dayStr()) st.rounds = { day: dayStr(), done: [] }; return st.rounds; }
 /** The next step on the path: a lesson, or the mini game of the first open unit that is not complete yet. */
 function nextStep() {
   const i = UNITS.findIndex((u, k) => unitUnlocked(k) && !unitComplete(k));
@@ -412,7 +405,8 @@ function nextStep() {
   const d = done(UNITS[i].id);
   return d < lessonsOf(UNITS[i]) ? { kind: "lesson", u: i, l: d } : { kind: "bonus", u: i };
 }
-const knownCount = () => Object.values(srs()).filter(e => e.box >= 1).length;
+const unitDue = u => { const all = srs(), now = Date.now(); return u.words.filter(w => { const e = all["w:" + w.id]; return e && e.due <= now; }); };
+const unitLearned = u => { const all = srs(); return u.words.filter(w => (all["w:" + w.id] || {}).box >= 1).length; };
 /* The strength of a word in memory, 0 (new) to 5 (sure): from its Leitner box; a due word has faded one step. */
 function memLevel(w) {
   const e = srs()["w:" + w.id];

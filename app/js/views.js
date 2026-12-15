@@ -165,7 +165,7 @@ const TABS = [
   { id: "friends", ico: I.users, name: "Freunde", badge: () => friends.gifts > 0 || friends.list.some(f => f.status === "incoming") },
   { id: "profile", ico: I.user, name: "Profil", badge: () => acct.status === "gone" },
 ];
-/* ---------- Today: the week, three short rounds and the memory ---------- */
+/* ---------- Today: the next lesson, the week and the memory ---------- */
 function weekHTML() {
   const goal = weekGoal(), days = weekDays(), today = dayStr(), cnt = weekCount(), ws = weekStreak(), reached = cnt >= goal;
   const left = days.slice(days.indexOf(today)).filter(k => !learnedOn(k)).length;
@@ -176,38 +176,32 @@ function weekHTML() {
       <div><h3>${ws === 1 ? "1 Woche" : `${ws} Wochen`} in Folge</h3><p class="muted">${line}</p></div></div>
     <div class="wdays" aria-hidden="true">${cells}</div></div>`;
 }
-function roundsInfo() {
-  const step = nextStep(), due = dueWords().length, known = knownCount();
-  const gameName = i => { const k = bonusKind(i); return k === "story" ? `Geschichte: ${storyFor(UNITS[i].id).title}` : GAME_INFO[k].name; };
-  return [
-    { n: 1, name: "Wiederholen", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : due ? `${due} ${due === 1 ? "Wort" : "Wörter"} · zuordnen, puzzeln, tippen` : "Zuordnen, puzzeln, tippen" },
-    { n: 2, name: !step ? "Training" : step.kind === "lesson" ? "Neu" : "Spiel", ok: true,
-      desc: !step ? "Alles geschafft: gemischt üben" : step.kind === "lesson" ? `${UNITS[step.u].title} · Lektion ${step.l + 1}` : `${UNITS[step.u].title} · ${gameName(step.u)}` },
-    { n: 3, name: "Anwenden", ok: known >= 4, desc: known < 4 ? "Sobald du ein paar Wörter kennst" : C.noListen ? (C.noTyping ? "Sätze bauen" : "Sätze schreiben") : C.noTyping ? "Sätze hören und sprechen" : "Sätze schreiben, hören, sprechen" },
-  ];
+/* The step the big button on Today starts: the current lesson of the path, its unit's mini game, or mixed practice at the end. */
+function nextInfo() {
+  const step = nextStep();
+  if (!step) return { name: "Gemischt üben", desc: "Alle Einheiten geschafft", n: "✓" };
+  const u = UNITS[step.u];
+  if (step.kind === "bonus") { const k = bonusKind(step.u); return { name: k === "story" ? storyFor(u.id).title : GAME_INFO[k].name, desc: `${u.title} · Sonderstation`, n: "★" }; }
+  return { name: lessonsFor(u)[step.l].name, desc: `${u.title} · Lektion ${step.l + 1} von ${lessonsOf(u)}`, n: step.l + 1 };
 }
+/* Vocabulary and the blitz round on Today use the words of the current unit (the one of the next lesson). */
+const todayUnit = () => { const s = nextStep(); return s ? s.u : Math.max(0, UNITS.length - 1); };
 function todayHTML() {
-  const r = roundsToday(), rounds = roundsInfo(), next = rounds.find(x => x.ok && !r.done.includes(x.n));
-  const cards = rounds.map(x => { const fin = r.done.includes(x.n), cur = next && next.n === x.n;
-    return `<button class="round ${fin ? "done" : ""} ${cur ? "next" : ""}" data-act="round" data-r="${x.n}" ${x.ok ? "" : "disabled"} aria-label="Runde ${x.n}: ${esc(x.name)}, ${esc(x.desc)}${fin ? ", geschafft" : ""}">
-      <span class="round-n" aria-hidden="true">${fin ? I.check(16) : x.n}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></button>`; }).join("");
-  const all = r.done.length >= rounds.filter(x => x.ok).length;
-  const step = nextStep(), mi = step ? step.u : Math.max(0, UNITS.length - 1), mu = UNITS[mi];
+  const x = nextInfo(), mi = todayUnit(), mu = UNITS[mi];
   const tiles = mu ? mu.words.map(w => { const l = memLevel(w); return `<i class="m${l}" style="--l:${l}" title="${esc(w.t)}"><b></b></i>`; }).join("") : "";
-  const due = dueWords().length, sound = !C.noListen && (canListen() || canSpeak());
+  const due = mu ? unitDue(mu).length : 0, sound = !C.noListen && (canListen() || canSpeak());
   return `${noticesHTML()}
-    <div class="today-head"><h1>${["Guten Morgen", "Hallo", "Guten Abend"][new Date().getHours() < 11 ? 0 : new Date().getHours() < 18 ? 1 : 2]}!</h1>
-      <span class="pill">${Math.min(r.done.length, 3)} von 3 Runden</span></div>
-    <div class="rounds">${cards}</div>
-    ${next ? `<button class="btn wide go" data-act="round" data-r="${next.n}">Runde ${next.n} starten</button>
-      ${sound ? `<button class="linkbtn quietlink" data-act="round" data-r="${next.n}" data-q="1">${I.quiet(16)} Ohne Ton</button>` : ""}`
-      : `<div class="panel done-day"><h3>${all ? "Alle Runden geschafft!" : "Für heute fertig"}</h3></div>`}
+    <div class="today-head"><h1>${["Guten Morgen", "Hallo", "Guten Abend"][new Date().getHours() < 11 ? 0 : new Date().getHours() < 18 ? 1 : 2]}!</h1></div>
+    <button class="round next go-lesson" data-act="next" aria-label="${esc(x.name)}, ${esc(x.desc)}"><span class="round-n" aria-hidden="true">${x.n}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="go-arrow" aria-hidden="true">${I.chev(22)}</span></button>
+    ${sound && nextStep() ? `<button class="linkbtn quietlink" data-act="next" data-q="1">${I.quiet(16)} Ohne Ton</button>` : ""}
     ${weekHTML()}
     ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Vokabeln</h3><small>${esc(mu.title)}</small></div>
       <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Lernstand">${tiles}</div>
       <div class="mlegend" aria-hidden="true"><small>neu</small>${[0, 1, 2, 3, 4, 5].map(l => `<i class="m${l}" style="--l:${l}"><b></b></i>`).join("")}<small>sicher</small></div>
-      <div class="memstats"><button data-act="words" data-u="${mi}"><b>${knownCount()}</b><small>Wörter gelernt</small></button>
-        <button class="fade ${due ? "" : "none"}" data-act="vocab"><b>${due}</b><small>zum Wiederholen</small></button></div></div>` : ""}`;
+      <div class="memstats"><button data-act="words" data-u="${mi}"><b>${unitLearned(mu)}</b><small>Wörter gelernt</small></button>
+        <div class="fade ${due ? "" : "none"}"><b>${due}</b><small>zum Wiederholen</small></div></div>
+      <button class="btn gold wide" data-act="vocab">Vokabeln üben</button>
+      <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button></div>` : ""}`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
   if (tab === "today") return todayHTML();
@@ -218,8 +212,7 @@ function tabHTML(tab, { mistakes, nextH }) {
     <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n || mistakes ? `<p class="muted">${n ? `${n} fällig` : ""}${n && mistakes ? " · " : ""}${mistakes ? `${mistakes} ${mistakes === 1 ? "Fehler" : "Fehler"} offen` : ""}</p>` : ""; })()}
       ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
-      <button class="btn gold wide" data-act="vocab">Vokabeln üben</button>
-      <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button><button class="btn ghost wide" data-act="train">Gemischt üben</button>
+      <button class="btn wide" data-act="train">Gemischt üben</button>
       <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter</button>
       ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
     ${dialogsHTML()}`;
@@ -295,8 +288,8 @@ function exerciseHTML(ex) {
         <div class="bank">${ex.opts.map((o, i) => `<button class="tile ${L.sel === i ? "sel" : ""}" data-act="sel" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
     case "speak": {
       const state = L.mic || "idle";
-      const msg = state === "listening" ? "Ich höre zu … sprich jetzt." : state === "error" ? micErrText(L.micErr) : `Tippe aufs Mikrofon und sprich ${ex.word ? "das Wort" : "den Satz"} nach.`;
-      return `<div class="tag">Sprechen</div><h2>Sprich ${ex.word ? "dieses Wort" : "diesen Satz"}</h2>${bubble(ex.text, CODE)}<p class="hint">${esc(ex.de)}</p>
+      const msg = state === "listening" ? "Ich höre zu … sprich jetzt." : state === "error" ? micErrText(L.micErr) : "Tippe aufs Mikrofon und sprich den Satz nach.";
+      return `<div class="tag">Sprechen</div><h2>Sprich diesen Satz</h2>${bubble(ex.text, CODE)}<p class="hint">${esc(ex.de)}</p>
         <div class="listen-row"><button class="speak big mic ${state === "listening" ? "on" : ""}" data-act="mic" aria-label="Aufnahme starten">${I.mic(44)}</button></div>
         <p class="muted" style="text-align:center;margin:0" role="status">${msg}</p>
         <div class="row" style="justify-content:center"><button class="btn ghost" data-act="nospeak">Kann gerade nicht sprechen</button></div>`;
@@ -351,13 +344,14 @@ function footerHTML() {
   const combo = r.ok && L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge${L.comboNow ? ` · Combo-Bonus +${L.comboNow} XP` : ""}</p>` : "";
   const why = explainAnswer(ex, r);
   const whyHTML = why ? `<p class="why"><b>Warum?</b> ${esc(why)}</p>` : "";
-  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${esc(correctText(ex))}</p>` : ""}${heard}${whyHTML}${combo}`
+  // After a word recalled from memory: how sure? Optional, next to the answer, applied with "Weiter" (rateConfidence in lesson.js).
+  const conf = confidenceAsked() ? `<div class="conf" role="group" aria-label="Wie sicher warst du?"><span class="conf-q">Wie sicher?</span>
+      ${[[0, "Geraten"], [2, "Sofort gewusst"]].map(([c, n]) => `<button class="chip ${L.conf === c ? "on" : ""}" data-act="conf" data-c="${c}" aria-pressed="${L.conf === c}">${n}</button>`).join("")}
+      <small class="conf-when">${L.conf === 0 ? "Kommt morgen wieder" : L.conf === 2 ? `Kommt ${whenText(confidenceDays(2))} wieder` : ""}</small></div>` : "";
+  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${esc(correctText(ex))}</p>` : ""}${heard}${whyHTML}${combo}${conf}`
     : `<h3>Richtige Lösung:</h3><p>${esc(correctText(ex))}</p>${heard}${whyHTML}`;
   const t = targetOf(ex);
-  // After a word recalled from memory: how sure? It sets when the word comes back (rateConfidence in lesson.js).
-  const next = confidenceAsked() ? `<div class="conf" role="group" aria-label="Wie sicher warst du?"><span class="conf-q">Wie sicher warst du?</span>
-      ${["Geraten", "Überlegt", "Sofort"].map((n, c) => `<button class="btn ${c === 2 ? "good" : "ghost"}" ${c === 1 ? 'id="contBtn" ' : ""}data-act="conf" data-c="${c}">${n}<small>${c === 0 ? "wieder morgen" : whenText(confidenceDays(c))}</small></button>`).join("")}</div>`
-    : `<button class="btn ${r.ok ? "good" : "bad"}" id="contBtn" data-act="cont">Weiter</button>`;
+  const next = `<button class="btn ${r.ok ? "good" : "bad"}" id="contBtn" data-act="cont">Weiter</button>`;
   return `<footer class="l-foot ${r.ok ? "ok" : "bad"}"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${r.ok ? I.check(32) : I.x(30)}</span><div>${body}</div>
     ${t ? `<button class="iconbtn" data-act="say" data-t="${esc(t)}" aria-label="Lösung vorlesen">${I.speaker(22)}</button>` : ""}
     ${L.reported ? `<span class="muted">Gemeldet, danke!</span>` : `<button class="linkbtn" data-act="report">Fehler melden</button>`}</div>
@@ -400,7 +394,6 @@ function resultHTML() {
     ${r.quests && r.quests.length ? `<div class="rewards">${r.quests.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}
     ${r.badges && r.badges.length ? `<div class="badge-new">${r.badges.map(b => `<span>${b.em} Neues Abzeichen: ${esc(b.name)}</span>`).join("")}</div>` : ""}
     ${r.parts && r.parts.length ? `<div class="badge-new">${r.parts.map(it => `<span>🦊 Geschenk für deinen Fuchs: ${esc(it.name)} <button class="linkbtn" data-act="avshow" data-cat="${it.cat}">Anprobieren</button></span>`).join("")}</div>` : ""}
-    ${r.round ? `<p class="pill">Runde ${r.round} von 3 geschafft</p>` : ""}
     ${memoryGrowHTML(r.memory)}
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}+${r.xp}</b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
@@ -631,6 +624,16 @@ function modalHTML() {
   if (ui.modal === "quit") return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Lektion beenden?</h2>
     <p class="muted">Dein Fortschritt in dieser Lektion geht verloren.</p><button class="btn wide" data-act="closemodal">Weiterlernen</button>
     <button class="btn ghost wide" data-act="home">Beenden</button></div></div>`;
+  if (ui.modal === "gift" && ui.gift) {
+    const g = ui.gift, open = g.state === "open";
+    const cnt = Math.min(8, 3 + g.n * 2);
+    const gems = open ? Array.from({ length: cnt }, (_, i) => { const ang = -160 + 140 * i / (cnt - 1);
+      return `<span class="gb-gem" style="--x:${Math.round(95 * Math.cos(ang * Math.PI / 180))}px;--y:${Math.round(85 * Math.sin(ang * Math.PI / 180) - 20)}px;--d:${i * 60}ms">💎</span>`; }).join("") : "";
+    return `<div class="scrim" ${open ? 'data-act="closemodal"' : ""}><div class="modal giftmodal" role="dialog" aria-modal="true" aria-label="Geschenk öffnen">
+      <div class="giftbox ${g.state}" aria-hidden="true">${gems}<span class="gb-lid"><i class="gb-bow"></i></span><span class="gb-box"></span></div>
+      <h2 role="status">${open ? `+${g.gems} 💎` : g.n === 1 ? "Geschenk wird geöffnet …" : `${g.n} Geschenke werden geöffnet …`}</h2>
+      ${open ? `<p class="muted">${g.n === 1 ? "Von einem Freund" : `Von ${g.n} Freunden`}</p><button class="btn gold wide" id="contBtn" data-act="closemodal">Super!</button>` : ""}</div></div>`;
+  }
   if (ui.modal === "hearts") {
     if (!st.settings.hearts) return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Herzen sind aus</h2>
       <p class="muted">Einschalten in den Einstellungen.</p><button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;

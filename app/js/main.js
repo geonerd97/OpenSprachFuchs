@@ -39,9 +39,9 @@ function act(a, ds) {
       sfx("tap"); ui.pop = ui.pop === ds.id ? null : ds.id; render(); return;
     }
     case "start": nextOpts = { quiet: ds.q === "1" }; startLesson(+ds.u, +ds.l); nextOpts = {}; return;
-    case "round": ui.pop = null; startRound(+ds.r, ds.q === "1"); return;
+    case "next": ui.pop = null; startNext(ds.q === "1"); return;
     case "quiet": quietLesson(!L.quiet); return;
-    case "conf": rateConfidence(+ds.c); return;
+    case "conf": L.conf = L.conf === +ds.c ? 1 : +ds.c; sfx("tap"); render(); return;
     case "weekgoal": st.settings.weekGoal = Math.min(7, Math.max(1, weekGoal() + +ds.d)); syncWeeks(); save(); sfx("tap"); render(); return;
     case "theme": st.settings.theme = ds.v || ""; save(); render(); return;
     case "bonus": startBonus(+ds.u); return;
@@ -58,8 +58,8 @@ function act(a, ds) {
     case "storyquiz": storyToQuestions(); return;
     case "storyq": storyAnswer(+ds.i); return;
     case "train": startTraining(false); return;
-    case "vocab": startTraining(true); return;
-    case "blitz": ui.modal = null; startBlitz(); return;
+    case "vocab": startTraining(true, false, todayUnit()); return;
+    case "blitz": ui.modal = null; startBlitz(todayUnit()); return;
     case "mic": startRecognition(); return;
     case "nospeak": pauseSpeaking(); return;
     case "resumespeak": resumeSpeaking(); return;
@@ -180,7 +180,7 @@ function act(a, ds) {
     case "unpick": if (L.checked) return; L.picked = L.picked.filter(x => x !== +ds.id); render(); return;
     case "check": check(false); return;
     case "skip": check(true); return;
-    case "cont": cont(); return;
+    case "cont": rateConfidence(L.conf); return;
     case "nolisten": pauseListening(); return;
     case "mute": if (listenPaused()) resumeListening(); else pauseListening(); return;
     case "resumelisten": resumeListening(); return;
@@ -223,11 +223,11 @@ document.addEventListener("keydown", e => {
   if (view !== "lesson" || !L) return;
   const inText = e.target.tagName === "TEXTAREA";
   if (e.key === "Enter" && !e.shiftKey) {
-    if (!inText && e.target.closest && e.target.closest("button") && (!L.checked || e.target.closest('[data-act="conf"]'))) return; // let focused buttons activate
-    e.preventDefault(); if (L.checked) cont(); else check(false); return;
+    if (!inText && e.target.closest && e.target.closest("button") && !L.checked) return; // let focused buttons activate
+    e.preventDefault(); if (L.checked) rateConfidence(L.conf); else check(false); return;
   }
   if (e.key === "Escape") { ui.modal = "quit"; render(); return; }
-  if (L.checked && !inText && /^[1-3]$/.test(e.key) && confidenceAsked()) { rateConfidence(+e.key - 1); return; }
+  if (L.checked && !inText && /^[1-3]$/.test(e.key) && confidenceAsked()) { L.conf = +e.key - 1; render(); return; }
   if (inText || L.checked) return;
   const ex = L.cur;
   if (ex.type === "dialog" && /^[1-3]$/.test(e.key)) { dialogPick(+e.key - 1); return; }

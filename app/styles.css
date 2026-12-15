@@ -532,7 +532,6 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .today-head { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .today-head h1 { font-size: 1.8rem; }
 .pill { display: inline-block; margin: 0; padding: .25rem .7rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: .85rem; }
-.rounds { display: grid; gap: .6rem; }
 .round { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .8rem; align-items: center; text-align: left;
   border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 18px; background: var(--surface); padding: .8rem 1rem; color: var(--ink); }
 .round b { font-size: 1.08rem; font-weight: 800; }
@@ -540,12 +539,28 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .round-n { grid-row: span 2; width: 2.4rem; height: 2.4rem; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); font-weight: 800; color: var(--ink-2); }
 .round.next { border-color: var(--accent); background: var(--accent-soft); }
 .round.next .round-n { background: var(--accent); color: var(--on-accent); }
-.round.done .round-n { background: var(--lime); color: #17142B; }
-.round.done b { color: var(--ink-2); }
-.round:disabled { opacity: .55; cursor: default; }
-.btn.go { font-size: 1.05rem; padding-block: 1rem; }
+.go-lesson { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: 1rem; }
+.go-lesson .round-n { width: 2.8rem; height: 2.8rem; font-size: 1.15rem; }
+.go-arrow { grid-row: 1 / span 2; grid-column: 3; color: var(--accent); display: grid; transform: rotate(-90deg); }
 .quietlink { display: inline-flex; align-items: center; gap: .4rem; justify-self: center; color: var(--ink-2); }
-.done-day { text-align: center; background: var(--accent-soft); border-color: transparent; }
+
+/* Opening gifts: the box wobbles while the server counts, then the lid flies off and the gems burst out. */
+.giftmodal { text-align: center; justify-items: center; }
+.giftbox { position: relative; width: 200px; height: 190px; margin: .2rem auto 0; }
+.gb-box, .gb-lid { position: absolute; left: 50%; border-radius: 10px;
+  background: linear-gradient(90deg, transparent 42%, var(--gold) 42% 58%, transparent 58%), var(--accent); }
+.gb-box { bottom: 0; width: 96px; height: 70px; transform: translateX(-50%); }
+.gb-lid { bottom: 66px; width: 112px; height: 28px; transform: translateX(-50%); transform-origin: 20% 100%; z-index: 2; box-shadow: 0 3px 0 var(--accent-deep); }
+.gb-bow { position: absolute; left: 50%; bottom: 24px; width: 44px; height: 24px; transform: translateX(-50%);
+  background: radial-gradient(circle at 25% 60%, var(--gold) 0 11px, transparent 12px), radial-gradient(circle at 75% 60%, var(--gold) 0 11px, transparent 12px); }
+.giftbox.shake { animation: gift-wobble .5s ease-in-out infinite; }
+.giftbox.open .gb-lid { transform: translate(-50%, -70px) rotate(-28deg); opacity: 0; animation: lid-off .6s ease-out; }
+.gb-gem { position: absolute; left: 50%; bottom: 60px; font-size: 1.6rem; transform: translate(calc(-50% + var(--x)), var(--y)); z-index: 1;
+  animation: gem-burst .7s cubic-bezier(.2, 1.4, .5, 1) backwards; animation-delay: var(--d); }
+.giftmodal h2 { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes gift-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg) scale(1.03); } 75% { transform: rotate(7deg) scale(1.03); } }
+@keyframes lid-off { from { transform: translate(-50%, 0) rotate(0); opacity: 1; } 60% { opacity: 1; } }
+@keyframes gem-burst { from { transform: translate(-50%, 20px) scale(.3); opacity: 0; } }
 
 /* The week: seven days, a tick for each learning day; the goal (1-7 days) is set right here or in the settings. */
 .week-head { display: flex; align-items: center; gap: .9rem; }
@@ -593,11 +608,13 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
   color: var(--ink); background: color-mix(in srgb, var(--c) 18%, var(--surface)); border: 2px solid color-mix(in srgb, var(--c) 45%, var(--surface)); }
 .why { font-weight: 650 !important; color: var(--ink); background: var(--surface); border-radius: 10px; padding: .35rem .6rem; margin-top: .45rem !important; font-size: .92rem; }
 .why b { color: var(--accent); }
-.conf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 100%; }
-.conf-q { grid-column: 1 / -1; font-weight: 800; font-size: .92rem; color: var(--ink-2); }
-.l-foot .conf .btn { min-width: 0; padding: .6rem .3rem; display: grid; gap: .05rem; font-size: .95rem; }
-.conf .btn small { font-size: .72rem; font-weight: 700; opacity: .85; }
-.conf .btn.ghost small { color: var(--ink-2); }
+/* How sure? Two small chips next to the answer, never where "Weiter" sits; "Weiter" alone means the normal step. */
+.conf { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .5rem; }
+.conf-q { flex-basis: 100%; font-weight: 800; font-size: .88rem; color: var(--ink-2); }
+.conf .chip { border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: .3rem .75rem; font-family: inherit; font-weight: 800; font-size: .85rem; }
+.conf .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.conf-when { flex-basis: 100%; color: var(--ink-2); font-weight: 700; font-size: .8rem; }
+.conf-when:empty { display: none; }
 
 /* Result: which words grew. */
 .memgrow { width: 100%; display: grid; gap: .5rem; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: .9rem 1rem; }

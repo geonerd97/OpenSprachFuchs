@@ -149,7 +149,7 @@ for (const code of codes) {
   g.ui.tab = "path"; const p = g.homeHTML();
   if (!p.includes('class="path"') || p.includes('data-act="vocab"')) fail("Lernweg-Tab zeigt Falsches");
   g.ui.tab = "practice"; const q = g.homeHTML();
-  if (q.includes('class="path"') || !q.includes('data-act="vocab"') || !q.includes("Tagesaufgaben")) fail("Üben-Tab zeigt Falsches");
+  if (q.includes('class="path"') || q.includes('data-act="vocab"') || q.includes('data-act="blitz"') || !q.includes('data-act="train"') || !q.includes("Tagesaufgaben")) fail("Üben-Tab zeigt Falsches");
   g.ui.tab = "shop"; if (!g.homeHTML().includes('data-act="buy"')) fail("Shop-Tab ohne Angebote");
   g.ui.tab = "friends"; if (!g.homeHTML().includes("Konto anlegen")) fail("Freunde-Tab ohne Konto zeigt keinen Hinweis");
   g.ui.tab = "practice";
@@ -689,20 +689,6 @@ g.view = "home";
     if (!a.L.checked || a.L.res.ok) fail("App: falsch gesprochener Satz angenommen");
     a.L.cur = Object.assign({}, sp); a.L.checked = false; a.pauseSpeaking();
     if (a.L.cur.type !== "bank") fail("App: Sprechen pausieren wandelt die Aufgabe nicht um");
-    // A single word to say (round 1): recognised like a sentence; paused or quiet it becomes typing that word.
-    a.st.speakOffUntil = 0; const sw = a.generate("speakWord", pool);
-    if (!sw || sw.type !== "speak" || !sw.word || !sw.key.startsWith("w:")) fail("App: kein Wort zum Sprechen erzeugt");
-    else {
-      a.st.speakOffUntil = 0; a.L.cur = Object.assign({}, sw); a.L.checked = false; a.L.mic = ""; a.L.heard = null;
-      if (!a.exerciseHTML(a.L.cur).includes("Sprich dieses Wort")) fail("App: Wort-Sprechübung sagt nicht „Wort“");
-      a.startRecognition(); global.window.opensprachfuchsSpeech({ type: "result", texts: [sw.target.toLowerCase()] });
-      if (!a.L.checked || !a.L.res.ok) fail("App: richtig gesprochenes Wort abgelehnt", sw.target);
-      a.L.cur = Object.assign({}, sw); a.L.checked = false; a.pauseSpeaking();
-      if (a.L.cur.type !== "type" || !a.L.cur.word || a.L.cur.target !== sw.target) fail("App: Wort sprechen wird pausiert nicht zum Tippen", a.L.cur.type);
-    }
-    a.st.speakOffUntil = 0;
-    a.st.rounds = null; a.view = "home"; a.startRound(3);
-    if (!a.L || ![a.L.cur, ...a.L.queue].some(x => x.type === "speak" && !x.word)) fail("App: Runde 3 ohne Sätze zum Sprechen");
     a.L = null; a.view = "home";
   }
   // Issue #5: in a dialogue the partner's next line waits for your own line (queued), it does not talk over it.
@@ -817,43 +803,32 @@ g.view = "home";
     const m = g.mergeSaves({ weeks: { a: 1 }, savedAt: 1 }, { weeks: { b: 1 }, savedAt: 2 });
     if (!m.weeks || !m.weeks.a || !m.weeks.b) fail("Zusammenführen verliert Wochen", m.weeks);
   }
-  // Today: three rounds (refresh, new, apply). The round is noted as done, the next one is offered.
+  // Today: one button for the current lesson of the path, the week, the unit's words with vocabulary and blitz round.
   {
-    g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.st.rounds = null; g.view = "home"; g.ui.tab = "today";
+    g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "today";
     const t0 = g.homeHTML();
-    if (!t0.includes('class="rounds"') || !t0.includes("Wiederholen") || !t0.includes("Anwenden") || !t0.includes('data-act="round"')) fail("Heute-Tab ohne Runden");
-    if (!t0.includes('class="mgrid"') || !t0.includes('class="wdays"')) fail("Heute-Tab ohne Gedächtnis oder Woche");
-    g.click("round", { r: "2" });
-    if (g.view !== "lesson" || g.L.round !== 2) fail("Runde 2 startet nicht", g.view, g.L && g.L.round);
+    if ((t0.match(/data-act="next"/g) || []).length < 1 || t0.includes('data-act="round"') || t0.includes("Runde")) fail("Heute-Tab: nicht genau ein Lektions-Knopf");
+    if (!t0.includes('class="mgrid"') || !t0.includes('class="wdays"') || !t0.includes('data-act="vocab"') || !t0.includes('data-act="blitz"')) fail("Heute-Tab ohne Woche, Vokabeln oder Blitzrunde");
+    const s0 = g.nextStep();
+    g.click("next");
+    if (g.view !== "lesson" || g.L.kind !== "lesson" || g.L.unit !== s0.u || g.L.lesson !== s0.l) fail("Knopf startet nicht die aktuelle Lektion", g.view, g.L && g.L.kind);
     answerAll(g);
-    if (g.view === "lesson") fail("Runde 2 endet nicht");
-    if (!g.st.rounds.done.includes(2) || g.result.round !== 2) fail("Runde 2 nicht als geschafft vermerkt", g.st.rounds);
-    if (!g.resultHTML().includes("Runde 2 von 3 geschafft")) fail("Ergebnis nennt die Runde nicht");
+    if (g.view === "lesson") fail("Lektion von Heute endet nicht");
     // Issue #65: the result lists the words only in the language, without translation, day or legend.
     const rh = g.resultHTML(), mg = rh.includes("memgrow") ? rh.slice(rh.indexOf("memgrow"), rh.indexOf("</div></div>", rh.indexOf("memgrow")) + 12) : "";
     if (!mg || !mg.includes('class="mrow"')) fail("Ergebnis ohne Vokabeln");
     else if (/<small|vorher|Lernfortschritt|morgen|heute noch|in \d+ Tagen/.test(mg)) fail("Ergebnis-Vokabeln nicht gekürzt", mg.slice(0, 300));
+    if (rh.includes("Runde")) fail("Ergebnis nennt noch Runden");
+    // Vocabulary and blitz round take the words of the current unit (with too few known ones, the earlier units help).
     g.view = "home"; g.ui.tab = "today";
-    if (!/round done[^"]*" data-act="round" data-r="2"/.test(g.homeHTML())) fail("Geschaffte Runde nicht abgehakt");
-    // Round 3 uses whole sentences: writing, hearing, saying; no conversation, game or blitz round.
-    g.click("round", { r: "3" });
-    if (g.view !== "lesson" || g.L.kind !== "training" || g.L.round !== 3) fail("Runde 3 startet nicht als Übung", g.view, g.L && g.L.kind);
-    const t3 = [g.L.cur, ...g.L.queue].filter(x => x.type !== "intro");
-    if (!t3.length || t3.some(x => !["type", "listen", "speak", "bank"].includes(x.type) || x.word)) fail("Runde 3 nicht nur Sätze schreiben/hören/sprechen", t3.map(x => x.type + (x.word ? ":w" : "")).join());
-    for (const k of ["type", "listen"]) if (!t3.some(x => x.type === k)) fail("Runde 3 ohne", k);
-    answerAll(g);
-    if (!g.st.rounds.done.includes(3)) fail("Runde 3 nicht als geschafft vermerkt", g.st.rounds);
-    // Round 1 repeats single words: matching, sentence tiles, typing, hearing and saying words.
-    g.view = "home"; g.click("round", { r: "1" });
-    if (g.view !== "lesson" || g.L.round !== 1) fail("Runde 1 startet nicht", g.view);
-    const t1 = [g.L.cur, ...g.L.queue].filter(x => x.type !== "intro");
-    const k1 = new Set(t1.map(x => x.type === "choice" ? (x.audio ? "listenWord" : "choice") : x.type === "type" || x.type === "speak" ? x.type + (x.word ? "Word" : "") : x.type));
-    for (const k of ["match", "bank", "typeWord", "listenWord"]) if (!k1.has(k)) fail("Runde 1 ohne", k, [...k1].join());
-    if (k1.has("choice") || k1.has("typeSent") || k1.has("speak")) fail("Runde 1 mit falschen Aufgaben", [...k1].join());
-    g.quietLesson(true);
-    const q1 = [g.L.cur, ...g.L.queue];
-    if (q1.some(x => x.type === "speak" || x.audio || x.type === "listen")) fail("Runde 1 ohne Ton hört oder spricht noch");
-    if (!q1.some(x => x.type === "type" && x.word && x.item)) fail("Gesprochenes Wort wird ohne Ton nicht getippt");
+    const cu = g.UNITS()[g.todayUnit()], ids = new Set(g.UNITS().slice(0, g.todayUnit() + 1).flatMap(u => u.words.map(w => "w:" + w.id)));
+    for (const k of g.UNITS()[0].words.slice(0, 6)) g.seenWords()[k.id] = 1;
+    g.click("vocab");
+    if (g.view !== "lesson" || g.L.kind !== "training") fail("Vokabeln üben startet nicht");
+    else if ([g.L.cur, ...g.L.queue].some(x => x.key && x.key.startsWith("w:") && !ids.has(x.key))) fail("Vokabeln üben nimmt Wörter außerhalb der Einheit", cu.title);
+    g.view = "home"; g.L = null;
+    g.click("blitz");
+    if (g.view !== "lesson" || g.L.kind !== "blitz" || !g.L.pool.words.every(w => ids.has("w:" + w.id))) fail("Blitzrunde nicht mit Wörtern der Einheit");
     g.view = "home"; g.L = null; g.ui.modal = null; g.ui.pop = null;
   }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
@@ -874,6 +849,16 @@ g.view = "home";
     if (g.L.quiet) fail("Ohne Ton bleibt für die nächste Lektion an");
     g.view = "home"; g.L = null;
   }
+  // Opening gifts: a wobbling box while the server counts, then the open box with the gems and a button to close.
+  {
+    g.ui.modal = "gift"; g.ui.gift = { state: "shake", n: 2, gems: 0 };
+    const sh = g.modalHTML();
+    if (!sh.includes("giftbox shake") || sh.includes('data-act="closemodal"') || sh.includes("gb-gem")) fail("Geschenk: Wackeln falsch");
+    g.ui.gift = { state: "open", n: 2, gems: 10 };
+    const op = g.modalHTML();
+    if (!op.includes("giftbox open") || !op.includes("+10 💎") || !op.includes("gb-gem") || !op.includes('data-act="closemodal"')) fail("Geschenk: offene Kiste falsch");
+    g.ui.modal = null; g.ui.gift = null;
+  }
   // How sure? After a word typed from memory the answer sets the next repetition; elaborated feedback says why.
   {
     g.setCourse("en"); g.st.course = "en"; g.view = "home";
@@ -882,8 +867,15 @@ g.view = "home";
     g.L.cur = { type: "type", word: true, key, src: w.de, answers: [w.t] };
     g.L.checked = true; g.L.res = { ok: true }; g.L.queue = [g.L.cur];
     g.srs()[key] = { box: 2, due: Date.now() + 2 * 864e5 };
-    if (!g.confidenceAsked() || !g.footerHTML().includes('data-act="conf"')) fail("Sicherheitsfrage fehlt");
+    const fh = g.footerHTML();
+    if (!g.confidenceAsked() || !fh.includes('data-act="conf"')) fail("Sicherheitsfrage fehlt");
+    // The choice never takes the place of "Weiter": that button stays alone and keeps the normal step.
+    if ((fh.match(/id="contBtn"/g) || []).length !== 1 || !/id="contBtn" data-act="cont">Weiter/.test(fh) || fh.lastIndexOf('data-act="conf"') > fh.indexOf('id="contBtn"')) fail("Weiter-Knopf nicht allein am Ende");
     g.click("conf", { c: "0" });
+    if (g.srs()[key].box !== 2 || !g.L.checked) fail("Auswahl wirkt schon vor Weiter", g.srs()[key]);
+    g.click("conf", { c: "0" });
+    if (g.L.conf !== 1) fail("Auswahl lässt sich nicht zurücknehmen", g.L.conf);
+    g.click("conf", { c: "0" }); g.click("cont");
     if (g.srs()[key].box !== 1) fail("„Geraten“ holt das Wort nicht morgen wieder", g.srs()[key]);
     if (g.confidenceAsked()) fail("Sicherheitsfrage zweimal für dasselbe Wort");
     const ex = { type: "type", answers: ["the red car"] }, why = given => g.explainAnswer(ex, { ok: false, given });
