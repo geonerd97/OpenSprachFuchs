@@ -39,7 +39,7 @@ function act(a, ds) {
       sfx("tap"); ui.pop = ui.pop === ds.id ? null : ds.id; render(); return;
     }
     case "start": nextOpts = { quiet: ds.q === "1" }; startLesson(+ds.u, +ds.l); nextOpts = {}; return;
-    case "next": ui.pop = null; startNext(ds.q === "1"); return;
+    case "next": ui.pop = null; startNext(); return;
     case "quiet": quietLesson(!L.quiet); return;
     case "conf": L.conf = L.conf === +ds.c ? 1 : +ds.c; sfx("tap"); render(); return;
     case "weekgoal": st.settings.weekGoal = Math.min(7, Math.max(1, weekGoal() + +ds.d)); syncWeeks(); save(); sfx("tap"); render(); return;

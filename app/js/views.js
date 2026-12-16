@@ -189,19 +189,17 @@ const todayUnit = () => { const s = nextStep(); return s ? s.u : Math.max(0, UNI
 function todayHTML() {
   const x = nextInfo(), mi = todayUnit(), mu = UNITS[mi];
   const tiles = mu ? mu.words.map(w => { const l = memLevel(w); return `<i class="m${l}" style="--l:${l}" title="${esc(w.t)}"><b></b></i>`; }).join("") : "";
-  const due = mu ? unitDue(mu).length : 0, sound = !C.noListen && (canListen() || canSpeak());
+  const due = mu ? unitDue(mu).length : 0;
   return `${noticesHTML()}
     <div class="today-head"><h1>${["Guten Morgen", "Hallo", "Guten Abend"][new Date().getHours() < 11 ? 0 : new Date().getHours() < 18 ? 1 : 2]}!</h1></div>
     <button class="round next go-lesson" data-act="next" aria-label="${esc(x.name)}, ${esc(x.desc)}"><span class="round-n" aria-hidden="true">${x.n}</span><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="go-arrow" aria-hidden="true">${I.chev(22)}</span></button>
-    ${sound && nextStep() ? `<button class="linkbtn quietlink" data-act="next" data-q="1">${I.quiet(16)} Ohne Ton</button>` : ""}
     ${weekHTML()}
     ${mu ? `<div class="panel memory"><div class="mem-head"><h3>Vokabeln</h3><small>${esc(mu.title)}</small></div>
       <div class="mgrid" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Lernstand">${tiles}</div>
       <div class="mlegend" aria-hidden="true"><small>neu</small>${[0, 1, 2, 3, 4, 5].map(l => `<i class="m${l}" style="--l:${l}"><b></b></i>`).join("")}<small>sicher</small></div>
-      <div class="memstats"><button data-act="words" data-u="${mi}"><b>${unitLearned(mu)}</b><small>Wörter gelernt</small></button>
-        <div class="fade ${due ? "" : "none"}"><b>${due}</b><small>zum Wiederholen</small></div></div>
-      <button class="btn gold wide" data-act="vocab">Vokabeln üben</button>
-      <button class="btn wide" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · Rekord ${cs().blitzBest}` : ""}</button></div>` : ""}`;
+      <div class="memstats"><button class="linkbtn" data-act="words" data-u="${mi}"><b>${unitLearned(mu)}</b> gelernt</button><span class="${due ? "due" : ""}"><b>${due}</b> zum Wiederholen</span></div>
+      <div class="memacts"><button class="btn gold" data-act="vocab">Vokabeln üben</button>
+        <button class="btn" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · ${cs().blitzBest}` : ""}</button></div></div>` : ""}`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
   if (tab === "today") return todayHTML();

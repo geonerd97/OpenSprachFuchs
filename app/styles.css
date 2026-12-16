@@ -530,7 +530,6 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .stat small { font-size: .7rem; font-weight: 800; opacity: .8; margin-left: .05rem; }
 
 .today-head { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
-.today-head h1 { font-size: 1.8rem; }
 .pill { display: inline-block; margin: 0; padding: .25rem .7rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: .85rem; }
 .round { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .8rem; align-items: center; text-align: left;
   border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 18px; background: var(--surface); padding: .8rem 1rem; color: var(--ink); }
@@ -542,7 +541,6 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .go-lesson { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: 1rem; }
 .go-lesson .round-n { width: 2.8rem; height: 2.8rem; font-size: 1.15rem; }
 .go-arrow { grid-row: 1 / span 2; grid-column: 3; color: var(--accent); display: grid; transform: rotate(-90deg); }
-.quietlink { display: inline-flex; align-items: center; gap: .4rem; justify-self: center; color: var(--ink-2); }
 
 /* Opening gifts: the box wobbles while the server counts, then the lid flies off and the gems burst out. */
 .giftmodal { text-align: center; justify-items: center; }
@@ -594,12 +592,16 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .mlegend { display: flex; align-items: center; gap: 4px; }
 .mlegend i { width: 18px; }
 .mlegend small { color: var(--ink-2); font-size: .78rem; margin-inline: .2rem; }
-.memstats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.memstats > * { display: grid; gap: .1rem; text-align: left; border-radius: 14px; padding: .6rem .8rem; background: var(--surface-2); border: 0; color: var(--ink); }
-.memstats b { font: 800 1.5rem var(--display); }
-.memstats small { color: var(--ink-2); font-size: .82rem; }
-.memstats .fade:not(.none) { background: var(--gold-soft); }
-.memstats .fade:not(.none) b { color: var(--gold-deep); }
+.memstats { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .9rem; color: var(--ink-2); font-weight: 700; }
+.memstats b { color: var(--ink); font-weight: 800; }
+.memstats .linkbtn { color: var(--ink-2); font-weight: 700; padding: 0; }
+.memstats .due b { color: var(--gold-deep); }
+.memacts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.memacts .btn { min-width: 0; padding-inline: .5rem; }
+.today-head h1 { font-size: 1.5rem; }
+/* Today fits on one phone screen without scrolling (360 × 720 and up): tighter spacing above the tab bar. */
+.home.tab-today { padding-block: 1rem calc(5rem + env(safe-area-inset-bottom)); gap: .8rem; }
+.tab-today .panel { gap: .65rem; padding-block: .95rem; }
 
 /* Lesson extras: sound off for this lesson, the unit a mixed task comes from, the reason for an answer, how sure. */
 .quietbtn { align-items: center; gap: .3rem; font-weight: 800; font-size: .85rem; }

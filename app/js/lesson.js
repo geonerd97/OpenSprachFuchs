@@ -7,11 +7,9 @@ let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "t
    speaking, those tasks become reading and typing). beginLesson takes them. */
 let nextOpts = {};
 /* The big button on Today: the current lesson of the path, its unit's mini game, or mixed practice once all is done. */
-function startNext(quiet) {
-  nextOpts = { quiet: !!quiet };
+function startNext() {
   const s = nextStep();
   if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u);
-  nextOpts = {};
 }
 
 function startLesson(ui_, li) {
