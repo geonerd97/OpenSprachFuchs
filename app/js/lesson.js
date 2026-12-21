@@ -2,16 +2,10 @@
 /* ---------- Lesson flow ----------
    Every round (lesson, practice, test, blitz, dialogue, mastery) runs through beginLesson() and ends in finish(). */
 /* ---------- Lesson flow ---------- */
-let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "today" }, result = null;
+let view = "home", L = null, ui = { pop: null, modal: null, shake: null, tab: "path" }, result = null;
 /* Options for the next round, set just before it starts: whether it runs without sound (quiet: no listening, no
    speaking, those tasks become reading and typing). beginLesson takes them. */
 let nextOpts = {};
-/* The big button on Today: the current lesson of the path, its unit's mini game, or mixed practice once all is done. */
-function startNext() {
-  const s = nextStep();
-  if (!s) startTraining(false); else if (s.kind === "lesson") startLesson(s.u, s.l); else startBonus(s.u);
-}
-
 function startLesson(ui_, li) {
   syncHearts();
   if (st.settings.hearts && st.hearts <= 0) { ui.modal = "hearts"; render(); return; }
@@ -436,6 +430,7 @@ function finish() {
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
     comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
     unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1,
+    lesson: L.kind === "lesson" ? { u: L.unit, n: L.lesson + 1 } : null,
     memory: memoryResult(), newDay: weekCount() > weekDaysBefore, weekUp: weekStreak() > weeksBefore ? weekStreak() : 0 };
   sfx("win"); view = "result"; L = null; render(); confetti(); reportDay(); reportLearningDay();
 }

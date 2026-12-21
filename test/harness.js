@@ -44,9 +44,9 @@ function loadGame(windowExtra = {}, { store = {}, packs = true, fetch: fetchImpl
     deleteAccount, signOut, addFriend, acceptFriend, removeFriend, sendGift, claimGifts, loadFriends, reportLearningDay, sendReports, newKey, normalizeKey,
     deriveKeys, encryptState, decryptState, pairStreak, friendLearnedToday, checkAppUpdate, hintSpans, exampleFor, unitUnlocked, startBonus, bonusKind, gameWords, wordSearchTap, scrambleTap, memoryTap, guessTap, guessNext, storyToQuestions, storyAnswer, bonusDone, setMyName, friendLink, parseFriendLink, handleFriendLink, keyReminderDue, checkKeyEnd, qrMatrix, qrSVG, wordKnown, exWords, NEW_PER_LESSON, LESSONS_PER_UNIT, unitComplete, lessonsOf, lessonsTotal, migrateLessons, fetchPackIndex, checkPackUpdates, downloadPack, removePack, packUpdates, installPack, PACK_SHA, packListHTML, noticesHTML, packGroups, canListen, canSpeak, checkVoice, noVoice,
     kidsEnable, kidsCheckPin, kidsLock, kidsOn, kidsSet, kidsUsed, kidsStore, kidsFriendsOff, pinMatches, inBedtime, kidsLockHTML, kidsModalHTML, pinModalHTML, kidsForgot, parentOk,
-    AVATAR_ITEMS, AVATAR_CATS, AVATAR_MILESTONES, buyPart, wearPart, checkAvatarMilestones, avatarLook, ownsPart, foxFigureHTML, foxHTML, foxCheerHTML, foxSadHTML, avatarShopHTML, get C() { return C },
+    AVATAR_ITEMS, AVATAR_CATS, AVATAR_MILESTONES, buyPart, wearPart, checkAvatarMilestones, avatarLook, ownsPart, foxFigureHTML, foxCheerHTML, foxSadHTML, avatarShopHTML, get C() { return C },
     get PACK_INDEX() { return PACK_INDEX }, get PRIVACY_HTML() { return PRIVACY_HTML }, get result() { return result }, get L() { return L }, get st() { return st }, set st(v) { st = v },
-    weekStreak, syncWeeks, weekCount, confidenceAsked, explainAnswer, lessonHTML, startNext, todayUnit, nextStep, seenWords, quietLesson,
+    weekStreak, syncWeeks, weekCount, confidenceAsked, explainAnswer, lessonHTML, todayUnit, TREE_KINDS, treeKind, nextStep, seenWords, quietLesson,
     get CODE() { return CODE }, get view() { return view }, set view(v) { view = v }, set L(v) { L = v }, UNITS: () => UNITS`;
   const g = new Function("localStorage", SRC + `;return { ${exportsList} };`)(localStorage);
   g.click = (act, data = {}) => clickHandler({ target: { closest: () => ({ dataset: Object.assign({ act }, data) }) } });

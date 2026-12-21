@@ -253,15 +253,3 @@ function gameFooterHTML() {
     : g.kind === "memory" ? `${g.found.size} von ${g.words.length} Paaren` : g.kind === "story" ? "Wähle die passende Antwort." : GAME_INFO[g.kind].desc;
   return `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">${note}</p></div></footer>`;
 }
-/** The fifth node of a unit on the path: open after the four lessons, and needed for the next unit. */
-function bonusNodeHTML(u, ui_, open) {
-  const ready = open && done(u.id) >= lessonsOf(u), kind = bonusKind(ui_), info = GAME_INFO[kind], fin = bonusDone(u.id), id = `${ui_}-b`;
-  const state = !ready ? "locked" : fin ? "done" : "current";
-  const pop = ui.pop === id && ready ? `<div class="node-pop" role="dialog" style="--c:var(--gold)"><h3>${info.em} ${kind === "story" ? esc(storyFor(u.id).title) : info.name}</h3>
-    <p>${info.desc}</p>
-    <button class="btn wide" data-act="bonus" data-u="${ui_}">${fin ? "Nochmal spielen" : "Spielen"}</button></div>` : "";
-  const icon = state === "locked" ? I.lock(26) : `<span aria-hidden="true">${info.em}</span>`;
-  return `<div class="node-wrap bonus-wrap ${state}" style="--c:var(--gold);--cd:var(--gold-deep)">
-    ${state === "current" ? `<span class="ring" style="--c:var(--gold)">` : ""}<button class="node bonus-node ${state} ${ui.shake === id ? "shake" : ""}" data-act="node" data-id="${id}" data-state="${state === "locked" ? "locked" : "open"}"
-    aria-label="${esc(u.title)}, ${kind === "story" ? "Kurzgeschichte" : info.name}${state === "locked" ? ", gesperrt" : fin ? ", geschafft" : ""}">${icon}<span class="bonus-name">${kind === "story" ? "Geschichte" : info.name}</span></button>${state === "current" ? "</span>" : ""}</div>${pop}`;
-}

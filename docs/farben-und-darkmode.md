@@ -166,3 +166,27 @@ Stand: 2026-12-07. Grundlage: Studien und Normen (Quellen am Ende). Wo die Beleg
 - Deci, E. L., Koestner, R. & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. *Psychological Bulletin*, 125(6), 627–668. https://pubmed.ncbi.nlm.nih.gov/10589297/
 - Sharif, M. A. & Shu, S. B. (2017). The benefits of emergency reserves: Greater preference and persistence for goals that have slack with a cost. *Journal of Marketing Research*, 54(3), 495–509. https://doi.org/10.1509/jmr.15.0231
 - Sharif, M. A. & Shu, S. B. (2021). Nudging persistence after failure through emergency reserves. *Organizational Behavior and Human Decision Processes*, 163, 17–29. https://chibe.upenn.edu/publications/nudging-persistence-after-failure-through-emergency-reserves/
+
+## 6. Wald-Palette (2026-12, Design „Waldpfad“)
+
+Mit dem Wald-Design wechselt die Akzentfarbe von Violett zu Waldgrün; Holz für die Schilder der Einheiten, Orange für die aktuelle Lektion. Die Bedeutungen aus Abschnitt 2 und 3 bleiben: **richtig = Blau, falsch = Orange, immer mit Symbol und Text.** Grün ist hier nur Marken- und Knopffarbe, kein Signal für „richtig“, damit Rot/Grün-Schwäche keine Rolle spielt. Die Bäume färben sich je Einheit (grün, hellgrün, gelb, braun, verschneit); die Farbe ist Schmuck, der Stand steht immer zusätzlich als Zahl („4 von 10 Lektionen“) und als Form (Samen, Setzling, Baum).
+
+| Paar | Kontrast | AA Text | AA groß/UI |
+|---|---|---|---|
+| Text #1F2A1C auf Grund #EEF3E6 | 13,23 | ✔ | ✔ |
+| Text #4E5B47 auf #FFFFFF | 7,21 | ✔ | ✔ |
+| Text #4E5B47 auf Grund #EEF3E6 | 6,39 | ✔ | ✔ |
+| Waldgrün #2F5D3A auf #FFFFFF | 7,64 | ✔ | ✔ |
+| Weiß auf Waldgrün #2F5D3A (Knopf) | 7,64 | ✔ | ✔ |
+| Schild: #FFF4E2 auf Holz #7A4E2D | 6,53 | ✔ | ✔ |
+| Schild klein: #F2D9B6 auf Holz #7A4E2D | 5,20 | ✔ | ✔ |
+| Aktuelle Lektion: Ring #B4500E auf #FFFFFF | 5,13 | ✔ | ✔ |
+| Dunkel: Text #E6EEE0 auf #121C17 | 14,67 | ✔ | ✔ |
+| Dunkel: #A9B8A0 auf #1D2A23 | 7,14 | ✔ | ✔ |
+| Dunkel: Grün #7FB86A auf #121C17 | 7,45 | ✔ | ✔ |
+| Dunkel: #10200F auf Grün #7FB86A (Knopf) | 7,26 | ✔ | ✔ |
+| Dunkel: Schild #FFF4E2 auf Holz #4A3220 | 10,91 | ✔ | ✔ |
+| Dunkel: #E2C9A6 auf Holz #4A3220 | 7,43 | ✔ | ✔ |
+| Dunkel: Ring #E07A2E auf #1D2A23 | 4,97 | ✔ | ✔ |
+
+Im Dunkelmodus sind Knöpfe hellgrün mit dunkler Schrift (wie vorher beim Violett), die Bäume behalten ihre Farben, der Weg wird dunkel („Nachtwald“).

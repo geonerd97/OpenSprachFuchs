@@ -51,7 +51,7 @@ for (const code of codes) {
     }
   }
   // Every tab of the home screen and the word list of every unit must render without throwing.
-  for (const tab of ["today", "path", "practice", "friends", "shop", "profile"]) { g.ui.tab = tab; const h = g.homeHTML(); if (!h.includes('class="tabbar"')) fail("Tab-Leiste fehlt", tab); }
+  for (const tab of ["path", "practice", "friends", "shop", "profile"]) { g.ui.tab = tab; const h = g.homeHTML(); if (!h.includes('class="tabbar"')) fail("Tab-Leiste fehlt", tab); }
   g.ui.tab = "path";
   for (let u = 0; u < g.UNITS().length; u++) { g.ui.modal = "words"; g.ui.wu = u; g.modalHTML(); }
   g.ui.modal = null;
@@ -89,7 +89,7 @@ console.log("Neue Wörter ohne Beispielsatz:", noSentence.size);
   g.st.courses.fr = { progress: {}, mistakes: [] }; g.ui.level = "A1"; g.ui.tab = "path"; g.view = "home";
   const h = g.homeHTML();
   if ((h.match(/data-id="0-\d"/g) || []).length !== 10) fail("Einheit zeigt nicht 10 Lektionen");
-  g.ui.pop = "0-0"; if (!g.homeHTML().includes("Lektion 1 von 10")) fail("Lektionsinfo zeigt nicht 10"); g.ui.pop = null;
+  g.cs().progress[g.UNITS()[0].id] = 1; g.ui.pop = "0-0"; if (!g.homeHTML().includes("Lektion 1 von 10")) fail("Lektionsinfo zeigt nicht 10"); g.ui.pop = null; g.cs().progress = {};
   // The first four lessons bring in the unit's words in portions and practise each new word three times.
   const seenNew = new Set();
   for (let li = 0; li < 4; li++) {
@@ -149,12 +149,12 @@ for (const code of codes) {
   g.ui.tab = "path"; const p = g.homeHTML();
   if (!p.includes('class="path"') || p.includes('data-act="vocab"')) fail("Lernweg-Tab zeigt Falsches");
   g.ui.tab = "practice"; const q = g.homeHTML();
-  if (q.includes('class="path"') || q.includes('data-act="vocab"') || q.includes('data-act="blitz"') || !q.includes('data-act="train"') || !q.includes("Tagesaufgaben")) fail("Üben-Tab zeigt Falsches");
+  if (q.includes('class="path"') || !q.includes('data-act="vocab"') || !q.includes('data-act="blitz"') || !q.includes('data-act="train"') || !q.includes("Tagesaufgaben")) fail("Üben-Tab zeigt Falsches");
   g.ui.tab = "shop"; if (!g.homeHTML().includes('data-act="buy"')) fail("Shop-Tab ohne Angebote");
   g.ui.tab = "friends"; if (!g.homeHTML().includes("Konto anlegen")) fail("Freunde-Tab ohne Konto zeigt keinen Hinweis");
   g.ui.tab = "practice";
-  if (!global.window.opensprachfuchsBack() || g.ui.tab !== "today") fail("Zurück wechselt nicht zu Heute");
-  if (global.window.opensprachfuchsBack()) fail("Zurück auf Heute sollte die App verlassen");
+  if (!global.window.opensprachfuchsBack() || g.ui.tab !== "path") fail("Zurück wechselt nicht zum Lernweg");
+  if (global.window.opensprachfuchsBack()) fail("Zurück auf dem Lernweg sollte die App verlassen");
 }
 
 // Level tabs: the path shows one level (25 units each), the tab switches it, started units stay open.
@@ -165,7 +165,7 @@ for (const code of codes) {
   if (g.UNITS().map(u => u.level).join() !== [...g.UNITS().map(u => u.level)].sort().join()) fail("Einheiten nicht nach Stufe sortiert");
   g.cs().progress = {};
   let h = g.homeHTML();
-  if (!h.includes('data-act="level" data-l="B2"') || (h.match(/class="unit-head/g) || []).length !== 25 || !h.includes(">Einheit 1 von 25<")) fail("Stufen-Reiter oder A1-Pfad fehlen");
+  if (!h.includes('data-act="level" data-l="B2"') || (h.match(/class="sign[ "]/g) || []).length !== 25 || !h.includes(">Einheit 1 von 25<")) fail("Stufen-Reiter oder A1-Pfad fehlen");
   g.click("level", { l: "B1" }); h = g.homeHTML();
   const b1 = g.UNITS().find(u => u.level === "B1");
   if (!h.includes(b1.title) || h.includes(g.UNITS()[0].title + "</h2>") || !h.includes("Noch gesperrt")) fail("Reiter B1 zeigt nicht B1");
@@ -179,7 +179,7 @@ for (const code of codes) {
   g.setCourse("es"); g.st.course = "es"; g.view = "home"; g.ui.tab = "path"; g.ui.level = null; g.ui.pop = null;
   const before = g.homeHTML();
   if ((before.match(/class="path-fox/g) || []).length !== 1 || !before.includes("img/fox.webp")) fail("Fuchs auf dem Lernweg fehlt");
-  const say = h => (h.match(/class="fox-say"[^>]*>([^<]*)</) || [])[1];
+  const say = h => (h.match(/aria-label="Fuchs: ([^"]*)"/) || [])[1];
   g.click("fox");
   const after = g.homeHTML();
   if (!after.includes("path-fox") || say(after) === say(before) || !after.includes(" hop")) fail("Fuchs reagiert nicht aufs Antippen", say(before), say(after));
@@ -310,7 +310,7 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
   const before = g.st.xp;
   answerAll(g);
   if (g.view !== "result") fail("Combo-Lektion endet nicht");
-  else if (!g.resultHTML().includes("fox-cheer flip")) fail("Jubelnder Fuchs nach fehlerfreier Lektion fehlt");
+  else if (!g.resultHTML().includes('class="result-tree"') || !g.resultHTML().includes("fehlerfrei!")) fail("Baum und Fuchs nach fehlerfreier Lektion fehlen");
   else if (g.result.bestCombo < 10 || g.result.comboBonus < 4) fail("Combo-Bonus fehlt", g.result.bestCombo, g.result.comboBonus);
   if (g.st.xp - before < 10 + 5 + g.result.comboBonus) fail("Combo-Bonus nicht gutgeschrieben");
 }
@@ -501,15 +501,15 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
   b.st.avatar.owned.push("crown", "scarf", "hoodie", "bg_night", "sunglasses");
   for (const [cat, id] of [["head", "crown"], ["eyes", "sunglasses"], ["neck", "scarf"], ["body", "hoodie"], ["bg", "bg_night"]]) if (!b.wearPart(cat, id)) fail("Anziehen klappt nicht", id);
   const inBox = html => { const m = html.match(/<span class="fox-av[^"]*"[^>]*>(.*?)<img class="fox-img" src="img\/fox\.webp"/s); return m ? ["crown", "sunglasses", "scarf", "hoodie", "bg_night"].every(id => m[1].includes(`data-part="${id}"`)) : false; };
-  if (!inBox(b.foxHTML("left"))) fail("Fuchs auf dem Lernweg ohne Avatar");
+  if (!inBox(b.foxFigureHTML(56))) fail("Fuchs auf dem Lernweg ohne Avatar");
   if (!inBox(b.foxCheerHTML(true)) || !inBox(b.foxCheerHTML(false))) fail("Jubelnder Fuchs ohne Avatar");
   if (!inBox(b.foxSadHTML())) fail("Trauriger Fuchs ohne Avatar");
   b.view = "home"; b.ui.tab = "path";
   if (!inBox(b.homeHTML())) fail("Lernweg zeigt den Fuchs ohne Avatar");
-  if (!/left:-?[\d.]+%;top:-?[\d.]+%;width:[\d.]+%;height:[\d.]+%/.test(b.foxHTML("left"))) fail("Avatar-Teile nicht in Prozent verankert");
+  if (!/left:-?[\d.]+%;top:-?[\d.]+%;width:[\d.]+%;height:[\d.]+%/.test(b.foxFigureHTML(56))) fail("Avatar-Teile nicht in Prozent verankert");
   // A part from a newer app version (unknown id) is ignored, not drawn and not lost.
   b.st.avatar.owned.push("future_hat"); b.st.avatar.worn.head = "future_hat";
-  if (b.foxHTML("left").includes("future_hat") || b.avatarLook().head) fail("Unbekanntes Teil wird gezeichnet");
+  if (b.foxFigureHTML(56).includes("future_hat") || b.avatarLook().head) fail("Unbekanntes Teil wird gezeichnet");
   if (!b.st.avatar.owned.includes("future_hat")) fail("Unbekanntes Teil geht verloren");
 }
 
@@ -757,7 +757,7 @@ g.view = "home";
     if (g.view !== "result" || !g.result.newDay || g.result.weekUp !== 2) fail("Wochenziel nach der ersten Runde nicht erreicht", g.view, g.result && g.result.weekUp);
     if (!g.resultHTML().includes("Wochenziel geschafft!")) fail("Ergebnis nennt das Wochenziel nicht");
     if (!g.resultHTML().includes('data-act="resultdone"')) fail("Weiter auf dem Ergebnis führt nicht weiter");
-    if (!g.homeHTML().includes("2<small>Wo.</small>")) fail("Kopfzeile zeigt die Wochen-Serie nicht");
+    if (!g.homeHTML().includes("2 Wochen in Folge\"")) fail("Kopfzeile zeigt die Wochen-Serie nicht");
     g.st.friends = { 1: "Anna" };
     g.friends.list = [
       { id: 1, status: "accepted", code: "AAAA-1111", streak: 12, streakDay: day(0), lastDay: day(0) },
@@ -803,24 +803,36 @@ g.view = "home";
     const m = g.mergeSaves({ weeks: { a: 1 }, savedAt: 1 }, { weeks: { b: 1 }, savedAt: 2 });
     if (!m.weeks || !m.weeks.a || !m.weeks.b) fail("Zusammenführen verliert Wochen", m.weeks);
   }
-  // Today: one button for the current lesson of the path, the week, the unit's words with vocabulary and blitz round.
+  // The path is the start: the current lesson is a sapling with the fox and a start button, done lessons are trees of
+  // the unit's kind, locked ones seeds; "Üben" has the word forest of the current unit with vocabulary and blitz round.
   {
-    g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "today";
-    const t0 = g.homeHTML();
-    if ((t0.match(/data-act="next"/g) || []).length < 1 || t0.includes('data-act="round"') || t0.includes("Runde")) fail("Heute-Tab: nicht genau ein Lektions-Knopf");
-    if (!t0.includes('class="mgrid"') || !t0.includes('class="wdays"') || !t0.includes('data-act="vocab"') || !t0.includes('data-act="blitz"')) fail("Heute-Tab ohne Woche, Vokabeln oder Blitzrunde");
+    g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "path"; g.ui.level = null;
+    g.st.courses.en = { progress: {}, mistakes: [], bonus: {} };
+    const p0 = g.homeHTML();
+    if (!p0.includes('class="trail"') || !p0.includes('class="tbubble') || !p0.includes("Lektion 1 · ") || !p0.includes('class="path-fox trail-fox')) fail("Lernweg ohne Waldpfad, Fuchs oder Start");
+    if (p0.includes("Gieß") || p0.includes("sagt der Fuchs") || p0.includes("Fuchs sagt")) fail("Lernweg mit verspielten Texten");
+    if ((p0.match(/class="node tree-node current/g) || []).length !== 1) fail("Nicht genau eine aktuelle Lektion auf dem Pfad");
+    if (g.treeKind(0).id !== "green" || g.treeKind(4).id !== "snow" || g.treeKind(5).id !== "green") fail("Baumarten gehen nicht reihum");
     const s0 = g.nextStep();
-    g.click("next");
-    if (g.view !== "lesson" || g.L.kind !== "lesson" || g.L.unit !== s0.u || g.L.lesson !== s0.l) fail("Knopf startet nicht die aktuelle Lektion", g.view, g.L && g.L.kind);
+    g.click("start", { u: String(s0.u), l: String(s0.l) });
+    if (g.view !== "lesson" || g.L.kind !== "lesson" || g.L.unit !== s0.u || g.L.lesson !== s0.l) fail("Start auf dem Pfad startet nicht die aktuelle Lektion", g.view, g.L && g.L.kind);
+    if (!g.lessonHTML().includes('class="barfox"')) fail("Kein Fuchs am Fortschrittsbalken");
     answerAll(g);
-    if (g.view === "lesson") fail("Lektion von Heute endet nicht");
+    if (g.view === "lesson") fail("Lektion vom Pfad endet nicht");
+    const rh = g.resultHTML();
+    if (!rh.includes('class="result-tree"') || !rh.includes(`Lektion ${s0.l + 1} geschafft`)) fail("Ergebnis ohne Baum oder Lektionsnummer");
+    if (/gewachsen|Baum am Pfad/.test(rh)) fail("Ergebnis mit verspieltem Text");
     // Issue #65: the result lists the words only in the language, without translation, day or legend.
-    const rh = g.resultHTML(), mg = rh.includes("memgrow") ? rh.slice(rh.indexOf("memgrow"), rh.indexOf("</div></div>", rh.indexOf("memgrow")) + 12) : "";
+    const mg = rh.includes("memgrow") ? rh.slice(rh.indexOf("memgrow"), rh.indexOf("</div></div>", rh.indexOf("memgrow")) + 12) : "";
     if (!mg || !mg.includes('class="mrow"')) fail("Ergebnis ohne Vokabeln");
     else if (/<small|vorher|Lernfortschritt|morgen|heute noch|in \d+ Tagen/.test(mg)) fail("Ergebnis-Vokabeln nicht gekürzt", mg.slice(0, 300));
-    if (rh.includes("Runde")) fail("Ergebnis nennt noch Runden");
+    g.view = "home"; g.ui.tab = "path";
+    const p1 = g.homeHTML();
+    if (!p1.includes('class="node tree-node done') || !p1.includes(g.TREE_KINDS[0].c1)) fail("Geschaffte Lektion ist kein Baum der Einheit");
     // Vocabulary and blitz round take the words of the current unit (with too few known ones, the earlier units help).
-    g.view = "home"; g.ui.tab = "today";
+    g.ui.tab = "practice";
+    const t0 = g.homeHTML();
+    if (!t0.includes('class="wforest"') || !t0.includes('data-act="vocab"') || !t0.includes('data-act="blitz"')) fail("Üben ohne Wortwald, Vokabeln oder Blitzrunde");
     const cu = g.UNITS()[g.todayUnit()], ids = new Set(g.UNITS().slice(0, g.todayUnit() + 1).flatMap(u => u.words.map(w => "w:" + w.id)));
     for (const k of g.UNITS()[0].words.slice(0, 6)) g.seenWords()[k.id] = 1;
     g.click("vocab");
@@ -830,6 +842,13 @@ g.view = "home";
     g.click("blitz");
     if (g.view !== "lesson" || g.L.kind !== "blitz" || !g.L.pool.words.every(w => ids.has("w:" + w.id))) fail("Blitzrunde nicht mit Wörtern der Einheit");
     g.view = "home"; g.L = null; g.ui.modal = null; g.ui.pop = null;
+    // Profile: the fox, the numbers and the forest grown so far; the week opens from the top bar.
+    g.ui.tab = "profile";
+    const pr = g.homeHTML();
+    if (!pr.includes('class="profile-head"') || !pr.includes("Dein Wald") || !pr.includes('class="cforest"')) fail("Profil ohne Fuchs oder Wald");
+    g.click("week");
+    if (g.ui.modal !== "week" || !g.modalHTML().includes('class="wdays"')) fail("Woche öffnet sich nicht aus der Kopfzeile");
+    g.ui.modal = null;
   }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
   {

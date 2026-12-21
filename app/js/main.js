@@ -39,7 +39,6 @@ function act(a, ds) {
       sfx("tap"); ui.pop = ui.pop === ds.id ? null : ds.id; render(); return;
     }
     case "start": nextOpts = { quiet: ds.q === "1" }; startLesson(+ds.u, +ds.l); nextOpts = {}; return;
-    case "next": ui.pop = null; startNext(); return;
     case "quiet": quietLesson(!L.quiet); return;
     case "conf": L.conf = L.conf === +ds.c ? 1 : +ds.c; sfx("tap"); render(); return;
     case "weekgoal": st.settings.weekGoal = Math.min(7, Math.max(1, weekGoal() + +ds.d)); syncWeeks(); save(); sfx("tap"); render(); return;
@@ -90,6 +89,7 @@ function act(a, ds) {
       render(); return; }
     case "refill": startTraining(true, true); return;
     case "hearts": ui.pop = null; ui.modal = "hearts"; render(); return;
+    case "week": ui.pop = null; ui.modal = "week"; render(); return;
     case "courses": ui.pop = null; ui.modal = "courses"; render(); return;
     case "level": ui.pop = null; ui.level = ds.l; sfx("tap"); render(); return;
     case "pickcourse": ui.level = null; st.course = ds.c; setCourse(ds.c); save(); ui.modal = null; sfx("tap"); render(); window.scrollTo(0, 0); checkVoice(); return;
@@ -269,7 +269,7 @@ window.opensprachfuchsBack = () => {
   if (ui.modal) { ui.modal = null; ui.pinFor = null; ui.parentUntil = 0; render(); return true; }
   if (ui.pop) { ui.pop = null; render(); return true; }
   if (view === "lesson") { ui.modal = "quit"; render(); return true; }
-  if (view === "home" && ui.tab !== "today") { ui.tab = "today"; render(); window.scrollTo(0, 0); return true; }
+  if (view === "home" && ui.tab !== "path") { ui.tab = "path"; render(); window.scrollTo(0, 0); return true; }
   if (view === "signin") { view = st.onboarded ? "home" : "welcome"; render(); return true; }
   if (!["home", "welcome", "langs", "newkey"].includes(view)) { view = "home"; L = null; render(); scrollToCurrent(); return true; }
   return false;
