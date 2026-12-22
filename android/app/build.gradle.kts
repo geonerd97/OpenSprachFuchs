@@ -15,8 +15,8 @@ android {
         applicationId = "de.opensprachfuchs.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 34
-        versionName = "0.2.0"
+        versionCode = 35
+        versionName = "0.3.0"
         // Friend links (QR codes) open the app: the backend's host, see CONFIG.BACKEND_URL in app/js/config.js.
         manifestPlaceholders["linkHost"] = "app.opensprachfuchs.workers.dev"
         // The backend's earlier address, still in friend links shared before 0.0.15.

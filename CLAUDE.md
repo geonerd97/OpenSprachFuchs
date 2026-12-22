@@ -13,7 +13,8 @@ Verantwortlich/Kontakt: M. Reger, opensprachfuchs@gmx.net (bewusst abgekürzt un
 - Backend kostenlos bei **Cloudflare** (Worker + D1 + statische Dateien). Live unter `https://app.opensprachfuchs.workers.dev/` (Worker `app`; derselbe Worker läuft zusätzlich unter dem alten Namen `opensprachfuchs` = `https://opensprachfuchs.opensprachfuchs.workers.dev/` für App-Versionen bis 0.0.14 und alte Freundes-Links, `npm run deploy` aktualisiert beide), D1-Datenbank `opensprachfuchs` in Westeuropa (`weur`). Deploy: `cd worker && npm run deploy`.
 - **Keine Liga.** Thai, Schweizerdeutsch und Kölsch sollen später als Pakete nachgeliefert werden (die Inhalte der Vorversion liegen nicht im öffentlichen Repository; der Maintainer hat sie im privaten Verlauf auf seinem Gitea). Das Paketformat dafür steht (Format 2 seit 2026-11-08: `group` „dialects“, `noTyping`, `noListen`, `speech`, `spellings`, Umschrift `tr`; siehe `packs/README.md`); Thai braucht noch eigene Prüfung.
 
-## Stand (2026-12-17)
+## Stand (2026-12-22)
+- **Version 0.3.0** (versionCode 35, experimentell) vorbereitet: Wald-Design (Verlauf 2026-12-21). Noch nicht auf `main`, nicht deployt, kein Release.
 - **Release 0.2.0** (versionCode 34, experimentell, GitHub-Pre-release `v0.2.0`, Commit `7805d85` auf `main`). Redesign „Rhythmus“ (Branch `claude/sharp-thompson-pumnmb`, per Fast-Forward übernommen; siehe Verlauf 2026-12-07 und 2026-12-15). Backend (beide Worker) mit diesem Stand deployt. Alle 0.x-Releases sind Pre-releases.
 - Vorher: **Release 0.1.13** (versionCode 33, experimentell, GitHub-Pre-release `v0.1.13`). Alle 0.x-Releases sind Pre-releases; `newerVersion` vergleicht die Stellen als Zahlen, 0.1.13 gilt also gegenüber 0.1.12 als neuer. Backend (beide Worker) am 07.12. deployt. Enthält PR #63 (Fix #62 und verzögerte Sprachausgabe, Verlauf 2026-12-05). Vorgänger: 0.1.12 (Kindermodus).
 - Offene Issues: keine. Offene PRs: keine. PR #63 (`dev` → `main`) ist gemergt, Issue #62 geschlossen. Auf GitHub stehen noch die Branches `dev` und `claude/friendly-cori-g2pbbz` (beide auf dem Stand von `main`, können gelöscht werden).
@@ -28,7 +29,7 @@ Verantwortlich/Kontakt: M. Reger, opensprachfuchs@gmx.net (bewusst abgekürzt un
 |---|---|
 | `app/` | Die App: `index.html`, `styles.css`, `js/*.js`. Kein Build-Schritt, keine Abhängigkeiten. Schrift Nunito als Datei in der App (`app/fonts/nunito.woff2`, variabel, nur Latin-Teilmenge, 39 KB, SIL OFL in `app/fonts/OFL.txt`, aus `@fontsource-variable/nunito` 5.3.0); Grundstärke 650, Überschriften 800, Systemschrift nur als Rückfall. Die Skripte teilen sich den globalen Gültigkeitsbereich, Reihenfolge wie in `index.html`. |
 | `web/` | Nur für die Web-App: `manifest.webmanifest`, Icons (aus `docs/logo.webp`, `icon-maskable.png` mit Rand für runde Masken), `sw.js` (Vorlage für den Service Worker) |
-| `android/` | WebView-App, Paket `de.opensprachfuchs.app`, Version 0.2.0 (versionCode 34, experimentell; 0.x-Releases sind auf GitHub Pre-releases) |
+| `android/` | WebView-App, Paket `de.opensprachfuchs.app`, Version 0.3.0 (versionCode 35, experimentell; 0.x-Releases sind auf GitHub Pre-releases) |
 | `packs/` | Sprachpakete `en/fr/es/it/pt/hr/da.json`, Format in `packs/README.md` |
 | `worker/` | Cloudflare Worker (`src/index.js`), `schema.sql`, `wrangler.example.toml` (Vorlage; die echte `wrangler.toml` mit der Datenbank-ID ist lokal und gitignored); `public/` wird gebaut (gitignored) |
 | `tools/packs.mjs` | `check` / `format` / `build` (nach `worker/public/packs/` inkl. `index.json` mit sha256, `group`, `format`; Format-2-Pakete in `packs2`) / `bundle <Ordner> [--dialects]` (Pakete für die APK: nur Hauptsprachen) |
