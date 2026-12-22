@@ -29,6 +29,14 @@ Zusätzlich in allen neun Paketen: deutscher Satz im Gespräch „Bestellen mit 
 - **Englisch:** „I am in the third class“ → „I am in third grade“, „I am writing a test tomorrow“ → „I have a test tomorrow“, „The vote had a clear majority“ → „There was a clear majority in the vote“ u. a.
 - **Gespräch „Mit Adresse zum Hotel“** (alle Sprachen geprüft): „Klimaanlage etwas kühler stellen“ war in mehreren Sprachen als „herunterdrehen“ übersetzt (mehrdeutig, eher „weniger kühlen“); jetzt eindeutig „kühler“.
 
+## Nachtrag 2026-12-22: neue Beispielsätze
+
+In Türkisch (482), Dänisch (456) und Kroatisch (431) sind Beispielsätze dazugekommen, geschrieben von Claude (KI) und noch von niemandem geprüft. Weil das Wort in seiner Grundform vorkommen soll, klingen manche Sätze etwas steif. Zuerst ansehen:
+
+- **Türkisch:** `body` „Ağrımak“ ne demek?, `apartment` „Damlamak“ ne demek? (nur so kam die Grundform natürlich vor), `mobility` „Bu yol bir dolambaç“, `forecast` „Su yükselmek üzere“.
+- **Kroatisch:** Verben mit „se“ stehen zusammen („Nije lako preseliti se“, „Prijaviti se na let možete online“, „Srušiti se može svaki program“); im Alltag steht „se“ oft weiter vorn.
+- **Dänisch:** `lostfound` „Hun vil give besked i morgen“, `conflicts` „Han vil undskylde sig“ und „Det er på tide at forliges“.
+
 ## Zweifelsfälle für Muttersprachler
 
 Diese Einträge habe ich nicht oder nur vorsichtig geändert; hier lohnt ein Blick von jemandem, der die Sprache spricht.

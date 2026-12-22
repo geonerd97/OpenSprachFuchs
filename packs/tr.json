@@ -277,7 +277,7 @@
     "öğreniyoruz": "wir lernen",
     "ödevini": "deine Hausaufgabe",
     "yaptın": "hast du gemacht",
-    "onda": "um zehn",
+    "onda": "um zehn / er hat (bei ihm)",
     "sınava": "zur Prüfung",
     "giriyorum": "ich schreibe (Prüfung)",
     "aldım": "ich habe bekommen",
@@ -382,7 +382,7 @@
     "biz": "wir",
     "lizbon'a": "nach Lissabon",
     "gitmedik": "wir waren nicht",
-    "önce": "vor",
+    "önce": "zuerst / vor",
     "yaptık": "wir haben gemacht",
     "İspanya'ya": "nach Spanien",
     "ettik": "wir haben gemacht",
@@ -1321,7 +1321,7 @@
     "yaşayamam": "ich könnte nicht leben",
     "değiştiriyor": "verändert",
     "ödeyemiyor": "kann nicht bezahlen",
-    "artık": "nicht mehr",
+    "artık": "nun / nicht mehr",
     "evleri": "die Häuser",
     "sakinleri": "die Bewohner",
     "aynı": "gleich",
@@ -1504,7 +1504,7 @@
     "bizden": "von uns",
     "naziksiniz": "Sie sind freundlich",
     "İstasyona": "zum Bahnhof",
-    "suyu": "der Saft",
+    "suyu": "das Wasser / der Saft",
     "içeceksiniz": "trinken Sie",
     "kenarına": "an den Rand",
     "oturabilir": "sitzen kann",
@@ -1668,7 +1668,7 @@
     "yürüyerek": "zu Fuß",
     "şurubu": "den Sirup",
     "vereyim": "ich gebe",
-    "ona": "ihr",
+    "ona": "ihm / ihr",
     "mililitre": "Milliliter",
     "verin": "geben Sie",
     "gitmeliyiz": "wir sollten gehen",
@@ -1958,7 +1958,138 @@
     "marco'nun": "Marcos",
     "sara'nın": "Sara hat (… von Sara)",
     "ortalığı": "alles (die Umgebung)",
-    "ortalığı toplarken": "beim Aufräumen"
+    "ortalığı toplarken": "beim Aufräumen",
+    "herkese": "allen",
+    "ya sen": "und du",
+    "ya": "und (was ist mit)",
+    "soruyu": "die Frage",
+    "geçerli": "gültig",
+    "satılıyor": "wird verkauft",
+    "doğru": "richtig",
+    "burası": "dieser Ort / hier",
+    "sizde": "bei Ihnen",
+    "arkadaştır": "ist ein Freund",
+    "endişelenir": "macht sich Sorgen",
+    "köyde": "im Dorf",
+    "istemiyorum": "ich will nicht",
+    "istemiyoruz": "wir wollen nicht",
+    "gri": "grau",
+    "uyur": "schläft",
+    "insanda": "beim Menschen",
+    "ağrısı": "Schmerzen",
+    "karın ağrısı": "Bauchschmerzen",
+    "bardakta": "im Glas",
+    "ülkeler": "Länder",
+    "masada": "auf dem Tisch",
+    "kahvaltıda": "beim Frühstück",
+    "geldi": "ist gekommen",
+    "aylar": "Monate",
+    "yakışıyor": "steht (dir) gut",
+    "amcam": "mein Onkel",
+    "koyu": "dunkel",
+    "uçuyor": "fliegt",
+    "gerekli": "nötig",
+    "denizi": "das Meer",
+    "seyahati": "die Reise",
+    "değilsin": "du bist nicht",
+    "zorunda değilsin": "du musst nicht",
+    "online": "online",
+    "yerde": "an (jedem) Ort",
+    "her yerde": "überall",
+    "alıyorsun": "du nimmst",
+    "yazıyorum": "ich schreibe",
+    "kaldı": "ist übrig",
+    "bilinmiyor": "ist unbekannt",
+    "ayında": "im Monat",
+    "zorundasın": "du musst",
+    "zorundayım": "ich muss",
+    "zorundayız": "wir müssen",
+    "kiralıyoruz": "wir mieten",
+    "ısırdı": "hat gestochen",
+    "karanlık": "dunkel",
+    "kolay": "leicht",
+    "normal": "normal",
+    "saçımı": "meine Haare",
+    "saçıma": "meinen Haaren",
+    "dışarıda": "draußen",
+    "üzücü": "traurig / schade",
+    "yumuşak": "weich",
+    "kumaşta": "im Stoff",
+    "elbiseye": "zum Kleid",
+    "duvarda": "an der Wand",
+    "daveti": "die Einladung",
+    "olumlu": "positiv",
+    "değiliz": "wir sind nicht",
+    "arabada": "im Auto",
+    "şiş": "geschwollen",
+    "nadir": "selten",
+    "biriyim": "ich bin jemand",
+    "sebzeleri": "das Gemüse",
+    "çorbayı": "die Suppe",
+    "kartı": "die Karte",
+    "kutu": "die Schachtel",
+    "grupta": "in der Band",
+    "şarkıda": "im Lied",
+    "tanınmış": "bekannt",
+    "mutfağı": "die Küche",
+    "odayı": "das Zimmer",
+    "iyisi": "das Beste",
+    "en iyisi": "am besten",
+    "ağustos": "August",
+    "zemin": "Boden",
+    "daireyi": "die Wohnung",
+    "rafı": "das Regal",
+    "makinesini": "die Maschine",
+    "çamaşır makinesini": "die Waschmaschine",
+    "bilmiyor": "weiß nicht",
+    "düşmek bilmiyor": "will nicht sinken",
+    "üzere": "kurz davor",
+    "arıyoruz": "wir suchen",
+    "mutluluk": "Freude",
+    "düşük": "niedrig",
+    "başkalarına": "anderen",
+    "partiyi": "die Party",
+    "taşıyor": "trägt",
+    "geleceğimiz": "unsere Zukunft",
+    "plastikten": "Plastik",
+    "sonucu": "das Ergebnis",
+    "pozisyona": "auf die Stelle",
+    "hoşuma": "mir (gefällt)",
+    "hoşuma gidiyor": "gefällt mir",
+    "müsün": "bist du (Fragepartikel)",
+    "memleketi": "die Heimat",
+    "polise": "zur Polizei",
+    "uygulamayı": "die App",
+    "program": "das Programm",
+    "telefonu": "das Handy",
+    "değişiyor": "verändert sich",
+    "ülkede": "im Land",
+    "ülkeler arasında": "zwischen den Ländern",
+    "maaşı": "das Gehalt",
+    "ilerliyor": "macht Fortschritte",
+    "burayı": "diese Stelle",
+    "fiyatta": "beim Preis",
+    "gerçek": "echt",
+    "limanda": "im Hafen",
+    "an": "Moment",
+    "şu an": "jetzt gerade",
+    "kimseyi": "niemanden",
+    "kitle": "Masse",
+    "turizminden": "als Tourismus",
+    "kitle turizminden": "als Massentourismus",
+    "zamanlar": "Zeiten",
+    "o zamanlar": "damals",
+    "ada": "die Insel",
+    "eriyor": "schmilzt",
+    "azalıyor": "wird weniger",
+    "pratik": "praktisch",
+    "yorucu": "anstrengend",
+    "çifte": "doppelt",
+    "diploma": "das Diplom",
+    "hastalar": "die Kranken",
+    "değerli": "wertvoll",
+    "co2": "CO2",
+    "fikir": "Idee / Meinung"
   },
   "glossaryDe": {
     "vielen": "çok",
@@ -2528,7 +2659,96 @@
     "legen": "koymak",
     "vorsorgeuntersuchungen": "koruyucu muayeneler",
     "wert": "değer",
-    "eigenschaft": "özellik"
+    "eigenschaft": "özellik",
+    "schöner": "güzel",
+    "schöne": "güzel",
+    "großes": "büyük",
+    "großer": "büyük",
+    "gilt": "geçerli",
+    "frisches": "taze",
+    "souvenirs": "hediyelik eşya",
+    "verkauft": "satılıyor",
+    "richtige": "doğru",
+    "dorf": "köy",
+    "neue": "yeni",
+    "ohren": "kulak",
+    "arme": "kol",
+    "beine": "bacak",
+    "bauchschmerzen": "karın ağrısı",
+    "süße": "tatlı",
+    "spaß": "eğlence",
+    "spaß machen": "eğlenceli",
+    "wollt": "istiyorsunuz",
+    "nachbarländer": "komşu ülkeler",
+    "fehlen": "eksik",
+    "guter": "iyi",
+    "guten": "iyi",
+    "onkel": "amca",
+    "dunkle": "koyu",
+    "dunkler": "karanlık",
+    "bequem": "rahat",
+    "reicht": "yeterli",
+    "kam": "geldi",
+    "abgefahren": "kalktı",
+    "idee": "fikir",
+    "musst": "zorundasın",
+    "überall": "her yerde",
+    "hängt": "asılı",
+    "nimmst": "alıyorsun",
+    "unbekannt": "bilinmiyor",
+    "gestochen": "ısırdı",
+    "danken": "teşekkür etmek",
+    "schade": "üzücü",
+    "sauberes": "temiz",
+    "saubere": "temiz",
+    "reines": "temiz",
+    "wand": "duvar",
+    "verspäten": "geç kalmak",
+    "interessante": "ilginç",
+    "damit": "bununla",
+    "geschwollenen": "şiş",
+    "seltene": "nadir",
+    "netter": "iyi",
+    "einfaches": "kolay",
+    "zuerst": "önce",
+    "dann": "sonra",
+    "gemüse": "sebze",
+    "langer": "uzun",
+    "laute": "yüksek sesli",
+    "bekannter": "tanınmış",
+    "wechselt": "değiştirir",
+    "wechselt sich ab": "sırayla yapmak",
+    "liegt": "(bir yerde) duruyor",
+    "regal": "raf",
+    "anderen": "başkalarına",
+    "buntes": "renkli",
+    "vorbei": "geçti",
+    "aussprechen": "konuşup halletmek",
+    "zukunft": "gelecek",
+    "bewerben": "başvurmak",
+    "mitarbeiter": "eleman",
+    "grund": "neden",
+    "verlieben": "aşık olmak",
+    "ging": "gitti",
+    "gesunde": "sağlıklı",
+    "schlechte": "kötü",
+    "stürzt": "çöküyor",
+    "ländern": "ülkeler",
+    "fortschritte": "ilerleme",
+    "öffentliche": "toplu",
+    "verkehrsmittel": "taşıma",
+    "öffentliche verkehrsmittel": "toplu taşıma",
+    "echte": "gerçek",
+    "damals": "o zamanlar",
+    "ehemalige": "eski",
+    "geringer": "daha az",
+    "tägliche": "her günkü",
+    "doppelte": "çifte",
+    "beantragen": "talep etmek",
+    "positiv": "olumlu",
+    "mensch": "insan",
+    "co2": "CO2",
+    "hat": "var"
   },
   "units": [
     {
@@ -2560,7 +2780,9 @@
         {"id":"basics.s08","de":"Gern geschehen.","t":"Rica ederim."},
         {"id":"basics.s09","de":"Es tut mir leid.","t":"Özür dilerim."},
         {"id":"basics.s10","de":"Bis morgen!","t":"Yarın görüşürüz!"},
-        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":"İyi günler!"}
+        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":"İyi günler!"},
+        {"id":"basics.s12","de":"Tschüss, bis bald!","t":"Hoşça kal, yakında görüşürüz!"},
+        {"id":"basics.s13","de":["Gute Nacht zusammen!","Gute Nacht an alle!"],"t":"Herkese iyi geceler!"}
       ]
     },
     {
@@ -2593,7 +2815,12 @@
         {"id":"talk.s08","de":"Bitte sprechen Sie langsamer.","t":"Lütfen daha yavaş konuşun."},
         {"id":"talk.s09","de":"Was bedeutet das?","t":"Bu ne demek?"},
         {"id":"talk.s10","de":"Wie sagt man das auf Türkisch?","t":["Bunu Türkçe nasıl söylersiniz?","Bu Türkçede nasıl denir?"]},
-        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":"Memnun oldum!"}
+        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":"Memnun oldum!"},
+        {"id":"talk.s12","de":"Mir geht es gut, und dir?","t":["Ben iyiyim, ya sen?","İyiyim, ya sen?"]},
+        {"id":"talk.s13","de":"Das ist ein schöner Name.","t":"Bu güzel bir isim."},
+        {"id":"talk.s14","de":"Deutschland ist ein großes Land.","t":"Almanya büyük bir ülke."},
+        {"id":"talk.s15","de":"Ich möchte alles verstehen.","t":"Her şeyi anlamak istiyorum."},
+        {"id":"talk.s16","de":"Ich möchte die Frage wiederholen.","t":"Soruyu tekrarlamak istiyorum."}
       ]
     },
     {
@@ -2625,7 +2852,8 @@
         {"id":"money.s07","de":"Die Quittung, bitte.","t":"Fiş, lütfen."},
         {"id":"money.s08","de":"Ich möchte zwei, bitte.","t":"İki tane istiyorum, lütfen."},
         {"id":"money.s09","de":"Wo ist ein Geldautomat?","t":["Bankamatik nerede?","ATM nerede?"]},
-        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":"Üstü kalsın."}
+        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":"Üstü kalsın."},
+        {"id":"money.s13","de":"Gilt diese Karte hier?","t":"Bu kart burada geçerli mi?"}
       ]
     },
     {
@@ -2692,7 +2920,9 @@
         {"id":"food.s07","de":"Was empfehlen Sie?","t":"Ne önerirsiniz?"},
         {"id":"food.s08","de":"Die Rechnung, bitte.","t":"Hesap, lütfen."},
         {"id":"food.s09","de":"Das Essen ist sehr lecker.","t":"Yemek çok lezzetli."},
-        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":"Bir su daha, lütfen."}
+        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":"Bir su daha, lütfen."},
+        {"id":"food.s11","de":"Ist das Hähnchen oder Fisch?","t":"Bu tavuk mu, balık mı?"},
+        {"id":"food.s13","de":"Ist dieses Gericht vegetarisch?","t":"Bu yemek vejetaryen mi?"}
       ]
     },
     {
@@ -2723,7 +2953,10 @@
         {"id":"shop.s07","de":"Wann schließt der Laden?","t":"Dükkan ne zaman kapanıyor?"},
         {"id":"shop.s08","de":"Eine Flasche Wasser, bitte.","t":"Bir şişe su, lütfen."},
         {"id":"shop.s09","de":"Wo finde ich Sonnencreme?","t":"Güneş kremini nerede bulabilirim?"},
-        {"id":"shop.s10","de":"Das ist zu klein.","t":"Bu çok küçük."}
+        {"id":"shop.s10","de":"Das ist zu klein.","t":"Bu çok küçük."},
+        {"id":"shop.s13","de":"Ich möchte frisches Obst kaufen.","t":"Taze meyve almak istiyorum."},
+        {"id":"shop.s15","de":["Hier werden Souvenirs verkauft.","Hier verkauft man Souvenirs."],"t":"Burada hediyelik eşya satılıyor."},
+        {"id":"shop.s18","de":"Ich möchte das anprobieren.","t":"Bunu denemek istiyorum."}
       ]
     },
     {
@@ -2754,7 +2987,10 @@
         {"id":"way.s07","de":"Können Sie mir das auf der Karte zeigen?","t":"Bana haritada gösterebilir misiniz?"},
         {"id":"way.s08","de":"Ich habe mich verlaufen.","t":"Kayboldum."},
         {"id":"way.s09","de":"Das Museum ist rechts.","t":"Müze sağda."},
-        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Eski şehir nerede?"}
+        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Eski şehir nerede?"},
+        {"id":"way.s11","de":"Links oder rechts?","t":"Sol mu, sağ mı?"},
+        {"id":"way.s12","de":"Ist das die richtige Ecke?","t":"Doğru köşe burası mı?"},
+        {"id":"way.s15","de":"Haben Sie einen Stadtplan?","t":"Sizde şehir haritası var mı?"}
       ]
     },
     {
@@ -2786,7 +3022,13 @@
         {"id":"family.s07","de":"Das ist mein Freund Paul.","t":"Bu arkadaşım Paul."},
         {"id":"family.s08","de":"Meine Eltern wohnen in Berlin.","t":"Anne babam Berlin'de oturuyor."},
         {"id":"family.s09","de":"Mein Vater arbeitet viel.","t":"Babam çok çalışıyor."},
-        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":"Büyükanne ve büyükbabamı ziyaret ediyoruz."}
+        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":"Büyükanne ve büyükbabamı ziyaret ediyoruz."},
+        {"id":"family.s12","de":"Vater und Sohn kochen zusammen.","t":"Baba oğul birlikte yemek pişiriyor."},
+        {"id":"family.s13","de":"Ein Bruder hilft immer.","t":"Bir erkek kardeş her zaman yardım eder."},
+        {"id":"family.s14","de":"Eine Schwester ist auch eine Freundin.","t":"Bir kız kardeş aynı zamanda bir arkadaştır."},
+        {"id":"family.s15","de":"Eltern machen sich immer Sorgen.","t":"Anne baba her zaman endişelenir."},
+        {"id":"family.s16","de":"Mann und Frau tanzen zusammen.","t":"Karı koca birlikte dans ediyor."},
+        {"id":"family.s17","de":"Die Großeltern wohnen im Dorf.","t":"Büyükanne ve büyükbaba köyde yaşıyor."}
       ]
     },
     {
@@ -2817,7 +3059,8 @@
         {"id":"clothes.s07","de":"Ich nehme die schwarzen Schuhe.","t":"Siyah ayakkabıları alıyorum."},
         {"id":"clothes.s08","de":"Meine Lieblingsfarbe ist Grün.","t":"En sevdiğim renk yeşil."},
         {"id":"clothes.s09","de":"Das T-Shirt ist weiß.","t":"Tişört beyaz."},
-        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":"Deneme kabini var mı?"}
+        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":"Deneme kabini var mı?"},
+        {"id":"clothes.s13","de":"Ich kaufe neue Schuhe.","t":"Yeni ayakkabı alıyorum."}
       ]
     },
     {
@@ -2848,7 +3091,13 @@
         {"id":"home.s07","de":"Wo ist das Bad?","t":"Banyo nerede?"},
         {"id":"home.s08","de":"Ich gehe um elf Uhr schlafen.","t":"Saat on birde yatıyorum."},
         {"id":"home.s09","de":"Am Wochenende schlafe ich lange.","t":"Hafta sonu uzun uyuyorum."},
-        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Evin bir bahçesi var."}
+        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Evin bir bahçesi var."},
+        {"id":"home.s11","de":"Die Wohnung ist klein, aber schön.","t":"Daire küçük ama güzel."},
+        {"id":"home.s13","de":"Ist das ein Schlafzimmer?","t":"Burası yatak odası mı?"},
+        {"id":"home.s14","de":"Ich will nicht aufstehen.","t":"Kalkmak istemiyorum."},
+        {"id":"home.s15","de":"Wir wollen zusammen frühstücken.","t":"Birlikte kahvaltı yapmak istiyoruz."},
+        {"id":"home.s16","de":"Heute möchte ich kochen.","t":"Bugün yemek pişirmek istiyorum."},
+        {"id":"home.s17","de":"Ich möchte nur schlafen.","t":"Sadece uyumak istiyorum."}
       ]
     },
     {
@@ -2880,7 +3129,12 @@
         {"id":"animals.s07","de":"Der Vogel singt jeden Morgen.","t":"Kuş her sabah ötüyor."},
         {"id":"animals.s08","de":"Darf ich den Hund streicheln?","t":"Köpeği sevebilir miyim?"},
         {"id":"animals.s09","de":"Auf dem Bauernhof gibt es Kühe und Schafe.","t":"Çiftlikte inekler ve koyunlar var."},
-        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Aslan en sevdiğim hayvan."}
+        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Aslan en sevdiğim hayvan."},
+        {"id":"animals.s11","de":"Auf dem Bauernhof leben ein Pferd und eine Kuh.","t":"Çiftlikte bir at ve bir inek var."},
+        {"id":"animals.s12","de":"Dort sind ein Schaf und ein Schwein.","t":"Orada bir koyun ve bir domuz var."},
+        {"id":"animals.s14","de":"Die Maus ist klein und grau.","t":"Fare küçük ve gri."},
+        {"id":"animals.s17","de":"Im Zoo leben ein Affe und eine Giraffe.","t":"Hayvanat bahçesinde bir maymun ve bir zürafa var."},
+        {"id":"animals.s18","de":"Ein Bär schläft im Winter.","t":"Ayı kışın uyur."}
       ]
     },
     {
@@ -2912,7 +3166,11 @@
         {"id":"body.s07","de":"Öffnen Sie bitte den Mund.","t":"Lütfen ağzınızı açın."},
         {"id":"body.s08","de":"Mir tut der Bauch weh.","t":"Karnım ağrıyor."},
         {"id":"body.s09","de":"Das Kind hat einen neuen Zahn.","t":"Çocuğun yeni bir dişi var."},
-        {"id":"body.s10","de":"Meine Beine sind müde.","t":"Bacaklarım yorgun."}
+        {"id":"body.s10","de":"Meine Beine sind müde.","t":"Bacaklarım yorgun."},
+        {"id":"body.s11","de":"Ein Kopf, zwei Augen, eine Nase und ein Mund.","t":"Bir baş, iki göz, bir burun ve bir ağız."},
+        {"id":"body.s12","de":"Jeder Mensch hat zwei Ohren, zwei Arme und zwei Beine.","t":"Her insanda iki kulak, iki kol ve iki bacak var."},
+        {"id":"body.s18","de":"Sie hat Bauchschmerzen.","t":"Onun karın ağrısı var."},
+        {"id":"body.s22","de":"Was heißt „wehtun“?","t":"„Ağrımak“ ne demek?"}
       ]
     },
     {
@@ -2944,7 +3202,11 @@
         {"id":"drinks.s07","de":"Zwei Bier, bitte.","t":"İki bira, lütfen."},
         {"id":"drinks.s08","de":"Haben Sie frischen Orangensaft?","t":"Taze portakal suyunuz var mı?"},
         {"id":"drinks.s09","de":"Ohne Eis, bitte.","t":"Buzsuz, lütfen."},
-        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Bir bardak su daha, lütfen."}
+        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Bir bardak su daha, lütfen."},
+        {"id":"drinks.s11","de":"Möchtest du Milch oder Saft?","t":"Süt mü, meyve suyu mu istersin?"},
+        {"id":"drinks.s12","de":"Im Glas ist Eis.","t":"Bardakta buz var."},
+        {"id":"drinks.s13","de":"Eine Limonade, bitte!","t":"Bir limonata, lütfen!"},
+        {"id":"drinks.s14","de":"Ist das Wasser mit oder ohne Kohlensäure?","t":"Su gazlı mı, gazsız mı?"}
       ]
     },
     {
@@ -2976,7 +3238,12 @@
         {"id":"market.s07","de":"Der Markt ist am Samstag.","t":"Pazar yeri cumartesi günü kuruluyor."},
         {"id":"market.s08","de":"Kann ich eine probieren?","t":"Birini deneyebilir miyim?"},
         {"id":"market.s09","de":"Ich esse jeden Tag einen Apfel.","t":"Her gün bir elma yiyorum."},
-        {"id":"market.s10","de":"Das ist alles, danke.","t":"Hepsi bu, teşekkürler."}
+        {"id":"market.s10","de":"Das ist alles, danke.","t":"Hepsi bu, teşekkürler."},
+        {"id":"market.s11","de":"Eine Banane und eine Zitrone, bitte!","t":"Bir muz ve bir limon, lütfen!"},
+        {"id":"market.s12","de":"Sind das süße Trauben?","t":"Bu üzüm tatlı mı?"},
+        {"id":"market.s13","de":"Diese Erdbeere ist rot.","t":"Bu çilek kırmızı."},
+        {"id":"market.s14","de":"Eine Kartoffel, eine Karotte und eine Gurke.","t":"Bir patates, bir havuç ve bir salatalık."},
+        {"id":"market.s15","de":"Ist der Salat frisch?","t":"Marul taze mi?"}
       ]
     },
     {
@@ -3008,7 +3275,8 @@
         {"id":"city.s07","de":"Wir gehen in den Park.","t":"Parka gidiyoruz."},
         {"id":"city.s08","de":"Der Supermarkt ist in dieser Straße.","t":"Süpermarket bu sokakta."},
         {"id":"city.s09","de":"Ist das Krankenhaus weit von hier?","t":"Hastane buradan uzak mı?"},
-        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":"Şehir küçük ama güzel."}
+        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":"Şehir küçük ama güzel."},
+        {"id":"city.s11","de":"Hier gibt es eine Bank und eine Bibliothek.","t":"Burada bir banka ve bir kütüphane var."}
       ]
     },
     {
@@ -3040,7 +3308,16 @@
         {"id":"hobbies.s07","de":"Sie tanzt sehr gut.","t":"O çok iyi dans ediyor."},
         {"id":"hobbies.s08","de":"Ich höre jeden Tag Musik.","t":"Her gün müzik dinliyorum."},
         {"id":"hobbies.s09","de":"Ich male nicht gern.","t":"Resim yapmayı sevmem."},
-        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":"Bizimle oynamak ister misin?"}
+        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":"Bizimle oynamak ister misin?"},
+        {"id":"hobbies.s11","de":"Ich möchte tanzen und singen.","t":"Dans etmek ve şarkı söylemek istiyorum."},
+        {"id":"hobbies.s12","de":["Gitarre spielen ist schwer.","Es ist schwer, Gitarre zu spielen."],"t":"Gitar çalmak zor."},
+        {"id":"hobbies.s13","de":"Die Kinder wollen Fußball spielen.","t":"Çocuklar futbol oynamak istiyor."},
+        {"id":"hobbies.s14","de":"Abends will ich Musik hören.","t":"Akşamları müzik dinlemek istiyorum."},
+        {"id":"hobbies.s15","de":"Lesen ist ein schönes Hobby.","t":"Okumak güzel bir hobi."},
+        {"id":"hobbies.s16","de":"Malen macht Spaß.","t":"Resim yapmak eğlenceli."},
+        {"id":"hobbies.s17","de":"Wollt ihr spielen?","t":"Oyun oynamak ister misiniz?"},
+        {"id":"hobbies.s19","de":"Es ist schön, etwas gern zu machen.","t":"Bir şeyi yapmayı sevmek güzel."},
+        {"id":"hobbies.s20","de":"Ich möchte mehr Freizeit.","t":"Daha fazla boş zaman istiyorum."}
       ]
     },
     {
@@ -3072,7 +3349,10 @@
         {"id":"countries.s07","de":"Warst du schon einmal in Brasilien?","t":["Hiç Brezilya'da bulundun mu?","Hiç Brezilya'ya gittin mi?"]},
         {"id":"countries.s08","de":"Italien ist ein sehr schönes Land.","t":"İtalya çok güzel bir ülke."},
         {"id":"countries.s09","de":"Ich wohne in Österreich.","t":"Avusturya'da oturuyorum."},
-        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Almanca konuşuyor musunuz?"}
+        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Almanca konuşuyor musunuz?"},
+        {"id":"countries.s11","de":"Österreich und die Schweiz sind Nachbarländer.","t":"Avusturya ve İsviçre komşu ülkeler."},
+        {"id":"countries.s12","de":"Frankreich und Spanien sind schöne Länder.","t":"Fransa ve İspanya güzel ülkeler."},
+        {"id":"countries.s13","de":"Brasilien und die USA sind groß.","t":"Brezilya ve Amerika Birleşik Devletleri büyük."}
       ]
     },
     {
@@ -3104,7 +3384,11 @@
         {"id":"breakfast.s07","de":"Ich esse morgens nur Müsli.","t":"Sabahları sadece müsli yiyorum."},
         {"id":"breakfast.s08","de":"Das Brot ist ganz frisch.","t":"Ekmek çok taze."},
         {"id":"breakfast.s09","de":"Ich nehme Tee mit Honig.","t":"Ben ballı çay alacağım."},
-        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":"Kahvaltı çok lezzetliydi."}
+        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":"Kahvaltı çok lezzetliydi."},
+        {"id":"breakfast.s11","de":"Auf dem Tisch stehen Butter, Käse und Honig.","t":"Masada tereyağı, peynir ve bal var."},
+        {"id":"breakfast.s12","de":"Wo ist die Marmelade?","t":"Reçel nerede?"},
+        {"id":"breakfast.s13","de":"Zum Frühstück gibt es Ei und Speck.","t":"Kahvaltıda yumurta ve bacon var."},
+        {"id":"breakfast.s14","de":"Hier fehlen ein Löffel und ein Messer.","t":"Burada bir kaşık ve bir bıçak eksik."}
       ]
     },
     {
@@ -3136,7 +3420,13 @@
         {"id":"seasons.s07","de":"Der Winter ist hier sehr kalt.","t":"Burada kış çok soğuk."},
         {"id":"seasons.s08","de":"Welches Datum ist heute?","t":"Bugün ayın kaçı?"},
         {"id":"seasons.s09","de":"Das Jahr hat zwölf Monate.","t":"Bir yıl on iki aydır."},
-        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Doğum günün kutlu olsun!"}
+        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Doğum günün kutlu olsun!"},
+        {"id":"seasons.s11","de":"Endlich ist es Frühling!","t":"Nihayet ilkbahar geldi!"},
+        {"id":"seasons.s12","de":"Der Herbst ist eine schöne Jahreszeit.","t":"Sonbahar güzel bir mevsim."},
+        {"id":"seasons.s15","de":"Januar und Dezember sind kalt.","t":"Ocak ve aralık soğuk aylar."},
+        {"id":"seasons.s16","de":"Mai und Juli sind warm.","t":"Mayıs ve temmuz sıcak aylar."},
+        {"id":"seasons.s17","de":"Dieses Jahr ist der Oktober sonnig.","t":"Bu yıl ekim güneşli."},
+        {"id":"seasons.s18","de":"Das Datum ist falsch.","t":"Tarih yanlış."}
       ]
     },
     {
@@ -3168,7 +3458,10 @@
         {"id":"describe.s07","de":"Mein Opa hat einen weißen Bart.","t":"Dedemin beyaz bir sakalı var."},
         {"id":"describe.s08","de":"Sie ist jünger als ich.","t":"O benden daha genç."},
         {"id":"describe.s09","de":"Er ist klug, aber ein bisschen faul.","t":"O akıllı ama biraz tembel."},
-        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":"Sakallı adam kim?"}
+        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":"Sakallı adam kim?"},
+        {"id":"describe.s11","de":"Er ist klein und blond.","t":"O kısa boylu ve sarışın."},
+        {"id":"describe.s13","de":"Der Bart steht dir gut.","t":"Sana sakal yakışıyor."},
+        {"id":"describe.s14","de":"Ich will gut aussehen.","t":"Güzel görünmek istiyorum."}
       ]
     },
     {
@@ -3200,7 +3493,14 @@
         {"id":"school.s07","de":"Ich schreibe morgen eine Prüfung.","t":"Yarın sınava giriyorum."},
         {"id":"school.s08","de":"Ich habe eine gute Note bekommen.","t":"İyi bir not aldım."},
         {"id":"school.s09","de":"Bitte schreib das an die Tafel.","t":"Lütfen bunu tahtaya yaz."},
-        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Öğrenciler bir kitap okuyor."}
+        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Öğrenciler bir kitap okuyor."},
+        {"id":"school.s11","de":"Hier sind ein Heft und ein Stift.","t":"Burada bir defter ve bir kalem var."},
+        {"id":"school.s12","de":"Er ist ein guter Schüler.","t":"O iyi bir öğrenci."},
+        {"id":"school.s13","de":"Die Klasse ist laut.","t":"Sınıf gürültülü."},
+        {"id":"school.s15","de":"Das ist eine schwere Hausaufgabe.","t":"Bu zor bir ödev."},
+        {"id":"school.s17","de":"Morgen ist eine Prüfung.","t":"Yarın sınav var."},
+        {"id":"school.s19","de":"Ich möchte besser schreiben.","t":"Daha iyi yazmak istiyorum."},
+        {"id":"school.s20","de":"Ich möchte mehr lernen.","t":"Daha çok öğrenmek istiyorum."}
       ]
     },
     {
@@ -3232,7 +3532,11 @@
         {"id":"jobs.s07","de":"Der Arzt hilft den Leuten.","t":"Doktor insanlara yardım ediyor."},
         {"id":"jobs.s08","de":"Ich suche einen neuen Job.","t":"Yeni bir iş arıyorum."},
         {"id":"jobs.s09","de":"Wann beginnt deine Arbeit?","t":"İşin ne zaman başlıyor?"},
-        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Tamirci arabayı tamir ediyor."}
+        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Tamirci arabayı tamir ediyor."},
+        {"id":"jobs.s11","de":"Das ist ein schöner Beruf.","t":"Bu güzel bir meslek."},
+        {"id":"jobs.s12","de":"Mein Vater ist Koch, mein Onkel ist Polizist.","t":["Babam aşçı, amcam polis.","Babam aşçı, dayım polis."]},
+        {"id":"jobs.s13","de":"Ist er Ingenieur oder Fahrer?","t":"O mühendis mi, şoför mü?"},
+        {"id":"jobs.s15","de":"Das ist ein neues Büro.","t":"Bu yeni bir ofis."}
       ]
     },
     {
@@ -3264,7 +3568,8 @@
         {"id":"weather.s07","de":"Ich nehme einen Regenschirm mit.","t":"Yanıma bir şemsiye alıyorum."},
         {"id":"weather.s08","de":"Es sind zwanzig Grad.","t":"Hava yirmi derece."},
         {"id":"weather.s09","de":"Am Abend gibt es ein Gewitter.","t":"Akşam fırtına var."},
-        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"İlkbaharda hava güzel."}
+        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"İlkbaharda hava güzel."},
+        {"id":"weather.s11","de":"Dort ist eine dunkle Wolke.","t":"Orada koyu bir bulut var."}
       ]
     },
     {
@@ -3296,7 +3601,10 @@
         {"id":"exercise.s07","de":"Wir haben leider verloren.","t":"Maalesef kaybettik."},
         {"id":"exercise.s08","de":"Spielst du lieber Tennis oder Fußball?","t":"Tenis mi futbol mu oynamayı tercih edersin?"},
         {"id":"exercise.s09","de":"Der Schiedsrichter pfeift laut.","t":"Hakem yüksek sesle düdük çalıyor."},
-        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Zafer harika!"}
+        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Zafer harika!"},
+        {"id":"exercise.s11","de":"Wir wollen gewinnen, nicht verlieren.","t":"Kazanmak istiyoruz, kaybetmek değil."},
+        {"id":"exercise.s12","de":"Laufen ist gesund.","t":"Koşmak sağlıklı."},
+        {"id":"exercise.s13","de":"Ist das ein Schwimmbad?","t":"Burası yüzme havuzu mu?"}
       ]
     },
     {
@@ -3328,7 +3636,10 @@
         {"id":"birthday.s07","de":"Wie viele Kerzen sind auf dem Kuchen?","t":"Pastanın üstünde kaç mum var?"},
         {"id":"birthday.s08","de":"Danke für die Einladung!","t":["Davetin için teşekkürler!","Davetiniz için teşekkürler!","Davet için teşekkürler!"]},
         {"id":"birthday.s09","de":"Die Blumen sind wunderschön.","t":"Çiçekler çok güzel."},
-        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Senin için bir sürprizim var."}
+        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Senin için bir sürprizim var."},
+        {"id":"birthday.s12","de":"Das ist eine Einladung für dich.","t":"Bu senin için bir davetiye."},
+        {"id":"birthday.s13","de":"Wir wollen zusammen feiern.","t":"Birlikte kutlamak istiyoruz."},
+        {"id":"birthday.s16","de":"Dort fliegt ein roter Ballon.","t":"Orada kırmızı bir balon uçuyor."}
       ]
     },
     {
@@ -3359,7 +3670,12 @@
         {"id":"transport.s07","de":"Wo ist die Bushaltestelle?","t":"Otobüs durağı nerede?"},
         {"id":"transport.s08","de":"Ich möchte ein Auto mieten.","t":"Bir araba kiralamak istiyorum."},
         {"id":"transport.s09","de":"Mein Koffer ist nicht angekommen.","t":"Bavulum gelmedi."},
-        {"id":"transport.s10","de":"Muss ich umsteigen?","t":"Aktarma yapmam gerekiyor mu?"}
+        {"id":"transport.s10","de":"Muss ich umsteigen?","t":"Aktarma yapmam gerekiyor mu?"},
+        {"id":"transport.s11","de":"Ist das ein großer Flughafen?","t":"Bu büyük bir havalimanı mı?"},
+        {"id":"transport.s12","de":"Welche Haltestelle ist das?","t":"Burası hangi durak?"},
+        {"id":"transport.s13","de":"Wo ist der nächste Bahnhof?","t":"En yakın istasyon nerede?"},
+        {"id":"transport.s14","de":"Abfahrt ist um acht, Ankunft um zehn.","t":"Kalkış sekizde, varış onda."},
+        {"id":"transport.s15","de":"Es gibt eine kleine Verspätung.","t":"Küçük bir gecikme var."}
       ]
     },
     {
@@ -3391,7 +3707,9 @@
         {"id":"hotel.s07","de":"Können wir noch Handtücher bekommen?","t":"Biraz daha havlu alabilir miyiz?"},
         {"id":"hotel.s08","de":"Wann ist der Check-out?","t":"Çıkış saat kaçta?"},
         {"id":"hotel.s09","de":"Ich habe meinen Schlüssel verloren.","t":"Anahtarımı kaybettim."},
-        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":"Oda çok gürültülü."}
+        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":"Oda çok gürültülü."},
+        {"id":"hotel.s11","de":"Das Bett ist sehr bequem.","t":"Yatak çok rahat."},
+        {"id":"hotel.s15","de":"Braucht man einen Reisepass?","t":["Pasaport gerekli mi?","Pasaport lazım mı?"]}
       ]
     },
     {
@@ -3424,7 +3742,10 @@
         {"id":"help.s08","de":"Ich habe Fieber.","t":"Ateşim var."},
         {"id":"help.s09","de":"Ich bin allergisch gegen Penicillin.","t":"Penisiline alerjim var."},
         {"id":"help.s10","de":"Es ist ein Notfall.","t":"Bu bir acil durum."},
-        {"id":"help.s11","de":"Wo tut es weh?","t":["Neren ağrıyor?","Neresi ağrıyor?"]}
+        {"id":"help.s11","de":"Wo tut es weh?","t":["Neren ağrıyor?","Neresi ağrıyor?"]},
+        {"id":"help.s14","de":"Der Schmerz ist stark.","t":"Ağrı çok şiddetli."},
+        {"id":"help.s15","de":"Eine Tablette am Tag reicht.","t":"Günde bir hap yeterli."},
+        {"id":"help.s16","de":"Dieses Auto ist gestohlen.","t":"Bu araba çalıntı."}
       ]
     },
     {
@@ -3455,7 +3776,8 @@
         {"id":"leisure.s07","de":"Zwei Eintrittskarten, bitte.","t":"İki giriş bileti, lütfen."},
         {"id":"leisure.s08","de":"Es ist zu kalt zum Baden.","t":"Yüzmek için çok soğuk."},
         {"id":"leisure.s09","de":"Hast du einen Regenschirm?","t":"Şemsiyen var mı?"},
-        {"id":"leisure.s10","de":"Was kann man hier unternehmen?","t":"Burada neler yapılabilir?"}
+        {"id":"leisure.s10","de":"Was kann man hier unternehmen?","t":"Burada neler yapılabilir?"},
+        {"id":"leisure.s11","de":"Dieser Berg ist sehr hoch.","t":"Bu dağ çok yüksek."}
       ]
     },
     {
@@ -3487,7 +3809,12 @@
         {"id":"past.s07","de":"Vor zwei Tagen haben wir einen Ausflug gemacht.","t":"İki gün önce bir gezi yaptık."},
         {"id":"past.s08","de":"Letztes Jahr sind wir nach Spanien gereist.","t":"Geçen yıl İspanya'ya seyahat ettik."},
         {"id":"past.s09","de":"Wie war dein Urlaub?","t":"Tatilin nasıldı?"},
-        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":"Çantamı otobüste kaybettim."}
+        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":"Çantamı otobüste kaybettim."},
+        {"id":"past.s11","de":"Das Paket kam vor zwei Tagen.","t":"Paket iki gün önce geldi."},
+        {"id":"past.s12","de":"Der Zug ist schon abgefahren.","t":"Tren çoktan kalktı."},
+        {"id":"past.s13","de":"Ich möchte das Meer sehen.","t":"Denizi görmek istiyorum."},
+        {"id":"past.s14","de":"Ich möchte viel reisen.","t":"Çok seyahat etmek istiyorum."},
+        {"id":"past.s15","de":"Das will ich nie vergessen.","t":"Bunu hiç unutmak istemiyorum."}
       ]
     },
     {
@@ -3518,7 +3845,11 @@
         {"id":"plans.s07","de":"Leider kann ich morgen nicht.","t":"Maalesef yarın gelemem."},
         {"id":"plans.s08","de":"Vielleicht gehen wir ins Kino.","t":"Belki sinemaya gideriz."},
         {"id":"plans.s09","de":"Wann fängt das Konzert an?","t":"Konser ne zaman başlıyor?"},
-        {"id":"plans.s10","de":"Klar, gerne!","t":"Tabii, çok isterim!"}
+        {"id":"plans.s10","de":"Klar, gerne!","t":"Tabii, çok isterim!"},
+        {"id":"plans.s11","de":"Es ist eine gute Idee, sich in der Stadt zu treffen.","t":"Şehirde buluşmak iyi bir fikir."},
+        {"id":"plans.s12","de":"Ich möchte dich einladen.","t":"Seni davet etmek istiyorum."},
+        {"id":"plans.s13","de":"Wir wollen die Reise planen.","t":"Seyahati planlamak istiyoruz."},
+        {"id":"plans.s15","de":"Gibt es hier ein Kino?","t":"Burada sinema var mı?"}
       ]
     },
     {
@@ -3548,7 +3879,9 @@
         {"id":"smalltalk.s07","de":"Wie lange bleibst du hier?","t":"Burada ne kadar kalıyorsun?"},
         {"id":"smalltalk.s08","de":"Treibst du Sport?","t":"Spor yapıyor musun?"},
         {"id":"smalltalk.s09","de":"Es war schön, dich kennenzulernen.","t":"Tanıştığımıza memnun oldum."},
-        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":"İletişimde kalalım!"}
+        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":"İletişimde kalalım!"},
+        {"id":"smalltalk.s11","de":"Du musst das nicht mögen.","t":"Bunu sevmek zorunda değilsin."},
+        {"id":"smalltalk.s12","de":"Ich will heute nicht kochen.","t":"Bugün yemek yapmak istemiyorum."}
       ]
     },
     {
@@ -3579,7 +3912,12 @@
         {"id":"airport.s07","de":"Mein Koffer ist nicht angekommen.","t":"Bavulum gelmedi."},
         {"id":"airport.s08","de":"Wann beginnt das Boarding?","t":"Biniş ne zaman başlıyor?"},
         {"id":"airport.s09","de":"Haben Sie etwas zu verzollen?","t":"Beyan edecek bir şeyiniz var mı?"},
-        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Lizbon uçuşu iptal edildi."}
+        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Lizbon uçuşu iptal edildi."},
+        {"id":"airport.s11","de":"Braucht man eine Bordkarte?","t":"Biniş kartı gerekli mi?"},
+        {"id":"airport.s12","de":"Das Gepäck ist schwer, das Handgepäck ist leicht.","t":"Bagaj ağır, el bagajı hafif."},
+        {"id":"airport.s13","de":"Man kann online einchecken.","t":"Online check-in yapmak mümkün."},
+        {"id":"airport.s14","de":"Welches Gate ist das?","t":"Bu hangi kapı?"},
+        {"id":"airport.s15","de":"Wo ist der Zoll?","t":"Gümrük nerede?"}
       ]
     },
     {
@@ -3610,7 +3948,10 @@
         {"id":"beach.s07","de":"Ich möchte ein Eis.","t":"Bir dondurma istiyorum."},
         {"id":"beach.s08","de":"Die Strömung ist gefährlich.","t":"Akıntı tehlikeli."},
         {"id":"beach.s09","de":"Wir liegen den ganzen Tag in der Sonne.","t":"Bütün gün güneşte yatıyoruz."},
-        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Cankurtaran nerede?"}
+        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Cankurtaran nerede?"},
+        {"id":"beach.s11","de":"Wir brauchen einen Sonnenschirm.","t":"Bize plaj şemsiyesi lazım."},
+        {"id":"beach.s12","de":"Überall ist Sand.","t":"Her yerde kum var."},
+        {"id":"beach.s13","de":"Da kommt eine große Welle!","t":"Büyük bir dalga geliyor!"}
       ]
     },
     {
@@ -3641,7 +3982,10 @@
         {"id":"phone.s07","de":"Was ist deine Telefonnummer?","t":"Telefon numaran ne?"},
         {"id":"phone.s08","de":"Ich rufe dich morgen an.","t":"Seni yarın arayacağım."},
         {"id":"phone.s09","de":"Das Internet ist sehr langsam.","t":"İnternet çok yavaş."},
-        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":"Bizim bir fotoğrafımızı çekebilir misin?"}
+        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":"Bizim bir fotoğrafımızı çekebilir misin?"},
+        {"id":"phone.s11","de":"Wo ist die SIM-Karte?","t":"SIM kart nerede?"},
+        {"id":"phone.s12","de":"Wo sind das Ladegerät und die Steckdose?","t":"Şarj aleti ve priz nerede?"},
+        {"id":"phone.s15","de":"Welche Telefonnummer ist richtig?","t":"Hangi telefon numarası doğru?"}
       ]
     },
     {
@@ -3673,7 +4017,10 @@
         {"id":"train.s07","de":"Sie müssen die Fahrkarte vorher entwerten.","t":"Bileti önce okutmanız gerekiyor."},
         {"id":"train.s08","de":"Der nächste Zug fährt in zehn Minuten.","t":"Bir sonraki tren on dakika sonra kalkıyor."},
         {"id":"train.s09","de":"Wo ist der Speisewagen?","t":"Yemekli vagon nerede?"},
-        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":"Trenimi kaçırdım."}
+        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":"Trenimi kaçırdım."},
+        {"id":"train.s11","de":"Muss man umsteigen?","t":"Aktarma yapmak gerekiyor mu?"},
+        {"id":"train.s12","de":"Hier hängt ein Fahrplan.","t":"Burada bir tarife asılı."},
+        {"id":"train.s15","de":"Muss man die Fahrkarte entwerten?","t":"Bileti okutmak gerekiyor mu?"}
       ]
     },
     {
@@ -3705,7 +4052,11 @@
         {"id":"supermarket.s07","de":"Wir brauchen noch Seife und Brot.","t":["Bir de sabun ve ekmek lazım.","Sabun ve ekmeğe de ihtiyacımız var."]},
         {"id":"supermarket.s08","de":"Das Fleisch ist hinten links.","t":"Et arkada, solda."},
         {"id":"supermarket.s09","de":"Diese Kasse ist geschlossen.","t":"Bu kasa kapalı."},
-        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":"Bir düzine yumurta, lütfen."}
+        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":"Bir düzine yumurta, lütfen."},
+        {"id":"supermarket.s11","de":"Nimmst du einen Einkaufswagen oder einen Korb?","t":"Market arabası mı, sepet mi alıyorsun?"},
+        {"id":"supermarket.s13","de":"Ich schreibe eine Einkaufsliste.","t":"Bir alışveriş listesi yazıyorum."},
+        {"id":"supermarket.s14","de":"Es ist nur noch eine Dose da.","t":"Sadece bir konserve kaldı."},
+        {"id":"supermarket.s15","de":"Wir brauchen Toilettenpapier und Fleisch.","t":"Bize tuvalet kağıdı ve et lazım."}
       ]
     },
     {
@@ -3737,7 +4088,12 @@
         {"id":"post.s07","de":"Schreiben Sie die Adresse hierhin.","t":"Adresi buraya yazın."},
         {"id":"post.s08","de":"Das Paket wiegt drei Kilo.","t":"Paket üç kilo geliyor."},
         {"id":"post.s09","de":"Ich schicke ihn per Eilpost.","t":"Onu ekspres gönderiyorum."},
-        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":"Büyükannemden bir kartpostal aldım."}
+        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":"Büyükannemden bir kartpostal aldım."},
+        {"id":"post.s11","de":"Ist die Adresse richtig?","t":"Adres doğru mu?"},
+        {"id":"post.s12","de":"Die Postleitzahl fehlt.","t":"Posta kodu eksik."},
+        {"id":"post.s13","de":"Der Absender ist unbekannt.","t":"Gönderen bilinmiyor."},
+        {"id":"post.s15","de":"Wir müssen das Paket wiegen.","t":"Paketi tartmak lazım."},
+        {"id":"post.s17","de":"Ist das Formular auf Deutsch?","t":"Bu form Almanca mı?"}
       ]
     },
     {
@@ -3769,7 +4125,11 @@
         {"id":"sports.s07","de":"Sie spielt jeden Sonntag Tennis.","t":"O her pazar tenis oynuyor."},
         {"id":"sports.s08","de":"Ich möchte fitter werden.","t":"Daha formda olmak istiyorum."},
         {"id":"sports.s09","de":"Wer hat das Tor geschossen?","t":"Golü kim attı?"},
-        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":"Pazar günü bisiklete biniyoruz."}
+        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":"Pazar günü bisiklete biniyoruz."},
+        {"id":"sports.s12","de":"Es ist schön, im Park Rad zu fahren.","t":"Parkta bisiklet sürmek güzel."},
+        {"id":"sports.s13","de":"Basketball und Yoga machen Spaß.","t":"Basketbol ve yoga eğlenceli."},
+        {"id":"sports.s14","de":"Ich will mehr trainieren.","t":"Daha çok antrenman yapmak istiyorum."},
+        {"id":"sports.s15","de":"Was für ein schönes Tor!","t":"Ne güzel bir gol!"}
       ]
     },
     {
@@ -3801,7 +4161,12 @@
         {"id":"party.s07","de":"Lasst uns anstoßen!","t":"Kadeh kaldıralım!"},
         {"id":"party.s08","de":"Die Hochzeit war wunderschön.","t":"Düğün çok güzeldi."},
         {"id":"party.s09","de":"Frohe Weihnachten!","t":"Mutlu Noeller!"},
-        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Kaç misafir geliyor?"}
+        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Kaç misafir geliyor?"},
+        {"id":"party.s11","de":"Wir wollen auf dich anstoßen.","t":"Senin için kadeh kaldırmak istiyoruz."},
+        {"id":"party.s13","de":"Weihnachten ist im Dezember.","t":"Noel aralık ayında."},
+        {"id":"party.s14","de":"Heute ist Silvester.","t":"Bugün yılbaşı."},
+        {"id":"party.s15","de":"Ich möchte dir gratulieren.","t":"Seni tebrik etmek istiyorum."},
+        {"id":"party.s16","de":"Die Feier war sehr schön.","t":"Kutlama çok güzeldi."}
       ]
     },
     {
@@ -3833,7 +4198,12 @@
         {"id":"bike.s07","de":"Die Bremsen funktionieren nicht gut.","t":"Frenler iyi çalışmıyor."},
         {"id":"bike.s08","de":"Die Strecke am Fluss ist sehr schön.","t":"Nehir kenarındaki güzergah çok güzel."},
         {"id":"bike.s09","de":"Darf ich den Roller hier abstellen?","t":"Skuteri buraya park edebilir miyim?"},
-        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Geceleri sadece ışıkla sürüyorum."}
+        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Geceleri sadece ışıkla sürüyorum."},
+        {"id":"bike.s12","de":"Der Roller ist kaputt.","t":"Skuter bozuk."},
+        {"id":"bike.s13","de":"Wo sind das Schloss und die Luftpumpe?","t":"Kilit ve hava pompası nerede?"},
+        {"id":"bike.s16","de":"Die Klingel funktioniert nicht.","t":"Zil çalışmıyor."},
+        {"id":"bike.s18","de":"Du musst früher bremsen.","t":"Daha erken fren yapmak zorundasın."},
+        {"id":"bike.s19","de":"Parken ist hier verboten.","t":"Burada park etmek yasak."}
       ]
     },
     {
@@ -3865,7 +4235,15 @@
         {"id":"camping.s07","de":"Die Mücken sind schrecklich.","t":"Sivrisinekler korkunç."},
         {"id":"camping.s08","de":"Ich habe meinen Schlafsack vergessen.","t":"Uyku tulumumu unuttum."},
         {"id":"camping.s09","de":"Heute Nacht sieht man viele Sterne.","t":"Bu gece çok yıldız görünüyor."},
-        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":"Çöpü nereye atıyoruz?"}
+        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":"Çöpü nereye atıyoruz?"},
+        {"id":"camping.s11","de":"Ist das ein guter Campingplatz?","t":"Bu iyi bir kamp alanı mı?"},
+        {"id":"camping.s12","de":"Der Schlafsack ist warm.","t":"Uyku tulumu sıcak."},
+        {"id":"camping.s13","de":"Hast du eine Taschenlampe?","t":"Sende el feneri var mı?"},
+        {"id":"camping.s14","de":"Wir mieten ein Wohnmobil.","t":"Karavan kiralıyoruz."},
+        {"id":"camping.s15","de":"Mich hat eine Mücke gestochen.","t":"Beni bir sivrisinek ısırdı."},
+        {"id":"camping.s16","de":"Das ist ein dunkler Wald.","t":"Bu karanlık bir orman."},
+        {"id":"camping.s17","de":"Wir wollen hier übernachten.","t":"Burada geceyi geçirmek istiyoruz."},
+        {"id":"camping.s20","de":"Das Zelt ist leicht aufzubauen.","t":"Çadırı kurmak kolay."}
       ]
     },
     {
@@ -3897,7 +4275,12 @@
         {"id":"souvenirs.s07","de":"Haben Sie dieses T-Shirt in Größe M?","t":"Bu tişörtün M bedeni var mı?"},
         {"id":"souvenirs.s08","de":"Auf dem Markt kann man handeln.","t":"Pazarda pazarlık yapılabilir."},
         {"id":"souvenirs.s09","de":"Der Laden schließt um sieben.","t":"Dükkan saat yedide kapanıyor."},
-        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Üç mıknatıs alıyorum."}
+        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Üç mıknatıs alıyorum."},
+        {"id":"souvenirs.s11","de":"Das ist ein schönes Andenken.","t":"Bu güzel bir hatıra."},
+        {"id":"souvenirs.s14","de":"Hier gibt es Schmuck und Kunsthandwerk.","t":"Burada takı ve el sanatları var."},
+        {"id":"souvenirs.s15","de":"Kann man das einpacken?","t":"Bunu paketlemek mümkün mü?"},
+        {"id":"souvenirs.s17","de":"Auf dem Markt ist Handeln normal.","t":"Pazarda pazarlık yapmak normal."},
+        {"id":"souvenirs.s18","de":"Ich möchte dir etwas mitbringen.","t":"Sana bir şey getirmek istiyorum."}
       ]
     },
     {
@@ -3929,7 +4312,14 @@
         {"id":"hairdresser.s07","de":"Möchten Sie die Haare gefärbt?","t":"Saçınızı boyatmak ister misiniz?"},
         {"id":"hairdresser.s08","de":"Er rasiert sich jeden Morgen.","t":"O her sabah tıraş oluyor."},
         {"id":"hairdresser.s09","de":"Darf ich mal in den Spiegel schauen?","t":"Aynaya bakabilir miyim?"},
-        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":"Çok güzel görünüyor, teşekkürler!"}
+        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":"Çok güzel görünüyor, teşekkürler!"},
+        {"id":"hairdresser.s11","de":"Er ist ein guter Friseur.","t":"O iyi bir kuaför."},
+        {"id":"hairdresser.s12","de":"Ich brauche einen Kamm und Shampoo.","t":"Bana tarak ve şampuan lazım."},
+        {"id":"hairdresser.s13","de":"Wo sind die Zahnbürste und die Zahnpasta?","t":"Diş fırçası ve diş macunu nerede?"},
+        {"id":"hairdresser.s15","de":"Ich möchte die Haare färben, nicht schneiden.","t":"Saçımı boyamak istiyorum, kesmek değil."},
+        {"id":"hairdresser.s16","de":"Ich möchte den Bart nicht rasieren.","t":"Sakalı tıraş etmek istemiyorum."},
+        {"id":"hairdresser.s17","de":"Ich möchte mir die Haare föhnen.","t":"Saçıma fön çekmek istiyorum."},
+        {"id":"hairdresser.s18","de":"Gibt es hier einen Spiegel?","t":"Burada ayna var mı?"}
       ]
     },
     {
@@ -3961,7 +4351,14 @@
         {"id":"visit.s07","de":"Das Abendessen war wirklich lecker.","t":"Akşam yemeği gerçekten lezzetliydi."},
         {"id":"visit.s08","de":"Möchtest du noch etwas?","t":"Biraz daha ister misin?"},
         {"id":"visit.s09","de":"Leider muss ich jetzt gehen.","t":"Maalesef şimdi gitmem gerekiyor."},
-        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Güzel akşam için teşekkürler!"}
+        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Güzel akşam için teşekkürler!"},
+        {"id":"visit.s11","de":"Wollt ihr hereinkommen?","t":"Siz içeri girmek ister misiniz?"},
+        {"id":"visit.s13","de":"Die Schuhe bleiben draußen.","t":"Ayakkabılar dışarıda kalıyor."},
+        {"id":"visit.s14","de":"Ich möchte dir etwas anbieten.","t":"Sana bir şey ikram etmek istiyorum."},
+        {"id":"visit.s15","de":"Ich möchte euch danken.","t":"Size teşekkür etmek istiyorum."},
+        {"id":"visit.s17","de":"Ist das ein Gästezimmer?","t":"Burası misafir odası mı?"},
+        {"id":"visit.s18","de":"Es ist schade, gehen zu müssen.","t":"Gitmek zorunda olmak üzücü."},
+        {"id":"visit.s19","de":"Möchtest du noch etwas nehmen?","t":"Bir daha almak ister misin?"}
       ]
     },
     {
@@ -3993,7 +4390,11 @@
         {"id":"cinema.s07","de":"Der Schauspieler spielt sehr gut.","t":"Oyuncu çok iyi oynuyor."},
         {"id":"cinema.s08","de":"Wir kaufen noch Popcorn an der Kasse.","t":"Kasadan patlamış mısır alıyoruz."},
         {"id":"cinema.s09","de":"Das Theaterstück war sehr lang.","t":"Tiyatro oyunu çok uzundu."},
-        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":["Sonunda herkes alkışlıyor.","Bitince herkes alkışlıyor."]}
+        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":["Sonunda herkes alkışlıyor.","Bitince herkes alkışlıyor."]},
+        {"id":"cinema.s11","de":"Ist dieser Sitzplatz frei?","t":"Bu koltuk boş mu?"},
+        {"id":"cinema.s12","de":"Der Saal ist voll.","t":"Salon dolu."},
+        {"id":"cinema.s15","de":"Das ist eine große Bühne.","t":"Bu büyük bir sahne."},
+        {"id":"cinema.s17","de":"Gibt es Untertitel?","t":"Altyazı var mı?"}
       ]
     },
     {
@@ -4025,7 +4426,11 @@
         {"id":"neighbors.s07","de":"Bitte macht nach zehn Uhr nicht so viel Lärm.","t":"Lütfen saat ondan sonra bu kadar gürültü yapmayın."},
         {"id":"neighbors.s08","de":"Hast du den Schlüssel?","t":"Anahtar sende mi?"},
         {"id":"neighbors.s09","de":"Der Briefkasten ist leer.","t":"Posta kutusu boş."},
-        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Mahalle çok sessiz."}
+        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Mahalle çok sessiz."},
+        {"id":"neighbors.s11","de":"Ist er der Hausmeister?","t":"O kapıcı mı?"},
+        {"id":"neighbors.s12","de":"Das ist ein sauberes Treppenhaus.","t":"Bu temiz bir merdiven boşluğu."},
+        {"id":"neighbors.s13","de":"Das Haus hat einen Keller und einen Dachboden.","t":"Evde bodrum ve çatı katı var."},
+        {"id":"neighbors.s14","de":"Die Wohnung hat einen Balkon und einen Garten.","t":"Dairede balkon ve bahçe var."}
       ]
     },
     {
@@ -4057,7 +4462,11 @@
         {"id":"books.s07","de":"Die Zeitung kommt jeden Tag.","t":"Gazete her gün geliyor."},
         {"id":"books.s08","de":"Die Geschichte ist sehr langweilig.","t":"Hikaye çok sıkıcı."},
         {"id":"books.s09","de":"Ein Wörterbuch hilft beim Lernen.","t":"Sözlük öğrenirken yardımcı olur."},
-        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Başlığı çok beğendim."}
+        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Başlığı çok beğendim."},
+        {"id":"books.s11","de":"Ich möchte dieses Buch ausleihen.","t":"Bu kitabı ödünç almak istiyorum."},
+        {"id":"books.s12","de":"Diese Seite fehlt.","t":"Bu sayfa eksik."},
+        {"id":"books.s13","de":"Ich lese eine Zeitschrift.","t":"Bir dergi okuyorum."},
+        {"id":"books.s15","de":"Das ist ein guter Titel.","t":"Bu iyi bir başlık."}
       ]
     },
     {
@@ -4089,7 +4498,11 @@
         {"id":"fashion.s07","de":"Gibt es das auch in Blau?","t":"Bunun mavisi de var mı?"},
         {"id":"fashion.s08","de":"Heute gibt es zwanzig Prozent Rabatt.","t":"Bugün yüzde yirmi indirim var."},
         {"id":"fashion.s09","de":"Der Mantel ist ein bisschen zu groß.","t":"Palto biraz büyük."},
-        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Bu pantolona uygun bir kemer arıyorum."}
+        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Bu pantolona uygun bir kemer arıyorum."},
+        {"id":"fashion.s11","de":"Das ist jetzt Mode.","t":"Bu şimdi moda."},
+        {"id":"fashion.s13","de":"Dieser Stoff ist weich.","t":"Bu kumaş yumuşak."},
+        {"id":"fashion.s14","de":"Dieser Stoff hat ein schönes Muster.","t":"Bu kumaşta güzel bir desen var."},
+        {"id":"fashion.s15","de":"Die Farbe muss nicht zum Kleid passen.","t":"Renk elbiseye uymak zorunda değil."}
       ]
     },
     {
@@ -4121,7 +4534,16 @@
         {"id":"appointments.s07","de":"Entschuldige, ich bin zehn Minuten zu spät.","t":"Kusura bakma, on dakika geç kaldım."},
         {"id":"appointments.s08","de":"Wir warten schon seit einer halben Stunde.","t":"Yarım saattir bekliyoruz."},
         {"id":"appointments.s09","de":"Das passt mir gut.","t":"Bu bana çok uygun."},
-        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Memnuniyetle kabul ediyorum."}
+        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Memnuniyetle kabul ediyorum."},
+        {"id":"appointments.s12","de":"Wir haben heute eine Verabredung.","t":"Bugün bir buluşma var."},
+        {"id":"appointments.s13","de":"Ich möchte den Termin verschieben.","t":"Randevuyu ertelemek istiyorum."},
+        {"id":"appointments.s14","de":"An der Wand hängt ein Kalender.","t":"Duvarda bir takvim asılı."},
+        {"id":"appointments.s16","de":"Das ist ein guter Treffpunkt.","t":"Bu iyi bir buluşma noktası."},
+        {"id":"appointments.s17","de":"Ich will nicht warten.","t":"Beklemek istemiyorum."},
+        {"id":"appointments.s18","de":"Ich will mich nicht verspäten.","t":"Geç kalmak istemiyorum."},
+        {"id":"appointments.s19","de":"Möchtest du vorbeikommen?","t":"Bize uğramak ister misin?"},
+        {"id":"appointments.s20","de":"Das ist ein guter Vorschlag.","t":"Bu iyi bir öneri."},
+        {"id":"appointments.s21","de":"Ich möchte zusagen.","t":"Daveti kabul etmek istiyorum."}
       ]
     },
     {
@@ -4152,7 +4574,10 @@
         {"id":"problems.s07","de":"Das ist nicht das, was ich bestellt habe.","t":"Bu benim sipariş ettiğim şey değil."},
         {"id":"problems.s08","de":"Es wäre nett, wenn Sie uns helfen könnten.","t":"Bize yardım edebilirseniz çok iyi olur."},
         {"id":"problems.s09","de":"Wie lange müssen wir noch warten?","t":"Daha ne kadar beklememiz gerekiyor?"},
-        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":"Kalorifer dünden beri çalışmıyor."}
+        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":"Kalorifer dünden beri çalışmıyor."},
+        {"id":"problems.s12","de":"Können Sie das Geld erstatten?","t":"Parayı iade etmek mümkün mü?"},
+        {"id":"problems.s13","de":"Es gibt eine Lösung.","t":"Bir çözüm var."},
+        {"id":"problems.s16","de":"Kann man das reparieren?","t":"Bunu tamir etmek mümkün mü?"}
       ]
     },
     {
@@ -4183,7 +4608,13 @@
         {"id":"opinions.s07","de":"Das war eine tolle Erfahrung.","t":"Bu harika bir deneyimdi."},
         {"id":"opinions.s08","de":"Eigentlich wollte ich ans Meer fahren.","t":"Aslında denize gitmek istiyordum."},
         {"id":"opinions.s09","de":"Was ist der Unterschied zwischen den beiden?","t":"İkisi arasındaki fark nedir?"},
-        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":"Dili biraz konuşmak önemlidir."}
+        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":"Dili biraz konuşmak önemlidir."},
+        {"id":"opinions.s11","de":"Das ist eine interessante Meinung.","t":"Bu ilginç bir görüş."},
+        {"id":"opinions.s13","de":"Man muss positiv denken.","t":"Olumlu düşünmek lazım."},
+        {"id":"opinions.s14","de":"Das ist schwer zu glauben.","t":"Buna inanmak zor."},
+        {"id":"opinions.s15","de":"Damit sind wir nicht einverstanden.","t":"Biz aynı fikirde değiliz."},
+        {"id":"opinions.s16","de":"Ich möchte etwas vorschlagen.","t":"Bir şey önermek istiyorum."},
+        {"id":"opinions.s18","de":"Das ist eine neue Erfahrung für mich.","t":"Bu benim için yeni bir deneyim."}
       ]
     },
     {
@@ -4214,7 +4645,12 @@
         {"id":"car.s07","de":"Volltanken, bitte.","t":"Depoyu doldurun, lütfen."},
         {"id":"car.s08","de":"Wie hoch ist die Kaution?","t":"Depozito ne kadar?"},
         {"id":"car.s09","de":"Ich brauche Ihren Führerschein und eine Kreditkarte.","t":"Ehliyetinize ve bir kredi kartına ihtiyacım var."},
-        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":"Bu yolda geçiş ücreti ödemek gerekiyor mu?"}
+        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":"Bu yolda geçiş ücreti ödemek gerekiyor mu?"},
+        {"id":"car.s11","de":"Wir müssen tanken.","t":"Benzin almak lazım."},
+        {"id":"car.s12","de":"Wo ist die nächste Tankstelle?","t":"En yakın benzin istasyonu nerede?"},
+        {"id":"car.s14","de":"Braucht man einen Führerschein?","t":["Ehliyet gerekli mi?","Ehliyet lazım mı?"]},
+        {"id":"car.s15","de":"Ist das eine Autobahn?","t":"Bu bir otoyol mu?"},
+        {"id":"car.s16","de":"Das Auto hat eine Panne.","t":"Arabada bir arıza var."}
       ]
     },
     {
@@ -4246,7 +4682,15 @@
         {"id":"doctor.s07","de":"Gibt es Nebenwirkungen?","t":"Yan etkisi var mı?"},
         {"id":"doctor.s08","de":"Ich bin schwanger.","t":"Hamileyim."},
         {"id":"doctor.s09","de":"Mir tut ein Zahn weh.","t":"Bir dişim ağrıyor."},
-        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":"Sağlık sigortam bunu ödüyor mu?"}
+        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":"Sağlık sigortam bunu ödüyor mu?"},
+        {"id":"doctor.s11","de":"Das ist nur eine Erkältung.","t":"Bu sadece soğuk algınlığı."},
+        {"id":"doctor.s12","de":"Er hat Husten und Durchfall.","t":"Onda öksürük ve ishal var."},
+        {"id":"doctor.s13","de":"Das ist eine gute Salbe.","t":"Bu iyi bir merhem."},
+        {"id":"doctor.s15","de":"Der Arzt will ein Medikament verschreiben.","t":"Doktor reçete yazmak istiyor."},
+        {"id":"doctor.s16","de":"Er hat einen geschwollenen Knöchel.","t":"Onun ayak bileği şiş."},
+        {"id":"doctor.s17","de":"Er ist Zahnarzt.","t":"O diş hekimi."},
+        {"id":"doctor.s18","de":"Meine Schwester ist schwanger.","t":"Kız kardeşim hamile."},
+        {"id":"doctor.s19","de":"Das ist eine seltene Nebenwirkung.","t":"Bu nadir bir yan etki."}
       ]
     },
     {
@@ -4276,7 +4720,10 @@
         {"id":"culture.s07","de":"Bis wann hat der Markt geöffnet?","t":"Pazar yeri saat kaça kadar açık?"},
         {"id":"culture.s08","de":"Gibt es eine Führung auf Deutsch?","t":"Almanca rehberli tur var mı?"},
         {"id":"culture.s09","de":"Das Schloss ist eine der berühmtesten Sehenswürdigkeiten des Landes.","t":"Kale, ülkenin en ünlü gezilecek yerlerinden biri."},
-        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":"Giriş ücreti ne kadar?"}
+        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":"Giriş ücreti ne kadar?"},
+        {"id":"culture.s11","de":"Hier gibt es viele Sehenswürdigkeiten.","t":"Burada çok gezilecek yer var."},
+        {"id":"culture.s15","de":"Ich kaufe einen Reiseführer.","t":"Bir rehber kitap alıyorum."},
+        {"id":"culture.s16","de":"Ein Jahrhundert hat hundert Jahre.","t":"Bir yüzyıl yüz yıl sürer."}
       ]
     },
     {
@@ -4307,7 +4754,8 @@
         {"id":"apartment.s07","de":"Die Nachbarn sind nachts sehr laut.","t":"Komşular geceleri çok gürültülü."},
         {"id":"apartment.s08","de":"Bekommen wir die Kaution zurück?","t":"Depozitoyu geri alacak mıyız?"},
         {"id":"apartment.s09","de":"Gibt es eine Waschmaschine in der Wohnung?","t":"Dairede çamaşır makinesi var mı?"},
-        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":"Cumartesi günü saat onda ayrılıyoruz."}
+        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":"Cumartesi günü saat onda ayrılıyoruz."},
+        {"id":"apartment.s11","de":"Was heißt „tropfen“?","t":"„Damlamak“ ne demek?"}
       ]
     },
     {
@@ -4338,7 +4786,11 @@
         {"id":"work.s07","de":"Wie viele Urlaubstage hast du im Jahr?","t":"Yılda kaç gün iznin var?"},
         {"id":"work.s08","de":"Seit zwei Jahren bin ich selbstständig.","t":"İki yıldır serbest çalışıyorum."},
         {"id":"work.s09","de":"Mein Chef ist diese Woche im Urlaub.","t":"Patronum bu hafta izinde."},
-        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":"Bu alanda çok tecrübem var."}
+        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":"Bu alanda çok tecrübem var."},
+        {"id":"work.s13","de":"Er ist ein netter Kollege.","t":"O iyi bir iş arkadaşı."},
+        {"id":"work.s15","de":"Ich bin selbstständig.","t":"Ben serbest çalışan biriyim."},
+        {"id":"work.s16","de":"Er ist seit einem Jahr arbeitslos.","t":"O bir yıldır işsiz."},
+        {"id":"work.s17","de":"Ich möchte im Homeoffice arbeiten.","t":"Evden çalışmak istiyorum."}
       ]
     },
     {
@@ -4369,7 +4821,14 @@
         {"id":"cooking.s07","de":"Rühre ab und zu um.","t":"Ara sıra karıştır."},
         {"id":"cooking.s08","de":"Es fehlt noch etwas Salz.","t":"Biraz daha tuz lazım."},
         {"id":"cooking.s09","de":"Ich esse nicht gern scharf.","t":"Acı yemeği sevmem."},
-        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":"Yemek yirmi dakikada hazır olur."}
+        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":"Yemek yirmi dakikada hazır olur."},
+        {"id":"cooking.s11","de":"Das ist ein einfaches Rezept.","t":"Bu kolay bir tarif."},
+        {"id":"cooking.s12","de":"Eine Zutat fehlt.","t":"Bir malzeme eksik."},
+        {"id":"cooking.s13","de":"Zuerst Öl, dann Knoblauch.","t":"Önce yağ, sonra sarımsak."},
+        {"id":"cooking.s14","de":"Ist die Pfanne heiß?","t":"Tava sıcak mı?"},
+        {"id":"cooking.s17","de":"Man muss das Gemüse schneiden und braten.","t":"Sebzeleri doğramak ve kızartmak lazım."},
+        {"id":"cooking.s18","de":"Zuerst muss man Wasser kochen.","t":"Önce su kaynatmak lazım."},
+        {"id":"cooking.s19","de":"Man muss die Suppe umrühren.","t":"Çorbayı karıştırmak lazım."}
       ]
     },
     {
@@ -4400,7 +4859,11 @@
         {"id":"bank.s07","de":"Kann ich mit Karte zahlen oder nur bar?","t":"Kartla mı ödeyebilirim yoksa sadece nakit mi?"},
         {"id":"bank.s08","de":"Ich habe meine Geheimzahl vergessen.","t":"Şifremi unuttum."},
         {"id":"bank.s09","de":"Brauchen Sie eine Quittung?","t":"Fiş ister misiniz?"},
-        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":"Parayı sana yarın havale ediyorum."}
+        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":"Parayı sana yarın havale ediyorum."},
+        {"id":"bank.s11","de":"Ich möchte Geld abheben.","t":"Para çekmek istiyorum."},
+        {"id":"bank.s14","de":"Kreditkarte oder Bargeld?","t":"Kredi kartı mı, nakit mi?"},
+        {"id":"bank.s15","de":"Ich möchte die Karte sperren.","t":"Kartı bloke etmek istiyorum."},
+        {"id":"bank.s16","de":"Ich möchte Geld überweisen.","t":"Para havale etmek istiyorum."}
       ]
     },
     {
@@ -4431,7 +4894,11 @@
         {"id":"nature.s07","de":"Ich bin total müde.","t":"Çok yorgunum."},
         {"id":"nature.s08","de":"Darf man im See baden?","t":"Gölde yüzmek serbest mi?"},
         {"id":"nature.s09","de":"Bitte bleibt auf dem Weg.","t":"Lütfen yolda kalın."},
-        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":"Ormanda çok kuş sesi duyulur."}
+        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":"Ormanda çok kuş sesi duyulur."},
+        {"id":"nature.s11","de":"Dort sind ein See und ein Fluss.","t":"Orada bir göl ve bir nehir var."},
+        {"id":"nature.s12","de":"Das ist ein langer Wanderweg.","t":"Bu uzun bir yürüyüş yolu."},
+        {"id":"nature.s13","de":"Der Gipfel ist nah.","t":"Zirve yakın."},
+        {"id":"nature.s15","de":"Hast du eine Wasserflasche?","t":"Sende su şişesi var mı?"}
       ]
     },
     {
@@ -4463,7 +4930,10 @@
         {"id":"breakdown.s07","de":"Die Batterie ist leer.","t":"Akü bitti."},
         {"id":"breakdown.s08","de":"Ziehen Sie die Warnweste an und stellen Sie das Warndreieck auf.","t":"Güvenlik yeleğini giyin ve reflektörü yerleştirin."},
         {"id":"breakdown.s09","de":"Können Sie mir einen Kostenvoranschlag machen?","t":"Bana bir fiyat teklifi verebilir misiniz?"},
-        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":"Tamiri sigorta karşılıyor mu?"}
+        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":"Tamiri sigorta karşılıyor mu?"},
+        {"id":"breakdown.s11","de":"Wo ist die nächste Werkstatt?","t":"En yakın tamirhane nerede?"},
+        {"id":"breakdown.s15","de":"Im Auto liegen ein Warndreieck und eine Warnweste.","t":"Arabada reflektör ve güvenlik yeleği var."},
+        {"id":"breakdown.s18","de":"Der Pannendienst kommt in einer Stunde.","t":"Yol yardım bir saat sonra geliyor."}
       ]
     },
     {
@@ -4495,7 +4965,10 @@
         {"id":"lostfound.s07","de":"Wir melden uns, wenn wir etwas finden.","t":"Bir şey bulursak size haber veririz."},
         {"id":"lostfound.s08","de":"Zum Glück hat jemand meine Tasche abgegeben.","t":"Neyse ki biri çantamı teslim etmiş."},
         {"id":"lostfound.s09","de":"Ich muss eine Verlustmeldung machen.","t":"Bir kayıp bildirimi vermem gerekiyor."},
-        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":"Onu nerede kaybettiğimi bilmiyorum."}
+        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":"Onu nerede kaybettiğimi bilmiyorum."},
+        {"id":"lostfound.s12","de":"Der Rucksack ist aus Leder.","t":"Sırt çantası deri."},
+        {"id":"lostfound.s14","de":"Die Schachtel ist hier, wo ist der Inhalt?","t":"Kutu burada, içindekiler nerede?"},
+        {"id":"lostfound.s16","de":"Sie will sich morgen melden.","t":"Yarın haber vermek istiyor."}
       ]
     },
     {
@@ -4527,7 +5000,15 @@
         {"id":"studies.s07","de":"Wir müssen noch die Hausaufgaben machen.","t":["Daha ödevlerimizi yapmamız gerekiyor.","Ödevlerimizi de yapmamız gerekiyor."]},
         {"id":"studies.s08","de":"Ihre Aussprache ist sehr gut.","t":"Telaffuzunuz çok iyi."},
         {"id":"studies.s09","de":"Mein Lieblingsfach war Geschichte.","t":"En sevdiğim ders tarihti."},
-        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":"Sınavdan önce her şeyi tekrar ederim."}
+        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":"Sınavdan önce her şeyi tekrar ederim."},
+        {"id":"studies.s11","de":"Die Stadt hat eine Universität.","t":"Şehirde bir üniversite var."},
+        {"id":"studies.s12","de":"Der Kurs beginnt am Montag.","t":"Kurs pazartesi başlıyor."},
+        {"id":"studies.s14","de":"Ich will die Prüfung bestehen.","t":"Sınavı geçmek istiyorum."},
+        {"id":"studies.s15","de":"Heute muss ich lernen.","t":"Bugün ders çalışmak zorundayım."},
+        {"id":"studies.s18","de":"Das ist ein gutes Zeugnis.","t":"Bu iyi bir karne."},
+        {"id":"studies.s19","de":"Das ist schwer zu merken.","t":"Bunu aklında tutmak zor."},
+        {"id":"studies.s20","de":"Aussprache und Grammatik sind schwer.","t":"Telaffuz ve dilbilgisi zor."},
+        {"id":"studies.s21","de":"Wir müssen das wiederholen.","t":"Bunu tekrar etmek lazım."}
       ]
     },
     {
@@ -4559,7 +5040,12 @@
         {"id":"music.s07","de":"Die Band hat ein neues Album herausgebracht.","t":"Grup yeni bir albüm çıkardı."},
         {"id":"music.s08","de":"Wir standen ganz vorne an der Bühne.","t":"Sahnenin tam önünde duruyorduk."},
         {"id":"music.s09","de":"Ich höre am liebsten klassische Musik.","t":"En çok klasik müzik dinlemeyi severim."},
-        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":"Birlikte konsere gidelim mi?"}
+        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":"Birlikte konsere gidelim mi?"},
+        {"id":"music.s11","de":"Das ist ein schönes Lied.","t":"Bu güzel bir şarkı."},
+        {"id":"music.s12","de":"Er ist Sänger in einer Band.","t":"O bir grupta şarkıcı."},
+        {"id":"music.s13","de":"Er spielt Geige und Schlagzeug.","t":["O keman ve davul çalıyor.","Keman ve davul çalıyor."]},
+        {"id":"music.s15","de":"Das Lied hat einen guten Rhythmus.","t":"Şarkıda güzel bir ritim var."},
+        {"id":"music.s16","de":"Das ist sehr laute Musik.","t":"Bu çok yüksek sesli bir müzik."}
       ]
     },
     {
@@ -4591,7 +5077,10 @@
         {"id":"film.s07","de":"Ich mag keine Horrorfilme.","t":"Korku filmlerini sevmem."},
         {"id":"film.s08","de":"Der Film war spannend bis zum Schluss.","t":"Film sonuna kadar heyecanlıydı."},
         {"id":"film.s09","de":"Wer spielt die Hauptrolle?","t":"Başrolü kim oynuyor?"},
-        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":"Dün art arda üç bölüm izledim."}
+        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":"Dün art arda üç bölüm izledim."},
+        {"id":"film.s12","de":"Er ist ein bekannter Regisseur.","t":"O tanınmış bir yönetmen."},
+        {"id":"film.s13","de":"Wir wollen den Film streamen.","t":"Filmi internetten izlemek istiyoruz."},
+        {"id":"film.s14","de":"Ist das die Originalfassung?","t":"Bu orijinal versiyon mu?"}
       ]
     },
     {
@@ -4623,7 +5112,14 @@
         {"id":"household.s07","de":"Die Spülmaschine ist kaputt.","t":"Bulaşık makinesi bozuk."},
         {"id":"household.s08","de":"Hier trennen wir den Müll.","t":"Burada çöpü ayrıştırıyoruz."},
         {"id":"household.s09","de":"Der Boden ist schon wieder schmutzig.","t":"Yer yine kirli."},
-        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":"Şimdi her şey temiz."}
+        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":"Şimdi her şey temiz."},
+        {"id":"household.s11","de":"Ich muss die Küche putzen.","t":"Mutfağı temizlemek zorundayım."},
+        {"id":"household.s12","de":"Ich will nicht spülen und bügeln.","t":"Bulaşık yıkamak ve ütülemek istemiyorum."},
+        {"id":"household.s14","de":"Wer will den Müll rausbringen?","t":"Kim çöpü çıkarmak istiyor?"},
+        {"id":"household.s15","de":"Du musst das Bett machen und das Zimmer aufräumen.","t":"Yatağı yapmak ve odayı toplamak zorundasın."},
+        {"id":"household.s16","de":"Wo sind das Putzmittel und der Staubsauger?","t":"Temizlik malzemesi ve elektrikli süpürge nerede?"},
+        {"id":"household.s19","de":"Es ist wichtig, den Müll zu trennen.","t":"Çöpü ayrıştırmak önemli."},
+        {"id":"household.s20","de":"Am besten wechselt man sich ab.","t":"En iyisi sırayla yapmak."}
       ]
     },
     {
@@ -4655,7 +5151,11 @@
         {"id":"booking.s07","de":"Mein Reisepass läuft bald ab.","t":"Pasaportumun süresi yakında doluyor."},
         {"id":"booking.s08","de":"Wir müssen eine Anzahlung leisten.","t":"Kapora ödememiz gerekiyor."},
         {"id":"booking.s09","de":"Die Unterkunft hat sehr gute Bewertungen.","t":"Konaklama yerinin çok iyi yorumları var."},
-        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":"Uçuşu cumaya almak istiyorum."}
+        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":"Uçuşu cumaya almak istiyorum."},
+        {"id":"booking.s12","de":"Ich möchte die Preise vergleichen.","t":"Fiyatları karşılaştırmak istiyorum."},
+        {"id":"booking.s15","de":"Ich möchte umbuchen.","t":"Rezervasyonu değiştirmek istiyorum."},
+        {"id":"booking.s16","de":"Im August ist Hauptsaison.","t":"Ağustos ayı yüksek sezon."},
+        {"id":"booking.s17","de":"Das ist ein gutes Pauschalangebot.","t":"Bu iyi bir paket tur."}
       ]
     },
     {
@@ -4687,7 +5187,17 @@
         {"id":"moving.s07","de":"Wann wird das Internet angeschlossen?","t":"İnternet ne zaman bağlanacak?"},
         {"id":"moving.s08","de":"Nach dem Umzug muss man sich bei der Stadt anmelden.","t":"Taşındıktan sonra belediyeye kayıt olmak gerekiyor."},
         {"id":"moving.s09","de":"Wir haben den Mietvertrag gestern unterschrieben.","t":"Kira sözleşmesini dün imzaladık."},
-        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Mobilyalar kapıdan geçmiyor."}
+        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Mobilyalar kapıdan geçmiyor."},
+        {"id":"moving.s11","de":"Umziehen ist nicht leicht.","t":"Taşınmak kolay değil."},
+        {"id":"moving.s12","de":"Dieser Umzugskarton ist schwer.","t":"Bu koli ağır."},
+        {"id":"moving.s14","de":"Wer will Möbel tragen?","t":"Kim mobilya taşımak istiyor?"},
+        {"id":"moving.s15","de":"Die neue Wohnung liegt im Erdgeschoss.","t":"Yeni daire zemin katta."},
+        {"id":"moving.s16","de":"Das Erdgeschoss ist frei.","t":"Zemin kat boş."},
+        {"id":"moving.s17","de":"Wir müssen die Wohnung einrichten.","t":"Daireyi döşemek lazım."},
+        {"id":"moving.s18","de":"Das Regal muss man zusammenbauen.","t":"Rafı monte etmek lazım."},
+        {"id":"moving.s20","de":"Wir brauchen einen Mietvertrag.","t":"Bize kira sözleşmesi lazım."},
+        {"id":"moving.s21","de":"Die Wohnung hat sechzig Quadratmeter.","t":"Bu daire altmış metrekare."},
+        {"id":"moving.s23","de":"Ich muss die Waschmaschine anschließen.","t":"Çamaşır makinesini bağlamak zorundayım."}
       ]
     },
     {
@@ -4719,7 +5229,13 @@
         {"id":"diet.s07","de":"Am Abend nasche ich zu viel.","t":"Akşamları çok fazla atıştırıyorum."},
         {"id":"diet.s08","de":"Ist das Gericht vegan?","t":"Bu yemek vegan mı?"},
         {"id":"diet.s09","de":"Er möchte ein paar Kilo abnehmen.","t":"O birkaç kilo vermek istiyor."},
-        {"id":"diet.s10","de":"Bitte ohne Salz.","t":"Tuzsuz, lütfen."}
+        {"id":"diet.s10","de":"Bitte ohne Salz.","t":"Tuzsuz, lütfen."},
+        {"id":"diet.s11","de":"Ist die Milch laktosefrei?","t":"Bu süt laktozsuz mu?"},
+        {"id":"diet.s12","de":"Ist das eine Allergie?","t":"Bu bir alerji mi?"},
+        {"id":"diet.s13","de":"Milch ist schwer zu vertragen.","t":"Sütü hazmetmek zor."},
+        {"id":"diet.s14","de":"Ist diese Mahlzeit gesund oder ungesund?","t":"Bu öğün sağlıklı mı, sağlıksız mı?"},
+        {"id":"diet.s16","de":"Kalorien sind nicht alles.","t":"Kalori her şey değil."},
+        {"id":"diet.s17","de":"Abends will ich immer naschen.","t":"Akşamları hep atıştırmak istiyorum."}
       ]
     },
     {
@@ -4751,7 +5267,10 @@
         {"id":"forecast.s07","de":"Es weht ein starker Wind.","t":"Güçlü bir rüzgar esiyor."},
         {"id":"forecast.s08","de":"Nimm einen Regenschirm mit, es gibt Schauer.","t":"Yanına şemsiye al, sağanak var."},
         {"id":"forecast.s09","de":"In den Bergen hat es geschneit.","t":"Dağlarda kar yağdı."},
-        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":"Buranın iklimi çok ılıman."}
+        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":"Buranın iklimi çok ılıman."},
+        {"id":"forecast.s11","de":"Heute Nacht gibt es Frost.","t":"Bu gece don var."},
+        {"id":"forecast.s13","de":"Die Temperatur will nicht sinken.","t":"Sıcaklık düşmek bilmiyor."},
+        {"id":"forecast.s14","de":"Das Wasser steigt gleich.","t":"Su yükselmek üzere."}
       ]
     },
     {
@@ -4783,7 +5302,14 @@
         {"id":"children.s07","de":"Die Kinder streiten sich oft.","t":"Çocuklar sık sık kavga ediyor."},
         {"id":"children.s08","de":"Ich habe den Kinderwagen im Flur geparkt.","t":"Bebek arabasını koridora park ettim."},
         {"id":"children.s09","de":"Man sollte Kinder nicht zu sehr verwöhnen.","t":"Çocukları fazla şımartmamak gerekir."},
-        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":"Akşamları küçükler erken uyuyor."}
+        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":"Akşamları küçükler erken uyuyor."},
+        {"id":"children.s11","de":"Hier ist der Kindergarten, dort ist der Spielplatz.","t":"Anaokulu burada, oyun parkı orada."},
+        {"id":"children.s13","de":"Wir suchen einen Babysitter.","t":"Bebek bakıcısı arıyoruz."},
+        {"id":"children.s14","de":"Wir brauchen einen Kinderwagen.","t":"Bize bebek arabası lazım."},
+        {"id":"children.s17","de":"Streiten ist nicht schön.","t":"Kavga etmek güzel değil."},
+        {"id":"children.s18","de":"Sie will das Kind trösten.","t":"Çocuğu teselli etmek istiyor."},
+        {"id":"children.s19","de":"Es ist nicht gut, Kinder zu verwöhnen.","t":"Çocukları şımartmak iyi değil."},
+        {"id":"children.s20","de":"Das ist eine wichtige Regel.","t":"Bu önemli bir kural."}
       ]
     },
     {
@@ -4815,7 +5341,15 @@
         {"id":"clubs.s07","de":"Bei der Abstimmung gab es eine klare Mehrheit.","t":"Oylamada net bir çoğunluk vardı."},
         {"id":"clubs.s08","de":"Viele Helfer organisieren das Fest.","t":"Birçok yardımcı şenliği organize ediyor."},
         {"id":"clubs.s09","de":"Die Arbeit ist freiwillig und unbezahlt.","t":"Çalışma gönüllü ve ücretsiz."},
-        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Bir sonraki projede yardım eder misin?"}
+        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Bir sonraki projede yardım eder misin?"},
+        {"id":"clubs.s11","de":"Der Verein ist klein.","t":"Dernek küçük."},
+        {"id":"clubs.s12","de":"Er ist kein Mitglied.","t":"O üye değil."},
+        {"id":"clubs.s14","de":"Ein Ehrenamt macht Freude.","t":"Gönüllü çalışma mutluluk veriyor."},
+        {"id":"clubs.s16","de":"Der Beitrag ist niedrig.","t":"Aidat düşük."},
+        {"id":"clubs.s19","de":"Wir wollen anderen helfen.","t":"Başkalarına yardım etmek istiyoruz."},
+        {"id":"clubs.s20","de":"Wir wollen Geld sammeln.","t":"Para toplamak istiyoruz."},
+        {"id":"clubs.s21","de":"Ich möchte das Fest organisieren.","t":"Partiyi organize etmek istiyorum."},
+        {"id":"clubs.s24","de":"Morgen ist eine Abstimmung.","t":"Yarın bir oylama var."}
       ]
     },
     {
@@ -4847,7 +5381,11 @@
         {"id":"traditions.s07","de":"Das ist ein alter Brauch in unserer Familie.","t":"Bu ailemizde eski bir adet."},
         {"id":"traditions.s08","de":"Die Tradition gibt es seit hundert Jahren.","t":"Bu gelenek yüz yıldır var."},
         {"id":"traditions.s09","de":"Beim Festessen tanzen wir bis spät in die Nacht.","t":"Şölende gecenin geç saatlerine kadar dans ediyoruz."},
-        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":"Pazar meydanındaki şenliğe geliyor musun?"}
+        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":"Pazar meydanındaki şenliğe geliyor musun?"},
+        {"id":"traditions.s12","de":"Morgen ist Feiertag.","t":"Yarın resmi tatil."},
+        {"id":"traditions.s14","de":"Das ist ein buntes Kostüm.","t":"Bu renkli bir kostüm."},
+        {"id":"traditions.s15","de":"Zu Ostern gibt es ein Festessen.","t":"Paskalya için bir şölen var."},
+        {"id":"traditions.s16","de":"Das Kind trägt eine Laterne.","t":"Çocuk bir fener taşıyor."}
       ]
     },
     {
@@ -4879,7 +5417,12 @@
         {"id":"mobility.s07","de":"Ein Bußgeld ist sehr teuer.","t":"Para cezası çok pahalı."},
         {"id":"mobility.s08","de":"Ich nutze Carsharing, wenn ich kein Auto brauche.","t":"Arabaya ihtiyacım olmadığında araç paylaşımı kullanıyorum."},
         {"id":"mobility.s09","de":"Man darf auf dieser Straße nicht überholen.","t":"Bu yolda sollama yapmak yasak."},
-        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Dolambaçlı yol bana neredeyse bir saate mal oluyor."}
+        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Dolambaçlı yol bana neredeyse bir saate mal oluyor."},
+        {"id":"mobility.s13","de":"Dieser Weg ist ein Umweg.","t":"Bu yol bir dolambaç."},
+        {"id":"mobility.s15","de":"Diese Kreuzung ist gefährlich.","t":"Bu kavşak tehlikeli."},
+        {"id":"mobility.s17","de":"Dort ist ein Zebrastreifen.","t":"Orada yaya geçidi var."},
+        {"id":"mobility.s18","de":"Hier müssen wir links abbiegen.","t":"Burada sola dönmek zorundayız."},
+        {"id":"mobility.s19","de":"Er will uns überholen.","t":"Bizi sollamak istiyor."}
       ]
     },
     {
@@ -4911,7 +5454,14 @@
         {"id":"conflicts.s07","de":"Sie ist von ihm sehr enttäuscht.","t":"O ondan çok hayal kırıklığına uğradı."},
         {"id":"conflicts.s08","de":"Lass uns das in Ruhe besprechen.","t":"Bunu sakin sakin konuşalım."},
         {"id":"conflicts.s09","de":"Wir haben uns endlich wieder vertragen.","t":"Sonunda yeniden barıştık."},
-        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Suçlama haksızdı."}
+        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Suçlama haksızdı."},
+        {"id":"conflicts.s14","de":"Es ist schwer, ihm zu verzeihen.","t":"Onu affetmek zor."},
+        {"id":"conflicts.s15","de":"Der Ärger ist vorbei.","t":"Kızgınlık geçti."},
+        {"id":"conflicts.s17","de":"Er ist ein bisschen beleidigt.","t":"O biraz alınmış."},
+        {"id":"conflicts.s18","de":"Sie ist enttäuscht.","t":"O hayal kırıklığına uğramış."},
+        {"id":"conflicts.s19","de":"Es ist Zeit, sich zu vertragen.","t":"Artık barışmak lazım."},
+        {"id":"conflicts.s20","de":"Wir müssen uns aussprechen.","t":"Bunu konuşup halletmek lazım."},
+        {"id":"conflicts.s21","de":"Verständnis ist wichtig.","t":"Anlayış önemli."}
       ]
     },
     {
@@ -4942,7 +5492,11 @@
         {"id":"negotiate.s07","de":"Der größte Vorteil ist die Lage.","t":"En büyük avantaj konumu."},
         {"id":"negotiate.s08","de":"Man hat mir gesagt, dass das Museum montags geschlossen ist.","t":"Bana müzenin pazartesi günleri kapalı olduğu söylendi."},
         {"id":"negotiate.s09","de":"Lassen Sie mich darüber nachdenken.","t":"Bunu bir düşüneyim."},
-        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":"Çözümden çok memnunuz."}
+        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":"Çözümden çok memnunuz."},
+        {"id":"negotiate.s11","de":"Es gibt einen Nachteil.","t":"Bir dezavantaj var."},
+        {"id":"negotiate.s12","de":"Ich möchte dich überzeugen.","t":"Seni ikna etmek istiyorum."},
+        {"id":"negotiate.s13","de":"Wir wollen über den Preis verhandeln.","t":"Fiyatı müzakere etmek istiyoruz."},
+        {"id":"negotiate.s14","de":"Das ist eine wichtige Bedingung.","t":"Bu önemli bir koşul."}
       ]
     },
     {
@@ -4973,7 +5527,15 @@
         {"id":"environment.s07","de":"Wir verschwenden zu viele Lebensmittel.","t":"Çok fazla gıdayı israf ediyoruz."},
         {"id":"environment.s08","de":"Jeder trägt eine Verantwortung für die Umwelt.","t":"Herkesin çevreye karşı bir sorumluluğu var."},
         {"id":"environment.s09","de":"Die Stadt setzt auf erneuerbare Energie.","t":["Şehir yenilenebilir enerjiye ağırlık veriyor.","Şehir yenilenebilir enerjiye yöneliyor."]},
-        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":"Daha pahalı olsa da yerel ürün alırım."}
+        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":"Daha pahalı olsa da yerel ürün alırım."},
+        {"id":"environment.s11","de":"Wir wollen eine saubere Umwelt.","t":"Temiz bir çevre istiyoruz."},
+        {"id":"environment.s12","de":"Verschmutzung und Klimawandel sind ein großes Problem.","t":"Kirlilik ve iklim değişikliği büyük bir sorun."},
+        {"id":"environment.s13","de":"Erneuerbare Energie hat Zukunft.","t":"Yenilenebilir enerji geleceğimiz."},
+        {"id":"environment.s14","de":"Wir müssen Plastik vermeiden.","t":"Plastikten kaçınmak zorundayız."},
+        {"id":"environment.s15","de":"Es ist falsch, Wasser zu verschwenden.","t":"Suyu israf etmek yanlış."},
+        {"id":"environment.s16","de":"Mehr Verbrauch bedeutet mehr CO2-Ausstoß.","t":"Daha fazla tüketim daha fazla CO2 salımı demek."},
+        {"id":"environment.s17","de":"Eine Plastiktüte ist nicht nötig.","t":"Plastik poşet gerekli değil."},
+        {"id":"environment.s18","de":"Das ist eine große Verantwortung.","t":"Bu büyük bir sorumluluk."}
       ]
     },
     {
@@ -5004,7 +5566,11 @@
         {"id":"media.s07","de":"Die Schlagzeile ist übertrieben.","t":"Manşet abartılı."},
         {"id":"media.s08","de":"Ich habe den Eindruck, dass das eine Falschmeldung ist.","t":"Bunun yalan haber olduğu izlenimini edindim."},
         {"id":"media.s09","de":"Die Meinungsfreiheit ist ein wichtiges Recht.","t":"İfade özgürlüğü önemli bir haktır."},
-        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":"Uygulamada çok fazla reklam var."}
+        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":"Uygulamada çok fazla reklam var."},
+        {"id":"media.s11","de":"Die Nachrichten kommen um acht Uhr.","t":"Haberler saat sekizde."},
+        {"id":"media.s12","de":"Die sozialen Medien sind schnell.","t":"Sosyal medya çok hızlı."},
+        {"id":"media.s13","de":"Uns ist Meinungsfreiheit wichtig.","t":"Bizim için ifade özgürlüğü önemli."},
+        {"id":"media.s16","de":"Wir wollen das Ergebnis veröffentlichen.","t":"Sonucu yayımlamak istiyoruz."}
       ]
     },
     {
@@ -5035,7 +5601,16 @@
         {"id":"interview.s07","de":"Wie hoch ist Ihre Gehaltsvorstellung?","t":"Maaş beklentiniz nedir?"},
         {"id":"interview.s08","de":"Die Probezeit dauert sechs Monate.","t":"Deneme süresi altı ay sürüyor."},
         {"id":"interview.s09","de":"Wann könnten Sie anfangen?","t":"Ne zaman başlayabilirsiniz?"},
-        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":["Bu haftanın sonuna kadar size dönüş yapacağız.","Hafta bitmeden size dönüş yapacağız."]}
+        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":["Bu haftanın sonuna kadar size dönüş yapacağız.","Hafta bitmeden size dönüş yapacağız."]},
+        {"id":"interview.s11","de":"Ich schreibe eine Bewerbung.","t":"Bir başvuru yazıyorum."},
+        {"id":"interview.s13","de":"Ich möchte mich auf diese Stelle bewerben.","t":"Bu pozisyona başvurmak istiyorum."},
+        {"id":"interview.s14","de":"Das ist eine gute Stelle.","t":"Bu iyi bir pozisyon."},
+        {"id":"interview.s15","de":"Ein guter Lebenslauf ist wichtig.","t":"Güzel bir özgeçmiş önemli."},
+        {"id":"interview.s16","de":"Morgen habe ich ein Vorstellungsgespräch.","t":"Yarın iş görüşmesi var."},
+        {"id":"interview.s17","de":"Das ist eine Stärke, keine Schwäche.","t":"Bu bir güçlü yön, zayıf yön değil."},
+        {"id":"interview.s19","de":"Die Gehaltsvorstellung ist zu hoch.","t":"Maaş beklentisi çok yüksek."},
+        {"id":"interview.s21","de":"Ich mag Teamarbeit.","t":"Ekip çalışması hoşuma gidiyor."},
+        {"id":"interview.s22","de":"Wir wollen einen neuen Mitarbeiter einstellen.","t":"Yeni bir eleman işe almak istiyoruz."}
       ]
     },
     {
@@ -5066,7 +5641,15 @@
         {"id":"feelings.s07","de":"In einer Beziehung ist Vertrauen das Wichtigste.","t":"Bir ilişkide en önemli şey güvendir."},
         {"id":"feelings.s08","de":"Sie hat sich im Urlaub verliebt.","t":"O tatilde aşık oldu."},
         {"id":"feelings.s09","de":"Ich bin dir sehr dankbar für deine Hilfe.","t":"Yardımın için sana çok minnettarım."},
-        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":"Bu kadar kıskanç olma!"}
+        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":"Bu kadar kıskanç olma!"},
+        {"id":"feelings.s11","de":"Das ist ein schönes Gefühl.","t":"Bu güzel bir duygu."},
+        {"id":"feelings.s12","de":"Bist du traurig oder glücklich?","t":"Üzgün müsün, mutlu musun?"},
+        {"id":"feelings.s13","de":"Es gibt keinen Grund, sich Sorgen zu machen.","t":"Endişelenmek için bir neden yok."},
+        {"id":"feelings.s15","de":"Ich möchte ihm vertrauen.","t":"Ona güvenmek istiyorum."},
+        {"id":"feelings.s16","de":"Es ist schön, sich zu verlieben.","t":"Aşık olmak güzel."},
+        {"id":"feelings.s17","de":"Das ist eine gute Beziehung.","t":"Bu iyi bir ilişki."},
+        {"id":"feelings.s19","de":"Es ist normal, die Heimat zu vermissen.","t":"Memleketi özlemek normal."},
+        {"id":"feelings.s20","de":"Alle sind Ihnen dankbar.","t":"Herkes size minnettar."}
       ]
     },
     {
@@ -5097,7 +5680,11 @@
         {"id":"authorities.s07","de":"Die Botschaft stellt Ihnen einen vorläufigen Ausweis aus.","t":"Büyükelçilik size geçici bir kimlik düzenler."},
         {"id":"authorities.s08","de":"Brauche ich eine Kopie für die Versicherung?","t":"Sigorta için bir kopyaya ihtiyacım var mı?"},
         {"id":"authorities.s09","de":"Gab es Zeugen?","t":"Tanık var mıydı?"},
-        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":"Süre cuma günü doluyor."}
+        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":"Süre cuma günü doluyor."},
+        {"id":"authorities.s11","de":"Das ist Diebstahl.","t":"Bu hırsızlık."},
+        {"id":"authorities.s12","de":"Bei der Polizei ging eine Anzeige ein.","t":"Polise bir suç duyurusu geldi."},
+        {"id":"authorities.s14","de":"Man muss das Formular ausfüllen.","t":"Formu doldurmak lazım."},
+        {"id":"authorities.s15","de":"Hier fehlt eine Unterschrift.","t":"Burada bir imza eksik."}
       ]
     },
     {
@@ -5128,7 +5715,11 @@
         {"id":"lifestyle.s07","de":"Er hat zehn Kilo abgenommen.","t":"O on kilo verdi."},
         {"id":"lifestyle.s08","de":"Seit letztem Jahr bin ich Vegetarierin.","t":"Geçen yıldan beri vejetaryenim."},
         {"id":"lifestyle.s09","de":"Es ist schwer, alte Gewohnheiten zu ändern.","t":"Eski alışkanlıkları değiştirmek zor."},
-        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":"Yeterli uyku spor kadar önemlidir."}
+        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":"Yeterli uyku spor kadar önemlidir."},
+        {"id":"lifestyle.s11","de":"Eine gesunde Ernährung ist wichtig.","t":"Sağlıklı beslenme önemli."},
+        {"id":"lifestyle.s13","de":"Es tut gut, sich zu entspannen.","t":"Rahatlamak iyi geliyor."},
+        {"id":"lifestyle.s15","de":"Zunehmen ist leicht.","t":"Kilo almak kolay."},
+        {"id":"lifestyle.s17","de":"Das ist eine schlechte Gewohnheit.","t":"Bu kötü bir alışkanlık."}
       ]
     },
     {
@@ -5159,7 +5750,17 @@
         {"id":"tech.s07","de":"Der Bildschirm bleibt schwarz.","t":"Ekran siyah kalıyor."},
         {"id":"tech.s08","de":"Diese App sammelt zu viele Daten.","t":"Bu uygulama çok fazla veri topluyor."},
         {"id":"tech.s09","de":"Ich habe aus Versehen alle Fotos gelöscht.","t":"Yanlışlıkla tüm fotoğrafları sildim."},
-        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":"Dosyayı buradan indirebilirsin."}
+        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":"Dosyayı buradan indirebilirsin."},
+        {"id":"tech.s11","de":"Der Computer ist langsam.","t":"Bilgisayar yavaş."},
+        {"id":"tech.s12","de":"Es gibt ein neues Update.","t":"Yeni bir güncelleme var."},
+        {"id":"tech.s13","de":"Ich möchte die App herunterladen.","t":"Uygulamayı indirmek istiyorum."},
+        {"id":"tech.s14","de":"Ich möchte das speichern, nicht löschen.","t":"Bunu kaydetmek istiyorum, silmek değil."},
+        {"id":"tech.s16","de":"Datenschutz ist wichtig.","t":"Veri koruma önemli."},
+        {"id":"tech.s17","de":"Ich möchte mich anmelden.","t":"Giriş yapmak istiyorum."},
+        {"id":"tech.s19","de":"Wo sind die Einstellungen?","t":"Ayarlar nerede?"},
+        {"id":"tech.s22","de":"Das Programm stürzt gleich ab.","t":"Program çökmek üzere."},
+        {"id":"tech.s24","de":"Hier fehlt eine Datei.","t":"Burada bir dosya eksik."},
+        {"id":"tech.s25","de":"Man muss das Handy neu starten.","t":"Telefonu yeniden başlatmak lazım."}
       ]
     },
     {
@@ -5190,7 +5791,14 @@
         {"id":"travelrights.s07","de":"Das Zimmer hatte mehrere Mängel.","t":"Odada birkaç kusur vardı."},
         {"id":"travelrights.s08","de":"Ich verlange eine vollständige Erstattung.","t":"Tam bir iade talep ediyorum."},
         {"id":"travelrights.s09","de":"Laut den Bedingungen ist das nicht erlaubt.","t":"Koşullara göre buna izin verilmiyor."},
-        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":"Bizi daha önce bilgilendirseydiniz, rezervasyonu değiştirebilirdik."}
+        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":"Bizi daha önce bilgilendirseydiniz, rezervasyonu değiştirebilirdik."},
+        {"id":"travelrights.s13","de":"Der Flug ist überbucht.","t":"Uçuş fazla rezervasyonlu."},
+        {"id":"travelrights.s14","de":"Der Flug ist annulliert.","t":"Uçuş iptal edilmiş."},
+        {"id":"travelrights.s15","de":"Das ist ein wichtiges Recht.","t":"Bu önemli bir hak."},
+        {"id":"travelrights.s17","de":"Ich brauche einen Beleg.","t":"Bana bir belge lazım."},
+        {"id":"travelrights.s18","de":"Ich möchte eine Entschädigung verlangen.","t":"Tazminat talep etmek istiyorum."},
+        {"id":"travelrights.s19","de":"Gibt es dafür einen Ersatz?","t":"Bunun yenisi var mı?"},
+        {"id":"travelrights.s20","de":"Die Bedingungen sind klar.","t":"Koşullar açık."}
       ]
     },
     {
@@ -5221,7 +5829,13 @@
         {"id":"society.s07","de":"Man sollte Menschen ohne Vorurteile begegnen.","t":"İnsanlara önyargısız yaklaşmak gerekir."},
         {"id":"society.s08","de":"Gehst du am Sonntag wählen?","t":"Pazar günü oy kullanmaya gidiyor musun?"},
         {"id":"society.s09","de":"Viele ältere Menschen machen sich Sorgen um ihre Rente.","t":"Birçok yaşlı insan emekli maaşı için endişeleniyor."},
-        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":"Farklı düşünsek de sana saygı duyuyorum."}
+        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":"Farklı düşünsek de sana saygı duyuyorum."},
+        {"id":"society.s11","de":"Die Gesellschaft verändert sich.","t":"Toplum değişiyor."},
+        {"id":"society.s12","de":"Wir wollen Gleichberechtigung für alle.","t":"Herkes için eşitlik istiyoruz."},
+        {"id":"society.s13","de":"In der Stadt gibt es Wohnungsnot.","t":"Şehirde konut sıkıntısı var."},
+        {"id":"society.s15","de":"Morgen ist Wahl.","t":"Yarın seçim var."},
+        {"id":"society.s17","de":"Er ist sehr tolerant.","t":"O çok hoşgörülü."},
+        {"id":"society.s18","de":"Viele wollen sich engagieren.","t":"Birçok kişi aktif rol almak istiyor."}
       ]
     },
     {
@@ -5253,7 +5867,12 @@
         {"id":"economy.s07","de":"Der Tourismus ist für die Region sehr wichtig.","t":"Turizm bölge için çok önemli."},
         {"id":"economy.s08","de":"Wenn die Nachfrage sinkt, fallen die Preise.","t":"Talep düşünce fiyatlar düşer."},
         {"id":"economy.s09","de":"Kleine Läden haben es gegen große Ketten schwer.","t":"Küçük dükkanların büyük zincirlere karşı işi zor."},
-        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":"Kriz birçok iş kaybına yol açtı."}
+        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":"Kriz birçok iş kaybına yol açtı."},
+        {"id":"economy.s12","de":"Inflation und Arbeitslosigkeit steigen.","t":"Enflasyon ve işsizlik artıyor."},
+        {"id":"economy.s14","de":"Steuern und Zinsen sind hoch.","t":"Vergiler ve faiz oranları yüksek."},
+        {"id":"economy.s18","de":"Am Ende zahlt der Verbraucher.","t":"Sonunda tüketici ödüyor."},
+        {"id":"economy.s20","de":"Zwischen den Ländern gibt es viel Handel.","t":"Ülkeler arasında çok ticaret var."},
+        {"id":"economy.s22","de":"Der Arbeitgeber zahlt das Gehalt.","t":"Maaşı işveren ödüyor."}
       ]
     },
     {
@@ -5285,7 +5904,11 @@
         {"id":"politics.s07","de":"Viele junge Menschen interessieren sich nicht für Politik.","t":"Birçok genç siyasetle ilgilenmiyor."},
         {"id":"politics.s08","de":"Die Bürgermeisterin hat eine kurze Rede gehalten.","t":"Belediye başkanı kısa bir konuşma yaptı."},
         {"id":"politics.s09","de":"In einer Demokratie darf jeder seine Meinung sagen.","t":"Demokraside herkes düşüncesini söyleyebilir."},
-        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Seçimi hangi parti kazandı?"}
+        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Seçimi hangi parti kazandı?"},
+        {"id":"politics.s12","de":"Die Bürger wollen eine Debatte.","t":"Vatandaşlar bir tartışma istiyor."},
+        {"id":"politics.s17","de":"Das Land hat eine neue Verfassung.","t":"Ülkede yeni bir anayasa var."},
+        {"id":"politics.s18","de":"Demokratie braucht Zeit.","t":"Demokrasi zaman istiyor."},
+        {"id":"politics.s19","de":"Wählen ist ein Recht.","t":"Oy vermek bir hak."}
       ]
     },
     {
@@ -5317,7 +5940,15 @@
         {"id":"science.s07","de":"Die Forschung braucht mehr Geld.","t":"Araştırma daha fazla paraya ihtiyaç duyuyor."},
         {"id":"science.s08","de":"Welche Erfindung hat die Welt am meisten verändert?","t":"Hangi icat dünyayı en çok değiştirdi?"},
         {"id":"science.s09","de":"Der Impfstoff wurde in Rekordzeit entwickelt.","t":"Aşı rekor sürede geliştirildi."},
-        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":"Uzayla çok ilgileniyorum."}
+        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":"Uzayla çok ilgileniyorum."},
+        {"id":"science.s12","de":"Das ist ein wichtiges Experiment.","t":"Bu önemli bir deney."},
+        {"id":"science.s13","de":"Er ist ein bekannter Wissenschaftler.","t":"O tanınmış bir bilim insanı."},
+        {"id":"science.s15","de":"Das ist ein gutes Ergebnis.","t":"Bu iyi bir sonuç."},
+        {"id":"science.s16","de":"Das ist nur eine Hypothese.","t":"Bu sadece bir hipotez."},
+        {"id":"science.s17","de":"Die Medizin macht Fortschritte.","t":"Tıp ilerliyor."},
+        {"id":"science.s18","de":"Das Weltall ist sehr groß.","t":"Uzay çok büyük."},
+        {"id":"science.s19","de":"Wir wollen das beweisen.","t":"Bunu kanıtlamak istiyoruz."},
+        {"id":"science.s20","de":"Sie wollen das Meer erforschen.","t":"Denizi araştırmak istiyorlar."}
       ]
     },
     {
@@ -5349,7 +5980,13 @@
         {"id":"art.s07","de":"Moderne Kunst verstehe ich nicht immer.","t":"Modern sanatı her zaman anlamıyorum."},
         {"id":"art.s08","de":"Die Schriftstellerin liest heute Abend aus ihrem neuen Buch.","t":"Yazar bu akşam yeni kitabından okuyor."},
         {"id":"art.s09","de":"Das Gedicht hat eine tiefe Bedeutung.","t":"Şiirin derin bir anlamı var."},
-        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":"Kitap ne zaman yayımlandı?"}
+        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":"Kitap ne zaman yayımlandı?"},
+        {"id":"art.s11","de":"An der Wand hängt ein Gemälde.","t":"Duvarda bir tablo asılı."},
+        {"id":"art.s12","de":"Er ist Künstler.","t":["O bir sanatçı.","O sanatçı."]},
+        {"id":"art.s13","de":"Sie schreibt ein Gedicht.","t":["O bir şiir yazıyor.","Bir şiir yazıyor."]},
+        {"id":"art.s14","de":"Im Park steht eine Skulptur.","t":"Parkta bir heykel var."},
+        {"id":"art.s16","de":"Das ist eine interessante Figur.","t":"Bu ilginç bir karakter."},
+        {"id":"art.s19","de":"Hier gibt es eine andere Bedeutung.","t":"Burada başka bir anlam var."}
       ]
     },
     {
@@ -5381,7 +6018,14 @@
         {"id":"contracts.s07","de":"Sie haben das Recht, den Vertrag zu widerrufen.","t":"Sözleşmeden cayma hakkınız var."},
         {"id":"contracts.s08","de":"Der Vertrag verlängert sich automatisch um ein Jahr.","t":"Sözleşme otomatik olarak bir yıl uzuyor."},
         {"id":"contracts.s09","de":"Ich sollte vielleicht einen Anwalt fragen.","t":"Belki bir avukata sormalıyım."},
-        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":"Biz bunu böyle kararlaştırmadık."}
+        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":"Biz bunu böyle kararlaştırmadık."},
+        {"id":"contracts.s11","de":"Hier muss man unterschreiben.","t":"Burayı imzalamak lazım."},
+        {"id":"contracts.s12","de":"Das Kleingedruckte ist wichtig.","t":"Küçük yazılar önemli."},
+        {"id":"contracts.s13","de":"Mein Bruder ist Anwalt.","t":"Erkek kardeşim avukat."},
+        {"id":"contracts.s14","de":"Ich möchte den Vertrag verlängern.","t":"Sözleşmeyi uzatmak istiyorum."},
+        {"id":"contracts.s15","de":"Die Strafe ist hoch.","t":"Ceza yüksek."},
+        {"id":"contracts.s16","de":"Gibt es eine Garantie?","t":"Garanti var mı?"},
+        {"id":"contracts.s17","de":"Man muss den Preis vereinbaren.","t":"Fiyatta anlaşmak lazım."}
       ]
     },
     {
@@ -5413,7 +6057,13 @@
         {"id":"insurance.s07","de":"Der Beitrag ist dieses Jahr gestiegen.","t":"Prim bu yıl arttı."},
         {"id":"insurance.s08","de":"Das ist leider nicht abgedeckt.","t":"Maalesef bu kapsam dışında."},
         {"id":"insurance.s09","de":"Wo finde ich meine Versicherungsnummer?","t":"Poliçe numaramı nerede bulabilirim?"},
-        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":"Acil durumda yardım hattını arayın."}
+        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":"Acil durumda yardım hattını arayın."},
+        {"id":"insurance.s13","de":"Gibt es eine Reiseversicherung?","t":"Seyahat sigortası var mı?"},
+        {"id":"insurance.s14","de":"Sie wollen das Geld erstatten.","t":"Parayı geri ödemek istiyorlar."},
+        {"id":"insurance.s17","de":"Ist das eine Haftpflichtversicherung?","t":"Bu sorumluluk sigortası mı?"},
+        {"id":"insurance.s18","de":"Man kann nicht alles abdecken.","t":"Her şeyi kapsamak mümkün değil."},
+        {"id":"insurance.s19","de":"Der Sachbearbeiter ist nett.","t":"Dosya sorumlusu çok nazik."},
+        {"id":"insurance.s21","de":"Gibt es eine Hotline?","t":"Yardım hattı var mı?"}
       ]
     },
     {
@@ -5445,7 +6095,13 @@
         {"id":"urban.s07","de":"Die Luftverschmutzung ist im Winter am schlimmsten.","t":["Hava kirliliği en kötü kışın oluyor.","Hava kirliliği kışın en kötü durumda."]},
         {"id":"urban.s08","de":"Seit es die Fußgängerzone gibt, ist es viel ruhiger.","t":"Yaya bölgesi olduğundan beri çok daha sessiz."},
         {"id":"urban.s09","de":"Die Stadt braucht mehr Grünflächen.","t":"Şehrin daha çok yeşil alana ihtiyacı var."},
-        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":"Asla bir büyükşehirde yaşayamam."}
+        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":"Asla bir büyükşehirde yaşayamam."},
+        {"id":"urban.s11","de":"Öffentliche Verkehrsmittel sind billig.","t":"Toplu taşıma ucuz."},
+        {"id":"urban.s13","de":"Diese Baustelle ist laut.","t":"Bu inşaat alanı gürültülü."},
+        {"id":"urban.s14","de":"Hier gibt es eine Grünfläche.","t":"Burada bir yeşil alan var."},
+        {"id":"urban.s15","de":"Das ist ein ruhiger Vorort.","t":"Burası sakin bir banliyö."},
+        {"id":"urban.s18","de":"Sie wollen die Straße sperren.","t":"Yolu kapatmak istiyorlar."},
+        {"id":"urban.s19","de":"Das ist eine echte Großstadt.","t":"Burası gerçek bir büyükşehir."}
       ]
     },
     {
@@ -5477,7 +6133,13 @@
         {"id":"tourism.s07","de":"Wir reisen lieber abseits der bekannten Orte.","t":"Bilinen yerlerin dışında seyahat etmeyi tercih ediyoruz."},
         {"id":"tourism.s08","de":"Kreuzfahrtschiffe bringen tausende Besucher auf einmal.","t":"Yolcu gemileri bir seferde binlerce ziyaretçi getiriyor."},
         {"id":"tourism.s09","de":"Wie kann man nachhaltiger reisen?","t":"Nasıl daha sürdürülebilir seyahat edilir?"},
-        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":"Misafir olarak saygılı davranmak gerekir."}
+        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":"Misafir olarak saygılı davranmak gerekir."},
+        {"id":"tourism.s13","de":"Die Einheimischen sind freundlich.","t":"Yerel halk çok nazik."},
+        {"id":"tourism.s14","de":"Wir mieten eine Ferienwohnung.","t":"Bir tatil evi kiralıyoruz."},
+        {"id":"tourism.s15","de":"Im Hafen liegt ein Kreuzfahrtschiff.","t":"Limanda bir yolcu gemisi var."},
+        {"id":"tourism.s18","de":"Jetzt ist Nebensaison.","t":"Şu an sezon dışı."},
+        {"id":"tourism.s19","de":"Wir wollen niemanden verdrängen.","t":"Kimseyi yerinden etmek istemiyoruz."},
+        {"id":"tourism.s20","de":"Ökotourismus ist besser als Massentourismus.","t":"Ekoturizm kitle turizminden daha iyi."}
       ]
     },
     {
@@ -5509,7 +6171,17 @@
         {"id":"meetings.s07","de":"Die Zahlen sehen besser aus als erwartet.","t":"Rakamlar beklenenden daha iyi görünüyor."},
         {"id":"meetings.s08","de":"Hat jemand noch Fragen?","t":"Başka sorusu olan var mı?"},
         {"id":"meetings.s09","de":"Da stimme ich Ihnen nicht ganz zu.","t":"Buna tam olarak katılmıyorum."},
-        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":["Bugün bir karar vermemiz gerekiyor.","Bugün içinde bir karar vermemiz gerekiyor."]}
+        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":["Bugün bir karar vermemiz gerekiyor.","Bugün içinde bir karar vermemiz gerekiyor."]},
+        {"id":"meetings.s11","de":"Das ist eine gute Präsentation.","t":"Bu iyi bir sunum."},
+        {"id":"meetings.s12","de":"Haben wir eine Tagesordnung?","t":"Bir gündem var mı?"},
+        {"id":"meetings.s13","de":"Wer schreibt das Protokoll?","t":"Kim tutanak yazıyor?"},
+        {"id":"meetings.s14","de":"Wir brauchen ein Ziel.","t":"Bize bir hedef lazım."},
+        {"id":"meetings.s15","de":"Feedback ist wichtig.","t":"Geri bildirim önemli."},
+        {"id":"meetings.s16","de":"Es gibt noch eine Frage.","t":"Bir soru daha var."},
+        {"id":"meetings.s17","de":"Wir müssen heute entscheiden.","t":"Bugün karar vermek zorundayız."},
+        {"id":"meetings.s18","de":"Das ist ein wichtiger Punkt.","t":"Bu önemli bir madde."},
+        {"id":"meetings.s19","de":"Da kann ich nur zustimmen.","t":"Buna katılmak zorundayım."},
+        {"id":"meetings.s21","de":"Ich möchte das kurz zusammenfassen.","t":"Bunu kısaca özetlemek istiyorum."}
       ]
     },
     {
@@ -5541,7 +6213,14 @@
         {"id":"history.s07","de":"Wir haben die Ruinen eines römischen Tempels besichtigt.","t":"Bir Roma tapınağının harabelerini gezdik."},
         {"id":"history.s08","de":"Aus der Geschichte kann man viel lernen.","t":"Tarihten çok şey öğrenilebilir."},
         {"id":"history.s09","de":"Die Revolution hat das Land völlig verändert.","t":"Devrim ülkeyi tamamen değiştirdi."},
-        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":"Yetmiş yıldır burada barış var."}
+        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":"Yetmiş yıldır burada barış var."},
+        {"id":"history.s11","de":"Das war ein langer Krieg.","t":"Uzun bir savaş oldu."},
+        {"id":"history.s12","de":"Damals gab es einen König.","t":"O zamanlar bir kral vardı."},
+        {"id":"history.s15","de":"Die Antike ist eine wichtige Epoche.","t":"Antik çağ önemli bir dönem."},
+        {"id":"history.s16","de":"Die Insel ist eine ehemalige Kolonie.","t":"Bu ada eski bir koloni."},
+        {"id":"history.s18","de":"Hier liegt eine alte Ruine.","t":"Burada eski bir harabe var."},
+        {"id":"history.s19","de":"Es ist wichtig, sich zu erinnern.","t":"Hatırlamak önemli."},
+        {"id":"history.s20","de":"Er ist Historiker.","t":["O tarihçi.","O bir tarihçi."]}
       ]
     },
     {
@@ -5573,7 +6252,13 @@
         {"id":"climate.s07","de":"Klimaschutz kostet Geld, aber er lohnt sich.","t":"İklimi korumak para tutar ama buna değer."},
         {"id":"climate.s08","de":"Die Politik muss sich an die Folgen anpassen.","t":"Siyaset sonuçlara uyum sağlamalı."},
         {"id":"climate.s09","de":"Das Artensterben nimmt dramatisch zu.","t":"Türlerin yok oluşu dramatik biçimde artıyor."},
-        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Sürdürülebilir ekonomi gelecektir."}
+        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Sürdürülebilir ekonomi gelecektir."},
+        {"id":"climate.s12","de":"Der Gletscher schmilzt.","t":"Buzul eriyor."},
+        {"id":"climate.s14","de":"Gestern gab es eine Überschwemmung.","t":"Dün bir sel oldu."},
+        {"id":"climate.s15","de":"Die Energiewende kommt langsam.","t":"Enerji dönüşümü yavaş ilerliyor."},
+        {"id":"climate.s18","de":"Uns ist Klimaschutz wichtig.","t":"Bizim için iklim koruma önemli."},
+        {"id":"climate.s19","de":"Der Ausstoß wird geringer.","t":"Salım azalıyor."},
+        {"id":"climate.s21","de":"Das Artensterben ist ein großes Problem.","t":"Türlerin yok olması büyük bir sorun."}
       ]
     },
     {
@@ -5605,7 +6290,13 @@
         {"id":"workplace.s07","de":"Die Weiterbildung findet online statt.","t":["Hizmet içi eğitim çevrim içi yapılıyor.","Eğitim çevrim içi yapılıyor."]},
         {"id":"workplace.s08","de":"Wir haben heute eine Videokonferenz mit dem Team.","t":"Bugün ekiple görüntülü görüşmemiz var."},
         {"id":"workplace.s09","de":"Er möchte im nächsten Jahr kündigen.","t":"O gelecek yıl istifa etmek istiyor."},
-        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"İş ve yaşam dengesi benim için çok önemli."}
+        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"İş ve yaşam dengesi benim için çok önemli."},
+        {"id":"workplace.s11","de":"Homeoffice ist praktisch.","t":"Evden çalışma pratik."},
+        {"id":"workplace.s12","de":"Teamleitung ist nicht leicht.","t":"Ekip liderliği kolay değil."},
+        {"id":"workplace.s14","de":"Endlich Feierabend!","t":"Nihayet paydos!"},
+        {"id":"workplace.s15","de":"Das tägliche Pendeln ist anstrengend.","t":"Her gün işe gidip gelmek yorucu."},
+        {"id":"workplace.s17","de":"Um zehn Uhr ist eine Videokonferenz.","t":"Saat onda görüntülü görüşme var."},
+        {"id":"workplace.s18","de":"Das ist ein guter Arbeitsplatz.","t":"Bu iyi bir iş yeri."}
       ]
     },
     {
@@ -5637,7 +6328,11 @@
         {"id":"integration.s07","de":"Die Herkunft spielt für mich keine Rolle.","t":"Köken benim için önemli değil."},
         {"id":"integration.s08","de":"Er hat die Staatsbürgerschaft vor zwei Jahren bekommen.","t":"O vatandaşlığı iki yıl önce aldı."},
         {"id":"integration.s09","de":"Jeder soll am gesellschaftlichen Leben teilhaben können.","t":"Herkes toplumsal hayata katılabilmeli."},
-        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Bir dil kursu yeni bir yere alışmaya yardımcı olur."}
+        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Bir dil kursu yeni bir yere alışmaya yardımcı olur."},
+        {"id":"integration.s14","de":"Ist eine doppelte Staatsbürgerschaft möglich?","t":"Çifte vatandaşlık mümkün mü?"},
+        {"id":"integration.s15","de":"Für das Diplom braucht man eine Anerkennung.","t":"Diploma için denklik gerekli."},
+        {"id":"integration.s16","de":"Heimat bedeutet Zugehörigkeit.","t":"Vatan aidiyet demek."},
+        {"id":"integration.s18","de":"Er möchte Asyl beantragen.","t":"O, iltica talep etmek istiyor."}
       ]
     },
     {
@@ -5669,7 +6364,10 @@
         {"id":"healthcare.s07","de":"Die Operation war erfolgreich.","t":"Ameliyat başarılıydı."},
         {"id":"healthcare.s08","de":"Die Pflege zu Hause übernehmen oft Angehörige.","t":"Evde bakımı çoğu zaman yakınlar üstleniyor."},
         {"id":"healthcare.s09","de":"Vorsorgeuntersuchungen sind wichtig.","t":"Koruyucu sağlık kontrolleri önemlidir."},
-        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Reçete için küçük bir katkı payı ödenir."}
+        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Reçete için küçük bir katkı payı ödenir."},
+        {"id":"healthcare.s12","de":"Braucht man eine Versichertenkarte?","t":["Sigorta kartı gerekli mi?","Sigorta kartı lazım mı?"]},
+        {"id":"healthcare.s13","de":"Er ist Hausarzt, kein Facharzt.","t":"O aile hekimi, uzman doktor değil."},
+        {"id":"healthcare.s18","de":"Gute Pflege ist wichtig.","t":"Hastalar için bakım çok önemli."}
       ]
     },
     {
@@ -5701,7 +6399,11 @@
         {"id":"values.s07","de":"Die Kirche ist am Sonntag geöffnet.","t":"Kilise pazar günü açık."},
         {"id":"values.s08","de":"Ein Gebet gibt vielen Menschen Trost.","t":"Dua birçok insana teselli verir."},
         {"id":"values.s09","de":"Mitgefühl ist eine wichtige Eigenschaft.","t":"Merhamet önemli bir özelliktir."},
-        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Hayatın anlamı sorusu açık kalıyor."}
+        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Hayatın anlamı sorusu açık kalıyor."},
+        {"id":"values.s11","de":"Das ist ein starker Glaube.","t":"Bu güçlü bir inanç."},
+        {"id":"values.s12","de":"Ethik und Moral sind wichtig.","t":"Etik ve ahlak önemli."},
+        {"id":"values.s13","de":"Ein reines Gewissen ist viel wert.","t":"Temiz bir vicdan çok değerli."},
+        {"id":"values.s14","de":"Alle wollen Gerechtigkeit und Respekt.","t":"Herkes adalet ve saygı istiyor."}
       ]
     }
   ],

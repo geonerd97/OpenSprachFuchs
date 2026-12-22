@@ -118,6 +118,7 @@ Türkisch (`tr`, `tr-TR`, `"articles": ""`) hat im Kopf dieselben Felder, nur oh
 - **`id`s sind fest.** Am `id` hängen Lernstufen, offene Fehler und Statistik der Spieler. Korrekturen ändern nur `de` und `t`. Neue Wörter bekommen die nächste freie Nummer, z. B. `basics.w14`.
 - `t` (und bei Sätzen auch `de`) ist ein Text oder eine Liste `[Hauptlösung, Alternative, …]`. Alle Alternativen gelten als richtig; gezeigt wird die Hauptlösung.
 - Jede Einheit braucht mindestens 4 Wörter. Bildaufgaben gibt es nur, wenn mindestens 4 Wörter ein Emoji (`pic`) haben.
+- Jedes Wort sollte in mindestens einem Satz genau in seiner Hauptform (`t`) vorkommen: Die Wortkarte sucht damit den Beispielsatz und findet gebeugte Formen (Türkisch, Kroatisch) oder angehängte Artikel (Dänisch „bilen“) nicht.
 - Satzzeichen nicht frei stehend schreiben („Ça va?“, nicht „Ça va ?“), sonst überspringt der Lückentext den Satz.
 - Im Gespräch ist die erste der drei Antworten `a` die richtige; die App mischt sie.
 - Sonderstationen: Hat eine Einheit eine Geschichte (`stories[].unit`), ist ihr fünfter Knopf diese Geschichte; sonst ein Minispiel aus den Wörtern der Einheit. Jede Frage hat genau drei Antworten auf Deutsch, die erste ist richtig. Bisher hat jede fünfte Einheit einer Stufe eine Geschichte.

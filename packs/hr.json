@@ -1474,7 +1474,7 @@
     "nebu": "Himmel",
     "vidjela": "sah man",
     "prekrasna": "wunderschöner",
-    "duga": "Regenbogen",
+    "duga": "lang / Regenbogen",
     "julia": "Julia",
     "dobila": "bekommen",
     "prijateljice": "Freundin",
@@ -2030,7 +2030,7 @@
     "evo ključa": "hier ist der Schlüssel",
     "jeste li uzeli": "haben Sie genommen",
     "dvaput piše": "steht zweimal",
-    "imate pravo": "Sie haben recht",
+    "imate pravo": "Sie haben (das) Recht",
     "do poslijepodneva": "bis zum Nachmittag",
     "čuvat ćemo je": "wir bewahren es auf",
     "sretan put": "gute Reise",
@@ -2432,7 +2432,7 @@
     "jučer": "gestern",
     "velike": "großen",
     "pronašli": "gefunden",
-    "mirno": "in Ruhe",
+    "mirno": "ruhig / in Ruhe",
     "konačno": "endlich",
     "klimatske": "Klimawandel",
     "promjene": "Wandel",
@@ -2644,7 +2644,119 @@
     "izdaleka": "von weitem",
     "ni izdaleka": "bei weitem nicht",
     "online": "online",
-    "pojačati": "verstärken / höher stellen"
+    "pojačati": "verstärken / höher stellen",
+    "svima": "allen",
+    "vrijedi": "gilt",
+    "besplatna": "kostenlos",
+    "svježe": "frisches",
+    "svježa": "frisch",
+    "pravi": "der richtige / echter",
+    "plešu": "tanzen",
+    "šešir": "Hut",
+    "premala": "zu klein",
+    "siv": "grau",
+    "zoološkom": "zoologischen",
+    "zoološkom vrtu": "Zoo",
+    "oka": "Augen",
+    "čaši": "Glas",
+    "slatko": "süß",
+    "mirna": "ruhig",
+    "susjedne": "benachbarte",
+    "susjedne zemlje": "Nachbarländer",
+    "stolu": "Tisch",
+    "nedostaju": "fehlen",
+    "hladni": "kalt",
+    "topli": "warm",
+    "sunčan": "sonnig",
+    "zidu": "Wand",
+    "visi": "hängt",
+    "stric": "Onkel (Bruder des Vaters)",
+    "taman": "dunkel",
+    "novom": "neuen",
+    "poslu": "Arbeit / Job",
+    "leti": "fliegt",
+    "jaka": "stark",
+    "dovoljna": "genug",
+    "ideja": "Idee",
+    "potrebna": "nötig",
+    "lagana": "leicht",
+    "posvuda": "überall",
+    "stigla": "ist angekommen",
+    "ostala": "ist übrig",
+    "točna": "richtig",
+    "nepoznat": "unbekannt",
+    "zabavne": "lustig",
+    "obavezna": "Pflicht",
+    "obavezno": "verpflichtend",
+    "unajmljujemo": "wir mieten",
+    "ubo": "hat gestochen",
+    "mračna": "dunkel",
+    "gori": "brennt",
+    "sjaje": "leuchten",
+    "normalno": "normal",
+    "postoje": "es gibt",
+    "tople": "warm",
+    "smeta": "stört",
+    "mekana": "weich",
+    "haljini": "Kleid",
+    "ozbiljna": "ernst",
+    "pozitivno": "positiv",
+    "prestaje": "hört auf",
+    "povrće": "Gemüse",
+    "treperi": "blinkt",
+    "torbe": "der Tasche",
+    "nestao": "verschwunden",
+    "obećala": "versprochen",
+    "gotova": "fertig",
+    "glasni": "laut",
+    "stil": "Stil",
+    "važeća": "gültig",
+    "kolovozu": "August",
+    "lako": "leicht",
+    "prizemlju": "Erdgeschoss",
+    "perilicu": "Waschmaschine",
+    "lak": "leicht",
+    "donosi": "bringt",
+    "radost": "Freude",
+    "gust": "dicht",
+    "cijeni": "Preis",
+    "rezultatom": "mit dem Ergebnis",
+    "donesena": "getroffen",
+    "plastiku": "Plastik",
+    "veća": "größer",
+    "veće": "größere",
+    "brze": "schnell",
+    "poslana": "abgeschickt",
+    "novog": "neuen",
+    "radnika": "Mitarbeiter",
+    "razloga": "Grund",
+    "nema razloga": "es gibt keinen Grund",
+    "njegova": "seine",
+    "normalna": "normal",
+    "loša": "schlecht",
+    "fotografiju": "Foto",
+    "program": "Programm",
+    "pripada": "steht zu",
+    "jasni": "klar",
+    "uspješno": "erfolgreich",
+    "odgovor": "Antwort",
+    "napreduje": "macht Fortschritte",
+    "cestu": "Straße",
+    "nikoga": "niemanden",
+    "bolji": "besser",
+    "bolja": "besser",
+    "masovnog": "Massen-",
+    "turizma": "Tourismus",
+    "masovnog turizma": "als Massentourismus",
+    "dug": "lang",
+    "postojao": "existierte",
+    "otok": "Insel",
+    "bivša": "ehemalig",
+    "co2": "CO2",
+    "praktičan": "praktisch",
+    "tema": "Thema",
+    "zatražiti": "beantragen",
+    "topi se": "schmilzt"
   },
   "glossaryDe": {
     "tut": "boli / žao",
@@ -3012,7 +3124,63 @@
     "vorsorgeuntersuchungen": "preventivni pregledi",
     "meinem": "mom",
     "andere": "druga",
-    "lebens": "života"
+    "lebens": "života",
+    "großes": "velika",
+    "großer": "velik",
+    "richtige": "pravi",
+    "linke": "lijevo",
+    "süße": "slatko",
+    "ruhiges": "mirna",
+    "ruhiger": "mirno",
+    "guter": "dobar",
+    "schöner": "lijep",
+    "dunkle": "taman",
+    "dunkler": "mračna",
+    "heißer": "vruć",
+    "reicht": "dovoljna je",
+    "altes": "stara",
+    "musst": "moraš",
+    "einfache": "u jednom smjeru",
+    "einfache fahrt": "u jednom smjeru",
+    "spaß": "zabava",
+    "wollt": "želite",
+    "höflich": "pristojno",
+    "bedanken": "zahvaliti se",
+    "schade": "šteta",
+    "sauberes": "čisto",
+    "ernste": "ozbiljna",
+    "bekannte": "poznata",
+    "bekannter": "poznat",
+    "netter": "drag",
+    "wechselt": "izmjenjuje",
+    "wechselt sich ab": "izmjenjivati se",
+    "liegt": "nalazi se",
+    "anderen": "drugima",
+    "buntes": "šaren",
+    "aussprechen": "razgovarati otvoreno",
+    "zeitungen": "novine",
+    "mitarbeiter": "radnik",
+    "grund": "razlog",
+    "verlieben": "zaljubiti se",
+    "gesunde": "zdrava",
+    "schlechte": "loša",
+    "niedrig": "niska",
+    "engagieren": "angažirati se",
+    "wächst": "raste",
+    "fortschritte": "napredak",
+    "öffentliche": "javni",
+    "verkehrsmittel": "prijevozna sredstva",
+    "öffentliche verkehrsmittel": "javni prijevoz",
+    "echte": "pravi",
+    "langer": "dug",
+    "ehemalige": "bivša",
+    "erinnern": "sjećati se",
+    "schmilzt": "topi se",
+    "behandlung": "liječenje",
+    "pflicht": "obavezno",
+    "fliegt": "leti",
+    "co2": "CO2",
+    "nachbarländer": "susjedne zemlje"
   },
   "units": [
     {
@@ -3044,7 +3212,8 @@
         {"id":"basics.s08","de":"Gern geschehen.","t":"Nema na čemu."},
         {"id":"basics.s09","de":"Es tut mir leid.","t":"Žao mi je."},
         {"id":"basics.s10","de":"Bis morgen!","t":["Vidimo se sutra!","Do sutra!"]},
-        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":["Ugodan dan!","Ugodan vam dan!","Lijep dan!"]}
+        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":["Ugodan dan!","Ugodan vam dan!","Lijep dan!"]},
+        {"id":"basics.s13","de":["Gute Nacht zusammen!","Gute Nacht an alle!"],"t":"Laku noć svima!"}
       ]
     },
     {
@@ -3077,7 +3246,9 @@
         {"id":"talk.s08","de":"Bitte sprechen Sie langsamer.","t":["Molim vas, govorite sporije.","Molim vas, govorite polakše."]},
         {"id":"talk.s09","de":"Was bedeutet das?","t":["Što to znači?","Šta to znači?"]},
         {"id":"talk.s10","de":"Wie sagt man das auf Kroatisch?","t":"Kako se to kaže na hrvatskom?"},
-        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":["Drago mi je!","Drago mi je što smo se upoznali."]}
+        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":["Drago mi je!","Drago mi je što smo se upoznali."]},
+        {"id":"talk.s14","de":"Deutschland ist ein großes Land.","t":"Njemačka je velika zemlja."},
+        {"id":"talk.s15","de":"Ich möchte alles verstehen.","t":["Želim sve razumjeti.","Želim razumjeti sve."]}
       ]
     },
     {
@@ -3109,7 +3280,10 @@
         {"id":"money.s07","de":"Die Quittung, bitte.","t":["Račun, molim.","Račun, molim vas."]},
         {"id":"money.s08","de":"Ich möchte zwei, bitte.","t":["Htio bih dva, molim.","Htjela bih dva, molim.","Želim dva, molim."]},
         {"id":"money.s09","de":"Wo ist ein Geldautomat?","t":"Gdje je bankomat?"},
-        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":["Zadržite ostatak.","U redu je tako."]}
+        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":["Zadržite ostatak.","U redu je tako."]},
+        {"id":"money.s11","de":"Der Käse ist hier billig.","t":"Sir je ovdje jeftin."},
+        {"id":"money.s12","de":"Das kostet nur einen Euro.","t":"To košta samo jedan euro."},
+        {"id":"money.s13","de":"Gilt diese Karte hier?","t":"Vrijedi li ova kartica ovdje?"}
       ]
     },
     {
@@ -3142,7 +3316,8 @@
         {"id":"time.s07","de":"Wir bleiben eine Woche.","t":["Ostajemo tjedan dana.","Ostajemo jedan tjedan."]},
         {"id":"time.s08","de":"Der Bus kommt in zehn Minuten.","t":"Autobus dolazi za deset minuta."},
         {"id":"time.s09","de":"Heute ist Samstag.","t":"Danas je subota."},
-        {"id":"time.s10","de":"Ich habe jetzt keine Zeit.","t":["Sada nemam vremena.","Nemam sada vremena."]}
+        {"id":"time.s10","de":"Ich habe jetzt keine Zeit.","t":["Sada nemam vremena.","Nemam sada vremena."]},
+        {"id":"time.s12","de":"Heute ist Sonntag.","t":"Danas je nedjelja."}
       ]
     },
     {
@@ -3176,7 +3351,10 @@
         {"id":"food.s07","de":"Was empfehlen Sie?","t":["Što preporučujete?","Što biste preporučili?"]},
         {"id":"food.s08","de":"Die Rechnung, bitte.","t":["Račun, molim.","Račun, molim vas."]},
         {"id":"food.s09","de":"Das Essen ist sehr lecker.","t":["Hrana je jako ukusna.","Hrana je vrlo ukusna."]},
-        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":["Još jednu vodu, molim.","Još jedna voda, molim."]}
+        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":["Još jednu vodu, molim.","Još jedna voda, molim."]},
+        {"id":"food.s11","de":"Ist das Hähnchen oder Fisch?","t":"Je li to piletina ili riba?"},
+        {"id":"food.s13","de":"Ist dieses Gericht vegetarisch?","t":"Je li ovaj obrok vegetarijanski?"},
+        {"id":"food.s14","de":"Einen Salat, bitte!","t":"Jedna salata, molim!"}
       ]
     },
     {
@@ -3207,7 +3385,13 @@
         {"id":"shop.s07","de":"Wann schließt der Laden?","t":["Kada se zatvara trgovina?","Kad se zatvara dućan?"]},
         {"id":"shop.s08","de":"Eine Flasche Wasser, bitte.","t":["Bocu vode, molim.","Jednu bocu vode, molim."]},
         {"id":"shop.s09","de":"Wo finde ich Sonnencreme?","t":["Gdje mogu naći kremu za sunčanje?","Gdje je krema za sunčanje?"]},
-        {"id":"shop.s10","de":"Das ist zu klein.","t":["To je premalo.","Ovo je premalo."]}
+        {"id":"shop.s10","de":"Das ist zu klein.","t":["To je premalo.","Ovo je premalo."]},
+        {"id":"shop.s11","de":"Ist die Tüte kostenlos?","t":"Je li vrećica besplatna?"},
+        {"id":"shop.s12","de":"Die Flasche ist leer.","t":"Boca je prazna."},
+        {"id":"shop.s13","de":"Ich möchte frisches Obst kaufen.","t":"Želim kupiti svježe voće."},
+        {"id":"shop.s14","de":"Die Sonnencreme ist teuer.","t":"Krema za sunčanje je skupa."},
+        {"id":"shop.s16","de":"Welche Größe ist das?","t":"Koja je to veličina?"},
+        {"id":"shop.s17","de":"Wir müssen ein Hotel suchen.","t":"Moramo tražiti hotel."}
       ]
     },
     {
@@ -3238,7 +3422,9 @@
         {"id":"way.s07","de":"Können Sie mir das auf der Karte zeigen?","t":"Možete li mi to pokazati na karti?"},
         {"id":"way.s08","de":"Ich habe mich verlaufen.","t":["Izgubio sam se.","Izgubila sam se."]},
         {"id":"way.s09","de":"Das Museum ist rechts.","t":["Muzej je desno.","Muzej je s desne strane."]},
-        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Gdje je stari grad?"}
+        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Gdje je stari grad?"},
+        {"id":"way.s12","de":"Ist das die richtige Ecke?","t":"Je li to pravi ugao?"},
+        {"id":"way.s15","de":"Haben Sie einen Stadtplan?","t":"Imate li plan grada?"}
       ]
     },
     {
@@ -3270,7 +3456,9 @@
         {"id":"family.s07","de":"Das ist mein Freund Paul.","t":["Ovo je moj prijatelj Paul.","To je moj prijatelj Paul."]},
         {"id":"family.s08","de":"Meine Eltern wohnen in Berlin.","t":"Moji roditelji žive u Berlinu."},
         {"id":"family.s09","de":"Mein Vater arbeitet viel.","t":["Moj otac puno radi.","Moj tata puno radi."]},
-        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":["Posjećujemo baku i djeda.","Posjećujemo moje baku i djeda."]}
+        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":["Posjećujemo baku i djeda.","Posjećujemo moje baku i djeda."]},
+        {"id":"family.s11","de":"Die Mutter kocht heute.","t":"Majka danas kuha."},
+        {"id":"family.s16","de":"Mann und Frau tanzen zusammen.","t":"Muž i žena plešu zajedno."}
       ]
     },
     {
@@ -3301,7 +3489,9 @@
         {"id":"clothes.s07","de":"Ich nehme die schwarzen Schuhe.","t":"Uzet ću crne cipele."},
         {"id":"clothes.s08","de":"Meine Lieblingsfarbe ist Grün.","t":"Moja omiljena boja je zelena."},
         {"id":"clothes.s09","de":"Das T-Shirt ist weiß.","t":"Majica je bijela."},
-        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":["Ima li kabina za presvlačenje?","Postoji li kabina za presvlačenje?"]}
+        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":["Ima li kabina za presvlačenje?","Postoji li kabina za presvlačenje?"]},
+        {"id":"clothes.s11","de":"Mein Hut ist gelb.","t":"Moj šešir je žut."},
+        {"id":"clothes.s14","de":"Die Jacke ist zu klein.","t":"Jakna je premala."}
       ]
     },
     {
@@ -3332,7 +3522,11 @@
         {"id":"home.s07","de":"Wo ist das Bad?","t":"Gdje je kupaonica?"},
         {"id":"home.s08","de":"Ich gehe um elf Uhr schlafen.","t":["Idem spavati u jedanaest sati.","Idem spavati u jedanaest."]},
         {"id":"home.s09","de":"Am Wochenende schlafe ich lange.","t":["Vikendom dugo spavam.","Za vikend dugo spavam."]},
-        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Kuća ima vrt."}
+        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Kuća ima vrt."},
+        {"id":"home.s13","de":"Ist das ein Schlafzimmer?","t":"Je li to spavaća soba?"},
+        {"id":"home.s14","de":"Ich will nicht aufstehen.","t":"Ne želim ustati."},
+        {"id":"home.s15","de":"Wir wollen zusammen frühstücken.","t":["Želimo zajedno doručkovati.","Želimo doručkovati zajedno."]},
+        {"id":"home.s16","de":"Heute möchte ich kochen.","t":"Danas želim kuhati."}
       ]
     },
     {
@@ -3364,7 +3558,12 @@
         {"id":"animals.s07","de":"Der Vogel singt jeden Morgen.","t":"Ptica pjeva svako jutro."},
         {"id":"animals.s08","de":"Darf ich den Hund streicheln?","t":["Smijem li pomaziti psa?","Mogu li pomaziti psa?"]},
         {"id":"animals.s09","de":"Auf dem Bauernhof gibt es Kühe und Schafe.","t":"Na farmi ima krava i ovaca."},
-        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Lav je moja omiljena životinja."}
+        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Lav je moja omiljena životinja."},
+        {"id":"animals.s11","de":"Auf dem Bauernhof leben ein Pferd und eine Kuh.","t":"Na farmi žive konj i krava."},
+        {"id":"animals.s12","de":"Dort sind ein Schaf und ein Schwein.","t":"Tamo su ovca i svinja."},
+        {"id":"animals.s14","de":"Die Maus ist klein und grau.","t":["Miš je malen i siv.","Miš je mali i siv."]},
+        {"id":"animals.s17","de":"Im Zoo leben ein Affe und eine Giraffe.","t":"U zoološkom vrtu žive majmun i žirafa."},
+        {"id":"animals.s18","de":"Ein Bär schläft im Winter.","t":["Medvjed spava zimi.","Medvjed zimi spava."]}
       ]
     },
     {
@@ -3396,7 +3595,12 @@
         {"id":"body.s07","de":"Öffnen Sie bitte den Mund.","t":["Otvorite usta, molim vas.","Molim vas, otvorite usta."]},
         {"id":"body.s08","de":"Mir tut der Bauch weh.","t":"Boli me trbuh."},
         {"id":"body.s09","de":"Das Kind hat einen neuen Zahn.","t":"Dijete ima novi zub."},
-        {"id":"body.s10","de":"Meine Beine sind müde.","t":["Noge su mi umorne.","Moje noge su umorne."]}
+        {"id":"body.s10","de":"Meine Beine sind müde.","t":["Noge su mi umorne.","Moje noge su umorne."]},
+        {"id":"body.s11","de":"Ein Kopf, zwei Augen, eine Nase und ein Mund.","t":"Jedna glava, dva oka, jedan nos i usta."},
+        {"id":"body.s13","de":"Das linke Ohr ist rot.","t":"Lijevo uho je crveno."},
+        {"id":"body.s17","de":"Mein Bein tut weh.","t":"Boli me noga."},
+        {"id":"body.s20","de":"Ihre Haare sind lang.","t":["Njezina kosa je duga.","Njena kosa je duga."]},
+        {"id":"body.s21","de":"Das kann wehtun.","t":"To može boljeti."}
       ]
     },
     {
@@ -3428,7 +3632,10 @@
         {"id":"drinks.s07","de":"Zwei Bier, bitte.","t":"Dva piva, molim."},
         {"id":"drinks.s08","de":"Haben Sie frischen Orangensaft?","t":["Imate li svježi sok od naranče?","Imate li svježe cijeđeni sok od naranče?"]},
         {"id":"drinks.s09","de":"Ohne Eis, bitte.","t":"Bez leda, molim."},
-        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Još jednu čašu vode, molim."}
+        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Još jednu čašu vode, molim."},
+        {"id":"drinks.s12","de":"Im Glas ist Eis.","t":"U čaši je led."},
+        {"id":"drinks.s14","de":"Ist das Wasser mit oder ohne Kohlensäure?","t":"Je li voda gazirana ili negazirana?"},
+        {"id":"drinks.s15","de":"Das Glas ist voll.","t":"Čaša je puna."}
       ]
     },
     {
@@ -3460,7 +3667,13 @@
         {"id":"market.s07","de":"Der Markt ist am Samstag.","t":"Tržnica je u subotu."},
         {"id":"market.s08","de":"Kann ich eine probieren?","t":"Mogu li probati jednu?"},
         {"id":"market.s09","de":"Ich esse jeden Tag einen Apfel.","t":["Svaki dan pojedem jednu jabuku.","Svaki dan jedem jabuku."]},
-        {"id":"market.s10","de":"Das ist alles, danke.","t":"To je sve, hvala."}
+        {"id":"market.s10","de":"Das ist alles, danke.","t":"To je sve, hvala."},
+        {"id":"market.s11","de":"Eine Banane und eine Zitrone, bitte!","t":"Jedna banana i jedan limun, molim!"},
+        {"id":"market.s12","de":"Sind das süße Trauben?","t":"Je li to slatko grožđe?"},
+        {"id":"market.s13","de":"Diese Erdbeere ist rot.","t":"Ova jagoda je crvena."},
+        {"id":"market.s14","de":"Eine Kartoffel, eine Karotte und eine Gurke.","t":"Jedan krumpir, jedna mrkva i jedan krastavac."},
+        {"id":"market.s15","de":"Ist der Salat frisch?","t":"Je li zelena salata svježa?"},
+        {"id":"market.s17","de":"Die Zitrone ist reif.","t":"Limun je zreo."}
       ]
     },
     {
@@ -3492,7 +3705,10 @@
         {"id":"city.s07","de":"Wir gehen in den Park.","t":"Idemo u park."},
         {"id":"city.s08","de":"Der Supermarkt ist in dieser Straße.","t":"Supermarket je u ovoj ulici."},
         {"id":"city.s09","de":"Ist das Krankenhaus weit von hier?","t":"Je li bolnica daleko odavde?"},
-        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":["Grad je malen, ali lijep.","Grad je mali, ali lijep."]}
+        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":["Grad je malen, ali lijep.","Grad je mali, ali lijep."]},
+        {"id":"city.s11","de":"Hier gibt es eine Bank und eine Bibliothek.","t":"Ovdje su banka i knjižnica."},
+        {"id":"city.s14","de":"Das Zentrum ist nicht weit.","t":"Centar nije daleko."},
+        {"id":"city.s15","de":"Das ist ein ruhiges Viertel.","t":"To je mirna četvrt."}
       ]
     },
     {
@@ -3524,7 +3740,12 @@
         {"id":"hobbies.s07","de":"Sie tanzt sehr gut.","t":["Ona jako dobro pleše.","Ona vrlo dobro pleše."]},
         {"id":"hobbies.s08","de":"Ich höre jeden Tag Musik.","t":"Svaki dan slušam glazbu."},
         {"id":"hobbies.s09","de":"Ich male nicht gern.","t":"Ne volim slikati."},
-        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":["Želiš li se igrati s nama?","Hoćeš li igrati s nama?"]}
+        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":["Želiš li se igrati s nama?","Hoćeš li igrati s nama?"]},
+        {"id":"hobbies.s11","de":"Ich möchte tanzen und singen.","t":"Želim plesati i pjevati."},
+        {"id":"hobbies.s12","de":["Gitarre spielen ist schwer.","Es ist schwer, Gitarre zu spielen."],"t":"Teško je svirati gitaru."},
+        {"id":"hobbies.s13","de":"Die Kinder wollen Fußball spielen.","t":"Djeca žele igrati nogomet."},
+        {"id":"hobbies.s14","de":"Abends will ich Musik hören.","t":"Navečer želim slušati glazbu."},
+        {"id":"hobbies.s19","de":"Es ist schön, etwas gern zu machen.","t":"Lijepo je nešto rado raditi."}
       ]
     },
     {
@@ -3556,7 +3777,12 @@
         {"id":"countries.s07","de":"Warst du schon einmal in Brasilien?","t":["Jesi li ikada bio u Brazilu?","Jesi li ikada bila u Brazilu?"]},
         {"id":"countries.s08","de":"Italien ist ein sehr schönes Land.","t":["Italija je jako lijepa zemlja.","Italija je vrlo lijepa zemlja."]},
         {"id":"countries.s09","de":"Ich wohne in Österreich.","t":"Živim u Austriji."},
-        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Govorite li njemački?"}
+        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Govorite li njemački?"},
+        {"id":"countries.s11","de":"Österreich und die Schweiz sind Nachbarländer.","t":"Austrija i Švicarska su susjedne zemlje."},
+        {"id":"countries.s12","de":"Frankreich und Spanien sind schöne Länder.","t":"Francuska i Španjolska su lijepe zemlje."},
+        {"id":"countries.s13","de":"Brasilien und die USA sind groß.","t":"Brazil i SAD su veliki."},
+        {"id":"countries.s14","de":"Er muss aus Deutschland kommen.","t":"On mora biti iz Njemačke."},
+        {"id":"countries.s15","de":"Ist das ein ausländischer Film?","t":"Je li to strani film?"}
       ]
     },
     {
@@ -3588,7 +3814,11 @@
         {"id":"breakfast.s07","de":"Ich esse morgens nur Müsli.","t":["Ujutro jedem samo müsli.","Ujutro jedem samo žitarice."]},
         {"id":"breakfast.s08","de":"Das Brot ist ganz frisch.","t":["Kruh je sasvim svjež.","Kruh je jako svjež."]},
         {"id":"breakfast.s09","de":"Ich nehme Tee mit Honig.","t":"Uzet ću čaj s medom."},
-        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":["Doručak je bio jako ukusan.","Doručak je bio vrlo ukusan."]}
+        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":["Doručak je bio jako ukusan.","Doručak je bio vrlo ukusan."]},
+        {"id":"breakfast.s11","de":"Auf dem Tisch stehen Butter, Käse und Honig.","t":"Na stolu su maslac, sir i med."},
+        {"id":"breakfast.s12","de":"Wo ist die Marmelade?","t":"Gdje je džem?"},
+        {"id":"breakfast.s13","de":"Zum Frühstück gibt es Ei und Speck.","t":"Za doručak su jaje i slanina."},
+        {"id":"breakfast.s14","de":"Hier fehlen ein Löffel und ein Messer.","t":"Ovdje nedostaju žlica i nož."}
       ]
     },
     {
@@ -3620,7 +3850,11 @@
         {"id":"seasons.s07","de":"Der Winter ist hier sehr kalt.","t":["Zima je ovdje jako hladna.","Ovdje je zima jako hladna."]},
         {"id":"seasons.s08","de":"Welches Datum ist heute?","t":"Koji je danas datum?"},
         {"id":"seasons.s09","de":"Das Jahr hat zwölf Monate.","t":"Godina ima dvanaest mjeseci."},
-        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Sretan rođendan!"}
+        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Sretan rođendan!"},
+        {"id":"seasons.s14","de":"Ist dort jetzt Sommer oder Winter?","t":"Je li tamo sada ljeto ili zima?"},
+        {"id":"seasons.s15","de":"Januar und Dezember sind kalt.","t":"Siječanj i prosinac su hladni."},
+        {"id":"seasons.s16","de":"Mai und Juli sind warm.","t":"Svibanj i srpanj su topli."},
+        {"id":"seasons.s17","de":"Dieses Jahr ist der Oktober sonnig.","t":"Ove godine listopad je sunčan."}
       ]
     },
     {
@@ -3652,7 +3886,11 @@
         {"id":"describe.s07","de":"Mein Opa hat einen weißen Bart.","t":"Moj djed ima bijelu bradu."},
         {"id":"describe.s08","de":"Sie ist jünger als ich.","t":"Ona je mlađa od mene."},
         {"id":"describe.s09","de":"Er ist klug, aber ein bisschen faul.","t":"On je pametan, ali malo lijen."},
-        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":["Tko je čovjek s bradom?","Tko je onaj čovjek s bradom?"]}
+        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":["Tko je čovjek s bradom?","Tko je onaj čovjek s bradom?"]},
+        {"id":"describe.s11","de":"Er ist klein und blond.","t":"On je nizak i plav."},
+        {"id":"describe.s12","de":"Mein Opa ist alt.","t":"Moj djed je star."},
+        {"id":"describe.s13","de":"Der Bart steht dir gut.","t":"Brada ti dobro stoji."},
+        {"id":"describe.s14","de":"Ich will gut aussehen.","t":"Želim dobro izgledati."}
       ]
     },
     {
@@ -3684,7 +3922,15 @@
         {"id":"school.s07","de":"Ich schreibe morgen eine Prüfung.","t":"Sutra imam ispit."},
         {"id":"school.s08","de":"Ich habe eine gute Note bekommen.","t":["Dobio sam dobru ocjenu.","Dobila sam dobru ocjenu."]},
         {"id":"school.s09","de":"Bitte schreib das an die Tafel.","t":"Molim te, napiši to na ploču."},
-        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Učenici čitaju knjigu."}
+        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Učenici čitaju knjigu."},
+        {"id":"school.s11","de":"Hier sind ein Heft und ein Stift.","t":"Ovdje su bilježnica i olovka."},
+        {"id":"school.s12","de":"Er ist ein guter Schüler.","t":"On je dobar učenik."},
+        {"id":"school.s13","de":"Die Klasse ist laut.","t":"Razred je glasan."},
+        {"id":"school.s14","de":"An der Wand hängt eine Tafel.","t":"Na zidu visi ploča."},
+        {"id":"school.s15","de":"Das ist eine schwere Hausaufgabe.","t":"To je teška zadaća."},
+        {"id":"school.s18","de":"Das ist eine gute Note.","t":"To je dobra ocjena."},
+        {"id":"school.s19","de":"Ich möchte besser schreiben.","t":"Želim bolje pisati."},
+        {"id":"school.s20","de":"Ich möchte mehr lernen.","t":"Želim više učiti."}
       ]
     },
     {
@@ -3716,7 +3962,11 @@
         {"id":"jobs.s07","de":"Der Arzt hilft den Leuten.","t":"Liječnik pomaže ljudima."},
         {"id":"jobs.s08","de":"Ich suche einen neuen Job.","t":"Tražim novi posao."},
         {"id":"jobs.s09","de":"Wann beginnt deine Arbeit?","t":"Kada počinje tvoj posao?"},
-        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Mehaničar popravlja auto."}
+        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Mehaničar popravlja auto."},
+        {"id":"jobs.s11","de":"Das ist ein schöner Beruf.","t":"To je lijepo zanimanje."},
+        {"id":"jobs.s12","de":"Mein Vater ist Koch, mein Onkel ist Polizist.","t":["Moj otac je kuhar, a moj stric je policajac.","Moj otac je kuhar, a moj ujak je policajac."]},
+        {"id":"jobs.s13","de":"Ist er Ingenieur oder Fahrer?","t":"Je li on inženjer ili vozač?"},
+        {"id":"jobs.s15","de":"Das ist ein neues Büro.","t":["To je nov ured.","To je novi ured."]}
       ]
     },
     {
@@ -3748,7 +3998,11 @@
         {"id":"weather.s07","de":"Ich nehme einen Regenschirm mit.","t":"Ponijet ću kišobran."},
         {"id":"weather.s08","de":"Es sind zwanzig Grad.","t":"Dvadeset je stupnjeva."},
         {"id":"weather.s09","de":"Am Abend gibt es ein Gewitter.","t":"Navečer će biti oluja."},
-        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"U proljeće je vrijeme lijepo."}
+        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"U proljeće je vrijeme lijepo."},
+        {"id":"weather.s11","de":"Dort ist eine dunkle Wolke.","t":["Tamo je taman oblak.","Tamo je tamni oblak."]},
+        {"id":"weather.s13","de":"Das wird ein heißer Tag.","t":"Bit će to vruć dan."},
+        {"id":"weather.s14","de":"Der Tee ist noch warm.","t":"Čaj je još topao."},
+        {"id":"weather.s15","de":"Es ist nur ein Grad.","t":"Samo je jedan stupanj."}
       ]
     },
     {
@@ -3780,7 +4034,9 @@
         {"id":"exercise.s07","de":"Wir haben leider verloren.","t":"Nažalost, izgubili smo."},
         {"id":"exercise.s08","de":"Spielst du lieber Tennis oder Fußball?","t":["Igraš li radije tenis ili nogomet?","Voliš li više tenis ili nogomet?"]},
         {"id":"exercise.s09","de":"Der Schiedsrichter pfeift laut.","t":"Sudac glasno zviždi."},
-        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Pobjeda je super!"}
+        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Pobjeda je super!"},
+        {"id":"exercise.s11","de":"Wir wollen gewinnen, nicht verlieren.","t":"Želimo pobijediti, a ne izgubiti."},
+        {"id":"exercise.s13","de":"Ist das ein Schwimmbad?","t":"Je li to bazen?"}
       ]
     },
     {
@@ -3812,7 +4068,11 @@
         {"id":"birthday.s07","de":"Wie viele Kerzen sind auf dem Kuchen?","t":"Koliko je svijeća na torti?"},
         {"id":"birthday.s08","de":"Danke für die Einladung!","t":["Hvala na pozivu!","Hvala na pozivnici!"]},
         {"id":"birthday.s09","de":"Die Blumen sind wunderschön.","t":"Cvijeće je prekrasno."},
-        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Imam iznenađenje za tebe."}
+        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Imam iznenađenje za tebe."},
+        {"id":"birthday.s12","de":"Das ist eine Einladung für dich.","t":"Ovo je pozivnica za tebe."},
+        {"id":"birthday.s13","de":"Wir wollen zusammen feiern.","t":["Želimo zajedno slaviti.","Želimo slaviti zajedno."]},
+        {"id":"birthday.s15","de":"Glückwunsch zum neuen Job!","t":"Čestitke na novom poslu!"},
+        {"id":"birthday.s16","de":"Dort fliegt ein roter Ballon.","t":"Tamo leti crveni balon."}
       ]
     },
     {
@@ -3843,7 +4103,10 @@
         {"id":"transport.s07","de":"Wo ist die Bushaltestelle?","t":["Gdje je autobusna stanica?","Gdje je autobusno stajalište?"]},
         {"id":"transport.s08","de":"Ich möchte ein Auto mieten.","t":["Htio bih iznajmiti auto.","Htjela bih iznajmiti auto."]},
         {"id":"transport.s09","de":"Mein Koffer ist nicht angekommen.","t":"Moj kofer nije stigao."},
-        {"id":"transport.s10","de":"Muss ich umsteigen?","t":["Moram li presjedati?","Moram li presjesti?"]}
+        {"id":"transport.s10","de":"Muss ich umsteigen?","t":["Moram li presjedati?","Moram li presjesti?"]},
+        {"id":"transport.s11","de":"Ist das ein großer Flughafen?","t":"Je li to velika zračna luka?"},
+        {"id":"transport.s14","de":"Abfahrt ist um acht, Ankunft um zehn.","t":"Polazak je u osam, dolazak u deset."},
+        {"id":"transport.s15","de":"Es gibt eine kleine Verspätung.","t":"Postoji malo kašnjenje."}
       ]
     },
     {
@@ -3875,7 +4138,8 @@
         {"id":"hotel.s07","de":"Können wir noch Handtücher bekommen?","t":"Možemo li dobiti još ručnika?"},
         {"id":"hotel.s08","de":"Wann ist der Check-out?","t":["Kada je odjava?","U koliko sati je odjava?"]},
         {"id":"hotel.s09","de":"Ich habe meinen Schlüssel verloren.","t":["Izgubio sam ključ.","Izgubila sam ključ."]},
-        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":["Soba je prebučna.","Soba je previše bučna."]}
+        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":["Soba je prebučna.","Soba je previše bučna."]},
+        {"id":"hotel.s13","de":"Kann ich ein Handtuch haben?","t":"Mogu li dobiti ručnik?"}
       ]
     },
     {
@@ -3908,7 +4172,11 @@
         {"id":"help.s08","de":"Ich habe Fieber.","t":"Imam temperaturu."},
         {"id":"help.s09","de":"Ich bin allergisch gegen Penicillin.","t":["Alergičan sam na penicilin.","Alergična sam na penicilin."]},
         {"id":"help.s10","de":"Es ist ein Notfall.","t":["Ovo je hitan slučaj.","To je hitan slučaj."]},
-        {"id":"help.s11","de":"Wo tut es weh?","t":["Gdje vas boli?","Gdje te boli?"]}
+        {"id":"help.s11","de":"Wo tut es weh?","t":["Gdje vas boli?","Gdje te boli?"]},
+        {"id":"help.s12","de":"Die Polizei und der Krankenwagen kommen.","t":"Dolaze policija i hitna pomoć."},
+        {"id":"help.s13","de":"Er ist heute krank.","t":"On je danas bolestan."},
+        {"id":"help.s14","de":"Der Schmerz ist stark.","t":"Bol je jaka."},
+        {"id":"help.s15","de":"Eine Tablette am Tag reicht.","t":"Jedna tableta dnevno je dovoljna."}
       ]
     },
     {
@@ -3939,7 +4207,9 @@
         {"id":"leisure.s07","de":"Zwei Eintrittskarten, bitte.","t":"Dvije ulaznice, molim."},
         {"id":"leisure.s08","de":"Es ist zu kalt zum Baden.","t":"Prehladno je za kupanje."},
         {"id":"leisure.s09","de":"Hast du einen Regenschirm?","t":"Imaš li kišobran?"},
-        {"id":"leisure.s10","de":"Was kann man hier unternehmen?","t":["Što se ovdje može raditi?","Što ovdje ima za raditi?"]}
+        {"id":"leisure.s10","de":"Was kann man hier unternehmen?","t":["Što se ovdje može raditi?","Što ovdje ima za raditi?"]},
+        {"id":"leisure.s11","de":"Dieser Berg ist sehr hoch.","t":"Ova planina je vrlo visoka."},
+        {"id":"leisure.s12","de":"Am Sonntag wollen wir wandern.","t":"U nedjelju želimo planinariti."}
       ]
     },
     {
@@ -3971,7 +4241,9 @@
         {"id":"past.s07","de":"Vor zwei Tagen haben wir einen Ausflug gemacht.","t":["Prije dva dana išli smo na izlet.","Prije dva dana bili smo na izletu."]},
         {"id":"past.s08","de":"Letztes Jahr sind wir nach Spanien gereist.","t":["Prošle godine putovali smo u Španjolsku.","Prošle godine smo putovali u Španjolsku."]},
         {"id":"past.s09","de":"Wie war dein Urlaub?","t":["Kako je bilo na odmoru?","Kakav ti je bio odmor?"]},
-        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":["Izgubio sam torbu u autobusu.","Izgubila sam torbu u autobusu."]}
+        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":["Izgubio sam torbu u autobusu.","Izgubila sam torbu u autobusu."]},
+        {"id":"past.s15","de":"Das will ich nie vergessen.","t":"To ne želim nikad zaboraviti."},
+        {"id":"past.s18","de":"Das ist ein altes Foto.","t":"To je stara fotografija."}
       ]
     },
     {
@@ -4002,7 +4274,10 @@
         {"id":"plans.s07","de":"Leider kann ich morgen nicht.","t":["Nažalost, sutra ne mogu.","Sutra nažalost ne mogu."]},
         {"id":"plans.s08","de":"Vielleicht gehen wir ins Kino.","t":"Možda idemo u kino."},
         {"id":"plans.s09","de":"Wann fängt das Konzert an?","t":["Kada počinje koncert?","Kad počinje koncert?"]},
-        {"id":"plans.s10","de":"Klar, gerne!","t":["Naravno, rado!","Svakako, rado!"]}
+        {"id":"plans.s10","de":"Klar, gerne!","t":["Naravno, rado!","Svakako, rado!"]},
+        {"id":"plans.s11","de":"Es ist eine gute Idee, sich in der Stadt zu treffen.","t":"Dobra je ideja naći se u gradu."},
+        {"id":"plans.s12","de":"Ich möchte dich einladen.","t":"Želim te pozvati."},
+        {"id":"plans.s13","de":"Wir wollen die Reise planen.","t":"Želimo planirati putovanje."}
       ]
     },
     {
@@ -4032,7 +4307,8 @@
         {"id":"smalltalk.s07","de":"Wie lange bleibst du hier?","t":["Koliko dugo ostaješ ovdje?","Koliko dugo ostajete ovdje?"]},
         {"id":"smalltalk.s08","de":"Treibst du Sport?","t":["Baviš li se sportom?","Bavite li se sportom?"]},
         {"id":"smalltalk.s09","de":"Es war schön, dich kennenzulernen.","t":["Bilo mi je drago upoznati te.","Drago mi je što smo se upoznali."]},
-        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":["Ostanimo u kontaktu!","Budimo u kontaktu!"]}
+        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":["Ostanimo u kontaktu!","Budimo u kontaktu!"]},
+        {"id":"smalltalk.s11","de":"Du musst das nicht mögen.","t":"Ne moraš to voljeti."}
       ]
     },
     {
@@ -4063,7 +4339,11 @@
         {"id":"airport.s07","de":"Mein Koffer ist nicht angekommen.","t":"Moj kofer nije stigao."},
         {"id":"airport.s08","de":"Wann beginnt das Boarding?","t":["Kada počinje ukrcaj?","Kad počinje ukrcavanje?"]},
         {"id":"airport.s09","de":"Haben Sie etwas zu verzollen?","t":["Imate li nešto za carinjenje?","Imate li što prijaviti?","Imate li nešto za prijaviti na carini?"]},
-        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Let za Lisabon je otkazan."}
+        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Let za Lisabon je otkazan."},
+        {"id":"airport.s11","de":"Braucht man eine Bordkarte?","t":"Je li potrebna ukrcajna karta?"},
+        {"id":"airport.s12","de":"Das Gepäck ist schwer, das Handgepäck ist leicht.","t":"Prtljaga je teška, a ručna prtljaga je lagana."},
+        {"id":"airport.s13","de":"Man kann online einchecken.","t":"Prijaviti se na let možete online."},
+        {"id":"airport.s15","de":"Wo ist der Zoll?","t":"Gdje je carina?"}
       ]
     },
     {
@@ -4094,7 +4374,9 @@
         {"id":"beach.s07","de":"Ich möchte ein Eis.","t":["Htio bih sladoled.","Htjela bih sladoled."]},
         {"id":"beach.s08","de":"Die Strömung ist gefährlich.","t":["Struja je opasna.","Morska struja je opasna."]},
         {"id":"beach.s09","de":"Wir liegen den ganzen Tag in der Sonne.","t":"Cijeli dan ležimo na suncu."},
-        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Gdje je spasilac?"}
+        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Gdje je spasilac?"},
+        {"id":"beach.s11","de":"Wir brauchen einen Sonnenschirm.","t":"Trebamo suncobran."},
+        {"id":"beach.s12","de":"Überall ist Sand.","t":["Pijesak je posvuda.","Posvuda je pijesak."]}
       ]
     },
     {
@@ -4125,7 +4407,10 @@
         {"id":"phone.s07","de":"Was ist deine Telefonnummer?","t":["Koji je tvoj broj telefona?","Koji ti je broj telefona?"]},
         {"id":"phone.s08","de":"Ich rufe dich morgen an.","t":["Nazvat ću te sutra.","Zovem te sutra."]},
         {"id":"phone.s09","de":"Das Internet ist sehr langsam.","t":["Internet je jako spor.","Internet je vrlo spor."]},
-        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":["Možeš li nas fotografirati?","Možeš li nas uslikati?"]}
+        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":["Možeš li nas fotografirati?","Možeš li nas uslikati?"]},
+        {"id":"phone.s11","de":"Wo ist die SIM-Karte?","t":"Gdje je SIM kartica?"},
+        {"id":"phone.s12","de":"Wo sind das Ladegerät und die Steckdose?","t":"Gdje su punjač i utičnica?"},
+        {"id":"phone.s14","de":"Eine neue Nachricht ist da.","t":"Stigla je nova poruka."}
       ]
     },
     {
@@ -4157,7 +4442,10 @@
         {"id":"train.s07","de":"Sie müssen die Fahrkarte vorher entwerten.","t":["Kartu morate prije poništiti.","Morate prvo poništiti kartu."]},
         {"id":"train.s08","de":"Der nächste Zug fährt in zehn Minuten.","t":["Sljedeći vlak polazi za deset minuta.","Sljedeći vlak ide za deset minuta."]},
         {"id":"train.s09","de":"Wo ist der Speisewagen?","t":"Gdje je vagon-restoran?"},
-        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":["Propustio sam vlak.","Propustila sam vlak."]}
+        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":["Propustio sam vlak.","Propustila sam vlak."]},
+        {"id":"train.s12","de":"Hier hängt ein Fahrplan.","t":"Ovdje visi vozni red."},
+        {"id":"train.s13","de":"Einfache Fahrt oder hin und zurück?","t":"Karta u jednom smjeru ili povratna karta?"},
+        {"id":"train.s14","de":"Der Zug hat nur einen Wagen.","t":"Vlak ima samo jedan vagon."}
       ]
     },
     {
@@ -4189,7 +4477,9 @@
         {"id":"supermarket.s07","de":"Wir brauchen noch Seife und Brot.","t":["Trebamo još sapun i kruh.","Još trebamo sapun i kruh."]},
         {"id":"supermarket.s08","de":"Das Fleisch ist hinten links.","t":["Meso je straga lijevo.","Meso je otraga s lijeve strane."]},
         {"id":"supermarket.s09","de":"Diese Kasse ist geschlossen.","t":"Ova blagajna je zatvorena."},
-        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":["Tucet jaja, molim.","Dvanaest jaja, molim."]}
+        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":["Tucet jaja, molim.","Dvanaest jaja, molim."]},
+        {"id":"supermarket.s12","de":"Der Korb ist voll.","t":"Košara je puna."},
+        {"id":"supermarket.s14","de":"Es ist nur noch eine Dose da.","t":"Ostala je samo jedna limenka."}
       ]
     },
     {
@@ -4221,7 +4511,12 @@
         {"id":"post.s07","de":"Schreiben Sie die Adresse hierhin.","t":["Napišite adresu ovdje.","Ovdje napišite adresu."]},
         {"id":"post.s08","de":"Das Paket wiegt drei Kilo.","t":["Paket teži tri kilograma.","Paket ima tri kile."]},
         {"id":"post.s09","de":"Ich schicke ihn per Eilpost.","t":["Šaljem ga ekspresno.","Šaljem ga hitnom poštom."]},
-        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":["Dobio sam razglednicu od bake.","Dobila sam razglednicu od bake."]}
+        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":["Dobio sam razglednicu od bake.","Dobila sam razglednicu od bake."]},
+        {"id":"post.s11","de":"Ist die Adresse richtig?","t":"Je li adresa točna?"},
+        {"id":"post.s12","de":"Die Postleitzahl fehlt.","t":"Nedostaje poštanski broj."},
+        {"id":"post.s13","de":"Der Absender ist unbekannt.","t":"Pošiljatelj je nepoznat."},
+        {"id":"post.s15","de":"Wir müssen das Paket wiegen.","t":"Moramo vagati paket."},
+        {"id":"post.s16","de":"Diese Postkarte ist schön.","t":"Ova razglednica je lijepa."}
       ]
     },
     {
@@ -4253,7 +4548,11 @@
         {"id":"sports.s07","de":"Sie spielt jeden Sonntag Tennis.","t":"Ona svake nedjelje igra tenis."},
         {"id":"sports.s08","de":"Ich möchte fitter werden.","t":["Želim biti u boljoj formi.","Hoću biti u boljoj formi."]},
         {"id":"sports.s09","de":"Wer hat das Tor geschossen?","t":"Tko je zabio gol?"},
-        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":["U nedjelju idemo voziti bicikl.","U nedjelju idemo na bicikl."]}
+        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":["U nedjelju idemo voziti bicikl.","U nedjelju idemo na bicikl."]},
+        {"id":"sports.s11","de":"Das Fitnessstudio ist heute geschlossen.","t":"Teretana je danas zatvorena."},
+        {"id":"sports.s13","de":"Basketball und Yoga machen Spaß.","t":"Košarka i joga su zabavne."},
+        {"id":"sports.s14","de":"Ich will mehr trainieren.","t":"Želim više trenirati."},
+        {"id":"sports.s16","de":"Sie ist fit.","t":"Ona je u formi."}
       ]
     },
     {
@@ -4285,7 +4584,11 @@
         {"id":"party.s07","de":"Lasst uns anstoßen!","t":["Nazdravimo!","Hajde da nazdravimo!"]},
         {"id":"party.s08","de":"Die Hochzeit war wunderschön.","t":["Vjenčanje je bilo predivno.","Vjenčanje je bilo prekrasno."]},
         {"id":"party.s09","de":"Frohe Weihnachten!","t":"Sretan Božić!"},
-        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Koliko gostiju dolazi?"}
+        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Koliko gostiju dolazi?"},
+        {"id":"party.s11","de":"Wir wollen auf dich anstoßen.","t":"Želimo ti nazdraviti."},
+        {"id":"party.s14","de":"Heute ist Silvester.","t":"Danas je Stara godina."},
+        {"id":"party.s15","de":"Ich möchte dir gratulieren.","t":"Želim ti čestitati."},
+        {"id":"party.s16","de":"Die Feier war sehr schön.","t":"Proslava je bila jako lijepa."}
       ]
     },
     {
@@ -4317,7 +4620,11 @@
         {"id":"bike.s07","de":"Die Bremsen funktionieren nicht gut.","t":"Kočnice ne rade dobro."},
         {"id":"bike.s08","de":"Die Strecke am Fluss ist sehr schön.","t":["Ruta uz rijeku je jako lijepa.","Put uz rijeku je vrlo lijep."]},
         {"id":"bike.s09","de":"Darf ich den Roller hier abstellen?","t":["Smijem li ovdje ostaviti romobil?","Mogu li ovdje parkirati romobil?"]},
-        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Noću vozim samo sa svjetlom."}
+        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Noću vozim samo sa svjetlom."},
+        {"id":"bike.s13","de":"Wo sind das Schloss und die Luftpumpe?","t":"Gdje su lokot i pumpa?"},
+        {"id":"bike.s15","de":"Der Helm ist Pflicht.","t":"Kaciga je obavezna."},
+        {"id":"bike.s16","de":"Die Klingel funktioniert nicht.","t":"Zvonce ne radi."},
+        {"id":"bike.s18","de":"Du musst früher bremsen.","t":"Moraš ranije kočiti."}
       ]
     },
     {
@@ -4349,7 +4656,14 @@
         {"id":"camping.s07","de":"Die Mücken sind schrecklich.","t":["Komarci su strašni.","Komarci su užasni."]},
         {"id":"camping.s08","de":"Ich habe meinen Schlafsack vergessen.","t":["Zaboravio sam vreću za spavanje.","Zaboravila sam vreću za spavanje."]},
         {"id":"camping.s09","de":"Heute Nacht sieht man viele Sterne.","t":["Noćas se vidi puno zvijezda.","Večeras se vidi mnogo zvijezda."]},
-        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":["Gdje bacamo smeće?","Gdje da bacimo smeće?"]}
+        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":["Gdje bacamo smeće?","Gdje da bacimo smeće?"]},
+        {"id":"camping.s11","de":"Ist das ein guter Campingplatz?","t":"Je li to dobar kamp?"},
+        {"id":"camping.s12","de":"Der Schlafsack ist warm.","t":"Vreća za spavanje je topla."},
+        {"id":"camping.s14","de":"Wir mieten ein Wohnmobil.","t":"Unajmljujemo kamper."},
+        {"id":"camping.s15","de":"Mich hat eine Mücke gestochen.","t":"Ubo me komarac."},
+        {"id":"camping.s16","de":"Das ist ein dunkler Wald.","t":"To je mračna šuma."},
+        {"id":"camping.s17","de":"Wir wollen hier übernachten.","t":"Želimo ovdje prenoćiti."},
+        {"id":"camping.s18","de":"Das Feuer brennt und die Sterne leuchten.","t":"Vatra gori, a zvijezde sjaje."}
       ]
     },
     {
@@ -4381,7 +4695,10 @@
         {"id":"souvenirs.s07","de":"Haben Sie dieses T-Shirt in Größe M?","t":"Imate li ovu majicu u veličini M?"},
         {"id":"souvenirs.s08","de":"Auf dem Markt kann man handeln.","t":["Na tržnici se možeš cjenkati.","Na tržnici se može cjenkati."]},
         {"id":"souvenirs.s09","de":"Der Laden schließt um sieben.","t":["Trgovina se zatvara u sedam.","Dućan se zatvara u sedam."]},
-        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Uzet ću tri magneta."}
+        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Uzet ću tri magneta."},
+        {"id":"souvenirs.s13","de":"Der Magnet ist handgemacht.","t":"Magnet je ručno izrađen."},
+        {"id":"souvenirs.s14","de":"Hier gibt es Schmuck und Kunsthandwerk.","t":"Ovdje su nakit i rukotvorine."},
+        {"id":"souvenirs.s17","de":"Auf dem Markt ist Handeln normal.","t":"Na tržnici je normalno cjenkati se."}
       ]
     },
     {
@@ -4413,7 +4730,13 @@
         {"id":"hairdresser.s07","de":"Möchten Sie die Haare gefärbt?","t":["Želite li obojati kosu?","Želite li farbati kosu?"]},
         {"id":"hairdresser.s08","de":"Er rasiert sich jeden Morgen.","t":"On se brije svako jutro."},
         {"id":"hairdresser.s09","de":"Darf ich mal in den Spiegel schauen?","t":["Smijem li se pogledati u ogledalo?","Mogu li pogledati u ogledalo?"]},
-        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":["To izgleda super, hvala!","Izgleda odlično, hvala!"]}
+        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":["To izgleda super, hvala!","Izgleda odlično, hvala!"]},
+        {"id":"hairdresser.s11","de":"Er ist ein guter Friseur.","t":"On je dobar frizer."},
+        {"id":"hairdresser.s12","de":"Ich brauche einen Kamm und Shampoo.","t":"Trebam češalj i šampon."},
+        {"id":"hairdresser.s13","de":"Wo sind die Zahnbürste und die Zahnpasta?","t":"Gdje su četkica za zube i pasta za zube?"},
+        {"id":"hairdresser.s15","de":"Ich möchte die Haare färben, nicht schneiden.","t":"Želim bojati kosu, a ne šišati."},
+        {"id":"hairdresser.s16","de":"Ich möchte den Bart nicht rasieren.","t":"Ne želim brijati bradu."},
+        {"id":"hairdresser.s17","de":"Ich möchte mir die Haare föhnen.","t":"Želim fenirati kosu."}
       ]
     },
     {
@@ -4445,7 +4768,13 @@
         {"id":"visit.s07","de":"Das Abendessen war wirklich lecker.","t":["Večera je bila stvarno ukusna.","Večera je stvarno bila fina."]},
         {"id":"visit.s08","de":"Möchtest du noch etwas?","t":["Želiš li još malo?","Hoćeš li još?"]},
         {"id":"visit.s09","de":"Leider muss ich jetzt gehen.","t":["Nažalost, sada moram ići.","Nažalost moram sad ići."]},
-        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Hvala na lijepoj večeri!"}
+        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Hvala na lijepoj večeri!"},
+        {"id":"visit.s11","de":"Wollt ihr hereinkommen?","t":"Želite li ući?"},
+        {"id":"visit.s14","de":"Ich möchte dir etwas anbieten.","t":"Želim ti nešto ponuditi."},
+        {"id":"visit.s16","de":"Es ist höflich, sich zu bedanken.","t":"Pristojno je zahvaliti se."},
+        {"id":"visit.s17","de":"Ist das ein Gästezimmer?","t":"Je li to soba za goste?"},
+        {"id":"visit.s18","de":"Es ist schade, gehen zu müssen.","t":"Šteta je morati ići."},
+        {"id":"visit.s19","de":"Möchtest du noch etwas nehmen?","t":"Želiš li uzeti još?"}
       ]
     },
     {
@@ -4477,7 +4806,14 @@
         {"id":"cinema.s07","de":"Der Schauspieler spielt sehr gut.","t":"Glumac jako dobro glumi."},
         {"id":"cinema.s08","de":"Wir kaufen noch Popcorn an der Kasse.","t":"Kupit ćemo još kokica na blagajni."},
         {"id":"cinema.s09","de":"Das Theaterstück war sehr lang.","t":"Kazališna predstava bila je jako duga."},
-        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":"Na kraju svi pljeskaju."}
+        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":"Na kraju svi pljeskaju."},
+        {"id":"cinema.s11","de":"Ist dieser Sitzplatz frei?","t":"Je li ovo sjedalo slobodno?"},
+        {"id":"cinema.s12","de":"Der Saal ist voll.","t":"Dvorana je puna."},
+        {"id":"cinema.s14","de":"Die Stadt hat ein Theater.","t":"Grad ima kazalište."},
+        {"id":"cinema.s15","de":"Das ist eine große Bühne.","t":"To je velika pozornica."},
+        {"id":"cinema.s17","de":"Gibt es Untertitel?","t":"Postoje li titlovi?"},
+        {"id":"cinema.s18","de":"Das Popcorn ist noch warm.","t":"Kokice su još tople."},
+        {"id":"cinema.s19","de":"Das Theater ist ausverkauft.","t":"Kazalište je rasprodano."}
       ]
     },
     {
@@ -4509,7 +4845,11 @@
         {"id":"neighbors.s07","de":"Bitte macht nach zehn Uhr nicht so viel Lärm.","t":"Molim vas, nakon deset sati nemojte praviti toliko buke."},
         {"id":"neighbors.s08","de":"Hast du den Schlüssel?","t":"Imaš li ključ?"},
         {"id":"neighbors.s09","de":"Der Briefkasten ist leer.","t":"Poštanski sandučić je prazan."},
-        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Susjedstvo je jako tiho."}
+        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Susjedstvo je jako tiho."},
+        {"id":"neighbors.s11","de":"Ist er der Hausmeister?","t":"Je li on domar?"},
+        {"id":"neighbors.s12","de":"Das ist ein sauberes Treppenhaus.","t":"To je čisto stubište."},
+        {"id":"neighbors.s13","de":"Das Haus hat einen Keller und einen Dachboden.","t":"Kuća ima podrum i tavan."},
+        {"id":"neighbors.s15","de":"Der Lärm stört mich.","t":["Buka mi smeta.","Smeta mi buka."]}
       ]
     },
     {
@@ -4541,7 +4881,11 @@
         {"id":"books.s07","de":"Die Zeitung kommt jeden Tag.","t":"Novine dolaze svaki dan."},
         {"id":"books.s08","de":"Die Geschichte ist sehr langweilig.","t":"Priča je jako dosadna."},
         {"id":"books.s09","de":"Ein Wörterbuch hilft beim Lernen.","t":"Rječnik pomaže pri učenju."},
-        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Naslov mi se jako sviđa."}
+        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Naslov mi se jako sviđa."},
+        {"id":"books.s11","de":"Ich möchte dieses Buch ausleihen.","t":"Želim posuditi ovu knjigu."},
+        {"id":"books.s12","de":"Diese Seite fehlt.","t":"Ova stranica nedostaje."},
+        {"id":"books.s13","de":"Ich lese eine Zeitschrift.","t":"Čitam časopis."},
+        {"id":"books.s17","de":"Der Film ist langweilig.","t":"Film je dosadan."}
       ]
     },
     {
@@ -4573,7 +4917,11 @@
         {"id":"fashion.s07","de":"Gibt es das auch in Blau?","t":"Postoji li to i u plavoj boji?"},
         {"id":"fashion.s08","de":"Heute gibt es zwanzig Prozent Rabatt.","t":"Danas je dvadeset posto popusta."},
         {"id":"fashion.s09","de":"Der Mantel ist ein bisschen zu groß.","t":"Kaput je malo prevelik."},
-        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Tražim remen za ove hlače."}
+        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Tražim remen za ove hlače."},
+        {"id":"fashion.s11","de":"Das ist jetzt Mode.","t":"To je sada moda."},
+        {"id":"fashion.s13","de":"Dieser Stoff ist weich.","t":"Ova tkanina je mekana."},
+        {"id":"fashion.s14","de":"Dieser Stoff hat ein schönes Muster.","t":"Ova tkanina ima lijep uzorak."},
+        {"id":"fashion.s15","de":"Die Farbe muss nicht zum Kleid passen.","t":"Boja ne mora pristajati haljini."}
       ]
     },
     {
@@ -4605,7 +4953,12 @@
         {"id":"appointments.s07","de":"Entschuldige, ich bin zehn Minuten zu spät.","t":"Oprosti, kasnim deset minuta."},
         {"id":"appointments.s08","de":"Wir warten schon seit einer halben Stunde.","t":"Već čekamo pola sata."},
         {"id":"appointments.s09","de":"Das passt mir gut.","t":"To mi odgovara."},
-        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Rado pristajem."}
+        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Rado pristajem."},
+        {"id":"appointments.s16","de":"Das ist ein guter Treffpunkt.","t":"To je dobro mjesto susreta."},
+        {"id":"appointments.s18","de":"Ich will mich nicht verspäten.","t":"Ne želim kasniti."},
+        {"id":"appointments.s19","de":"Möchtest du vorbeikommen?","t":"Želiš li svratiti?"},
+        {"id":"appointments.s20","de":"Das ist ein guter Vorschlag.","t":"To je dobar prijedlog."},
+        {"id":"appointments.s21","de":"Ich möchte zusagen.","t":"Želim pristati."}
       ]
     },
     {
@@ -4636,7 +4989,10 @@
         {"id":"problems.s07","de":"Das ist nicht das, was ich bestellt habe.","t":["To nije ono što sam naručio.","To nije ono što sam naručila."]},
         {"id":"problems.s08","de":"Es wäre nett, wenn Sie uns helfen könnten.","t":["Bilo bi lijepo kad biste nam mogli pomoći.","Bilo bi lijepo da nam možete pomoći."]},
         {"id":"problems.s09","de":"Wie lange müssen wir noch warten?","t":["Koliko još moramo čekati?","Koliko dugo još moramo čekati?"]},
-        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":["Grijanje ne radi od jučer.","Od jučer grijanje ne radi."]}
+        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":["Grijanje ne radi od jučer.","Od jučer grijanje ne radi."]},
+        {"id":"problems.s11","de":"Das ist eine ernste Beschwerde.","t":"To je ozbiljna pritužba."},
+        {"id":"problems.s12","de":"Können Sie das Geld erstatten?","t":"Možete li vratiti novac?"},
+        {"id":"problems.s13","de":"Es gibt eine Lösung.","t":"Postoji rješenje."}
       ]
     },
     {
@@ -4667,7 +5023,11 @@
         {"id":"opinions.s07","de":"Das war eine tolle Erfahrung.","t":["To je bilo sjajno iskustvo.","Bilo je to sjajno iskustvo."]},
         {"id":"opinions.s08","de":"Eigentlich wollte ich ans Meer fahren.","t":["Zapravo sam htio ići na more.","Zapravo sam htjela ići na more."]},
         {"id":"opinions.s09","de":"Was ist der Unterschied zwischen den beiden?","t":["Koja je razlika između to dvoje?","Koja je razlika između njih dvoje?"]},
-        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":["Važno je malo govoriti jezik.","Važno je govoriti jezik barem malo."]}
+        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":["Važno je malo govoriti jezik.","Važno je govoriti jezik barem malo."]},
+        {"id":"opinions.s12","de":"Der Film ist interessant.","t":"Film je zanimljiv."},
+        {"id":"opinions.s13","de":"Man muss positiv denken.","t":"Treba pozitivno misliti."},
+        {"id":"opinions.s14","de":"Das ist schwer zu glauben.","t":"Teško je u to vjerovati."},
+        {"id":"opinions.s16","de":"Ich möchte etwas vorschlagen.","t":"Želim nešto predložiti."}
       ]
     },
     {
@@ -4698,7 +5058,11 @@
         {"id":"car.s07","de":"Volltanken, bitte.","t":["Pun spremnik, molim.","Napunite do vrha, molim."]},
         {"id":"car.s08","de":"Wie hoch ist die Kaution?","t":["Koliki je polog?","Koliko iznosi depozit?"]},
         {"id":"car.s09","de":"Ich brauche Ihren Führerschein und eine Kreditkarte.","t":"Trebam vašu vozačku dozvolu i kreditnu karticu."},
-        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":["Plaća li se cestarina na ovoj cesti?","Mora li se na ovoj cesti plaćati cestarina?"]}
+        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":["Plaća li se cestarina na ovoj cesti?","Mora li se na ovoj cesti plaćati cestarina?"]},
+        {"id":"car.s11","de":"Wir müssen tanken.","t":"Moramo natočiti gorivo."},
+        {"id":"car.s12","de":"Wo ist die nächste Tankstelle?","t":"Gdje je najbliža benzinska postaja?"},
+        {"id":"car.s14","de":"Braucht man einen Führerschein?","t":"Je li potrebna vozačka dozvola?"},
+        {"id":"car.s15","de":"Ist das eine Autobahn?","t":"Je li to autocesta?"}
       ]
     },
     {
@@ -4730,7 +5094,11 @@
         {"id":"doctor.s07","de":"Gibt es Nebenwirkungen?","t":["Ima li nuspojava?","Postoje li nuspojave?"]},
         {"id":"doctor.s08","de":"Ich bin schwanger.","t":"Trudna sam."},
         {"id":"doctor.s09","de":"Mir tut ein Zahn weh.","t":"Boli me zub."},
-        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":["Plaća li to moje zdravstveno osiguranje?","Pokriva li to moje zdravstveno osiguranje?"]}
+        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":["Plaća li to moje zdravstveno osiguranje?","Pokriva li to moje zdravstveno osiguranje?"]},
+        {"id":"doctor.s11","de":"Das ist nur eine Erkältung.","t":"To je samo prehlada."},
+        {"id":"doctor.s14","de":"Ein Sonnenbrand tut weh.","t":"Opekline od sunca bole."},
+        {"id":"doctor.s15","de":"Der Arzt will ein Medikament verschreiben.","t":"Liječnik želi propisati lijek."},
+        {"id":"doctor.s17","de":"Er ist Zahnarzt.","t":"On je zubar."}
       ]
     },
     {
@@ -4760,7 +5128,11 @@
         {"id":"culture.s07","de":"Bis wann hat der Markt geöffnet?","t":["Do kada je tržnica otvorena?","Do kad radi tržnica?"]},
         {"id":"culture.s08","de":"Gibt es eine Führung auf Deutsch?","t":["Ima li vođeni obilazak na njemačkom?","Postoji li vodstvo na njemačkom?"]},
         {"id":"culture.s09","de":"Das Schloss ist eine der berühmtesten Sehenswürdigkeiten des Landes.","t":["Dvorac je jedna od najpoznatijih znamenitosti u zemlji.","Dvorac je jedna od najpoznatijih znamenitosti zemlje."]},
-        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":["Koliko košta ulaznica?","Koliko se plaća ulaz?"]}
+        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":["Koliko košta ulaznica?","Koliko se plaća ulaz?"]},
+        {"id":"culture.s12","de":"Das ist eine bekannte Sehenswürdigkeit.","t":"To je poznata znamenitost."},
+        {"id":"culture.s15","de":"Ich kaufe einen Reiseführer.","t":"Kupujem turistički vodič."},
+        {"id":"culture.s16","de":"Ein Jahrhundert hat hundert Jahre.","t":"Stoljeće ima sto godina."},
+        {"id":"culture.s17","de":"Der Sänger ist berühmt.","t":"Pjevač je poznat."}
       ]
     },
     {
@@ -4791,7 +5163,8 @@
         {"id":"apartment.s07","de":"Die Nachbarn sind nachts sehr laut.","t":["Susjedi su noću jako bučni.","Susjedi su noću vrlo glasni."]},
         {"id":"apartment.s08","de":"Bekommen wir die Kaution zurück?","t":["Hoćemo li dobiti polog natrag?","Dobivamo li depozit natrag?"]},
         {"id":"apartment.s09","de":"Gibt es eine Waschmaschine in der Wohnung?","t":["Ima li perilica rublja u stanu?","Ima li u stanu perilica rublja?"]},
-        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":["Odlazimo u subotu u deset sati.","Odlazimo u subotu u deset."]}
+        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":["Odlazimo u subotu u deset sati.","Odlazimo u subotu u deset."]},
+        {"id":"apartment.s12","de":"Der Wasserhahn hört nicht auf zu tropfen.","t":"Slavina ne prestaje kapati."}
       ]
     },
     {
@@ -4822,7 +5195,11 @@
         {"id":"work.s07","de":"Wie viele Urlaubstage hast du im Jahr?","t":["Koliko dana godišnjeg imaš?","Koliko dana godišnjeg odmora imaš godišnje?"]},
         {"id":"work.s08","de":"Seit zwei Jahren bin ich selbstständig.","t":["Već dvije godine sam samozaposlen.","Već dvije godine sam samozaposlena."]},
         {"id":"work.s09","de":"Mein Chef ist diese Woche im Urlaub.","t":["Moj šef je ovaj tjedan na godišnjem.","Moja šefica je ovaj tjedan na godišnjem."]},
-        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":["Imam puno iskustva u ovom području.","Imam mnogo iskustva u tom području."]}
+        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":["Imam puno iskustva u ovom području.","Imam mnogo iskustva u tom području."]},
+        {"id":"work.s12","de":"Die Firma ist klein.","t":"Tvrtka je mala."},
+        {"id":"work.s13","de":"Er ist ein netter Kollege.","t":"On je drag kolega."},
+        {"id":"work.s16","de":"Er ist seit einem Jahr arbeitslos.","t":"On je već godinu dana nezaposlen."},
+        {"id":"work.s17","de":"Ich möchte im Homeoffice arbeiten.","t":"Želim raditi od kuće."}
       ]
     },
     {
@@ -4853,7 +5230,12 @@
         {"id":"cooking.s07","de":"Rühre ab und zu um.","t":["Povremeno promiješaj.","Svako malo promiješaj."]},
         {"id":"cooking.s08","de":"Es fehlt noch etwas Salz.","t":["Nedostaje još malo soli.","Treba još malo soli."]},
         {"id":"cooking.s09","de":"Ich esse nicht gern scharf.","t":["Ne volim ljutu hranu.","Ne jedem rado ljuto."]},
-        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":["Jelo je gotovo za dvadeset minuta.","Hrana će biti gotova za dvadeset minuta."]}
+        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":["Jelo je gotovo za dvadeset minuta.","Hrana će biti gotova za dvadeset minuta."]},
+        {"id":"cooking.s12","de":"Eine Zutat fehlt.","t":"Nedostaje jedan sastojak."},
+        {"id":"cooking.s14","de":"Ist die Pfanne heiß?","t":"Je li tava vruća?"},
+        {"id":"cooking.s16","de":"Hier fehlt das Salz.","t":"Ovdje nedostaje sol."},
+        {"id":"cooking.s17","de":"Man muss das Gemüse schneiden und braten.","t":"Treba rezati i pržiti povrće."},
+        {"id":"cooking.s19","de":"Man muss die Suppe umrühren.","t":"Juhu treba promiješati."}
       ]
     },
     {
@@ -4884,7 +5266,9 @@
         {"id":"bank.s07","de":"Kann ich mit Karte zahlen oder nur bar?","t":"Mogu li platiti karticom ili samo gotovinom?"},
         {"id":"bank.s08","de":"Ich habe meine Geheimzahl vergessen.","t":["Zaboravio sam PIN.","Zaboravila sam PIN."]},
         {"id":"bank.s09","de":"Brauchen Sie eine Quittung?","t":["Trebate li potvrdu?","Trebate li račun?"]},
-        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":["Sutra ću ti uplatiti novac.","Sutra ću ti prebaciti novac."]}
+        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":["Sutra ću ti uplatiti novac.","Sutra ću ti prebaciti novac."]},
+        {"id":"bank.s13","de":"Die Gebühr ist zu hoch.","t":"Naknada je previsoka."},
+        {"id":"bank.s14","de":"Kreditkarte oder Bargeld?","t":"Kreditna kartica ili gotovina?"}
       ]
     },
     {
@@ -4915,7 +5299,10 @@
         {"id":"nature.s07","de":"Ich bin total müde.","t":["Totalno sam umoran.","Totalno sam umorna.","Potpuno sam umoran."]},
         {"id":"nature.s08","de":"Darf man im See baden?","t":["Smije li se kupati u jezeru?","Može li se kupati u jezeru?"]},
         {"id":"nature.s09","de":"Bitte bleibt auf dem Weg.","t":"Molim vas, ostanite na stazi."},
-        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":["U šumi se čuje puno ptica.","U šumi se čuje mnogo ptica."]}
+        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":["U šumi se čuje puno ptica.","U šumi se čuje mnogo ptica."]},
+        {"id":"nature.s11","de":"Dort sind ein See und ein Fluss.","t":"Tamo su jezero i rijeka."},
+        {"id":"nature.s13","de":"Der Gipfel ist nah.","t":"Vrh je blizu."},
+        {"id":"nature.s16","de":"Wo ist die Wasserflasche?","t":"Gdje je boca za vodu?"}
       ]
     },
     {
@@ -4947,7 +5334,11 @@
         {"id":"breakdown.s07","de":"Die Batterie ist leer.","t":["Akumulator je prazan.","Baterija je prazna."]},
         {"id":"breakdown.s08","de":"Ziehen Sie die Warnweste an und stellen Sie das Warndreieck auf.","t":"Obucite sigurnosni prsluk i postavite trokut."},
         {"id":"breakdown.s09","de":"Können Sie mir einen Kostenvoranschlag machen?","t":["Možete li mi dati procjenu troškova?","Možete li mi napraviti procjenu troškova?"]},
-        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":["Pokriva li osiguranje popravak?","Je li popravak pokriven osiguranjem?"]}
+        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":["Pokriva li osiguranje popravak?","Je li popravak pokriven osiguranjem?"]},
+        {"id":"breakdown.s11","de":"Wo ist die nächste Werkstatt?","t":"Gdje je najbliži autoservis?"},
+        {"id":"breakdown.s13","de":"Der Abschleppwagen kommt sofort.","t":"Vučna služba dolazi odmah."},
+        {"id":"breakdown.s16","de":"Eine Warnleuchte blinkt.","t":"Žaruljica upozorenja treperi."},
+        {"id":"breakdown.s18","de":"Der Pannendienst kommt in einer Stunde.","t":"Pomoć na cesti dolazi za jedan sat."}
       ]
     },
     {
@@ -4979,7 +5370,11 @@
         {"id":"lostfound.s07","de":"Wir melden uns, wenn wir etwas finden.","t":["Javit ćemo se ako nešto nađemo.","Javit ćemo vam se ako nešto pronađemo."]},
         {"id":"lostfound.s08","de":"Zum Glück hat jemand meine Tasche abgegeben.","t":["Srećom je netko predao moju torbu.","Na sreću je netko predao moju torbu."]},
         {"id":"lostfound.s09","de":"Ich muss eine Verlustmeldung machen.","t":["Moram prijaviti gubitak.","Moram podnijeti prijavu gubitka."]},
-        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":["Ne znam gdje sam to izgubio.","Ne znam gdje sam to izgubila."]}
+        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":["Ne znam gdje sam to izgubio.","Ne znam gdje sam to izgubila."]},
+        {"id":"lostfound.s12","de":"Der Rucksack ist aus Leder.","t":"To je kožni ruksak."},
+        {"id":"lostfound.s15","de":"Der Inhalt der Tasche ist weg.","t":"Sadržaj torbe je nestao."},
+        {"id":"lostfound.s17","de":"Sie hat versprochen, sich zu melden.","t":"Obećala je javiti se."},
+        {"id":"lostfound.s18","de":"Die Verlustmeldung ist fertig.","t":"Prijava gubitka je gotova."}
       ]
     },
     {
@@ -5011,7 +5406,11 @@
         {"id":"studies.s07","de":"Wir müssen noch die Hausaufgaben machen.","t":["Moramo još napisati zadaću.","Još moramo napraviti domaću zadaću."]},
         {"id":"studies.s08","de":"Ihre Aussprache ist sehr gut.","t":["Vaš izgovor je jako dobar.","Vaš izgovor je vrlo dobar."]},
         {"id":"studies.s09","de":"Mein Lieblingsfach war Geschichte.","t":["Moj omiljeni predmet bila je povijest.","Povijest mi je bila najdraži predmet."]},
-        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":["Prije ispita sve ponavljam.","Prije ispita ponavljam sve."]}
+        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":["Prije ispita sve ponavljam.","Prije ispita ponavljam sve."]},
+        {"id":"studies.s11","de":"Die Stadt hat eine Universität.","t":"Grad ima sveučilište."},
+        {"id":"studies.s14","de":"Ich will die Prüfung bestehen.","t":"Želim položiti ispit."},
+        {"id":"studies.s17","de":"Die Hausaufgaben sind fertig.","t":"Domaća zadaća je gotova."},
+        {"id":"studies.s18","de":"Das ist ein gutes Zeugnis.","t":"To je dobra svjedodžba."}
       ]
     },
     {
@@ -5043,7 +5442,10 @@
         {"id":"music.s07","de":"Die Band hat ein neues Album herausgebracht.","t":"Bend je izdao novi album."},
         {"id":"music.s08","de":"Wir standen ganz vorne an der Bühne.","t":["Stajali smo sasvim naprijed uz pozornicu.","Stajali smo skroz naprijed kod bine."]},
         {"id":"music.s09","de":"Ich höre am liebsten klassische Musik.","t":["Najviše volim slušati klasičnu glazbu.","Najradije slušam klasičnu glazbu."]},
-        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":["Idemo li zajedno na koncert?","Hoćemo li zajedno na koncert?"]}
+        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":["Idemo li zajedno na koncert?","Hoćemo li zajedno na koncert?"]},
+        {"id":"music.s14","de":"Geige und Schlagzeug sind laut.","t":"Violina i bubnjevi su glasni."},
+        {"id":"music.s15","de":"Das Lied hat einen guten Rhythmus.","t":"Pjesma ima dobar ritam."},
+        {"id":"music.s17","de":"Der Stil ist klassisch.","t":"Stil je klasičan."}
       ]
     },
     {
@@ -5075,7 +5477,11 @@
         {"id":"film.s07","de":"Ich mag keine Horrorfilme.","t":["Ne volim horor filmove.","Ne volim horore."]},
         {"id":"film.s08","de":"Der Film war spannend bis zum Schluss.","t":["Film je bio napet do samog kraja.","Film je bio uzbudljiv do kraja."]},
         {"id":"film.s09","de":"Wer spielt die Hauptrolle?","t":"Tko igra glavnu ulogu?"},
-        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":["Jučer sam gledao tri epizode zaredom.","Jučer sam gledala tri epizode zaredom."]}
+        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":["Jučer sam gledao tri epizode zaredom.","Jučer sam gledala tri epizode zaredom."]},
+        {"id":"film.s11","de":"Die neue Folge ist eine Komödie.","t":"Nova epizoda je komedija."},
+        {"id":"film.s12","de":"Er ist ein bekannter Regisseur.","t":"On je poznat redatelj."},
+        {"id":"film.s13","de":"Wir wollen den Film streamen.","t":"Film želimo gledati online."},
+        {"id":"film.s14","de":"Ist das die Originalfassung?","t":"Je li to originalna verzija?"}
       ]
     },
     {
@@ -5107,7 +5513,13 @@
         {"id":"household.s07","de":"Die Spülmaschine ist kaputt.","t":["Perilica posuđa je pokvarena.","Perilica suđa ne radi."]},
         {"id":"household.s08","de":"Hier trennen wir den Müll.","t":["Ovdje razvrstavamo smeće.","Ovdje odvajamo otpad."]},
         {"id":"household.s09","de":"Der Boden ist schon wieder schmutzig.","t":["Pod je opet prljav.","Pod je već opet prljav."]},
-        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":["Sada je sve čisto.","Sad je sve čisto."]}
+        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":["Sada je sve čisto.","Sad je sve čisto."]},
+        {"id":"household.s11","de":"Ich muss die Küche putzen.","t":"Moram čistiti kuhinju."},
+        {"id":"household.s12","de":"Ich will nicht spülen und bügeln.","t":"Ne želim prati suđe i glačati."},
+        {"id":"household.s15","de":"Du musst das Bett machen und das Zimmer aufräumen.","t":"Moraš pospremiti krevet i sobu."},
+        {"id":"household.s16","de":"Wo sind das Putzmittel und der Staubsauger?","t":"Gdje su sredstvo za čišćenje i usisavač?"},
+        {"id":"household.s19","de":"Es ist wichtig, den Müll zu trennen.","t":"Važno je razvrstavati otpad."},
+        {"id":"household.s20","de":"Am besten wechselt man sich ab.","t":"Najbolje je izmjenjivati se."}
       ]
     },
     {
@@ -5139,7 +5551,12 @@
         {"id":"booking.s07","de":"Mein Reisepass läuft bald ab.","t":["Putovnica mi uskoro istječe.","Moja putovnica uskoro istječe."]},
         {"id":"booking.s08","de":"Wir müssen eine Anzahlung leisten.","t":["Moramo platiti predujam.","Moramo uplatiti akontaciju."]},
         {"id":"booking.s09","de":"Die Unterkunft hat sehr gute Bewertungen.","t":["Smještaj ima jako dobre recenzije.","Smještaj ima vrlo dobre ocjene."]},
-        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":["Htio bih premjestiti let na petak.","Htjela bih premjestiti let na petak."]}
+        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":["Htio bih premjestiti let na petak.","Htjela bih premjestiti let na petak."]},
+        {"id":"booking.s11","de":"Ist das Visum gültig?","t":"Je li viza važeća?"},
+        {"id":"booking.s12","de":"Ich möchte die Preise vergleichen.","t":"Želim usporediti cijene."},
+        {"id":"booking.s14","de":"Ist das ein Direktflug?","t":"Je li to izravan let?"},
+        {"id":"booking.s16","de":"Im August ist Hauptsaison.","t":"U kolovozu je glavna sezona."},
+        {"id":"booking.s17","de":"Das ist ein gutes Pauschalangebot.","t":"To je dobar paket aranžman."}
       ]
     },
     {
@@ -5171,7 +5588,16 @@
         {"id":"moving.s07","de":"Wann wird das Internet angeschlossen?","t":["Kada će internet biti priključen?","Kad će nam priključiti internet?"]},
         {"id":"moving.s08","de":"Nach dem Umzug muss man sich bei der Stadt anmelden.","t":["Nakon selidbe moraš se prijaviti u gradu.","Nakon selidbe treba prijaviti boravište."]},
         {"id":"moving.s09","de":"Wir haben den Mietvertrag gestern unterschrieben.","t":"Jučer smo potpisali ugovor o najmu."},
-        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Namještaj ne prolazi kroz vrata."}
+        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Namještaj ne prolazi kroz vrata."},
+        {"id":"moving.s11","de":"Umziehen ist nicht leicht.","t":"Nije lako preseliti se."},
+        {"id":"moving.s12","de":"Dieser Umzugskarton ist schwer.","t":"Ova kutija za selidbu je teška."},
+        {"id":"moving.s14","de":"Wer will Möbel tragen?","t":"Tko želi nositi namještaj?"},
+        {"id":"moving.s15","de":"Die neue Wohnung liegt im Erdgeschoss.","t":"Novi stan je u prizemlju."},
+        {"id":"moving.s16","de":"Das Erdgeschoss ist frei.","t":"Prizemlje je slobodno."},
+        {"id":"moving.s17","de":"Wir müssen die Wohnung einrichten.","t":"Moramo urediti stan."},
+        {"id":"moving.s19","de":"Man muss sich anmelden.","t":"Obavezno je prijaviti se."},
+        {"id":"moving.s22","de":"Quadratmeter sind nicht alles.","t":"Kvadratni metri nisu sve."},
+        {"id":"moving.s23","de":"Ich muss die Waschmaschine anschließen.","t":"Moram priključiti perilicu."}
       ]
     },
     {
@@ -5203,7 +5629,13 @@
         {"id":"diet.s07","de":"Am Abend nasche ich zu viel.","t":"Navečer previše grickam."},
         {"id":"diet.s08","de":"Ist das Gericht vegan?","t":["Je li ovo jelo vegansko?","Je li to jelo vegansko?"]},
         {"id":"diet.s09","de":"Er möchte ein paar Kilo abnehmen.","t":["On želi smršaviti nekoliko kila.","Želi izgubiti nekoliko kilograma."]},
-        {"id":"diet.s10","de":"Bitte ohne Salz.","t":["Bez soli, molim.","Molim bez soli."]}
+        {"id":"diet.s10","de":"Bitte ohne Salz.","t":["Bez soli, molim.","Molim bez soli."]},
+        {"id":"diet.s11","de":"Ist die Milch laktosefrei?","t":"Je li mlijeko bez laktoze?"},
+        {"id":"diet.s12","de":"Ist das eine Allergie?","t":"Je li to alergija?"},
+        {"id":"diet.s13","de":"Milch ist schwer zu vertragen.","t":"Mlijeko je teško podnositi."},
+        {"id":"diet.s14","de":"Ist diese Mahlzeit gesund oder ungesund?","t":"Je li ovaj obrok zdrav ili nezdrav?"},
+        {"id":"diet.s16","de":"Kalorien sind nicht alles.","t":"Kalorije nisu sve."},
+        {"id":"diet.s17","de":"Abends will ich immer naschen.","t":"Navečer uvijek želim grickati."}
       ]
     },
     {
@@ -5235,7 +5667,10 @@
         {"id":"forecast.s07","de":"Es weht ein starker Wind.","t":"Puše jak vjetar."},
         {"id":"forecast.s08","de":"Nimm einen Regenschirm mit, es gibt Schauer.","t":"Ponesi kišobran, bit će pljuskova."},
         {"id":"forecast.s09","de":"In den Bergen hat es geschneit.","t":["U planinama je pao snijeg.","U planinama je padao snijeg."]},
-        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":["Klima je ovdje jako blaga.","Ovdje je klima vrlo blaga."]}
+        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":["Klima je ovdje jako blaga.","Ovdje je klima vrlo blaga."]},
+        {"id":"forecast.s11","de":"Heute Nacht gibt es Frost.","t":"Noćas dolazi mraz."},
+        {"id":"forecast.s15","de":"Die Preise werden steigen.","t":"Cijene će rasti."},
+        {"id":"forecast.s17","de":"Ein Schauer kommt.","t":"Dolazi pljusak."}
       ]
     },
     {
@@ -5267,7 +5702,12 @@
         {"id":"children.s07","de":"Die Kinder streiten sich oft.","t":"Djeca se često svađaju."},
         {"id":"children.s08","de":"Ich habe den Kinderwagen im Flur geparkt.","t":["Parkirao sam kolica u hodniku.","Parkirala sam kolica u hodniku.","Ostavio sam kolica u hodniku."]},
         {"id":"children.s09","de":"Man sollte Kinder nicht zu sehr verwöhnen.","t":"Djecu ne bi trebalo previše razmaziti."},
-        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":["Navečer mališani rano idu spavati.","Navečer mali rano idu spavati."]}
+        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":["Navečer mališani rano idu spavati.","Navečer mali rano idu spavati."]},
+        {"id":"children.s11","de":"Hier ist der Kindergarten, dort ist der Spielplatz.","t":"Ovdje je vrtić, a tamo je dječje igralište."},
+        {"id":"children.s15","de":"Erziehung ist nicht leicht.","t":"Odgoj nije lak."},
+        {"id":"children.s17","de":"Streiten ist nicht schön.","t":"Nije lijepo svađati se."},
+        {"id":"children.s18","de":"Sie will das Kind trösten.","t":["Ona želi tješiti dijete.","Želi tješiti dijete."]},
+        {"id":"children.s20","de":"Das ist eine wichtige Regel.","t":"To je važno pravilo."}
       ]
     },
     {
@@ -5299,7 +5739,15 @@
         {"id":"clubs.s07","de":"Bei der Abstimmung gab es eine klare Mehrheit.","t":"Na glasovanju je bila jasna većina."},
         {"id":"clubs.s08","de":"Viele Helfer organisieren das Fest.","t":"Mnogi volonteri organiziraju proslavu."},
         {"id":"clubs.s09","de":"Die Arbeit ist freiwillig und unbezahlt.","t":"Rad je dobrovoljan i neplaćen."},
-        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Hoćeš li pomoći na sljedećem projektu?"}
+        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Hoćeš li pomoći na sljedećem projektu?"},
+        {"id":"clubs.s11","de":"Der Verein ist klein.","t":"Udruga je mala."},
+        {"id":"clubs.s14","de":"Ein Ehrenamt macht Freude.","t":"Volontiranje donosi radost."},
+        {"id":"clubs.s15","de":"Eine Spende hilft immer.","t":"Donacija uvijek pomaže."},
+        {"id":"clubs.s19","de":"Wir wollen anderen helfen.","t":"Želimo pomagati drugima."},
+        {"id":"clubs.s20","de":"Wir wollen Geld sammeln.","t":"Želimo prikupljati novac."},
+        {"id":"clubs.s21","de":"Ich möchte das Fest organisieren.","t":"Želim organizirati zabavu."},
+        {"id":"clubs.s23","de":"Unsere Gemeinde ist klein.","t":"Naša zajednica je mala."},
+        {"id":"clubs.s24","de":"Morgen ist eine Abstimmung.","t":"Sutra je glasovanje."}
       ]
     },
     {
@@ -5331,7 +5779,10 @@
         {"id":"traditions.s07","de":"Das ist ein alter Brauch in unserer Familie.","t":"To je stari običaj u našoj obitelji."},
         {"id":"traditions.s08","de":"Die Tradition gibt es seit hundert Jahren.","t":"Tradicija postoji već stotinu godina."},
         {"id":"traditions.s09","de":"Beim Festessen tanzen wir bis spät in die Nacht.","t":"Na svečanom ručku plešemo do kasno u noć."},
-        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":["Dolaziš li na svečanost na trgu?","Dolaziš li na proslavu na trgu?"]}
+        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":["Dolaziš li na svečanost na trgu?","Dolaziš li na proslavu na trgu?"]},
+        {"id":"traditions.s14","de":"Das ist ein buntes Kostüm.","t":"To je šaren kostim."},
+        {"id":"traditions.s15","de":"Zu Ostern gibt es ein Festessen.","t":"Za Uskrs je svečani ručak."},
+        {"id":"traditions.s16","de":"Das Kind trägt eine Laterne.","t":"Dijete nosi lampion."}
       ]
     },
     {
@@ -5363,7 +5814,13 @@
         {"id":"mobility.s07","de":"Ein Bußgeld ist sehr teuer.","t":"Kazna je jako skupa."},
         {"id":"mobility.s08","de":"Ich nutze Carsharing, wenn ich kein Auto brauche.","t":"Koristim dijeljenje automobila kad mi ne treba auto."},
         {"id":"mobility.s09","de":"Man darf auf dieser Straße nicht überholen.","t":"Na ovoj cesti se ne smije prestizati."},
-        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Obilazak me košta gotovo sat vremena."}
+        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Obilazak me košta gotovo sat vremena."},
+        {"id":"mobility.s11","de":"Der Verkehr ist dicht.","t":"Promet je gust."},
+        {"id":"mobility.s12","de":"Auf der Autobahn ist Stau.","t":"Na autocesti je prometna gužva."},
+        {"id":"mobility.s15","de":"Diese Kreuzung ist gefährlich.","t":"Ovo raskrižje je opasno."},
+        {"id":"mobility.s17","de":"Dort ist ein Zebrastreifen.","t":"Tamo je pješački prijelaz."},
+        {"id":"mobility.s18","de":"Hier müssen wir links abbiegen.","t":"Ovdje moramo skrenuti lijevo."},
+        {"id":"mobility.s19","de":"Er will uns überholen.","t":["On nas želi prestići.","Želi nas prestići."]}
       ]
     },
     {
@@ -5395,7 +5852,14 @@
         {"id":"conflicts.s07","de":"Sie ist von ihm sehr enttäuscht.","t":["Ona je jako razočarana u njega.","Jako je razočarana u njega."]},
         {"id":"conflicts.s08","de":"Lass uns das in Ruhe besprechen.","t":"Razgovarajmo o tome mirno."},
         {"id":"conflicts.s09","de":"Wir haben uns endlich wieder vertragen.","t":"Konačno smo se opet pomirili."},
-        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Prigovor nije bio opravdan."}
+        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Prigovor nije bio opravdan."},
+        {"id":"conflicts.s13","de":"Es ist wichtig, sich zu entschuldigen.","t":"Važno je ispričati se."},
+        {"id":"conflicts.s15","de":"Der Ärger ist vorbei.","t":"Ljutnja je prošla."},
+        {"id":"conflicts.s17","de":"Er ist ein bisschen beleidigt.","t":"On je malo uvrijeđen."},
+        {"id":"conflicts.s19","de":"Es ist Zeit, sich zu vertragen.","t":"Vrijeme je pomiriti se."},
+        {"id":"conflicts.s20","de":"Wir müssen uns aussprechen.","t":"Moramo razgovarati otvoreno."},
+        {"id":"conflicts.s21","de":"Verständnis ist wichtig.","t":"Razumijevanje je važno."},
+        {"id":"conflicts.s24","de":"Die Schuld liegt bei mir.","t":"Krivnja je moja."}
       ]
     },
     {
@@ -5426,7 +5890,13 @@
         {"id":"negotiate.s07","de":"Der größte Vorteil ist die Lage.","t":["Najveća prednost je lokacija.","Najveća prednost je položaj."]},
         {"id":"negotiate.s08","de":"Man hat mir gesagt, dass das Museum montags geschlossen ist.","t":"Rekli su mi da je muzej ponedjeljkom zatvoren."},
         {"id":"negotiate.s09","de":"Lassen Sie mich darüber nachdenken.","t":["Pustite me da razmislim o tome.","Dajte mi da razmislim o tome."]},
-        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":["Jako smo zadovoljni rješenjem.","Vrlo smo zadovoljni rješenjem."]}
+        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":["Jako smo zadovoljni rješenjem.","Vrlo smo zadovoljni rješenjem."]},
+        {"id":"negotiate.s11","de":"Es gibt einen Nachteil.","t":"Postoji jedan nedostatak."},
+        {"id":"negotiate.s12","de":"Ich möchte dich überzeugen.","t":"Želim te uvjeriti."},
+        {"id":"negotiate.s13","de":"Wir wollen über den Preis verhandeln.","t":"Želimo pregovarati o cijeni."},
+        {"id":"negotiate.s14","de":"Das ist eine wichtige Bedingung.","t":"To je važan uvjet."},
+        {"id":"negotiate.s15","de":"Er ist mit dem Ergebnis zufrieden.","t":"On je zadovoljan rezultatom."},
+        {"id":"negotiate.s16","de":"Die Entscheidung ist gefallen.","t":"Odluka je donesena."}
       ]
     },
     {
@@ -5457,7 +5927,12 @@
         {"id":"environment.s07","de":"Wir verschwenden zu viele Lebensmittel.","t":["Bacamo previše hrane.","Rasipamo previše hrane."]},
         {"id":"environment.s08","de":"Jeder trägt eine Verantwortung für die Umwelt.","t":["Svatko ima odgovornost za okoliš.","Svatko je odgovoran za okoliš."]},
         {"id":"environment.s09","de":"Die Stadt setzt auf erneuerbare Energie.","t":["Grad se oslanja na obnovljivu energiju.","Grad ulaže u obnovljivu energiju."]},
-        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":["Iako je skuplje, kupujem domaće proizvode.","Čak i ako je skuplje, kupujem lokalno."]}
+        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":["Iako je skuplje, kupujem domaće proizvode.","Čak i ako je skuplje, kupujem lokalno."]},
+        {"id":"environment.s13","de":"Erneuerbare Energie hat Zukunft.","t":"Obnovljiva energija ima budućnost."},
+        {"id":"environment.s14","de":"Wir müssen Plastik vermeiden.","t":"Moramo izbjegavati plastiku."},
+        {"id":"environment.s15","de":"Es ist falsch, Wasser zu verschwenden.","t":"Pogrešno je rasipati vodu."},
+        {"id":"environment.s16","de":"Mehr Verbrauch bedeutet mehr CO2-Ausstoß.","t":"Veća potrošnja znači veće emisije CO2."},
+        {"id":"environment.s17","de":"Eine Plastiktüte ist nicht nötig.","t":"Plastična vrećica nije potrebna."}
       ]
     },
     {
@@ -5488,7 +5963,11 @@
         {"id":"media.s07","de":"Die Schlagzeile ist übertrieben.","t":"Naslov je pretjeran."},
         {"id":"media.s08","de":"Ich habe den Eindruck, dass das eine Falschmeldung ist.","t":"Imam dojam da je to lažna vijest."},
         {"id":"media.s09","de":"Die Meinungsfreiheit ist ein wichtiges Recht.","t":"Sloboda govora je važno pravo."},
-        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":["U aplikaciji ima previše reklama.","U aplikaciji ima puno previše reklama."]}
+        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":["U aplikaciji ima previše reklama.","U aplikaciji ima puno previše reklama."]},
+        {"id":"media.s12","de":"Die sozialen Medien sind schnell.","t":"Društvene mreže su brze."},
+        {"id":"media.s15","de":"Die Zeitungen wollen darüber berichten.","t":"Novine žele izvještavati o tome."},
+        {"id":"media.s16","de":"Wir wollen das Ergebnis veröffentlichen.","t":"Želimo objaviti rezultat."},
+        {"id":"media.s17","de":"Die Umfrage ist neu.","t":"Anketa je nova."}
       ]
     },
     {
@@ -5519,7 +5998,13 @@
         {"id":"interview.s07","de":"Wie hoch ist Ihre Gehaltsvorstellung?","t":["Kolika je vaša očekivana plaća?","Kakva su vaša očekivanja od plaće?"]},
         {"id":"interview.s08","de":"Die Probezeit dauert sechs Monate.","t":"Probni rad traje šest mjeseci."},
         {"id":"interview.s09","de":"Wann könnten Sie anfangen?","t":["Kada biste mogli početi?","Kad biste mogli početi?"]},
-        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":"Javit ćemo vam se do kraja tjedna."}
+        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":"Javit ćemo vam se do kraja tjedna."},
+        {"id":"interview.s12","de":"Die Bewerbung ist abgeschickt.","t":"Prijava je poslana."},
+        {"id":"interview.s16","de":"Morgen habe ich ein Vorstellungsgespräch.","t":"Sutra imam razgovor za posao."},
+        {"id":"interview.s17","de":"Das ist eine Stärke, keine Schwäche.","t":"To je snaga, a ne slabost."},
+        {"id":"interview.s18","de":"Eine gute Ausbildung ist wichtig.","t":"Dobro obrazovanje je važno."},
+        {"id":"interview.s21","de":"Ich mag Teamarbeit.","t":"Volim timski rad."},
+        {"id":"interview.s22","de":"Wir wollen einen neuen Mitarbeiter einstellen.","t":"Želimo zaposliti novog radnika."}
       ]
     },
     {
@@ -5550,7 +6035,13 @@
         {"id":"feelings.s07","de":"In einer Beziehung ist Vertrauen das Wichtigste.","t":"U vezi je povjerenje najvažnije."},
         {"id":"feelings.s08","de":"Sie hat sich im Urlaub verliebt.","t":["Zaljubila se na godišnjem odmoru.","Zaljubila se na odmoru."]},
         {"id":"feelings.s09","de":"Ich bin dir sehr dankbar für deine Hilfe.","t":["Jako sam ti zahvalan na pomoći.","Jako sam ti zahvalna na pomoći."]},
-        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":["Nemoj biti tako ljubomoran!","Nemoj biti tako ljubomorna!"]}
+        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":["Nemoj biti tako ljubomoran!","Nemoj biti tako ljubomorna!"]},
+        {"id":"feelings.s11","de":"Das ist ein schönes Gefühl.","t":"To je lijep osjećaj."},
+        {"id":"feelings.s12","de":"Bist du traurig oder glücklich?","t":["Jesi li tužan ili sretan?","Jesi li tužna ili sretna?"]},
+        {"id":"feelings.s13","de":"Es gibt keinen Grund, sich Sorgen zu machen.","t":"Nema razloga brinuti se."},
+        {"id":"feelings.s16","de":"Es ist schön, sich zu verlieben.","t":"Lijepo je zaljubiti se."},
+        {"id":"feelings.s17","de":"Das ist eine gute Beziehung.","t":"To je dobra veza."},
+        {"id":"feelings.s18","de":"Das werde ich vermissen.","t":"To će mi nedostajati."}
       ]
     },
     {
@@ -5581,7 +6072,11 @@
         {"id":"authorities.s07","de":"Die Botschaft stellt Ihnen einen vorläufigen Ausweis aus.","t":["Veleposlanstvo će vam izdati privremenu ispravu.","Ambasada će vam izdati privremeni dokument."]},
         {"id":"authorities.s08","de":"Brauche ich eine Kopie für die Versicherung?","t":"Trebam li kopiju za osiguranje?"},
         {"id":"authorities.s09","de":"Gab es Zeugen?","t":["Je li bilo svjedoka?","Ima li svjedoka?"]},
-        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":["Rok ističe u petak.","Rok je do petka."]}
+        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":["Rok ističe u petak.","Rok je do petka."]},
+        {"id":"authorities.s11","de":"Das ist Diebstahl.","t":"To je krađa."},
+        {"id":"authorities.s14","de":"Man muss das Formular ausfüllen.","t":"Treba ispuniti obrazac."},
+        {"id":"authorities.s16","de":"Es gibt einen Zeugen.","t":"Postoji svjedok."},
+        {"id":"authorities.s19","de":"Dieser Vertrag ist vorläufig.","t":"Ovaj ugovor je privremen."}
       ]
     },
     {
@@ -5612,7 +6107,14 @@
         {"id":"lifestyle.s07","de":"Er hat zehn Kilo abgenommen.","t":["Smršavio je deset kila.","Izgubio je deset kilograma."]},
         {"id":"lifestyle.s08","de":"Seit letztem Jahr bin ich Vegetarierin.","t":["Od prošle godine sam vegetarijanka.","Od prošle godine sam vegetarijanac."]},
         {"id":"lifestyle.s09","de":"Es ist schwer, alte Gewohnheiten zu ändern.","t":"Teško je promijeniti stare navike."},
-        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":["Dovoljno sna jednako je važno kao i sport.","Dovoljno sna je isto toliko važno kao sport."]}
+        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":["Dovoljno sna jednako je važno kao i sport.","Dovoljno sna je isto toliko važno kao sport."]},
+        {"id":"lifestyle.s11","de":"Eine gesunde Ernährung ist wichtig.","t":"Zdrava prehrana je važna."},
+        {"id":"lifestyle.s12","de":"Stress ist ungesund.","t":"Stres je nezdrav."},
+        {"id":"lifestyle.s13","de":"Es tut gut, sich zu entspannen.","t":"Dobro je opustiti se."},
+        {"id":"lifestyle.s14","de":"Sein Gewicht ist normal.","t":"Njegova težina je normalna."},
+        {"id":"lifestyle.s15","de":"Zunehmen ist leicht.","t":"Lako je udebljati se."},
+        {"id":"lifestyle.s16","de":"Ich möchte jeden Tag trainieren.","t":["Želim vježbati svaki dan.","Želim svaki dan vježbati."]},
+        {"id":"lifestyle.s17","de":"Das ist eine schlechte Gewohnheit.","t":"To je loša navika."}
       ]
     },
     {
@@ -5643,7 +6145,12 @@
         {"id":"tech.s07","de":"Der Bildschirm bleibt schwarz.","t":["Zaslon ostaje crn.","Ekran ostaje crn."]},
         {"id":"tech.s08","de":"Diese App sammelt zu viele Daten.","t":"Ova aplikacija prikuplja previše podataka."},
         {"id":"tech.s09","de":"Ich habe aus Versehen alle Fotos gelöscht.","t":["Slučajno sam izbrisao sve fotografije.","Slučajno sam izbrisala sve fotografije."]},
-        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":["Datoteku možeš preuzeti ovdje.","Ovdje možeš skinuti datoteku."]}
+        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":["Datoteku možeš preuzeti ovdje.","Ovdje možeš skinuti datoteku."]},
+        {"id":"tech.s15","de":"Ich möchte dieses Foto löschen.","t":"Želim izbrisati ovu fotografiju."},
+        {"id":"tech.s16","de":"Datenschutz ist wichtig.","t":"Zaštita podataka je važna."},
+        {"id":"tech.s20","de":"Ich brauche einen neuen Bildschirm.","t":"Trebam novi ekran."},
+        {"id":"tech.s23","de":"Jedes Programm kann abstürzen.","t":"Srušiti se može svaki program."},
+        {"id":"tech.s24","de":"Hier fehlt eine Datei.","t":"Ovdje nedostaje datoteka."}
       ]
     },
     {
@@ -5674,7 +6181,12 @@
         {"id":"travelrights.s07","de":"Das Zimmer hatte mehrere Mängel.","t":"Soba je imala nekoliko nedostataka."},
         {"id":"travelrights.s08","de":"Ich verlange eine vollständige Erstattung.","t":["Zahtijevam potpuni povrat novca.","Tražim potpuni povrat novca."]},
         {"id":"travelrights.s09","de":"Laut den Bedingungen ist das nicht erlaubt.","t":["Prema uvjetima to nije dopušteno.","Prema uvjetima, to nije dozvoljeno."]},
-        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":["Da ste nas ranije obavijestili, mogli smo promijeniti rezervaciju.","Da ste nas prije obavijestili, mogli bismo prebukirati."]}
+        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":["Da ste nas ranije obavijestili, mogli smo promijeniti rezervaciju.","Da ste nas prije obavijestili, mogli bismo prebukirati."]},
+        {"id":"travelrights.s11","de":"Steht mir eine Entschädigung zu?","t":"Pripada li mi odšteta?"},
+        {"id":"travelrights.s12","de":"Sie haben das Recht, sich zu beschweren.","t":"Imate pravo žaliti se."},
+        {"id":"travelrights.s18","de":"Ich möchte eine Entschädigung verlangen.","t":"Želim zahtijevati odštetu."},
+        {"id":"travelrights.s19","de":"Gibt es dafür einen Ersatz?","t":"Postoji li za to zamjena?"},
+        {"id":"travelrights.s20","de":"Die Bedingungen sind klar.","t":"Uvjeti su jasni."}
       ]
     },
     {
@@ -5705,7 +6217,11 @@
         {"id":"society.s07","de":"Man sollte Menschen ohne Vorurteile begegnen.","t":["Ljudima treba pristupati bez predrasuda.","Ljude treba susretati bez predrasuda."]},
         {"id":"society.s08","de":"Gehst du am Sonntag wählen?","t":["Ideš li u nedjelju na izbore?","Ideš li u nedjelju glasati?"]},
         {"id":"society.s09","de":"Viele ältere Menschen machen sich Sorgen um ihre Rente.","t":["Mnogi stariji ljudi brinu se za svoju mirovinu.","Mnogi stariji ljudi brinu za mirovinu."]},
-        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":["Iako se ne slažemo, poštujem te.","Iako imamo različita mišljenja, poštujem te."]}
+        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":["Iako se ne slažemo, poštujem te.","Iako imamo različita mišljenja, poštujem te."]},
+        {"id":"society.s13","de":"In der Stadt gibt es Wohnungsnot.","t":"U gradu je stambena kriza."},
+        {"id":"society.s14","de":"Die Rente ist niedrig.","t":"Mirovina je niska."},
+        {"id":"society.s17","de":"Er ist sehr tolerant.","t":["On je vrlo tolerantan.","On je jako tolerantan."]},
+        {"id":"society.s19","de":"Es ist gut, sich zu engagieren.","t":"Dobro je angažirati se."}
       ]
     },
     {
@@ -5737,7 +6253,12 @@
         {"id":"economy.s07","de":"Der Tourismus ist für die Region sehr wichtig.","t":["Turizam je jako važan za regiju.","Turizam je vrlo važan za ovaj kraj."]},
         {"id":"economy.s08","de":"Wenn die Nachfrage sinkt, fallen die Preise.","t":["Kad potražnja padne, cijene padaju.","Kada potražnja opada, cijene padaju."]},
         {"id":"economy.s09","de":"Kleine Läden haben es gegen große Ketten schwer.","t":["Male trgovine teško se nose s velikim lancima.","Malim dućanima je teško protiv velikih lanaca."]},
-        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":["Kriza je odnijela mnogo radnih mjesta.","Zbog krize je izgubljeno mnogo radnih mjesta."]}
+        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":["Kriza je odnijela mnogo radnih mjesta.","Zbog krize je izgubljeno mnogo radnih mjesta."]},
+        {"id":"economy.s11","de":"Die Wirtschaft wächst.","t":"Gospodarstvo raste."},
+        {"id":"economy.s13","de":"Das Unternehmen ist erfolgreich.","t":"Poduzeće je uspješno."},
+        {"id":"economy.s16","de":"Die Steuern sind hoch.","t":"Porezi su visoki."},
+        {"id":"economy.s18","de":"Am Ende zahlt der Verbraucher.","t":"Na kraju plaća potrošač."},
+        {"id":"economy.s23","de":"Er ist Arbeitnehmer.","t":"On je zaposlenik."}
       ]
     },
     {
@@ -5769,7 +6290,12 @@
         {"id":"politics.s07","de":"Viele junge Menschen interessieren sich nicht für Politik.","t":["Mnogi mladi ljudi ne zanimaju se za politiku.","Mnoge mlade ne zanima politika."]},
         {"id":"politics.s08","de":"Die Bürgermeisterin hat eine kurze Rede gehalten.","t":"Gradonačelnica je održala kratak govor."},
         {"id":"politics.s09","de":"In einer Demokratie darf jeder seine Meinung sagen.","t":["U demokraciji svatko smije reći svoje mišljenje.","U demokraciji svatko može reći što misli."]},
-        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Koja je stranka pobijedila na izborima?"}
+        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Koja je stranka pobijedila na izborima?"},
+        {"id":"politics.s13","de":"Die Debatte war lang.","t":"Rasprava je bila duga."},
+        {"id":"politics.s14","de":"Die Bürger wollen eine Antwort.","t":"Građani žele odgovor."},
+        {"id":"politics.s16","de":"Morgen gibt es eine Demonstration.","t":"Sutra je prosvjed."},
+        {"id":"politics.s17","de":"Das Land hat eine neue Verfassung.","t":"Zemlja ima novi ustav."},
+        {"id":"politics.s18","de":"Demokratie braucht Zeit.","t":"Demokracija treba vremena."}
       ]
     },
     {
@@ -5801,7 +6327,13 @@
         {"id":"science.s07","de":"Die Forschung braucht mehr Geld.","t":["Istraživanju treba više novca.","Za istraživanje treba više novca."]},
         {"id":"science.s08","de":"Welche Erfindung hat die Welt am meisten verändert?","t":"Koji je izum najviše promijenio svijet?"},
         {"id":"science.s09","de":"Der Impfstoff wurde in Rekordzeit entwickelt.","t":["Cjepivo je razvijeno u rekordnom vremenu.","Cjepivo je razvijeno u rekordnom roku."]},
-        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":["Jako me zanima svemir.","Jako se zanimam za svemir."]}
+        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":["Jako me zanima svemir.","Jako se zanimam za svemir."]},
+        {"id":"science.s11","de":"Gute Forschung ist teuer.","t":"Dobro istraživanje je skupo."},
+        {"id":"science.s13","de":"Er ist ein bekannter Wissenschaftler.","t":"On je poznat znanstvenik."},
+        {"id":"science.s16","de":"Das ist nur eine Hypothese.","t":"To je samo hipoteza."},
+        {"id":"science.s17","de":"Die Medizin macht Fortschritte.","t":"Medicina napreduje."},
+        {"id":"science.s19","de":"Wir wollen das beweisen.","t":"Želimo to dokazati."},
+        {"id":"science.s20","de":"Sie wollen das Meer erforschen.","t":["Žele istraživati more.","Oni žele istraživati more."]}
       ]
     },
     {
@@ -5833,7 +6365,12 @@
         {"id":"art.s07","de":"Moderne Kunst verstehe ich nicht immer.","t":["Modernu umjetnost ne razumijem uvijek.","Ne razumijem uvijek modernu umjetnost."]},
         {"id":"art.s08","de":"Die Schriftstellerin liest heute Abend aus ihrem neuen Buch.","t":"Spisateljica večeras čita iz svoje nove knjige."},
         {"id":"art.s09","de":"Das Gedicht hat eine tiefe Bedeutung.","t":"Pjesma ima duboko značenje."},
-        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":["Kada je knjiga objavljena?","Kad je knjiga izašla?"]}
+        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":["Kada je knjiga objavljena?","Kad je knjiga izašla?"]},
+        {"id":"art.s11","de":"An der Wand hängt ein Gemälde.","t":"Na zidu visi slika."},
+        {"id":"art.s12","de":"Er ist Künstler.","t":"On je umjetnik."},
+        {"id":"art.s14","de":"Im Park steht eine Skulptur.","t":"U parku stoji skulptura."},
+        {"id":"art.s17","de":"Das Museum ist modern.","t":"Muzej je moderan."},
+        {"id":"art.s18","de":"Dieser Preis ist wichtig.","t":"Ova nagrada je važna."}
       ]
     },
     {
@@ -5865,7 +6402,11 @@
         {"id":"contracts.s07","de":"Sie haben das Recht, den Vertrag zu widerrufen.","t":["Imate pravo odustati od ugovora.","Imate pravo raskinuti ugovor."]},
         {"id":"contracts.s08","de":"Der Vertrag verlängert sich automatisch um ein Jahr.","t":["Ugovor se automatski produžuje za godinu dana.","Ugovor se automatski produljuje za jednu godinu."]},
         {"id":"contracts.s09","de":"Ich sollte vielleicht einen Anwalt fragen.","t":["Možda bih trebao pitati odvjetnika.","Možda bih trebala pitati odvjetnika."]},
-        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":["To nismo tako dogovorili.","Nismo se tako dogovorili."]}
+        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":["To nismo tako dogovorili.","Nismo se tako dogovorili."]},
+        {"id":"contracts.s11","de":"Hier muss man unterschreiben.","t":"Ovdje treba potpisati."},
+        {"id":"contracts.s13","de":"Mein Bruder ist Anwalt.","t":"Moj brat je odvjetnik."},
+        {"id":"contracts.s14","de":"Ich möchte den Vertrag verlängern.","t":"Želim produžiti ugovor."},
+        {"id":"contracts.s16","de":"Gibt es eine Garantie?","t":"Postoji li jamstvo?"}
       ]
     },
     {
@@ -5897,7 +6438,13 @@
         {"id":"insurance.s07","de":"Der Beitrag ist dieses Jahr gestiegen.","t":["Premija je ove godine porasla.","Ove godine je premija veća."]},
         {"id":"insurance.s08","de":"Das ist leider nicht abgedeckt.","t":["To nažalost nije pokriveno.","Nažalost, to nije pokriveno."]},
         {"id":"insurance.s09","de":"Wo finde ich meine Versicherungsnummer?","t":["Gdje mogu naći broj police?","Gdje je moj broj police osiguranja?"]},
-        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":["U hitnom slučaju nazovite dežurnu liniju.","U hitnom slučaju nazovite info liniju."]}
+        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":["U hitnom slučaju nazovite dežurnu liniju.","U hitnom slučaju nazovite info liniju."]},
+        {"id":"insurance.s11","de":"Der Schaden ist groß.","t":"Šteta je velika."},
+        {"id":"insurance.s16","de":"Die Police gilt ein Jahr.","t":"Polica vrijedi godinu dana."},
+        {"id":"insurance.s17","de":"Ist das eine Haftpflichtversicherung?","t":"Je li to osiguranje od odgovornosti?"},
+        {"id":"insurance.s18","de":"Man kann nicht alles abdecken.","t":"Nije moguće pokriti sve."},
+        {"id":"insurance.s19","de":"Der Sachbearbeiter ist nett.","t":"Referent je ljubazan."},
+        {"id":"insurance.s21","de":"Gibt es eine Hotline?","t":"Postoji li dežurna linija?"}
       ]
     },
     {
@@ -5929,7 +6476,14 @@
         {"id":"urban.s07","de":"Die Luftverschmutzung ist im Winter am schlimmsten.","t":["Onečišćenje zraka najgore je zimi.","Zagađenje zraka je najgore zimi."]},
         {"id":"urban.s08","de":"Seit es die Fußgängerzone gibt, ist es viel ruhiger.","t":["Otkako postoji pješačka zona, puno je mirnije.","Otkad postoji pješačka zona, mnogo je mirnije."]},
         {"id":"urban.s09","de":"Die Stadt braucht mehr Grünflächen.","t":["Gradu treba više zelenih površina.","Grad treba više zelenih površina."]},
-        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":["Nikada ne bih mogao živjeti u velegradu.","Nikada ne bih mogla živjeti u velegradu."]}
+        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":["Nikada ne bih mogao živjeti u velegradu.","Nikada ne bih mogla živjeti u velegradu."]},
+        {"id":"urban.s11","de":"Öffentliche Verkehrsmittel sind billig.","t":"Javni prijevoz je jeftin."},
+        {"id":"urban.s13","de":"Diese Baustelle ist laut.","t":"Ovo gradilište je bučno."},
+        {"id":"urban.s14","de":"Hier gibt es eine Grünfläche.","t":"Ovdje je zelena površina."},
+        {"id":"urban.s15","de":"Das ist ein ruhiger Vorort.","t":"To je mirno predgrađe."},
+        {"id":"urban.s17","de":"Ich suche einen Parkplatz.","t":"Tražim parkirno mjesto."},
+        {"id":"urban.s18","de":"Sie wollen die Straße sperren.","t":["Žele zatvoriti cestu.","Oni žele zatvoriti cestu."]},
+        {"id":"urban.s19","de":"Das ist eine echte Großstadt.","t":"To je pravi velegrad."}
       ]
     },
     {
@@ -5961,7 +6515,13 @@
         {"id":"tourism.s07","de":"Wir reisen lieber abseits der bekannten Orte.","t":["Radije putujemo izvan poznatih mjesta.","Radije putujemo daleko od poznatih mjesta."]},
         {"id":"tourism.s08","de":"Kreuzfahrtschiffe bringen tausende Besucher auf einmal.","t":["Kruzeri dovode tisuće posjetitelja odjednom.","Brodovi za krstarenje dovode tisuće posjetitelja odjednom."]},
         {"id":"tourism.s09","de":"Wie kann man nachhaltiger reisen?","t":["Kako se može putovati održivije?","Kako putovati održivije?"]},
-        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":["Kao gost treba se ponašati s poštovanjem.","Kao gost se trebaš ponašati s poštovanjem."]}
+        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":["Kao gost treba se ponašati s poštovanjem.","Kao gost se trebaš ponašati s poštovanjem."]},
+        {"id":"tourism.s12","de":"Die Einnahmen steigen.","t":"Prihodi rastu."},
+        {"id":"tourism.s14","de":"Wir mieten eine Ferienwohnung.","t":"Unajmljujemo apartman."},
+        {"id":"tourism.s15","de":"Im Hafen liegt ein Kreuzfahrtschiff.","t":"U luci je kruzer."},
+        {"id":"tourism.s16","de":"Das ist eine schöne Landschaft.","t":"To je lijep krajolik."},
+        {"id":"tourism.s19","de":"Wir wollen niemanden verdrängen.","t":"Ne želimo nikoga istisnuti."},
+        {"id":"tourism.s20","de":"Ökotourismus ist besser als Massentourismus.","t":"Ekoturizam je bolji od masovnog turizma."}
       ]
     },
     {
@@ -5993,7 +6553,15 @@
         {"id":"meetings.s07","de":"Die Zahlen sehen besser aus als erwartet.","t":["Brojke izgledaju bolje nego što se očekivalo.","Brojke izgledaju bolje od očekivanog."]},
         {"id":"meetings.s08","de":"Hat jemand noch Fragen?","t":["Ima li još netko pitanja?","Ima li tko još pitanja?"]},
         {"id":"meetings.s09","de":"Da stimme ich Ihnen nicht ganz zu.","t":["Tu se s vama ne slažem sasvim.","Tu se ne slažem potpuno s vama."]},
-        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":["Danas još moramo donijeti odluku.","Još danas moramo donijeti odluku."]}
+        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":["Danas još moramo donijeti odluku.","Još danas moramo donijeti odluku."]},
+        {"id":"meetings.s11","de":"Das ist eine gute Präsentation.","t":"To je dobra prezentacija."},
+        {"id":"meetings.s12","de":"Haben wir eine Tagesordnung?","t":"Imamo li dnevni red?"},
+        {"id":"meetings.s15","de":"Feedback ist wichtig.","t":"Povratna informacija je važna."},
+        {"id":"meetings.s17","de":"Wir müssen heute entscheiden.","t":["Moramo danas odlučiti.","Danas moramo odlučiti."]},
+        {"id":"meetings.s18","de":"Das ist ein wichtiger Punkt.","t":"To je važna točka."},
+        {"id":"meetings.s20","de":"Zustimmen ist nicht immer leicht.","t":"Nije uvijek lako složiti se."},
+        {"id":"meetings.s21","de":"Ich möchte das kurz zusammenfassen.","t":"Želim to kratko sažeti."},
+        {"id":"meetings.s22","de":"Sie ist meine Kollegin.","t":"Ona je moja kolegica."}
       ]
     },
     {
@@ -6025,7 +6593,13 @@
         {"id":"history.s07","de":"Wir haben die Ruinen eines römischen Tempels besichtigt.","t":["Razgledali smo ruševine rimskog hrama.","Posjetili smo ruševine rimskog hrama."]},
         {"id":"history.s08","de":"Aus der Geschichte kann man viel lernen.","t":["Iz povijesti se može mnogo naučiti.","Iz povijesti se može puno naučiti."]},
         {"id":"history.s09","de":"Die Revolution hat das Land völlig verändert.","t":"Revolucija je potpuno promijenila zemlju."},
-        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":["Ovdje već sedamdeset godina vlada mir.","Ovdje je mir već sedamdeset godina."]}
+        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":["Ovdje već sedamdeset godina vlada mir.","Ovdje je mir već sedamdeset godina."]},
+        {"id":"history.s11","de":"Das war ein langer Krieg.","t":"To je bio dug rat."},
+        {"id":"history.s12","de":"Damals gab es einen König.","t":"Tada je postojao kralj."},
+        {"id":"history.s15","de":"Die Antike ist eine wichtige Epoche.","t":"Antika je važna epoha."},
+        {"id":"history.s16","de":"Die Insel ist eine ehemalige Kolonie.","t":"Otok je bivša kolonija."},
+        {"id":"history.s19","de":"Es ist wichtig, sich zu erinnern.","t":"Važno je sjećati se."},
+        {"id":"history.s20","de":"Er ist Historiker.","t":"On je povjesničar."}
       ]
     },
     {
@@ -6057,7 +6631,14 @@
         {"id":"climate.s07","de":"Klimaschutz kostet Geld, aber er lohnt sich.","t":"Zaštita klime košta, ali se isplati."},
         {"id":"climate.s08","de":"Die Politik muss sich an die Folgen anpassen.","t":"Politika se mora prilagoditi posljedicama."},
         {"id":"climate.s09","de":"Das Artensterben nimmt dramatisch zu.","t":"Izumiranje vrsta dramatično raste."},
-        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Održivo gospodarenje je budućnost."}
+        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Održivo gospodarenje je budućnost."},
+        {"id":"climate.s11","de":"CO2 ist ein Treibhausgas.","t":"CO2 je staklenički plin."},
+        {"id":"climate.s12","de":"Der Gletscher schmilzt.","t":"Ledenjak se topi."},
+        {"id":"climate.s14","de":"Gestern gab es eine Überschwemmung.","t":"Jučer je bila poplava."},
+        {"id":"climate.s15","de":"Die Energiewende kommt langsam.","t":"Energetska tranzicija dolazi polako."},
+        {"id":"climate.s17","de":"Diese Quelle ist erneuerbar.","t":"Ovaj izvor je obnovljiv."},
+        {"id":"climate.s20","de":"Eine Anpassung ist nötig.","t":"Prilagodba je potrebna."},
+        {"id":"climate.s22","de":"Dieser Plan ist nachhaltig.","t":"Ovaj plan je održiv."}
       ]
     },
     {
@@ -6089,7 +6670,11 @@
         {"id":"workplace.s07","de":"Die Weiterbildung findet online statt.","t":["Stručno usavršavanje održava se online.","Dodatno obrazovanje održava se na internetu."]},
         {"id":"workplace.s08","de":"Wir haben heute eine Videokonferenz mit dem Team.","t":"Danas imamo videokonferenciju s timom."},
         {"id":"workplace.s09","de":"Er möchte im nächsten Jahr kündigen.","t":"Želi dati otkaz sljedeće godine."},
-        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"Ravnoteža između posla i privatnog života mi je jako važna."}
+        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"Ravnoteža između posla i privatnog života mi je jako važna."},
+        {"id":"workplace.s11","de":"Homeoffice ist praktisch.","t":"Rad od kuće je praktičan."},
+        {"id":"workplace.s12","de":"Teamleitung ist nicht leicht.","t":"Vođenje tima nije lako."},
+        {"id":"workplace.s14","de":"Endlich Feierabend!","t":"Napokon kraj radnog dana!"},
+        {"id":"workplace.s17","de":"Um zehn Uhr ist eine Videokonferenz.","t":"U deset sati je videokonferencija."}
       ]
     },
     {
@@ -6121,7 +6706,12 @@
         {"id":"integration.s07","de":"Die Herkunft spielt für mich keine Rolle.","t":"Podrijetlo za mene nije važno."},
         {"id":"integration.s08","de":"Er hat die Staatsbürgerschaft vor zwei Jahren bekommen.","t":"Državljanstvo je dobio prije dvije godine."},
         {"id":"integration.s09","de":"Jeder soll am gesellschaftlichen Leben teilhaben können.","t":"Svatko bi trebao moći sudjelovati u društvenom životu."},
-        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Tečaj jezika pomaže pri snalaženju."}
+        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Tečaj jezika pomaže pri snalaženju."},
+        {"id":"integration.s11","de":"Migration ist ein großes Thema.","t":"Migracija je velika tema."},
+        {"id":"integration.s12","de":"Er ist Einwanderer.","t":"On je imigrant."},
+        {"id":"integration.s13","de":"Die Aufenthaltserlaubnis ist gültig.","t":"Dozvola boravka je važeća."},
+        {"id":"integration.s16","de":"Heimat bedeutet Zugehörigkeit.","t":"Domovina znači pripadnost."},
+        {"id":"integration.s18","de":"Er möchte Asyl beantragen.","t":"On želi zatražiti azil."}
       ]
     },
     {
@@ -6153,7 +6743,12 @@
         {"id":"healthcare.s07","de":"Die Operation war erfolgreich.","t":"Operacija je bila uspješna."},
         {"id":"healthcare.s08","de":"Die Pflege zu Hause übernehmen oft Angehörige.","t":"Njegu kod kuće često preuzimaju članovi obitelji."},
         {"id":"healthcare.s09","de":"Vorsorgeuntersuchungen sind wichtig.","t":"Preventivni pregledi su važni."},
-        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Za recept se plaća mala doplata."}
+        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Za recept se plaća mala doplata."},
+        {"id":"healthcare.s12","de":"Braucht man eine Versichertenkarte?","t":"Je li potrebna iskaznica osiguranika?"},
+        {"id":"healthcare.s13","de":"Er ist Hausarzt, kein Facharzt.","t":"On je obiteljski liječnik, a ne specijalist."},
+        {"id":"healthcare.s14","de":"Wo ist die Überweisung?","t":"Gdje je uputnica?"},
+        {"id":"healthcare.s15","de":"Wann ist Sprechstunde?","t":"Kada je vrijeme primanja?"},
+        {"id":"healthcare.s19","de":"Vorsorge ist besser als Behandlung.","t":"Prevencija je bolja od liječenja."}
       ]
     },
     {
@@ -6185,7 +6780,11 @@
         {"id":"values.s07","de":"Die Kirche ist am Sonntag geöffnet.","t":"Crkva je nedjeljom otvorena."},
         {"id":"values.s08","de":"Ein Gebet gibt vielen Menschen Trost.","t":"Molitva mnogim ljudima pruža utjehu."},
         {"id":"values.s09","de":"Mitgefühl ist eine wichtige Eigenschaft.","t":"Suosjećanje je važna osobina."},
-        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Pitanje o smislu života ostaje otvoreno."}
+        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Pitanje o smislu života ostaje otvoreno."},
+        {"id":"values.s11","de":"Das ist ein starker Glaube.","t":"To je jaka vjera."},
+        {"id":"values.s12","de":"Ethik und Moral sind wichtig.","t":"Etika i moral su važni."},
+        {"id":"values.s15","de":"Gerechtigkeit und Respekt sind wichtig.","t":"Pravda i poštovanje su važni."},
+        {"id":"values.s16","de":"Das ist der Sinn des Lebens.","t":"To je smisao života."}
       ]
     }
   ],

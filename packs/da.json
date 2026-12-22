@@ -1252,7 +1252,7 @@
     "folk": "Leuten",
     "job": "Job",
     "arbejde": "Arbeit",
-    "hjørne": "",
+    "hjørne": "Ecke",
     "reparerer": "repariert",
     "mekanikeren": "Mechaniker",
     "vejret": "Wetter",
@@ -1628,7 +1628,82 @@
     "bedstefar": "Opa",
     "dødtræt": "todmüde",
     "interessante": "interessante",
-    "det mest interessante": "das Interessanteste"
+    "det mest interessante": "das Interessanteste",
+    "osten": "der Käse",
+    "rigtige": "richtige",
+    "hat": "Hut",
+    "jagter": "jagt",
+    "sidder": "sitzt",
+    "træet": "der Baum",
+    "i træet": "auf dem Baum",
+    "større": "größer",
+    "zoologisk": "zoologisch",
+    "zoologisk have": "Zoo",
+    "ene": "eine",
+    "blåt": "blau",
+    "grønt": "grün",
+    "brækket": "gebrochen",
+    "hjælpende": "helfende",
+    "babyen": "das Baby",
+    "rund": "rund",
+    "bordet": "der Tisch",
+    "kolde": "kalt",
+    "solrig": "sonnig",
+    "væggen": "die Wand",
+    "onkel": "Onkel",
+    "mørk": "dunkel",
+    "fair": "fair",
+    "rejsen": "die Reise",
+    "behøver": "brauchst / brauche",
+    "behøver ikke": "musst nicht / muss nicht",
+    "overalt": "überall",
+    "sjovt": "lustig",
+    "er sjovt": "macht Spaß",
+    "lejer": "mieten / miete",
+    "smid": "wirf",
+    "ærgerligt": "schade",
+    "kendt": "bekannt",
+    "stoffet": "der Stoff",
+    "farven": "die Farbe",
+    "sagen": "die Sache",
+    "sjælden": "selten",
+    "sangeren": "der Sänger",
+    "månedlige": "monatliche",
+    "grøntsagerne": "das Gemüse",
+    "bjerget": "der Berg",
+    "blinker": "blinkt",
+    "rygsækken": "der Rucksack",
+    "tasken": "die Tasche",
+    "taskens": "der Tasche",
+    "væk": "weg",
+    "sangen": "das Lied",
+    "august": "August",
+    "vaskemaskinen": "die Waschmaschine",
+    "bærer": "trägt",
+    "tide": "Zeit",
+    "på tide": "an der Zeit",
+    "nødvendig": "nötig",
+    "aviserne": "die Zeitungen",
+    "formularen": "das Formular",
+    "hans": "sein",
+    "normal": "normal",
+    "dårlig": "schlecht",
+    "computeren": "der Computer",
+    "klare": "klar",
+    "landene": "die Länder",
+    "byens": "der Stadt",
+    "rolig": "ruhig",
+    "antikken": "die Antike",
+    "øen": "die Insel",
+    "co2": "CO2",
+    "praktisk": "praktisch",
+    "trættende": "anstrengend",
+    "firmaet": "die Firma",
+    "emne": "Thema",
+    "behandling": "Behandlung",
+    "ret": "Gericht (Essen) / Recht",
+    "kort": "kurz / die Karte",
+    "får": "bekommt / das Schaf"
   },
   "glossaryDe": {
     "vielen": "mange",
@@ -1928,7 +2003,7 @@
     "staus": "køer",
     "biege": "drej",
     "nutze": "bruger",
-    "großen": "stort",
+    "großen": "stor / stort",
     "entschuldigen": "undskylde",
     "besprechen": "tale om",
     "lässt": "får",
@@ -1949,7 +2024,70 @@
     "meinem": "mit",
     "lebens": "livets",
     "andere": "andre",
-    "tanzen": "danse"
+    "tanzen": "danse",
+    "frisches": "frisk",
+    "baum": "træ",
+    "linke": "venstre",
+    "gebrochen": "brækket",
+    "helfende": "hjælpende",
+    "runden": "rund",
+    "süße": "søde",
+    "reife": "moden",
+    "schöne": "flot",
+    "schöner": "flot",
+    "fehlen": "mangler",
+    "guter": "god",
+    "guten": "god",
+    "wand": "væg",
+    "hängt": "hænger",
+    "dunkle": "mørk",
+    "dunkler": "mørk",
+    "heißer": "hed",
+    "großer": "stor",
+    "großes": "stort",
+    "reicht": "er nok",
+    "musst": "skal",
+    "nimmst": "tager",
+    "spaß": "sjov",
+    "magneten": "magnet",
+    "hilf": "hjælp",
+    "wollt": "vil",
+    "danken": "takke",
+    "bekannter": "kendt",
+    "sauberes": "ren",
+    "netter": "flink",
+    "verspäten": "komme for sent",
+    "geschwollenen": "hævet",
+    "seltene": "sjælden",
+    "spannender": "spændende",
+    "langer": "lang",
+    "hohen": "høj",
+    "hohe": "høj",
+    "buntes": "farverig",
+    "aussprechen": "tale ud",
+    "vernünftige": "fornuftig",
+    "bewerben": "søge",
+    "monaten": "måneder",
+    "mitarbeiter": "medarbejder",
+    "versöhnen": "blive gode venner igen",
+    "verlieben": "blive forelsket",
+    "vorläufige": "midlertidig",
+    "gesunde": "sund",
+    "schlechte": "dårlig",
+    "ländern": "lande",
+    "öffentliche": "offentlig",
+    "verkehrsmittel": "transportmidler",
+    "öffentliche verkehrsmittel": "offentlig transport",
+    "bringt": "giver",
+    "niemanden": "ingen",
+    "ehemalige": "tidligere",
+    "tägliche": "daglig",
+    "starke": "stærk",
+    "bindung": "tilhørsforhold",
+    "beantragen": "søge",
+    "richtige": "rigtige",
+    "sitzt": "sidder",
+    "co2": "CO2"
   },
   "units": [
     {
@@ -1981,7 +2119,9 @@
         {"id":"basics.s08","de":"Gern geschehen.","t":"Selv tak."},
         {"id":"basics.s09","de":"Es tut mir leid.","t":"Det er jeg ked af."},
         {"id":"basics.s10","de":"Bis morgen!","t":"Vi ses i morgen!"},
-        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":"Hav en god dag!"}
+        {"id":"basics.s11","de":"Einen schönen Tag noch!","t":"Hav en god dag!"},
+        {"id":"basics.s12","de":"Tschüss, bis bald!","t":"Farvel, vi ses snart!"},
+        {"id":"basics.s13","de":["Gute Nacht zusammen!","Gute Nacht an alle!"],"t":"Godnat alle sammen!"}
       ]
     },
     {
@@ -2014,7 +2154,8 @@
         {"id":"talk.s08","de":"Bitte sprechen Sie langsamer.","t":"Tal venligst lidt langsommere."},
         {"id":"talk.s09","de":"Was bedeutet das?","t":"Hvad betyder det?"},
         {"id":"talk.s10","de":"Wie sagt man das auf Dänisch?","t":"Hvordan siger man det på dansk?"},
-        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":"Hyggeligt at møde dig!"}
+        {"id":"talk.s11","de":["Freut mich!","Freut mich, dich kennenzulernen."],"t":"Hyggeligt at møde dig!"},
+        {"id":"talk.s15","de":"Ich möchte alles verstehen.","t":"Jeg vil gerne forstå alt."}
       ]
     },
     {
@@ -2046,7 +2187,8 @@
         {"id":"money.s07","de":"Die Quittung, bitte.","t":"Kvitteringen, tak."},
         {"id":"money.s08","de":"Ich möchte zwei, bitte.","t":"Jeg vil gerne have to, tak."},
         {"id":"money.s09","de":"Wo ist ein Geldautomat?","t":"Hvor er der en hæveautomat?"},
-        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":"Behold byttepengene."}
+        {"id":"money.s10","de":["Stimmt so.","Behalten Sie den Rest."],"t":"Behold byttepengene."},
+        {"id":"money.s11","de":"Der Käse ist hier billig.","t":"Osten er billig her."}
       ]
     },
     {
@@ -2079,7 +2221,9 @@
         {"id":"time.s07","de":"Wir bleiben eine Woche.","t":"Vi bliver en uge."},
         {"id":"time.s08","de":"Der Bus kommt in zehn Minuten.","t":"Bussen kommer om ti minutter."},
         {"id":"time.s09","de":"Heute ist Samstag.","t":"I dag er det lørdag."},
-        {"id":"time.s10","de":"Ich habe jetzt keine Zeit.","t":"Jeg har ikke tid nu."}
+        {"id":"time.s10","de":"Ich habe jetzt keine Zeit.","t":"Jeg har ikke tid nu."},
+        {"id":"time.s11","de":"Noch eine Minute, bitte!","t":"Et minut til, tak!"},
+        {"id":"time.s13","de":"Ich habe eine neue Uhr.","t":["Jeg har et nyt ur.","Jeg har fået et nyt ur."]}
       ]
     },
     {
@@ -2113,7 +2257,11 @@
         {"id":"food.s07","de":"Was empfehlen Sie?","t":"Hvad kan du anbefale?"},
         {"id":"food.s08","de":"Die Rechnung, bitte.","t":"Regningen, tak."},
         {"id":"food.s09","de":"Das Essen ist sehr lecker.","t":"Maden er meget lækker."},
-        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":"Et vand mere, tak."}
+        {"id":"food.s10","de":"Noch ein Wasser, bitte.","t":"Et vand mere, tak."},
+        {"id":"food.s11","de":"Ist das Hähnchen oder Fisch?","t":"Er det kylling eller fisk?"},
+        {"id":"food.s12","de":"Haben Sie eine Speisekarte auf Deutsch?","t":["Har I et menukort på tysk?","Har du et menukort på tysk?"]},
+        {"id":"food.s13","de":"Ist dieses Gericht vegetarisch?","t":"Er denne ret vegetarisk?"},
+        {"id":"food.s14","de":"Einen Salat, bitte!","t":"En salat, tak!"}
       ]
     },
     {
@@ -2144,7 +2292,9 @@
         {"id":"shop.s07","de":"Wann schließt der Laden?","t":"Hvornår lukker butikken?"},
         {"id":"shop.s08","de":"Eine Flasche Wasser, bitte.","t":"En flaske vand, tak."},
         {"id":"shop.s09","de":"Wo finde ich Sonnencreme?","t":"Hvor finder jeg solcreme?"},
-        {"id":"shop.s10","de":"Das ist zu klein.","t":"Den er for lille."}
+        {"id":"shop.s10","de":"Das ist zu klein.","t":"Den er for lille."},
+        {"id":"shop.s13","de":"Ich möchte frisches Obst kaufen.","t":"Jeg vil gerne købe frisk frugt."},
+        {"id":"shop.s17","de":"Wir müssen ein Hotel suchen.","t":["Vi må lede efter et hotel.","Vi skal lede efter et hotel."]}
       ]
     },
     {
@@ -2175,7 +2325,11 @@
         {"id":"way.s07","de":"Können Sie mir das auf der Karte zeigen?","t":"Kan du vise mig det på kortet?"},
         {"id":"way.s08","de":"Ich habe mich verlaufen.","t":"Jeg er faret vild."},
         {"id":"way.s09","de":"Das Museum ist rechts.","t":"Museet ligger til højre."},
-        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Hvor er den gamle bydel?"}
+        {"id":"way.s10","de":"Wo ist die Altstadt?","t":"Hvor er den gamle bydel?"},
+        {"id":"way.s12","de":"Ist das die richtige Ecke?","t":"Er det det rigtige hjørne?"},
+        {"id":"way.s13","de":"Gibt es hier eine Toilette?","t":"Er der et toilet her?"},
+        {"id":"way.s14","de":"Gibt es in der Nähe einen Strand?","t":"Er der en strand i nærheden?"},
+        {"id":"way.s16","de":"Ist das ein Museum?","t":"Er det et museum?"}
       ]
     },
     {
@@ -2207,7 +2361,8 @@
         {"id":"family.s07","de":"Das ist mein Freund Paul.","t":"Det er min ven Paul."},
         {"id":"family.s08","de":"Meine Eltern wohnen in Berlin.","t":"Mine forældre bor i Berlin."},
         {"id":"family.s09","de":"Mein Vater arbeitet viel.","t":"Min far arbejder meget."},
-        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":"Vi besøger mine bedsteforældre."}
+        {"id":"family.s10","de":"Wir besuchen meine Großeltern.","t":"Vi besøger mine bedsteforældre."},
+        {"id":"family.s16","de":"Mann und Frau tanzen zusammen.","t":"Mand og kone danser sammen."}
       ]
     },
     {
@@ -2238,7 +2393,9 @@
         {"id":"clothes.s07","de":"Ich nehme die schwarzen Schuhe.","t":"Jeg tager de sorte sko."},
         {"id":"clothes.s08","de":"Meine Lieblingsfarbe ist Grün.","t":"Min yndlingsfarve er grøn."},
         {"id":"clothes.s09","de":"Das T-Shirt ist weiß.","t":"T-shirten er hvid."},
-        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":"Er der et prøverum?"}
+        {"id":"clothes.s10","de":"Gibt es eine Umkleidekabine?","t":"Er der et prøverum?"},
+        {"id":"clothes.s11","de":"Mein Hut ist gelb.","t":"Min hat er gul."},
+        {"id":"clothes.s12","de":"Das ist ein schönes Kleid.","t":["Det er en flot kjole.","Det er en smuk kjole."]}
       ]
     },
     {
@@ -2269,7 +2426,13 @@
         {"id":"home.s07","de":"Wo ist das Bad?","t":"Hvor er badeværelset?"},
         {"id":"home.s08","de":"Ich gehe um elf Uhr schlafen.","t":"Jeg går i seng klokken elleve."},
         {"id":"home.s09","de":"Am Wochenende schlafe ich lange.","t":"I weekenden sover jeg længe."},
-        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Huset har en have."}
+        {"id":"home.s10","de":"Das Haus hat einen Garten.","t":"Huset har en have."},
+        {"id":"home.s12","de":"Die Wohnung hat eine Küche und ein Bad.","t":"Lejligheden har et køkken og et badeværelse."},
+        {"id":"home.s13","de":"Ist das ein Schlafzimmer?","t":"Er det et soveværelse?"},
+        {"id":"home.s14","de":"Ich will nicht aufstehen.","t":"Jeg vil ikke stå op."},
+        {"id":"home.s15","de":"Wir wollen zusammen frühstücken.","t":"Vi vil spise morgenmad sammen."},
+        {"id":"home.s16","de":"Heute möchte ich kochen.","t":"I dag vil jeg lave mad."},
+        {"id":"home.s17","de":"Ich möchte nur schlafen.","t":"Jeg vil bare sove."}
       ]
     },
     {
@@ -2301,7 +2464,14 @@
         {"id":"animals.s07","de":"Der Vogel singt jeden Morgen.","t":"Fuglen synger hver morgen."},
         {"id":"animals.s08","de":"Darf ich den Hund streicheln?","t":"Må jeg klappe hunden?"},
         {"id":"animals.s09","de":"Auf dem Bauernhof gibt es Kühe und Schafe.","t":"På gården er der køer og får."},
-        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Løven er mit yndlingsdyr."}
+        {"id":"animals.s10","de":"Der Löwe ist mein Lieblingstier.","t":"Løven er mit yndlingsdyr."},
+        {"id":"animals.s11","de":"Auf dem Bauernhof leben ein Pferd und eine Kuh.","t":"På gården bor der en hest og en ko."},
+        {"id":"animals.s12","de":"Dort sind ein Schaf und ein Schwein.","t":"Der er et får og en gris."},
+        {"id":"animals.s13","de":"Eine Katze jagt eine Maus.","t":"En kat jagter en mus."},
+        {"id":"animals.s15","de":"Auf dem Baum sitzt ein Vogel.","t":"Der sidder en fugl i træet."},
+        {"id":"animals.s16","de":"Ein Elefant ist größer als ein Löwe.","t":"En elefant er større end en løve."},
+        {"id":"animals.s17","de":"Im Zoo leben ein Affe und eine Giraffe.","t":"I zoologisk have bor der en abe og en giraf."},
+        {"id":"animals.s18","de":"Ein Bär schläft im Winter.","t":"En bjørn sover om vinteren."}
       ]
     },
     {
@@ -2333,7 +2503,14 @@
         {"id":"body.s07","de":"Öffnen Sie bitte den Mund.","t":"Åbn venligst munden."},
         {"id":"body.s08","de":"Mir tut der Bauch weh.","t":"Jeg har ondt i maven."},
         {"id":"body.s09","de":"Das Kind hat einen neuen Zahn.","t":"Barnet har fået en ny tand."},
-        {"id":"body.s10","de":"Meine Beine sind müde.","t":"Mine ben er trætte."}
+        {"id":"body.s10","de":"Meine Beine sind müde.","t":"Mine ben er trætte."},
+        {"id":"body.s11","de":"Ein Kopf, zwei Augen, eine Nase und ein Mund.","t":"Et hoved, to øjne, en næse og en mund."},
+        {"id":"body.s13","de":"Das linke Ohr ist rot.","t":"Det venstre øre er rødt."},
+        {"id":"body.s14","de":"Ein Auge ist blau, das andere grün.","t":"Det ene øje er blåt, det andet er grønt."},
+        {"id":"body.s15","de":"Er hat sich einen Arm gebrochen.","t":"Han har brækket en arm."},
+        {"id":"body.s16","de":"Ich brauche eine helfende Hand.","t":"Jeg har brug for en hjælpende hånd."},
+        {"id":"body.s19","de":"Das Baby hat einen runden Bauch.","t":"Babyen har en rund mave."},
+        {"id":"body.s21","de":"Das kann wehtun.","t":"Det kan gøre ondt."}
       ]
     },
     {
@@ -2365,7 +2542,10 @@
         {"id":"drinks.s07","de":"Zwei Bier, bitte.","t":"To øl, tak."},
         {"id":"drinks.s08","de":"Haben Sie frischen Orangensaft?","t":"Har I frisk appelsinjuice?"},
         {"id":"drinks.s09","de":"Ohne Eis, bitte.","t":"Uden is, tak."},
-        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Et glas vand mere, tak."}
+        {"id":"drinks.s10","de":"Noch ein Glas Wasser, bitte.","t":"Et glas vand mere, tak."},
+        {"id":"drinks.s11","de":"Möchtest du Milch oder Saft?","t":"Vil du have mælk eller juice?"},
+        {"id":"drinks.s13","de":"Eine Limonade, bitte!","t":"En sodavand, tak!"},
+        {"id":"drinks.s14","de":"Ist das Wasser mit oder ohne Kohlensäure?","t":"Er vandet med brus eller uden?"}
       ]
     },
     {
@@ -2397,7 +2577,12 @@
         {"id":"market.s07","de":"Der Markt ist am Samstag.","t":"Markedet er om lørdagen."},
         {"id":"market.s08","de":"Kann ich eine probieren?","t":"Må jeg smage en?"},
         {"id":"market.s09","de":"Ich esse jeden Tag einen Apfel.","t":"Jeg spiser et æble hver dag."},
-        {"id":"market.s10","de":"Das ist alles, danke.","t":"Det var det hele, tak."}
+        {"id":"market.s10","de":"Das ist alles, danke.","t":"Det var det hele, tak."},
+        {"id":"market.s11","de":"Eine Banane und eine Zitrone, bitte!","t":"En banan og en citron, tak!"},
+        {"id":"market.s12","de":"Sind das süße Trauben?","t":"Er det søde druer?"},
+        {"id":"market.s14","de":"Eine Kartoffel, eine Karotte und eine Gurke.","t":"En kartoffel, en gulerod og en agurk."},
+        {"id":"market.s16","de":"Ist das eine reife Tomate?","t":"Er det en moden tomat?"},
+        {"id":"market.s18","de":"Gibt es hier einen Markt?","t":"Er der et marked her?"}
       ]
     },
     {
@@ -2429,7 +2614,10 @@
         {"id":"city.s07","de":"Wir gehen in den Park.","t":"Vi går i parken."},
         {"id":"city.s08","de":"Der Supermarkt ist in dieser Straße.","t":"Supermarkedet ligger på denne gade."},
         {"id":"city.s09","de":"Ist das Krankenhaus weit von hier?","t":"Er hospitalet langt herfra?"},
-        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":"Byen er lille, men smuk."}
+        {"id":"city.s10","de":"Die Stadt ist klein, aber schön.","t":"Byen er lille, men smuk."},
+        {"id":"city.s11","de":"Hier gibt es eine Bank und eine Bibliothek.","t":"Her er der en bank og et bibliotek."},
+        {"id":"city.s12","de":"Die Stadt hat einen Bahnhof und eine Post.","t":"Byen har en banegård og et posthus."},
+        {"id":"city.s13","de":"In der Nähe sind eine Schule und ein Krankenhaus.","t":"I nærheden er der en skole og et hospital."}
       ]
     },
     {
@@ -2461,7 +2649,12 @@
         {"id":"hobbies.s07","de":"Sie tanzt sehr gut.","t":"Hun danser meget godt."},
         {"id":"hobbies.s08","de":"Ich höre jeden Tag Musik.","t":"Jeg hører musik hver dag."},
         {"id":"hobbies.s09","de":"Ich male nicht gern.","t":"Jeg kan ikke lide at male."},
-        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":"Har du lyst til at være med?"}
+        {"id":"hobbies.s10","de":"Hast du Lust, mitzuspielen?","t":"Har du lyst til at være med?"},
+        {"id":"hobbies.s11","de":"Ich möchte tanzen und singen.","t":"Jeg vil gerne danse og synge."},
+        {"id":"hobbies.s12","de":["Gitarre spielen ist schwer.","Es ist schwer, Gitarre zu spielen."],"t":"Det er svært at spille guitar."},
+        {"id":"hobbies.s13","de":"Die Kinder wollen Fußball spielen.","t":"Børnene vil spille fodbold."},
+        {"id":"hobbies.s14","de":"Abends will ich Musik hören.","t":"Om aftenen vil jeg høre musik."},
+        {"id":"hobbies.s18","de":"Wollen wir ins Kino gehen?","t":"Skal vi gå i biografen?"}
       ]
     },
     {
@@ -2493,7 +2686,11 @@
         {"id":"countries.s07","de":"Warst du schon einmal in Brasilien?","t":"Har du nogensinde været i Brasilien?"},
         {"id":"countries.s08","de":"Italien ist ein sehr schönes Land.","t":"Italien er et meget smukt land."},
         {"id":"countries.s09","de":"Ich wohne in Österreich.","t":"Jeg bor i Østrig."},
-        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Taler du tysk?"}
+        {"id":"countries.s10","de":"Sprechen Sie Deutsch?","t":"Taler du tysk?"},
+        {"id":"countries.s12","de":"Frankreich und Spanien sind schöne Länder.","t":"Frankrig og Spanien er smukke lande."},
+        {"id":"countries.s13","de":"Brasilien und die USA sind groß.","t":"Brasilien og USA er store."},
+        {"id":"countries.s14","de":"Er muss aus Deutschland kommen.","t":"Han må komme fra Tyskland."},
+        {"id":"countries.s15","de":"Ist das ein ausländischer Film?","t":"Er det en udenlandsk film?"}
       ]
     },
     {
@@ -2525,7 +2722,10 @@
         {"id":"breakfast.s07","de":"Ich esse morgens nur Müsli.","t":"Om morgenen spiser jeg kun mysli."},
         {"id":"breakfast.s08","de":"Das Brot ist ganz frisch.","t":"Brødet er helt friskt."},
         {"id":"breakfast.s09","de":"Ich nehme Tee mit Honig.","t":"Jeg tager te med honning."},
-        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":"Morgenmaden var meget lækker."}
+        {"id":"breakfast.s10","de":"Das Frühstück war sehr lecker.","t":"Morgenmaden var meget lækker."},
+        {"id":"breakfast.s11","de":"Auf dem Tisch stehen Butter, Käse und Honig.","t":"På bordet står der smør, ost og honning."},
+        {"id":"breakfast.s13","de":"Zum Frühstück gibt es Ei und Speck.","t":"Der er æg og bacon til morgenmad."},
+        {"id":"breakfast.s14","de":"Hier fehlen ein Löffel und ein Messer.","t":["Her mangler en ske og en kniv.","Der mangler en ske og en kniv her."]}
       ]
     },
     {
@@ -2557,7 +2757,12 @@
         {"id":"seasons.s07","de":"Der Winter ist hier sehr kalt.","t":"Vinteren er meget kold her."},
         {"id":"seasons.s08","de":"Welches Datum ist heute?","t":"Hvilken dato er det i dag?"},
         {"id":"seasons.s09","de":"Das Jahr hat zwölf Monate.","t":"Året har tolv måneder."},
-        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Tillykke med fødselsdagen!"}
+        {"id":"seasons.s10","de":"Alles Gute zum Geburtstag!","t":"Tillykke med fødselsdagen!"},
+        {"id":"seasons.s11","de":"Endlich ist es Frühling!","t":"Endelig er det forår!"},
+        {"id":"seasons.s13","de":"Es ist Herbst und es regnet.","t":"Det er efterår, og det regner."},
+        {"id":"seasons.s14","de":"Ist dort jetzt Sommer oder Winter?","t":"Er det sommer eller vinter der nu?"},
+        {"id":"seasons.s15","de":"Januar und Dezember sind kalt.","t":"Januar og december er kolde."},
+        {"id":"seasons.s17","de":"Dieses Jahr ist der Oktober sonnig.","t":"I år er oktober solrig."}
       ]
     },
     {
@@ -2589,7 +2794,9 @@
         {"id":"describe.s07","de":"Mein Opa hat einen weißen Bart.","t":["Min bedstefar har et hvidt skæg.","Min morfar har et hvidt skæg.","Min farfar har et hvidt skæg."]},
         {"id":"describe.s08","de":"Sie ist jünger als ich.","t":"Hun er yngre end mig."},
         {"id":"describe.s09","de":"Er ist klug, aber ein bisschen faul.","t":"Han er klog, men lidt doven."},
-        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":"Hvem er manden med skægget?"}
+        {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":"Hvem er manden med skægget?"},
+        {"id":"describe.s11","de":"Er ist klein und blond.","t":"Han er lille og lyshåret."},
+        {"id":"describe.s15","de":"Wie soll das aussehen?","t":"Hvordan skal det se ud?"}
       ]
     },
     {
@@ -2621,7 +2828,13 @@
         {"id":"school.s07","de":"Ich schreibe morgen eine Prüfung.","t":"I morgen har jeg en prøve."},
         {"id":"school.s08","de":"Ich habe eine gute Note bekommen.","t":"Jeg har fået en god karakter."},
         {"id":"school.s09","de":"Bitte schreib das an die Tafel.","t":"Skriv det op på tavlen, tak."},
-        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Eleverne læser en bog."}
+        {"id":"school.s10","de":"Die Schüler lesen ein Buch.","t":"Eleverne læser en bog."},
+        {"id":"school.s11","de":"Hier sind ein Heft und ein Stift.","t":"Her er et hæfte og en blyant."},
+        {"id":"school.s12","de":"Er ist ein guter Schüler.","t":"Han er en god elev."},
+        {"id":"school.s14","de":"An der Wand hängt eine Tafel.","t":"Der hænger en tavle på væggen."},
+        {"id":"school.s15","de":"Das ist eine schwere Hausaufgabe.","t":"Det er en svær lektie."},
+        {"id":"school.s16","de":"Wir brauchen eine Pause.","t":"Vi har brug for en pause."},
+        {"id":"school.s19","de":"Ich möchte besser schreiben.","t":"Jeg vil gerne skrive bedre."}
       ]
     },
     {
@@ -2653,7 +2866,11 @@
         {"id":"jobs.s07","de":"Der Arzt hilft den Leuten.","t":"Lægen hjælper folk."},
         {"id":"jobs.s08","de":"Ich suche einen neuen Job.","t":"Jeg leder efter et nyt job."},
         {"id":"jobs.s09","de":"Wann beginnt deine Arbeit?","t":"Hvornår begynder dit arbejde?"},
-        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Mekanikeren reparerer bilen."}
+        {"id":"jobs.s10","de":"Der Mechaniker repariert das Auto.","t":"Mekanikeren reparerer bilen."},
+        {"id":"jobs.s12","de":"Mein Vater ist Koch, mein Onkel ist Polizist.","t":"Min far er kok, min onkel er politibetjent."},
+        {"id":"jobs.s13","de":"Ist er Ingenieur oder Fahrer?","t":"Er han ingeniør eller chauffør?"},
+        {"id":"jobs.s14","de":"Mein Bruder ist Mechaniker.","t":"Min bror er mekaniker."},
+        {"id":"jobs.s15","de":"Das ist ein neues Büro.","t":"Det er et nyt kontor."}
       ]
     },
     {
@@ -2685,7 +2902,11 @@
         {"id":"weather.s07","de":"Ich nehme einen Regenschirm mit.","t":"Jeg tager en paraply med."},
         {"id":"weather.s08","de":"Es sind zwanzig Grad.","t":"Det er tyve grader."},
         {"id":"weather.s09","de":"Am Abend gibt es ein Gewitter.","t":"Om aftenen er der tordenvejr."},
-        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"Om foråret er vejret smukt."}
+        {"id":"weather.s10","de":"Im Frühling ist das Wetter schön.","t":"Om foråret er vejret smukt."},
+        {"id":"weather.s11","de":"Dort ist eine dunkle Wolke.","t":"Der er en mørk sky."},
+        {"id":"weather.s12","de":"Morgen kommt Regen.","t":"I morgen kommer der regn."},
+        {"id":"weather.s13","de":"Das wird ein heißer Tag.","t":"Det bliver en hed dag."},
+        {"id":"weather.s15","de":"Es ist nur ein Grad.","t":"Det er kun en grad."}
       ]
     },
     {
@@ -2717,7 +2938,13 @@
         {"id":"exercise.s07","de":"Wir haben leider verloren.","t":"Vi har desværre tabt."},
         {"id":"exercise.s08","de":"Spielst du lieber Tennis oder Fußball?","t":"Spiller du hellere tennis eller fodbold?"},
         {"id":"exercise.s09","de":"Der Schiedsrichter pfeift laut.","t":"Dommeren fløjter højt."},
-        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Sejren er super!"}
+        {"id":"exercise.s10","de":"Der Sieg ist super!","t":"Sejren er super!"},
+        {"id":"exercise.s11","de":"Wir wollen gewinnen, nicht verlieren.","t":"Vi vil vinde, ikke tabe."},
+        {"id":"exercise.s13","de":"Ist das ein Schwimmbad?","t":"Er det en svømmehal?"},
+        {"id":"exercise.s14","de":"Das ist ein wichtiges Spiel.","t":"Det er en vigtig kamp."},
+        {"id":"exercise.s15","de":"Unsere Mannschaft braucht einen Trainer.","t":"Vores hold har brug for en træner."},
+        {"id":"exercise.s16","de":"Ein Schiedsrichter muss fair sein.","t":"En dommer skal være fair."},
+        {"id":"exercise.s17","de":"Das war ein schöner Sieg.","t":"Det var en flot sejr."}
       ]
     },
     {
@@ -2749,7 +2976,12 @@
         {"id":"birthday.s07","de":"Wie viele Kerzen sind auf dem Kuchen?","t":"Hvor mange lys er der på kagen?"},
         {"id":"birthday.s08","de":"Danke für die Einladung!","t":"Tak for invitationen!"},
         {"id":"birthday.s09","de":"Die Blumen sind wunderschön.","t":"Blomsterne er smukke."},
-        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Jeg har en overraskelse til dig."}
+        {"id":"birthday.s10","de":"Ich habe eine Überraschung für dich.","t":"Jeg har en overraskelse til dig."},
+        {"id":"birthday.s11","de":"Meine Mutter backt einen Kuchen.","t":"Min mor bager en kage."},
+        {"id":"birthday.s12","de":"Das ist eine Einladung für dich.","t":"Det er en invitation til dig."},
+        {"id":"birthday.s13","de":"Wir wollen zusammen feiern.","t":"Vi vil fejre det sammen."},
+        {"id":"birthday.s14","de":"Ich schreibe einen Glückwunsch.","t":"Jeg skriver en lykønskning."},
+        {"id":"birthday.s16","de":"Dort fliegt ein roter Ballon.","t":"Der flyver en rød ballon."}
       ]
     },
     {
@@ -2780,7 +3012,11 @@
         {"id":"transport.s07","de":"Wo ist die Bushaltestelle?","t":"Hvor er busstoppestedet?"},
         {"id":"transport.s08","de":"Ich möchte ein Auto mieten.","t":"Jeg vil gerne leje en bil."},
         {"id":"transport.s09","de":"Mein Koffer ist nicht angekommen.","t":"Min kuffert er ikke ankommet."},
-        {"id":"transport.s10","de":"Muss ich umsteigen?","t":"Skal jeg skifte?"}
+        {"id":"transport.s10","de":"Muss ich umsteigen?","t":"Skal jeg skifte?"},
+        {"id":"transport.s11","de":"Ist das ein großer Flughafen?","t":"Er det en stor lufthavn?"},
+        {"id":"transport.s12","de":"Welche Haltestelle ist das?","t":"Hvilket stoppested er det?"},
+        {"id":"transport.s14","de":"Abfahrt ist um acht, Ankunft um zehn.","t":"Afgang er klokken otte, ankomst klokken ti."},
+        {"id":"transport.s15","de":"Es gibt eine kleine Verspätung.","t":"Der er en lille forsinkelse."}
       ]
     },
     {
@@ -2812,7 +3048,10 @@
         {"id":"hotel.s07","de":"Können wir noch Handtücher bekommen?","t":"Kan vi få flere håndklæder?"},
         {"id":"hotel.s08","de":"Wann ist der Check-out?","t":"Hvornår er der udtjekning?"},
         {"id":"hotel.s09","de":"Ich habe meinen Schlüssel verloren.","t":"Jeg har mistet min nøgle."},
-        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":"Værelset er for støjende."}
+        {"id":"hotel.s10","de":"Das Zimmer ist zu laut.","t":"Værelset er for støjende."},
+        {"id":"hotel.s12","de":"Gibt es im Zimmer eine Dusche und Klimaanlage?","t":"Er der en bruser og aircondition på værelset?"},
+        {"id":"hotel.s13","de":"Kann ich ein Handtuch haben?","t":"Kan jeg få et håndklæde?"},
+        {"id":"hotel.s14","de":"Brauche ich ein Passwort?","t":"Skal jeg bruge en adgangskode?"}
       ]
     },
     {
@@ -2845,7 +3084,8 @@
         {"id":"help.s08","de":"Ich habe Fieber.","t":"Jeg har feber."},
         {"id":"help.s09","de":"Ich bin allergisch gegen Penicillin.","t":"Jeg er allergisk over for penicillin."},
         {"id":"help.s10","de":"Es ist ein Notfall.","t":"Det er en nødsituation."},
-        {"id":"help.s11","de":"Wo tut es weh?","t":"Hvor gør det ondt?"}
+        {"id":"help.s11","de":"Wo tut es weh?","t":"Hvor gør det ondt?"},
+        {"id":"help.s15","de":"Eine Tablette am Tag reicht.","t":"En tablet om dagen er nok."}
       ]
     },
     {
@@ -2908,7 +3148,10 @@
         {"id":"past.s07","de":"Vor zwei Tagen haben wir einen Ausflug gemacht.","t":"For to dage siden var vi på udflugt."},
         {"id":"past.s08","de":"Letztes Jahr sind wir nach Spanien gereist.","t":"Sidste år rejste vi til Spanien."},
         {"id":"past.s09","de":"Wie war dein Urlaub?","t":"Hvordan var din ferie?"},
-        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":"Jeg har mistet min taske i bussen."}
+        {"id":"past.s10","de":"Ich habe meine Tasche im Bus verloren.","t":"Jeg har mistet min taske i bussen."},
+        {"id":"past.s15","de":"Das will ich nie vergessen.","t":"Det vil jeg aldrig glemme."},
+        {"id":"past.s16","de":"Ich will meinen Schlüssel nicht verlieren.","t":"Jeg vil ikke miste min nøgle."},
+        {"id":"past.s17","de":"Der Zug soll um zehn Uhr ankommen.","t":"Toget skal ankomme klokken ti."}
       ]
     },
     {
@@ -2939,7 +3182,11 @@
         {"id":"plans.s07","de":"Leider kann ich morgen nicht.","t":"Desværre kan jeg ikke i morgen."},
         {"id":"plans.s08","de":"Vielleicht gehen wir ins Kino.","t":"Måske går vi i biografen."},
         {"id":"plans.s09","de":"Wann fängt das Konzert an?","t":"Hvornår begynder koncerten?"},
-        {"id":"plans.s10","de":"Klar, gerne!","t":"Klart, meget gerne!"}
+        {"id":"plans.s10","de":"Klar, gerne!","t":"Klart, meget gerne!"},
+        {"id":"plans.s12","de":"Ich möchte dich einladen.","t":"Jeg vil gerne invitere dig."},
+        {"id":"plans.s13","de":"Wir wollen die Reise planen.","t":"Vi vil planlægge rejsen."},
+        {"id":"plans.s14","de":"Heute Abend gibt es ein Konzert.","t":"Der er en koncert i aften."},
+        {"id":"plans.s15","de":"Gibt es hier ein Kino?","t":"Er der en biograf her?"}
       ]
     },
     {
@@ -2969,7 +3216,8 @@
         {"id":"smalltalk.s07","de":"Wie lange bleibst du hier?","t":"Hvor længe bliver du her?"},
         {"id":"smalltalk.s08","de":"Treibst du Sport?","t":"Dyrker du sport?"},
         {"id":"smalltalk.s09","de":"Es war schön, dich kennenzulernen.","t":"Det var hyggeligt at møde dig."},
-        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":"Lad os holde kontakten!"}
+        {"id":"smalltalk.s10","de":"Lass uns in Kontakt bleiben!","t":"Lad os holde kontakten!"},
+        {"id":"smalltalk.s11","de":"Du musst das nicht mögen.","t":"Du behøver ikke at kunne lide det."}
       ]
     },
     {
@@ -3000,7 +3248,9 @@
         {"id":"airport.s07","de":"Mein Koffer ist nicht angekommen.","t":"Min kuffert er ikke ankommet."},
         {"id":"airport.s08","de":"Wann beginnt das Boarding?","t":"Hvornår begynder boardingen?"},
         {"id":"airport.s09","de":"Haben Sie etwas zu verzollen?","t":"Har du noget at fortolde?"},
-        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Flyet til Lissabon er aflyst."}
+        {"id":"airport.s10","de":"Der Flug nach Lissabon ist gestrichen.","t":"Flyet til Lissabon er aflyst."},
+        {"id":"airport.s11","de":"Braucht man eine Bordkarte?","t":"Skal man bruge et boardingkort?"},
+        {"id":"airport.s16","de":"Muss ich Zoll bezahlen?","t":"Skal jeg betale told?"}
       ]
     },
     {
@@ -3031,7 +3281,11 @@
         {"id":"beach.s07","de":"Ich möchte ein Eis.","t":"Jeg vil gerne have en is."},
         {"id":"beach.s08","de":"Die Strömung ist gefährlich.","t":"Strømmen er farlig."},
         {"id":"beach.s09","de":"Wir liegen den ganzen Tag in der Sonne.","t":"Vi ligger i solen hele dagen."},
-        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Hvor er livredderen?"}
+        {"id":"beach.s10","de":"Wo ist der Rettungsschwimmer?","t":"Hvor er livredderen?"},
+        {"id":"beach.s11","de":"Wir brauchen einen Sonnenschirm.","t":"Vi har brug for en parasol."},
+        {"id":"beach.s12","de":"Überall ist Sand.","t":"Der er sand overalt."},
+        {"id":"beach.s13","de":"Da kommt eine große Welle!","t":"Der kommer en stor bølge!"},
+        {"id":"beach.s14","de":"Gibt es hier einen Rettungsschwimmer?","t":"Er der en livredder her?"}
       ]
     },
     {
@@ -3062,7 +3316,8 @@
         {"id":"phone.s07","de":"Was ist deine Telefonnummer?","t":"Hvad er dit telefonnummer?"},
         {"id":"phone.s08","de":"Ich rufe dich morgen an.","t":"Jeg ringer til dig i morgen."},
         {"id":"phone.s09","de":"Das Internet ist sehr langsam.","t":"Internettet er meget langsomt."},
-        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":"Kan du tage et billede af os?"}
+        {"id":"phone.s10","de":"Kannst du ein Foto von uns machen?","t":"Kan du tage et billede af os?"},
+        {"id":"phone.s13","de":"Ich suche ein Ladegerät und eine Steckdose.","t":"Jeg leder efter en oplader og en stikkontakt."}
       ]
     },
     {
@@ -3094,7 +3349,9 @@
         {"id":"train.s07","de":"Sie müssen die Fahrkarte vorher entwerten.","t":"Du skal stemple billetten først."},
         {"id":"train.s08","de":"Der nächste Zug fährt in zehn Minuten.","t":"Det næste tog kører om ti minutter."},
         {"id":"train.s09","de":"Wo ist der Speisewagen?","t":"Hvor er spisevognen?"},
-        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":"Jeg missede mit tog."}
+        {"id":"train.s10","de":"Ich habe meinen Zug verpasst.","t":"Jeg missede mit tog."},
+        {"id":"train.s12","de":"Hier hängt ein Fahrplan.","t":"Her hænger en køreplan."},
+        {"id":"train.s14","de":"Der Zug hat nur einen Wagen.","t":"Toget har kun en vogn."}
       ]
     },
     {
@@ -3126,7 +3383,11 @@
         {"id":"supermarket.s07","de":"Wir brauchen noch Seife und Brot.","t":"Vi mangler også sæbe og brød."},
         {"id":"supermarket.s08","de":"Das Fleisch ist hinten links.","t":"Kødet er bagerst til venstre."},
         {"id":"supermarket.s09","de":"Diese Kasse ist geschlossen.","t":"Denne kasse er lukket."},
-        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":"Et dusin æg, tak."}
+        {"id":"supermarket.s10","de":"Ein Dutzend Eier, bitte.","t":"Et dusin æg, tak."},
+        {"id":"supermarket.s11","de":"Nimmst du einen Einkaufswagen oder einen Korb?","t":"Tager du en indkøbsvogn eller en kurv?"},
+        {"id":"supermarket.s13","de":"Ich schreibe eine Einkaufsliste.","t":"Jeg skriver en indkøbsseddel."},
+        {"id":"supermarket.s14","de":"Es ist nur noch eine Dose da.","t":"Der er kun en dåse tilbage."},
+        {"id":"supermarket.s15","de":"Wir brauchen Toilettenpapier und Fleisch.","t":"Vi har brug for toiletpapir og kød."}
       ]
     },
     {
@@ -3158,7 +3419,11 @@
         {"id":"post.s07","de":"Schreiben Sie die Adresse hierhin.","t":"Skriv adressen her."},
         {"id":"post.s08","de":"Das Paket wiegt drei Kilo.","t":"Pakken vejer tre kilo."},
         {"id":"post.s09","de":"Ich schicke ihn per Eilpost.","t":"Jeg sender den som ekspres."},
-        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":"Jeg har fået et postkort fra min mormor."}
+        {"id":"post.s10","de":"Ich habe eine Postkarte von meiner Oma bekommen.","t":"Jeg har fået et postkort fra min mormor."},
+        {"id":"post.s12","de":"Die Postleitzahl fehlt.","t":"Der mangler et postnummer."},
+        {"id":"post.s14","de":"Hat der Brief einen Absender?","t":"Har brevet en afsender?"},
+        {"id":"post.s15","de":"Wir müssen das Paket wiegen.","t":"Vi skal veje pakken."},
+        {"id":"post.s18","de":"Wir warten auf eine Lieferung.","t":"Vi venter på en levering."}
       ]
     },
     {
@@ -3190,7 +3455,11 @@
         {"id":"sports.s07","de":"Sie spielt jeden Sonntag Tennis.","t":"Hun spiller tennis hver søndag."},
         {"id":"sports.s08","de":"Ich möchte fitter werden.","t":["Jeg vil gerne komme i bedre form.","Jeg vil gerne i bedre form."]},
         {"id":"sports.s09","de":"Wer hat das Tor geschossen?","t":"Hvem scorede målet?"},
-        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":"Vi cykler på søndag."}
+        {"id":"sports.s10","de":"Wir fahren am Sonntag Rad.","t":"Vi cykler på søndag."},
+        {"id":"sports.s12","de":"Es ist schön, im Park Rad zu fahren.","t":"Det er dejligt at cykle i parken."},
+        {"id":"sports.s13","de":"Basketball und Yoga machen Spaß.","t":"Basketball og yoga er sjovt."},
+        {"id":"sports.s14","de":"Ich will mehr trainieren.","t":"Jeg vil træne mere."},
+        {"id":"sports.s16","de":"Sie ist fit.","t":"Hun er i form."}
       ]
     },
     {
@@ -3222,7 +3491,10 @@
         {"id":"party.s07","de":"Lasst uns anstoßen!","t":"Lad os skåle!"},
         {"id":"party.s08","de":"Die Hochzeit war wunderschön.","t":"Brylluppet var vidunderligt."},
         {"id":"party.s09","de":"Frohe Weihnachten!","t":"Glædelig jul!"},
-        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Hvor mange gæster kommer der?"}
+        {"id":"party.s10","de":"Wie viele Gäste kommen?","t":"Hvor mange gæster kommer der?"},
+        {"id":"party.s12","de":"Im Sommer gibt es eine Hochzeit.","t":"Der er et bryllup til sommer."},
+        {"id":"party.s14","de":"Heute ist Silvester.","t":"I dag er det nytårsaften."},
+        {"id":"party.s15","de":"Ich möchte dir gratulieren.","t":["Jeg vil gerne ønske tillykke.","Jeg vil gerne ønske dig tillykke."]}
       ]
     },
     {
@@ -3254,7 +3526,12 @@
         {"id":"bike.s07","de":"Die Bremsen funktionieren nicht gut.","t":"Bremserne virker ikke ordentligt."},
         {"id":"bike.s08","de":"Die Strecke am Fluss ist sehr schön.","t":"Ruten langs floden er meget flot."},
         {"id":"bike.s09","de":"Darf ich den Roller hier abstellen?","t":"Må jeg parkere løbehjulet her?"},
-        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Om natten kører jeg kun med lys."}
+        {"id":"bike.s10","de":"Nachts fahre ich nur mit Licht.","t":"Om natten kører jeg kun med lys."},
+        {"id":"bike.s11","de":"Ich möchte ein Fahrrad oder einen Roller mieten.","t":"Jeg vil gerne leje en cykel eller et løbehjul."},
+        {"id":"bike.s14","de":"Hast du eine Luftpumpe?","t":"Har du en pumpe?"},
+        {"id":"bike.s17","de":"Das Fahrrad braucht eine Klingel.","t":"Cyklen skal have en klokke."},
+        {"id":"bike.s18","de":"Du musst früher bremsen.","t":"Du skal bremse tidligere."},
+        {"id":"bike.s20","de":"Das ist eine schöne Strecke.","t":"Det er en flot rute."}
       ]
     },
     {
@@ -3286,7 +3563,15 @@
         {"id":"camping.s07","de":"Die Mücken sind schrecklich.","t":"Myggene er forfærdelige."},
         {"id":"camping.s08","de":"Ich habe meinen Schlafsack vergessen.","t":"Jeg har glemt min sovepose."},
         {"id":"camping.s09","de":"Heute Nacht sieht man viele Sterne.","t":"I nat kan man se mange stjerner."},
-        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":"Hvor smider vi affaldet ud?"}
+        {"id":"camping.s10","de":"Wo werfen wir den Abfall weg?","t":"Hvor smider vi affaldet ud?"},
+        {"id":"camping.s11","de":"Ist das ein guter Campingplatz?","t":"Er det en god campingplads?"},
+        {"id":"camping.s13","de":"Hast du eine Taschenlampe?","t":"Har du en lommelygte?"},
+        {"id":"camping.s14","de":"Wir mieten ein Wohnmobil.","t":"Vi lejer en autocamper."},
+        {"id":"camping.s15","de":"Mich hat eine Mücke gestochen.","t":"En myg har stukket mig."},
+        {"id":"camping.s16","de":"Das ist ein dunkler Wald.","t":"Det er en mørk skov."},
+        {"id":"camping.s17","de":"Wir wollen hier übernachten.","t":"Vi vil overnatte her."},
+        {"id":"camping.s19","de":"Wirf keinen Abfall in den Wald!","t":"Smid ikke affald i skoven!"},
+        {"id":"camping.s20","de":"Das Zelt ist leicht aufzubauen.","t":"Teltet er let at slå op."}
       ]
     },
     {
@@ -3318,7 +3603,10 @@
         {"id":"souvenirs.s07","de":"Haben Sie dieses T-Shirt in Größe M?","t":"Har I denne T-shirt i størrelse M?"},
         {"id":"souvenirs.s08","de":"Auf dem Markt kann man handeln.","t":"På markedet kan man prutte om prisen."},
         {"id":"souvenirs.s09","de":"Der Laden schließt um sieben.","t":"Butikken lukker klokken syv."},
-        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Jeg tager tre magneter."}
+        {"id":"souvenirs.s10","de":"Ich nehme drei Magnete.","t":"Jeg tager tre magneter."},
+        {"id":"souvenirs.s12","de":"Ich kaufe einen Magneten.","t":"Jeg køber en magnet."},
+        {"id":"souvenirs.s14","de":"Hier gibt es Schmuck und Kunsthandwerk.","t":"Her er der smykker og kunsthåndværk."},
+        {"id":"souvenirs.s16","de":"Hilf mir beim Einpacken!","t":"Hjælp mig med at pakke ind!"}
       ]
     },
     {
@@ -3350,7 +3638,14 @@
         {"id":"hairdresser.s07","de":"Möchten Sie die Haare gefärbt?","t":"Vil du have håret farvet?"},
         {"id":"hairdresser.s08","de":"Er rasiert sich jeden Morgen.","t":"Han barberer sig hver morgen."},
         {"id":"hairdresser.s09","de":"Darf ich mal in den Spiegel schauen?","t":"Må jeg se i spejlet?"},
-        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":"Det ser rigtig godt ud, tak!"}
+        {"id":"hairdresser.s10","de":"Das sieht super aus, danke!","t":"Det ser rigtig godt ud, tak!"},
+        {"id":"hairdresser.s11","de":"Er ist ein guter Friseur.","t":"Han er en god frisør."},
+        {"id":"hairdresser.s12","de":"Ich brauche einen Kamm und Shampoo.","t":"Jeg har brug for en kam og shampoo."},
+        {"id":"hairdresser.s14","de":"Ich brauche Zahnpasta.","t":"Jeg har brug for tandpasta."},
+        {"id":"hairdresser.s15","de":"Ich möchte die Haare färben, nicht schneiden.","t":"Jeg vil farve håret, ikke klippe det."},
+        {"id":"hairdresser.s16","de":"Ich möchte den Bart nicht rasieren.","t":"Jeg vil ikke barbere skægget."},
+        {"id":"hairdresser.s17","de":"Ich möchte mir die Haare föhnen.","t":"Jeg vil føntørre mit hår."},
+        {"id":"hairdresser.s18","de":"Gibt es hier einen Spiegel?","t":"Er der et spejl her?"}
       ]
     },
     {
@@ -3382,7 +3677,14 @@
         {"id":"visit.s07","de":"Das Abendessen war wirklich lecker.","t":"Aftensmaden var virkelig lækker."},
         {"id":"visit.s08","de":"Möchtest du noch etwas?","t":"Vil du have lidt mere?"},
         {"id":"visit.s09","de":"Leider muss ich jetzt gehen.","t":"Desværre må jeg gå nu."},
-        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Tak for en dejlig aften!"}
+        {"id":"visit.s10","de":"Danke für den schönen Abend!","t":"Tak for en dejlig aften!"},
+        {"id":"visit.s11","de":"Wollt ihr hereinkommen?","t":"Vil I komme ind?"},
+        {"id":"visit.s12","de":"Er will sich setzen.","t":"Han vil sætte sig."},
+        {"id":"visit.s14","de":"Ich möchte dir etwas anbieten.","t":"Jeg vil gerne tilbyde dig noget."},
+        {"id":"visit.s15","de":"Ich möchte euch danken.","t":"Jeg vil gerne takke jer."},
+        {"id":"visit.s17","de":"Ist das ein Gästezimmer?","t":"Er det et gæsteværelse?"},
+        {"id":"visit.s18","de":"Es ist schade, gehen zu müssen.","t":"Det er ærgerligt at måtte gå."},
+        {"id":"visit.s19","de":"Möchtest du noch etwas nehmen?","t":"Vil du tage mere?"}
       ]
     },
     {
@@ -3414,7 +3716,12 @@
         {"id":"cinema.s07","de":"Der Schauspieler spielt sehr gut.","t":"Skuespilleren spiller meget godt."},
         {"id":"cinema.s08","de":"Wir kaufen noch Popcorn an der Kasse.","t":"Vi køber popcorn ved kassen."},
         {"id":"cinema.s09","de":"Das Theaterstück war sehr lang.","t":"Teaterstykket var meget langt."},
-        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":"Efter slutningen klapper alle."}
+        {"id":"cinema.s10","de":"Nach dem Ende klatschen alle.","t":"Efter slutningen klapper alle."},
+        {"id":"cinema.s13","de":"Heute Abend gibt es eine Vorstellung.","t":["I aften er der en forestilling.","Der er en forestilling i aften."]},
+        {"id":"cinema.s14","de":"Die Stadt hat ein Theater.","t":"Byen har et teater."},
+        {"id":"cinema.s15","de":"Das ist eine große Bühne.","t":"Det er en stor scene."},
+        {"id":"cinema.s16","de":"Er ist ein bekannter Schauspieler.","t":"Han er en kendt skuespiller."},
+        {"id":"cinema.s20","de":"Der Film hat ein gutes Ende.","t":"Filmen har en god slutning."}
       ]
     },
     {
@@ -3446,7 +3753,12 @@
         {"id":"neighbors.s07","de":"Bitte macht nach zehn Uhr nicht so viel Lärm.","t":"Lav venligst ikke så meget larm efter klokken ti."},
         {"id":"neighbors.s08","de":"Hast du den Schlüssel?","t":"Har du nøglen?"},
         {"id":"neighbors.s09","de":"Der Briefkasten ist leer.","t":"Postkassen er tom."},
-        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Kvarteret er meget stille."}
+        {"id":"neighbors.s10","de":"Die Nachbarschaft ist sehr ruhig.","t":"Kvarteret er meget stille."},
+        {"id":"neighbors.s11","de":"Ist er der Hausmeister?","t":"Er han vicevært?"},
+        {"id":"neighbors.s12","de":"Das ist ein sauberes Treppenhaus.","t":"Det er en ren opgang."},
+        {"id":"neighbors.s13","de":"Das Haus hat einen Keller und einen Dachboden.","t":"Huset har en kælder og et loft."},
+        {"id":"neighbors.s16","de":"Gibt es eine Klingel?","t":"Er der en dørklokke?"},
+        {"id":"neighbors.s17","de":"Er ist ein netter Vermieter.","t":["Han er en flink udlejer.","Han er en rar udlejer."]}
       ]
     },
     {
@@ -3478,7 +3790,12 @@
         {"id":"books.s07","de":"Die Zeitung kommt jeden Tag.","t":"Avisen kommer hver dag."},
         {"id":"books.s08","de":"Die Geschichte ist sehr langweilig.","t":"Historien er meget kedelig."},
         {"id":"books.s09","de":"Ein Wörterbuch hilft beim Lernen.","t":"En ordbog hjælper når man lærer."},
-        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Titlen synes jeg godt om."}
+        {"id":"books.s10","de":"Der Titel gefällt mir sehr.","t":"Titlen synes jeg godt om."},
+        {"id":"books.s11","de":"Ich möchte dieses Buch ausleihen.","t":"Jeg vil gerne låne denne bog."},
+        {"id":"books.s13","de":"Ich lese eine Zeitschrift.","t":"Jeg læser et magasin."},
+        {"id":"books.s14","de":"Ich kaufe eine Zeitung.","t":"Jeg køber en avis."},
+        {"id":"books.s15","de":"Das ist ein guter Titel.","t":"Det er en god titel."},
+        {"id":"books.s16","de":"Ein Autor schreibt ein neues Kapitel.","t":"En forfatter skriver et nyt kapitel."}
       ]
     },
     {
@@ -3510,7 +3827,11 @@
         {"id":"fashion.s07","de":"Gibt es das auch in Blau?","t":"Findes den også i blå?"},
         {"id":"fashion.s08","de":"Heute gibt es zwanzig Prozent Rabatt.","t":"I dag er der tyve procent rabat."},
         {"id":"fashion.s09","de":"Der Mantel ist ein bisschen zu groß.","t":"Frakken er lidt for stor."},
-        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Jeg leder efter et bælte til de her bukser."}
+        {"id":"fashion.s10","de":"Ich suche einen Gürtel zu dieser Hose.","t":"Jeg leder efter et bælte til de her bukser."},
+        {"id":"fashion.s11","de":"Das ist jetzt Mode.","t":"Det er mode nu."},
+        {"id":"fashion.s12","de":"Ich trage einen Rock und einen Mantel.","t":"Jeg har en nederdel og en frakke på."},
+        {"id":"fashion.s14","de":"Dieser Stoff hat ein schönes Muster.","t":"Stoffet har et flot mønster."},
+        {"id":"fashion.s15","de":"Die Farbe muss nicht zum Kleid passen.","t":"Farven behøver ikke at passe til kjolen."}
       ]
     },
     {
@@ -3542,7 +3863,15 @@
         {"id":"appointments.s07","de":"Entschuldige, ich bin zehn Minuten zu spät.","t":"Undskyld, jeg er ti minutter forsinket."},
         {"id":"appointments.s08","de":"Wir warten schon seit einer halben Stunde.","t":"Vi har ventet i en halv time allerede."},
         {"id":"appointments.s09","de":"Das passt mir gut.","t":"Det passer mig fint."},
-        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Jeg siger gerne ja."}
+        {"id":"appointments.s10","de":"Ich sage gern zu.","t":"Jeg siger gerne ja."},
+        {"id":"appointments.s11","de":"Ich habe einen Termin um drei.","t":"Jeg har en aftale klokken tre."},
+        {"id":"appointments.s12","de":"Wir haben heute eine Verabredung.","t":"Vi har en date i dag."},
+        {"id":"appointments.s15","de":"Wir müssen eine Uhrzeit finden.","t":"Vi skal finde et tidspunkt."},
+        {"id":"appointments.s16","de":"Das ist ein guter Treffpunkt.","t":"Det er et godt mødested."},
+        {"id":"appointments.s18","de":"Ich will mich nicht verspäten.","t":"Jeg vil ikke komme for sent."},
+        {"id":"appointments.s19","de":"Möchtest du vorbeikommen?","t":"Vil du kigge forbi?"},
+        {"id":"appointments.s20","de":"Das ist ein guter Vorschlag.","t":"Det er et godt forslag."},
+        {"id":"appointments.s21","de":"Ich möchte zusagen.","t":"Jeg vil gerne sige ja."}
       ]
     },
     {
@@ -3573,7 +3902,11 @@
         {"id":"problems.s07","de":"Das ist nicht das, was ich bestellt habe.","t":"Det er ikke det, jeg bestilte."},
         {"id":"problems.s08","de":"Es wäre nett, wenn Sie uns helfen könnten.","t":"Det ville være rart, hvis I kunne hjælpe os."},
         {"id":"problems.s09","de":"Wie lange müssen wir noch warten?","t":"Hvor længe skal vi vente endnu?"},
-        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":"Varmen har ikke virket siden i går."}
+        {"id":"problems.s10","de":"Die Heizung funktioniert seit gestern nicht.","t":"Varmen har ikke virket siden i går."},
+        {"id":"problems.s12","de":"Können Sie das Geld erstatten?","t":"Kan I refundere pengene?"},
+        {"id":"problems.s13","de":"Es gibt eine Lösung.","t":"Der er en løsning."},
+        {"id":"problems.s14","de":"Die Sache ist dringend.","t":"Sagen er presserende."},
+        {"id":"problems.s15","de":"Das muss funktionieren.","t":"Det skal virke."}
       ]
     },
     {
@@ -3604,7 +3937,11 @@
         {"id":"opinions.s07","de":"Das war eine tolle Erfahrung.","t":"Det var en fantastisk oplevelse."},
         {"id":"opinions.s08","de":"Eigentlich wollte ich ans Meer fahren.","t":"Egentlig ville jeg gerne til havet."},
         {"id":"opinions.s09","de":"Was ist der Unterschied zwischen den beiden?","t":"Hvad er forskellen på de to?"},
-        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":"Det er vigtigt at tale lidt af sproget."}
+        {"id":"opinions.s10","de":"Es ist wichtig, die Sprache ein bisschen zu sprechen.","t":"Det er vigtigt at tale lidt af sproget."},
+        {"id":"opinions.s12","de":"Der Film ist interessant.","t":"Filmen er interessant."},
+        {"id":"opinions.s14","de":"Das ist schwer zu glauben.","t":"Det er svært at tro."},
+        {"id":"opinions.s16","de":"Ich möchte etwas vorschlagen.","t":"Jeg vil gerne foreslå noget."},
+        {"id":"opinions.s17","de":"Es gibt einen großen Unterschied.","t":"Der er en stor forskel."}
       ]
     },
     {
@@ -3635,7 +3972,12 @@
         {"id":"car.s07","de":"Volltanken, bitte.","t":"Fuld tank, tak."},
         {"id":"car.s08","de":"Wie hoch ist die Kaution?","t":"Hvor stort er depositummet?"},
         {"id":"car.s09","de":"Ich brauche Ihren Führerschein und eine Kreditkarte.","t":"Jeg skal bruge dit kørekort og et kreditkort."},
-        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":"Skal man betale vejafgift på denne vej?"}
+        {"id":"car.s10","de":"Muss man auf dieser Straße Maut zahlen?","t":"Skal man betale vejafgift på denne vej?"},
+        {"id":"car.s11","de":"Wir müssen tanken.","t":"Vi skal tanke."},
+        {"id":"car.s13","de":"Gibt es hier eine Tankstelle?","t":"Er der en tankstation her?"},
+        {"id":"car.s15","de":"Ist das eine Autobahn?","t":"Er det en motorvej?"},
+        {"id":"car.s17","de":"Brauche ich eine Versicherung?","t":"Skal jeg have en forsikring?"},
+        {"id":"car.s18","de":"Muss ich eine Kaution zahlen?","t":"Skal jeg betale et depositum?"}
       ]
     },
     {
@@ -3667,7 +4009,13 @@
         {"id":"doctor.s07","de":"Gibt es Nebenwirkungen?","t":"Er der bivirkninger?"},
         {"id":"doctor.s08","de":"Ich bin schwanger.","t":"Jeg er gravid."},
         {"id":"doctor.s09","de":"Mir tut ein Zahn weh.","t":"Jeg har ondt i en tand."},
-        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":"Dækker min sygeforsikring det?"}
+        {"id":"doctor.s10","de":"Zahlt meine Krankenversicherung das?","t":"Dækker min sygeforsikring det?"},
+        {"id":"doctor.s11","de":"Das ist nur eine Erkältung.","t":"Det er bare en forkølelse."},
+        {"id":"doctor.s13","de":"Das ist eine gute Salbe.","t":"Det er en god salve."},
+        {"id":"doctor.s15","de":"Der Arzt will ein Medikament verschreiben.","t":"Lægen vil udskrive medicin."},
+        {"id":"doctor.s16","de":"Er hat einen geschwollenen Knöchel.","t":"Han har en hævet ankel."},
+        {"id":"doctor.s17","de":"Er ist Zahnarzt.","t":"Han er tandlæge."},
+        {"id":"doctor.s19","de":"Das ist eine seltene Nebenwirkung.","t":"Det er en sjælden bivirkning."}
       ]
     },
     {
@@ -3697,7 +4045,13 @@
         {"id":"culture.s07","de":"Bis wann hat der Markt geöffnet?","t":"Hvor længe har markedet åbent?"},
         {"id":"culture.s08","de":"Gibt es eine Führung auf Deutsch?","t":"Er der en rundvisning på tysk?"},
         {"id":"culture.s09","de":"Das Schloss ist eine der berühmtesten Sehenswürdigkeiten des Landes.","t":"Slottet er en af landets mest berømte seværdigheder."},
-        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":"Hvad koster entreen?"}
+        {"id":"culture.s10","de":"Wie viel kostet der Eintritt?","t":"Hvad koster entreen?"},
+        {"id":"culture.s12","de":"Das ist eine bekannte Sehenswürdigkeit.","t":"Det er en kendt seværdighed."},
+        {"id":"culture.s13","de":"Im Museum gibt es eine Ausstellung.","t":"Der er en udstilling på museet."},
+        {"id":"culture.s14","de":"Die Stadt hat eine Kathedrale.","t":"Byen har en katedral."},
+        {"id":"culture.s15","de":"Ich kaufe einen Reiseführer.","t":"Jeg køber en guidebog."},
+        {"id":"culture.s17","de":"Der Sänger ist berühmt.","t":"Sangeren er berømt."},
+        {"id":"culture.s18","de":"Wie sind die Öffnungszeiten?","t":"Hvad er jeres åbningstider?"}
       ]
     },
     {
@@ -3728,7 +4082,9 @@
         {"id":"apartment.s07","de":"Die Nachbarn sind nachts sehr laut.","t":"Naboerne er meget støjende om natten."},
         {"id":"apartment.s08","de":"Bekommen wir die Kaution zurück?","t":"Får vi depositummet tilbage?"},
         {"id":"apartment.s09","de":"Gibt es eine Waschmaschine in der Wohnung?","t":"Er der en vaskemaskine i lejligheden?"},
-        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":"Vi rejser lørdag klokken ti."}
+        {"id":"apartment.s10","de":"Wir reisen am Samstag um zehn Uhr ab.","t":"Vi rejser lørdag klokken ti."},
+        {"id":"apartment.s12","de":"Der Wasserhahn hört nicht auf zu tropfen.","t":"Vandhanen bliver ved med at dryppe."},
+        {"id":"apartment.s13","de":"Wie hoch ist die monatliche Miete?","t":"Hvor høj er den månedlige husleje?"}
       ]
     },
     {
@@ -3759,7 +4115,12 @@
         {"id":"work.s07","de":"Wie viele Urlaubstage hast du im Jahr?","t":"Hvor mange feriedage har du om året?"},
         {"id":"work.s08","de":"Seit zwei Jahren bin ich selbstständig.","t":"Jeg har været selvstændig i to år."},
         {"id":"work.s09","de":"Mein Chef ist diese Woche im Urlaub.","t":"Min chef holder ferie i denne uge."},
-        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":"Jeg har meget erfaring på dette område."}
+        {"id":"work.s10","de":"Ich habe viel Erfahrung in diesem Bereich.","t":"Jeg har meget erfaring på dette område."},
+        {"id":"work.s11","de":"Das ist ein spannender Beruf.","t":"Det er et spændende erhverv."},
+        {"id":"work.s13","de":"Er ist ein netter Kollege.","t":"Han er en flink kollega."},
+        {"id":"work.s14","de":"Sie bekommt ein gutes Gehalt.","t":"Hun får en god løn."},
+        {"id":"work.s16","de":"Er ist seit einem Jahr arbeitslos.","t":"Han har været arbejdsløs i et år."},
+        {"id":"work.s17","de":"Ich möchte im Homeoffice arbeiten.","t":"Jeg vil gerne arbejde hjemmefra."}
       ]
     },
     {
@@ -3790,7 +4151,12 @@
         {"id":"cooking.s07","de":"Rühre ab und zu um.","t":"Rør rundt en gang imellem."},
         {"id":"cooking.s08","de":"Es fehlt noch etwas Salz.","t":"Der mangler lidt salt."},
         {"id":"cooking.s09","de":"Ich esse nicht gern scharf.","t":"Jeg kan ikke lide stærk mad."},
-        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":"Maden er klar om tyve minutter."}
+        {"id":"cooking.s10","de":"Das Essen ist in zwanzig Minuten fertig.","t":"Maden er klar om tyve minutter."},
+        {"id":"cooking.s12","de":"Eine Zutat fehlt.","t":"Der mangler en ingrediens."},
+        {"id":"cooking.s13","de":"Zuerst Öl, dann Knoblauch.","t":"Først olie, så hvidløg."},
+        {"id":"cooking.s15","de":"Ich kaufe eine neue Pfanne.","t":"Jeg køber en ny pande."},
+        {"id":"cooking.s17","de":"Man muss das Gemüse schneiden und braten.","t":"Man skal skære og stege grøntsagerne."},
+        {"id":"cooking.s19","de":"Man muss die Suppe umrühren.","t":"Man skal røre rundt i suppen."}
       ]
     },
     {
@@ -3821,7 +4187,11 @@
         {"id":"bank.s07","de":"Kann ich mit Karte zahlen oder nur bar?","t":"Kan jeg betale med kort eller kun kontant?"},
         {"id":"bank.s08","de":"Ich habe meine Geheimzahl vergessen.","t":"Jeg har glemt min pinkode."},
         {"id":"bank.s09","de":"Brauchen Sie eine Quittung?","t":"Skal du bruge en kvittering?"},
-        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":"Jeg overfører pengene til dig i morgen."}
+        {"id":"bank.s10","de":"Ich überweise dir das Geld morgen.","t":"Jeg overfører pengene til dig i morgen."},
+        {"id":"bank.s11","de":"Ich möchte Geld abheben.","t":"Jeg vil gerne hæve penge."},
+        {"id":"bank.s12","de":"Das ist ein guter Wechselkurs.","t":"Det er en god vekselkurs."},
+        {"id":"bank.s14","de":"Kreditkarte oder Bargeld?","t":"Kreditkort eller kontanter?"},
+        {"id":"bank.s16","de":"Ich möchte Geld überweisen.","t":"Jeg vil gerne overføre penge."}
       ]
     },
     {
@@ -3852,7 +4222,11 @@
         {"id":"nature.s07","de":"Ich bin total müde.","t":["Jeg er dødtræt.","Jeg er helt udmattet.","Jeg er helt træt."]},
         {"id":"nature.s08","de":"Darf man im See baden?","t":"Må man bade i søen?"},
         {"id":"nature.s09","de":"Bitte bleibt auf dem Weg.","t":"Bliv venligst på stien."},
-        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":"I skoven kan man høre mange fugle."}
+        {"id":"nature.s10","de":"Im Wald hört man viele Vögel.","t":"I skoven kan man høre mange fugle."},
+        {"id":"nature.s11","de":"Dort sind ein See und ein Fluss.","t":"Der er en sø og en flod."},
+        {"id":"nature.s12","de":"Das ist ein langer Wanderweg.","t":"Det er en lang vandrerute."},
+        {"id":"nature.s14","de":"Der Berg hat einen hohen Gipfel.","t":"Bjerget har en høj top."},
+        {"id":"nature.s15","de":"Hast du eine Wasserflasche?","t":"Har du en vandflaske?"}
       ]
     },
     {
@@ -3884,7 +4258,13 @@
         {"id":"breakdown.s07","de":"Die Batterie ist leer.","t":"Batteriet er fladt."},
         {"id":"breakdown.s08","de":"Ziehen Sie die Warnweste an und stellen Sie das Warndreieck auf.","t":"Tag refleksvesten på, og stil advarselstrekanten op."},
         {"id":"breakdown.s09","de":"Können Sie mir einen Kostenvoranschlag machen?","t":"Kan du give mig et prisoverslag?"},
-        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":"Dækker forsikringen reparationen?"}
+        {"id":"breakdown.s10","de":"Ist die Reparatur von der Versicherung gedeckt?","t":"Dækker forsikringen reparationen?"},
+        {"id":"breakdown.s12","de":"Gibt es in der Nähe eine Werkstatt?","t":"Er der et værksted i nærheden?"},
+        {"id":"breakdown.s14","de":"Das Auto braucht einen neuen Motor.","t":"Bilen skal have en ny motor."},
+        {"id":"breakdown.s15","de":"Im Auto liegen ein Warndreieck und eine Warnweste.","t":"I bilen ligger en advarselstrekant og en refleksvest."},
+        {"id":"breakdown.s16","de":"Eine Warnleuchte blinkt.","t":"En advarselslampe blinker."},
+        {"id":"breakdown.s17","de":"Wir brauchen ein Ersatzteil.","t":"Vi har brug for en reservedel."},
+        {"id":"breakdown.s19","de":"Wir müssen den Pannendienst rufen.","t":"Vi skal ringe efter autohjælp."}
       ]
     },
     {
@@ -3916,7 +4296,12 @@
         {"id":"lostfound.s07","de":"Wir melden uns, wenn wir etwas finden.","t":"Vi giver besked, hvis vi finder noget."},
         {"id":"lostfound.s08","de":"Zum Glück hat jemand meine Tasche abgegeben.","t":"Heldigvis har nogen afleveret min taske."},
         {"id":"lostfound.s09","de":"Ich muss eine Verlustmeldung machen.","t":"Jeg skal lave en tabsanmeldelse."},
-        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":"Jeg ved ikke, hvor jeg har mistet det."}
+        {"id":"lostfound.s10","de":"Ich weiß nicht, wo ich es verloren habe.","t":"Jeg ved ikke, hvor jeg har mistet det."},
+        {"id":"lostfound.s11","de":"Gibt es hier ein Fundbüro?","t":"Er der et hittegodskontor her?"},
+        {"id":"lostfound.s12","de":"Der Rucksack ist aus Leder.","t":"Rygsækken er af læder."},
+        {"id":"lostfound.s13","de":"Welche Farbe hat die Tasche?","t":"Hvilken farve har tasken?"},
+        {"id":"lostfound.s15","de":"Der Inhalt der Tasche ist weg.","t":"Taskens indhold er væk."},
+        {"id":"lostfound.s16","de":"Sie will sich morgen melden.","t":"Hun vil give besked i morgen."}
       ]
     },
     {
@@ -3948,7 +4333,14 @@
         {"id":"studies.s07","de":"Wir müssen noch die Hausaufgaben machen.","t":"Vi skal stadig lave lektier."},
         {"id":"studies.s08","de":"Ihre Aussprache ist sehr gut.","t":"Din udtale er meget god."},
         {"id":"studies.s09","de":"Mein Lieblingsfach war Geschichte.","t":"Mit yndlingsfag var historie."},
-        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":"Før eksamen repeterer jeg det hele."}
+        {"id":"studies.s10","de":"Vor der Prüfung wiederhole ich alles.","t":"Før eksamen repeterer jeg det hele."},
+        {"id":"studies.s11","de":"Die Stadt hat eine Universität.","t":"Byen har et universitet."},
+        {"id":"studies.s13","de":"Ich mache einen Kurs.","t":"Jeg tager et kursus."},
+        {"id":"studies.s14","de":"Ich will die Prüfung bestehen.","t":"Jeg vil bestå eksamen."},
+        {"id":"studies.s16","de":"Welches Fach magst du?","t":"Hvilket fag kan du lide?"},
+        {"id":"studies.s18","de":"Das ist ein gutes Zeugnis.","t":"Det er et flot eksamensbevis."},
+        {"id":"studies.s20","de":"Aussprache und Grammatik sind schwer.","t":"Udtale og grammatik er svært."},
+        {"id":"studies.s21","de":"Wir müssen das wiederholen.","t":"Vi skal repetere det."}
       ]
     },
     {
@@ -3980,7 +4372,10 @@
         {"id":"music.s07","de":"Die Band hat ein neues Album herausgebracht.","t":"Bandet har udgivet et nyt album."},
         {"id":"music.s08","de":"Wir standen ganz vorne an der Bühne.","t":"Vi stod helt fremme ved scenen."},
         {"id":"music.s09","de":"Ich höre am liebsten klassische Musik.","t":"Jeg hører helst klassisk musik."},
-        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":"Skal vi tage til koncerten sammen?"}
+        {"id":"music.s10","de":"Gehen wir zusammen auf das Konzert?","t":"Skal vi tage til koncerten sammen?"},
+        {"id":"music.s12","de":"Er ist Sänger in einer Band.","t":"Han er sanger i et band."},
+        {"id":"music.s13","de":"Er spielt Geige und Schlagzeug.","t":"Han spiller violin og trommer."},
+        {"id":"music.s15","de":"Das Lied hat einen guten Rhythmus.","t":"Sangen har en god rytme."}
       ]
     },
     {
@@ -4012,7 +4407,9 @@
         {"id":"film.s07","de":"Ich mag keine Horrorfilme.","t":"Jeg kan ikke lide gyserfilm."},
         {"id":"film.s08","de":"Der Film war spannend bis zum Schluss.","t":"Filmen var spændende til det sidste."},
         {"id":"film.s09","de":"Wer spielt die Hauptrolle?","t":"Hvem spiller hovedrollen?"},
-        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":"I går så jeg tre afsnit i træk."}
+        {"id":"film.s10","de":"Gestern habe ich drei Folgen hintereinander geschaut.","t":"I går så jeg tre afsnit i træk."},
+        {"id":"film.s12","de":"Er ist ein bekannter Regisseur.","t":"Han er en kendt instruktør."},
+        {"id":"film.s13","de":"Wir wollen den Film streamen.","t":"Vi vil streame filmen."}
       ]
     },
     {
@@ -4044,7 +4441,12 @@
         {"id":"household.s07","de":"Die Spülmaschine ist kaputt.","t":"Opvaskemaskinen er i stykker."},
         {"id":"household.s08","de":"Hier trennen wir den Müll.","t":"Her sorterer vi affaldet."},
         {"id":"household.s09","de":"Der Boden ist schon wieder schmutzig.","t":"Gulvet er beskidt igen."},
-        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":"Nu er alt rent."}
+        {"id":"household.s10","de":"Jetzt ist alles sauber.","t":"Nu er alt rent."},
+        {"id":"household.s13","de":"Es gibt viel Wäsche.","t":"Der er meget vasketøj."},
+        {"id":"household.s15","de":"Du musst das Bett machen und das Zimmer aufräumen.","t":"Du skal rede sengen og rydde op på værelset."},
+        {"id":"household.s17","de":"Wir brauchen Putzmittel und einen Staubsauger.","t":"Vi har brug for rengøringsmiddel og en støvsuger."},
+        {"id":"household.s18","de":"Haben wir eine Spülmaschine?","t":"Har vi en opvaskemaskine?"},
+        {"id":"household.s19","de":"Es ist wichtig, den Müll zu trennen.","t":"Det er vigtigt at sortere affald."}
       ]
     },
     {
@@ -4076,7 +4478,11 @@
         {"id":"booking.s07","de":"Mein Reisepass läuft bald ab.","t":"Mit pas udløber snart."},
         {"id":"booking.s08","de":"Wir müssen eine Anzahlung leisten.","t":"Vi skal betale en forudbetaling."},
         {"id":"booking.s09","de":"Die Unterkunft hat sehr gute Bewertungen.","t":"Overnatningsstedet har meget gode anmeldelser."},
-        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":"Jeg vil gerne ombooke flyet til fredag."}
+        {"id":"booking.s10","de":"Ich möchte den Flug auf Freitag umbuchen.","t":"Jeg vil gerne ombooke flyet til fredag."},
+        {"id":"booking.s12","de":"Ich möchte die Preise vergleichen.","t":"Jeg vil gerne sammenligne priserne."},
+        {"id":"booking.s13","de":"Wir suchen eine Unterkunft.","t":"Vi leder efter et overnatningssted."},
+        {"id":"booking.s16","de":"Im August ist Hauptsaison.","t":"I august er det højsæson."},
+        {"id":"booking.s17","de":"Das ist ein gutes Pauschalangebot.","t":"Det er et godt pakketilbud."}
       ]
     },
     {
@@ -4108,7 +4514,14 @@
         {"id":"moving.s07","de":"Wann wird das Internet angeschlossen?","t":"Hvornår bliver internettet tilsluttet?"},
         {"id":"moving.s08","de":"Nach dem Umzug muss man sich bei der Stadt anmelden.","t":"Efter flytningen skal man melde flytning til kommunen."},
         {"id":"moving.s09","de":"Wir haben den Mietvertrag gestern unterschrieben.","t":"Vi skrev under på lejekontrakten i går."},
-        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Møblerne kan ikke komme gennem døren."}
+        {"id":"moving.s10","de":"Die Möbel passen nicht durch die Tür.","t":"Møblerne kan ikke komme gennem døren."},
+        {"id":"moving.s11","de":"Umziehen ist nicht leicht.","t":"Det er ikke let at flytte."},
+        {"id":"moving.s13","de":"Mir fehlt ein Umzugskarton.","t":"Jeg mangler en flyttekasse."},
+        {"id":"moving.s14","de":"Wer will Möbel tragen?","t":"Hvem vil bære møbler?"},
+        {"id":"moving.s15","de":"Die neue Wohnung liegt im Erdgeschoss.","t":"Den nye lejlighed ligger i stueetagen."},
+        {"id":"moving.s17","de":"Wir müssen die Wohnung einrichten.","t":"Vi skal indrette lejligheden."},
+        {"id":"moving.s20","de":"Wir brauchen einen Mietvertrag.","t":"Vi har brug for en lejekontrakt."},
+        {"id":"moving.s23","de":"Ich muss die Waschmaschine anschließen.","t":"Jeg skal tilslutte vaskemaskinen."}
       ]
     },
     {
@@ -4140,7 +4553,11 @@
         {"id":"diet.s07","de":"Am Abend nasche ich zu viel.","t":"Om aftenen småspiser jeg for meget."},
         {"id":"diet.s08","de":"Ist das Gericht vegan?","t":"Er retten vegansk?"},
         {"id":"diet.s09","de":"Er möchte ein paar Kilo abnehmen.","t":"Han vil gerne tabe sig et par kilo."},
-        {"id":"diet.s10","de":"Bitte ohne Salz.","t":"Uden salt, tak."}
+        {"id":"diet.s10","de":"Bitte ohne Salz.","t":"Uden salt, tak."},
+        {"id":"diet.s11","de":"Ist die Milch laktosefrei?","t":"Er mælken laktosefri?"},
+        {"id":"diet.s15","de":"Ist das Essen gesund oder ungesund?","t":"Er maden sund eller usund?"},
+        {"id":"diet.s16","de":"Kalorien sind nicht alles.","t":"Kalorier er ikke alt."},
+        {"id":"diet.s17","de":"Abends will ich immer naschen.","t":"Om aftenen vil jeg altid småspise."}
       ]
     },
     {
@@ -4172,7 +4589,11 @@
         {"id":"forecast.s07","de":"Es weht ein starker Wind.","t":"Der blæser en kraftig vind."},
         {"id":"forecast.s08","de":"Nimm einen Regenschirm mit, es gibt Schauer.","t":"Tag en paraply med, der kommer byger."},
         {"id":"forecast.s09","de":"In den Bergen hat es geschneit.","t":"I bjergene er der faldet sne."},
-        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":"Klimaet her er meget mildt."}
+        {"id":"forecast.s10","de":"Das Klima hier ist sehr mild.","t":"Klimaet her er meget mildt."},
+        {"id":"forecast.s11","de":"Heute Nacht gibt es Frost.","t":"Der kommer frost i nat."},
+        {"id":"forecast.s12","de":"Das ist eine hohe Temperatur.","t":"Det er en høj temperatur."},
+        {"id":"forecast.s15","de":"Die Preise werden steigen.","t":"Priserne vil stige."},
+        {"id":"forecast.s16","de":"Das ist eine gute Vorhersage.","t":"Det er en god vejrudsigt."}
       ]
     },
     {
@@ -4204,7 +4625,12 @@
         {"id":"children.s07","de":"Die Kinder streiten sich oft.","t":"Børnene skændes ofte."},
         {"id":"children.s08","de":"Ich habe den Kinderwagen im Flur geparkt.","t":"Jeg har parkeret barnevognen i gangen."},
         {"id":"children.s09","de":"Man sollte Kinder nicht zu sehr verwöhnen.","t":"Man bør ikke forkæle børn for meget."},
-        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":"Om aftenen går de små tidligt i seng."}
+        {"id":"children.s10","de":"Abends gehen die Kleinen früh schlafen.","t":"Om aftenen går de små tidligt i seng."},
+        {"id":"children.s12","de":"Gibt es hier einen Spielplatz?","t":"Er der en legeplads her?"},
+        {"id":"children.s14","de":"Wir brauchen einen Kinderwagen.","t":"Vi har brug for en barnevogn."},
+        {"id":"children.s16","de":"Er hat eine gute Erziehung bekommen.","t":"Han har fået en god opdragelse."},
+        {"id":"children.s18","de":"Sie will das Kind trösten.","t":"Hun vil trøste barnet."},
+        {"id":"children.s20","de":"Das ist eine wichtige Regel.","t":"Det er en vigtig regel."}
       ]
     },
     {
@@ -4236,7 +4662,15 @@
         {"id":"clubs.s07","de":"Bei der Abstimmung gab es eine klare Mehrheit.","t":"Ved afstemningen var der et klart flertal."},
         {"id":"clubs.s08","de":"Viele Helfer organisieren das Fest.","t":"Mange frivillige organiserer festen."},
         {"id":"clubs.s09","de":"Die Arbeit ist freiwillig und unbezahlt.","t":"Arbejdet er frivilligt og ubetalt."},
-        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Hjælper du med det næste projekt?"}
+        {"id":"clubs.s10","de":"Hilfst du beim nächsten Projekt mit?","t":"Hjælper du med det næste projekt?"},
+        {"id":"clubs.s13","de":"Der Verein hat einen Vorstand.","t":"Foreningen har en bestyrelse."},
+        {"id":"clubs.s15","de":"Eine Spende hilft immer.","t":"En donation hjælper altid."},
+        {"id":"clubs.s17","de":"Ich zahle einen Beitrag.","t":"Jeg betaler et kontingent."},
+        {"id":"clubs.s18","de":"Die Hilfe ist freiwillig.","t":"Hjælpen er frivillig."},
+        {"id":"clubs.s20","de":"Wir wollen Geld sammeln.","t":"Vi vil indsamle penge."},
+        {"id":"clubs.s21","de":"Ich möchte das Fest organisieren.","t":"Jeg vil gerne organisere festen."},
+        {"id":"clubs.s22","de":"Wir leben in einer kleinen Gemeinde.","t":"Vi bor i et lille lokalsamfund."},
+        {"id":"clubs.s24","de":"Morgen ist eine Abstimmung.","t":"Der er en afstemning i morgen."}
       ]
     },
     {
@@ -4268,7 +4702,12 @@
         {"id":"traditions.s07","de":"Das ist ein alter Brauch in unserer Familie.","t":"Det er en gammel skik i vores familie."},
         {"id":"traditions.s08","de":"Die Tradition gibt es seit hundert Jahren.","t":"Traditionen har eksisteret i hundrede år."},
         {"id":"traditions.s09","de":"Beim Festessen tanzen wir bis spät in die Nacht.","t":"Ved festmåltidet danser vi til langt ud på natten."},
-        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":"Kommer du til festen på torvet?"}
+        {"id":"traditions.s10","de":"Kommst du zum Fest auf dem Marktplatz?","t":"Kommer du til festen på torvet?"},
+        {"id":"traditions.s11","de":"Das ist eine alte Tradition.","t":"Det er en gammel tradition."},
+        {"id":"traditions.s13","de":"Durch die Stadt zieht ein Umzug.","t":"Der går et optog gennem byen."},
+        {"id":"traditions.s14","de":"Das ist ein buntes Kostüm.","t":"Det er en farverig udklædning."},
+        {"id":"traditions.s15","de":"Zu Ostern gibt es ein Festessen.","t":"Der er et festmåltid til påske."},
+        {"id":"traditions.s16","de":"Das Kind trägt eine Laterne.","t":"Barnet bærer en lygte."}
       ]
     },
     {
@@ -4300,7 +4739,11 @@
         {"id":"mobility.s07","de":"Ein Bußgeld ist sehr teuer.","t":"En bøde er meget dyr."},
         {"id":"mobility.s08","de":"Ich nutze Carsharing, wenn ich kein Auto brauche.","t":"Jeg bruger bildeling, når jeg ikke har brug for en bil."},
         {"id":"mobility.s09","de":"Man darf auf dieser Straße nicht überholen.","t":"Man må ikke overhale på denne vej."},
-        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Omvejen koster mig næsten en time."}
+        {"id":"mobility.s10","de":"Der Umweg kostet mich fast eine Stunde.","t":"Omvejen koster mig næsten en time."},
+        {"id":"mobility.s14","de":"An der Ecke ist eine Ampel.","t":"Der er et trafiklys på hjørnet."},
+        {"id":"mobility.s16","de":"Ein Fußgänger wartet.","t":"En fodgænger venter."},
+        {"id":"mobility.s17","de":"Dort ist ein Zebrastreifen.","t":"Derovre er der et fodgængerfelt."},
+        {"id":"mobility.s18","de":"Hier müssen wir links abbiegen.","t":"Her skal vi dreje til venstre."}
       ]
     },
     {
@@ -4332,7 +4775,15 @@
         {"id":"conflicts.s07","de":"Sie ist von ihm sehr enttäuscht.","t":"Hun er meget skuffet over ham."},
         {"id":"conflicts.s08","de":"Lass uns das in Ruhe besprechen.","t":"Lad os tale om det i ro og mag."},
         {"id":"conflicts.s09","de":"Wir haben uns endlich wieder vertragen.","t":"Vi har endelig forliget os igen."},
-        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Bebrejdelsen var ikke berettiget."}
+        {"id":"conflicts.s10","de":"Der Vorwurf war nicht berechtigt.","t":"Bebrejdelsen var ikke berettiget."},
+        {"id":"conflicts.s11","de":"Das ist kein Vorwurf.","t":"Det er ikke en bebrejdelse."},
+        {"id":"conflicts.s12","de":"Er will sich entschuldigen.","t":"Han vil undskylde sig."},
+        {"id":"conflicts.s16","de":"Das ist nur ein kleiner Ärger.","t":"Det er kun en lille irritation."},
+        {"id":"conflicts.s17","de":"Er ist ein bisschen beleidigt.","t":"Han er lidt fornærmet."},
+        {"id":"conflicts.s19","de":"Es ist Zeit, sich zu vertragen.","t":"Det er på tide at forliges."},
+        {"id":"conflicts.s20","de":"Wir müssen uns aussprechen.","t":"Vi skal tale ud om det."},
+        {"id":"conflicts.s22","de":"Zwischen uns gibt es ein gutes Verständnis.","t":"Der er en god forståelse mellem os."},
+        {"id":"conflicts.s23","de":"Er trägt eine große Schuld.","t":"Han bærer en stor skyld."}
       ]
     },
     {
@@ -4363,7 +4814,12 @@
         {"id":"negotiate.s07","de":"Der größte Vorteil ist die Lage.","t":"Den største fordel er beliggenheden."},
         {"id":"negotiate.s08","de":"Man hat mir gesagt, dass das Museum montags geschlossen ist.","t":"Jeg har fået at vide, at museet er lukket om mandagen."},
         {"id":"negotiate.s09","de":"Lassen Sie mich darüber nachdenken.","t":"Lad mig lige tænke over det."},
-        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":"Vi er meget tilfredse med løsningen."}
+        {"id":"negotiate.s10","de":"Wir sind mit der Lösung sehr zufrieden.","t":"Vi er meget tilfredse med løsningen."},
+        {"id":"negotiate.s11","de":"Es gibt einen Nachteil.","t":"Der er en ulempe."},
+        {"id":"negotiate.s12","de":"Ich möchte dich überzeugen.","t":"Jeg vil gerne overbevise dig."},
+        {"id":"negotiate.s13","de":"Wir wollen über den Preis verhandeln.","t":"Vi vil forhandle om prisen."},
+        {"id":"negotiate.s15","de":"Er ist mit dem Ergebnis zufrieden.","t":"Han er tilfreds med resultatet."},
+        {"id":"negotiate.s17","de":"Das ist eine vernünftige Lösung.","t":"Det er en fornuftig løsning."}
       ]
     },
     {
@@ -4394,7 +4850,12 @@
         {"id":"environment.s07","de":"Wir verschwenden zu viele Lebensmittel.","t":"Vi spilder for mange fødevarer."},
         {"id":"environment.s08","de":"Jeder trägt eine Verantwortung für die Umwelt.","t":"Alle har et ansvar for miljøet."},
         {"id":"environment.s09","de":"Die Stadt setzt auf erneuerbare Energie.","t":"Byen satser på vedvarende energi."},
-        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":"Selvom det er dyrere, køber jeg lokalt."}
+        {"id":"environment.s10","de":"Auch wenn es teurer ist, kaufe ich regional.","t":"Selvom det er dyrere, køber jeg lokalt."},
+        {"id":"environment.s12","de":"Verschmutzung und Klimawandel sind ein großes Problem.","t":"Forurening og klimaforandringer er et stort problem."},
+        {"id":"environment.s14","de":"Wir müssen Plastik vermeiden.","t":"Vi skal undgå plastik."},
+        {"id":"environment.s15","de":"Es ist falsch, Wasser zu verschwenden.","t":"Det er forkert at spilde vand."},
+        {"id":"environment.s16","de":"Mehr Verbrauch bedeutet mehr CO2-Ausstoß.","t":"Mere forbrug betyder mere CO2-udledning."},
+        {"id":"environment.s17","de":"Eine Plastiktüte ist nicht nötig.","t":"En plastikpose er ikke nødvendig."}
       ]
     },
     {
@@ -4425,7 +4886,10 @@
         {"id":"media.s07","de":"Die Schlagzeile ist übertrieben.","t":"Overskriften er overdrevet."},
         {"id":"media.s08","de":"Ich habe den Eindruck, dass das eine Falschmeldung ist.","t":"Jeg har indtryk af, at det er en falsk nyhed."},
         {"id":"media.s09","de":"Die Meinungsfreiheit ist ein wichtiges Recht.","t":"Ytringsfrihed er en vigtig rettighed."},
-        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":"Der er alt for mange reklamer i appen."}
+        {"id":"media.s10","de":"In der App gibt es viel zu viel Werbung.","t":"Der er alt for mange reklamer i appen."},
+        {"id":"media.s14","de":"Das ist eine gute Schlagzeile.","t":"Det er en god overskrift."},
+        {"id":"media.s15","de":"Die Zeitungen wollen darüber berichten.","t":"Aviserne vil rapportere om det."},
+        {"id":"media.s16","de":"Wir wollen das Ergebnis veröffentlichen.","t":"Vi vil offentliggøre resultatet."}
       ]
     },
     {
@@ -4456,7 +4920,15 @@
         {"id":"interview.s07","de":"Wie hoch ist Ihre Gehaltsvorstellung?","t":"Hvad er din lønforventning?"},
         {"id":"interview.s08","de":"Die Probezeit dauert sechs Monate.","t":"Prøvetiden varer seks måneder."},
         {"id":"interview.s09","de":"Wann könnten Sie anfangen?","t":"Hvornår kan du begynde?"},
-        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":"Vi vender tilbage inden udgangen af ugen."}
+        {"id":"interview.s10","de":"Wir melden uns bis Ende der Woche bei Ihnen.","t":"Vi vender tilbage inden udgangen af ugen."},
+        {"id":"interview.s11","de":"Ich schreibe eine Bewerbung.","t":"Jeg skriver en ansøgning."},
+        {"id":"interview.s13","de":"Ich möchte mich auf diese Stelle bewerben.","t":"Jeg vil gerne søge denne stilling."},
+        {"id":"interview.s16","de":"Morgen habe ich ein Vorstellungsgespräch.","t":"I morgen har jeg en jobsamtale."},
+        {"id":"interview.s17","de":"Das ist eine Stärke, keine Schwäche.","t":"Det er en styrke, ikke en svaghed."},
+        {"id":"interview.s18","de":"Eine gute Ausbildung ist wichtig.","t":"En god uddannelse er vigtig."},
+        {"id":"interview.s20","de":"Es gibt eine Probezeit von drei Monaten.","t":"Der er en prøvetid på tre måneder."},
+        {"id":"interview.s21","de":"Ich mag Teamarbeit.","t":"Jeg kan godt lide teamarbejde."},
+        {"id":"interview.s22","de":"Wir wollen einen neuen Mitarbeiter einstellen.","t":"Vi vil ansætte en ny medarbejder."}
       ]
     },
     {
@@ -4487,7 +4959,14 @@
         {"id":"feelings.s07","de":"In einer Beziehung ist Vertrauen das Wichtigste.","t":"I et forhold er tillid det vigtigste."},
         {"id":"feelings.s08","de":"Sie hat sich im Urlaub verliebt.","t":"Hun blev forelsket på ferien."},
         {"id":"feelings.s09","de":"Ich bin dir sehr dankbar für deine Hilfe.","t":"Jeg er dig meget taknemmelig for din hjælp."},
-        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":"Vær nu ikke så jaloux!"}
+        {"id":"feelings.s10","de":"Sei nicht so eifersüchtig!","t":"Vær nu ikke så jaloux!"},
+        {"id":"feelings.s11","de":"Das ist ein schönes Gefühl.","t":"Det er en dejlig følelse."},
+        {"id":"feelings.s12","de":"Bist du traurig oder glücklich?","t":"Er du ked af det eller glad?"},
+        {"id":"feelings.s13","de":"Es gibt keinen Grund, sich Sorgen zu machen.","t":"Der er ingen grund til at være bekymret."},
+        {"id":"feelings.s14","de":"Wir wollen uns versöhnen.","t":"Vi vil blive gode venner igen."},
+        {"id":"feelings.s15","de":"Ich möchte ihm vertrauen.","t":"Jeg vil gerne stole på ham."},
+        {"id":"feelings.s16","de":"Es ist schön, sich zu verlieben.","t":"Det er dejligt at blive forelsket."},
+        {"id":"feelings.s18","de":"Das werde ich vermissen.","t":"Det vil jeg savne."}
       ]
     },
     {
@@ -4518,7 +4997,13 @@
         {"id":"authorities.s07","de":"Die Botschaft stellt Ihnen einen vorläufigen Ausweis aus.","t":"Ambassaden udsteder et midlertidigt id-kort til dig."},
         {"id":"authorities.s08","de":"Brauche ich eine Kopie für die Versicherung?","t":"Skal jeg bruge en kopi til forsikringen?"},
         {"id":"authorities.s09","de":"Gab es Zeugen?","t":"Var der vidner?"},
-        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":"Fristen udløber på fredag."}
+        {"id":"authorities.s10","de":"Die Frist endet am Freitag.","t":"Fristen udløber på fredag."},
+        {"id":"authorities.s11","de":"Das ist Diebstahl.","t":"Det er et tyveri."},
+        {"id":"authorities.s13","de":"Gibt es in der Stadt eine Botschaft?","t":"Er der en ambassade i byen?"},
+        {"id":"authorities.s14","de":"Man muss das Formular ausfüllen.","t":"Man skal udfylde formularen."},
+        {"id":"authorities.s16","de":"Es gibt einen Zeugen.","t":"Der er et vidne."},
+        {"id":"authorities.s17","de":"Gibt es eine Frist?","t":"Er der en frist?"},
+        {"id":"authorities.s18","de":"Das ist eine vorläufige Lösung.","t":"Det er en midlertidig løsning."}
       ]
     },
     {
@@ -4549,7 +5034,11 @@
         {"id":"lifestyle.s07","de":"Er hat zehn Kilo abgenommen.","t":"Han har tabt ti kilo."},
         {"id":"lifestyle.s08","de":"Seit letztem Jahr bin ich Vegetarierin.","t":"Siden sidste år har jeg været vegetar."},
         {"id":"lifestyle.s09","de":"Es ist schwer, alte Gewohnheiten zu ändern.","t":"Det er svært at ændre gamle vaner."},
-        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":"Nok søvn er lige så vigtigt som sport."}
+        {"id":"lifestyle.s10","de":"Genug Schlaf ist genauso wichtig wie Sport.","t":"Nok søvn er lige så vigtigt som sport."},
+        {"id":"lifestyle.s11","de":"Eine gesunde Ernährung ist wichtig.","t":"En sund kost er vigtig."},
+        {"id":"lifestyle.s13","de":"Es tut gut, sich zu entspannen.","t":"Det er godt at slappe af."},
+        {"id":"lifestyle.s14","de":"Sein Gewicht ist normal.","t":"Hans vægt er normal."},
+        {"id":"lifestyle.s17","de":"Das ist eine schlechte Gewohnheit.","t":"Det er en dårlig vane."}
       ]
     },
     {
@@ -4580,7 +5069,13 @@
         {"id":"tech.s07","de":"Der Bildschirm bleibt schwarz.","t":"Skærmen bliver ved med at være sort."},
         {"id":"tech.s08","de":"Diese App sammelt zu viele Daten.","t":"Denne app samler for mange data."},
         {"id":"tech.s09","de":"Ich habe aus Versehen alle Fotos gelöscht.","t":"Jeg kom til at slette alle billederne."},
-        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":"Du kan downloade filen her."}
+        {"id":"tech.s10","de":"Du kannst die Datei hier herunterladen.","t":"Du kan downloade filen her."},
+        {"id":"tech.s12","de":"Es gibt ein neues Update.","t":"Der er en ny opdatering."},
+        {"id":"tech.s16","de":"Datenschutz ist wichtig.","t":"Databeskyttelse er vigtig."},
+        {"id":"tech.s18","de":"Wo sind meine Einstellungen?","t":"Hvor er mine indstillinger?"},
+        {"id":"tech.s20","de":"Ich brauche einen neuen Bildschirm.","t":"Jeg har brug for en ny skærm."},
+        {"id":"tech.s21","de":"Der Computer kann abstürzen.","t":"Computeren kan gå ned."},
+        {"id":"tech.s24","de":"Hier fehlt eine Datei.","t":"Her mangler en fil."}
       ]
     },
     {
@@ -4611,7 +5106,10 @@
         {"id":"travelrights.s07","de":"Das Zimmer hatte mehrere Mängel.","t":"Værelset havde flere mangler."},
         {"id":"travelrights.s08","de":"Ich verlange eine vollständige Erstattung.","t":"Jeg kræver fuld refusion."},
         {"id":"travelrights.s09","de":"Laut den Bedingungen ist das nicht erlaubt.","t":"Ifølge betingelserne er det ikke tilladt."},
-        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":"Hvis I havde informeret os tidligere, kunne vi have ombooket."}
+        {"id":"travelrights.s10","de":"Hätten Sie uns früher informiert, hätten wir umbuchen können.","t":"Hvis I havde informeret os tidligere, kunne vi have ombooket."},
+        {"id":"travelrights.s16","de":"Das ist ein großer Mangel.","t":"Det er en stor mangel."},
+        {"id":"travelrights.s18","de":"Ich möchte eine Entschädigung verlangen.","t":"Jeg vil kræve en erstatning."},
+        {"id":"travelrights.s20","de":"Die Bedingungen sind klar.","t":"Alle betingelser er klare."}
       ]
     },
     {
@@ -4642,7 +5140,11 @@
         {"id":"society.s07","de":"Man sollte Menschen ohne Vorurteile begegnen.","t":"Man bør møde mennesker uden fordomme."},
         {"id":"society.s08","de":"Gehst du am Sonntag wählen?","t":"Skal du stemme på søndag?"},
         {"id":"society.s09","de":"Viele ältere Menschen machen sich Sorgen um ihre Rente.","t":"Mange ældre er bekymrede for deres pension."},
-        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":"Selvom vi er uenige, respekterer jeg dig."}
+        {"id":"society.s10","de":"Obwohl wir verschiedener Meinung sind, respektiere ich dich.","t":"Selvom vi er uenige, respekterer jeg dig."},
+        {"id":"society.s13","de":"In der Stadt gibt es Wohnungsnot.","t":"Der er boligmangel i byen."},
+        {"id":"society.s16","de":"Das ist nur ein Vorurteil.","t":"Det er kun en fordom."},
+        {"id":"society.s17","de":"Er ist sehr tolerant.","t":"Han er meget tolerant."},
+        {"id":"society.s18","de":"Viele wollen sich engagieren.","t":"Mange vil engagere sig."}
       ]
     },
     {
@@ -4674,7 +5176,14 @@
         {"id":"economy.s07","de":"Der Tourismus ist für die Region sehr wichtig.","t":"Turismen er meget vigtig for regionen."},
         {"id":"economy.s08","de":"Wenn die Nachfrage sinkt, fallen die Preise.","t":"Når efterspørgslen falder, falder priserne."},
         {"id":"economy.s09","de":"Kleine Läden haben es gegen große Ketten schwer.","t":"Små butikker har det svært over for store kæder."},
-        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":"Krisen har kostet mange arbejdspladser."}
+        {"id":"economy.s10","de":"Die Krise hat viele Arbeitsplätze gekostet.","t":"Krisen har kostet mange arbejdspladser."},
+        {"id":"economy.s12","de":"Inflation und Arbeitslosigkeit steigen.","t":"Inflation og arbejdsløshed stiger."},
+        {"id":"economy.s15","de":"Wir zahlen Steuern und Zinsen.","t":"Vi betaler skat og renter."},
+        {"id":"economy.s17","de":"Das Land ist in einer Krise.","t":"Landet er i en krise."},
+        {"id":"economy.s19","de":"Ich bin auch ein Verbraucher.","t":"Jeg er også en forbruger."},
+        {"id":"economy.s20","de":"Zwischen den Ländern gibt es viel Handel.","t":"Der er meget handel mellem landene."},
+        {"id":"economy.s21","de":"Es gibt eine große Nachfrage.","t":"Der er stor efterspørgsel."},
+        {"id":"economy.s23","de":"Er ist Arbeitnehmer.","t":"Han er lønmodtager."}
       ]
     },
     {
@@ -4706,7 +5215,12 @@
         {"id":"politics.s07","de":"Viele junge Menschen interessieren sich nicht für Politik.","t":"Mange unge interesserer sig ikke for politik."},
         {"id":"politics.s08","de":"Die Bürgermeisterin hat eine kurze Rede gehalten.","t":"Borgmesteren holdt en kort tale."},
         {"id":"politics.s09","de":"In einer Demokratie darf jeder seine Meinung sagen.","t":"I et demokrati må alle sige deres mening."},
-        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Hvilket parti vandt valget?"}
+        {"id":"politics.s10","de":"Welche Partei hat die Wahl gewonnen?","t":"Hvilket parti vandt valget?"},
+        {"id":"politics.s11","de":"Das Land hat eine neue Regierung.","t":"Landet har en ny regering."},
+        {"id":"politics.s12","de":"Die Bürger wollen eine Debatte.","t":"Byens borgere vil have en debat."},
+        {"id":"politics.s15","de":"Die Stadt hat einen neuen Bürgermeister.","t":"Byen har en ny borgmester."},
+        {"id":"politics.s16","de":"Morgen gibt es eine Demonstration.","t":"Der er en demonstration i morgen."},
+        {"id":"politics.s17","de":"Das Land hat eine neue Verfassung.","t":"Landet har en ny grundlov."}
       ]
     },
     {
@@ -4738,7 +5252,16 @@
         {"id":"science.s07","de":"Die Forschung braucht mehr Geld.","t":"Forskningen har brug for flere penge."},
         {"id":"science.s08","de":"Welche Erfindung hat die Welt am meisten verändert?","t":"Hvilken opfindelse har forandret verden mest?"},
         {"id":"science.s09","de":"Der Impfstoff wurde in Rekordzeit entwickelt.","t":"Vaccinen blev udviklet på rekordtid."},
-        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":"Jeg interesserer mig meget for rummet."}
+        {"id":"science.s10","de":"Ich interessiere mich sehr für das Weltall.","t":"Jeg interesserer mig meget for rummet."},
+        {"id":"science.s11","de":"Gute Forschung ist teuer.","t":"God forskning er dyr."},
+        {"id":"science.s12","de":"Das ist ein wichtiges Experiment.","t":"Det er et vigtigt eksperiment."},
+        {"id":"science.s13","de":"Er ist ein bekannter Wissenschaftler.","t":"Han er en kendt forsker."},
+        {"id":"science.s14","de":"Das ist eine große Entdeckung.","t":"Det er en stor opdagelse."},
+        {"id":"science.s15","de":"Das ist ein gutes Ergebnis.","t":"Det er et godt resultat."},
+        {"id":"science.s16","de":"Das ist nur eine Hypothese.","t":"Det er kun en hypotese."},
+        {"id":"science.s19","de":"Wir wollen das beweisen.","t":"Vi vil bevise det."},
+        {"id":"science.s20","de":"Sie wollen das Meer erforschen.","t":"De vil udforske havet."},
+        {"id":"science.s21","de":"Es gibt einen Impfstoff.","t":"Der findes en vaccine."}
       ]
     },
     {
@@ -4770,7 +5293,14 @@
         {"id":"art.s07","de":"Moderne Kunst verstehe ich nicht immer.","t":"Moderne kunst forstår jeg ikke altid."},
         {"id":"art.s08","de":"Die Schriftstellerin liest heute Abend aus ihrem neuen Buch.","t":"Forfatteren læser op af sin nye bog i aften."},
         {"id":"art.s09","de":"Das Gedicht hat eine tiefe Bedeutung.","t":"Digtet har en dyb betydning."},
-        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":"Hvornår blev bogen udgivet?"}
+        {"id":"art.s10","de":"Wann wurde das Buch veröffentlicht?","t":"Hvornår blev bogen udgivet?"},
+        {"id":"art.s11","de":"An der Wand hängt ein Gemälde.","t":"Der hænger et maleri på væggen."},
+        {"id":"art.s12","de":"Er ist Künstler.","t":"Han er kunstner."},
+        {"id":"art.s13","de":"Sie schreibt ein Gedicht.","t":"Hun skriver et digt."},
+        {"id":"art.s14","de":"Im Park steht eine Skulptur.","t":"Der står en skulptur i parken."},
+        {"id":"art.s15","de":"Das ist ein Theaterstück mit einer guten Handlung.","t":"Det er et teaterstykke med en god handling."},
+        {"id":"art.s16","de":"Das ist eine interessante Figur.","t":"Det er en interessant figur."},
+        {"id":"art.s20","de":"Sie will ein Buch veröffentlichen.","t":"Hun vil udgive en bog."}
       ]
     },
     {
@@ -4802,7 +5332,8 @@
         {"id":"contracts.s07","de":"Sie haben das Recht, den Vertrag zu widerrufen.","t":"Du har ret til at fortryde kontrakten."},
         {"id":"contracts.s08","de":"Der Vertrag verlängert sich automatisch um ein Jahr.","t":"Kontrakten forlænges automatisk med et år."},
         {"id":"contracts.s09","de":"Ich sollte vielleicht einen Anwalt fragen.","t":"Jeg burde måske spørge en advokat."},
-        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":"Sådan havde vi ikke aftalt det."}
+        {"id":"contracts.s10","de":"Das haben wir so nicht vereinbart.","t":"Sådan havde vi ikke aftalt det."},
+        {"id":"contracts.s11","de":"Hier muss man unterschreiben.","t":"Man skal skrive under her."}
       ]
     },
     {
@@ -4834,7 +5365,13 @@
         {"id":"insurance.s07","de":"Der Beitrag ist dieses Jahr gestiegen.","t":"Præmien er steget i år."},
         {"id":"insurance.s08","de":"Das ist leider nicht abgedeckt.","t":"Det er desværre ikke dækket."},
         {"id":"insurance.s09","de":"Wo finde ich meine Versicherungsnummer?","t":"Hvor finder jeg mit policenummer?"},
-        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":"Ring til hotlinen i en nødsituation."}
+        {"id":"insurance.s10","de":"Rufen Sie im Notfall die Hotline an.","t":"Ring til hotlinen i en nødsituation."},
+        {"id":"insurance.s12","de":"Wir zahlen einen hohen Beitrag.","t":"Vi betaler en høj præmie."},
+        {"id":"insurance.s15","de":"Ich habe eine Police mit einer kleinen Selbstbeteiligung.","t":"Jeg har en police med en lille selvrisiko."},
+        {"id":"insurance.s17","de":"Ist das eine Haftpflichtversicherung?","t":"Er det en ansvarsforsikring?"},
+        {"id":"insurance.s18","de":"Man kann nicht alles abdecken.","t":"Man kan ikke dække alt."},
+        {"id":"insurance.s20","de":"Ich spreche mit einem Sachbearbeiter.","t":"Jeg taler med en sagsbehandler."},
+        {"id":"insurance.s21","de":"Gibt es eine Hotline?","t":"Er der en hotline?"}
       ]
     },
     {
@@ -4866,7 +5403,14 @@
         {"id":"urban.s07","de":"Die Luftverschmutzung ist im Winter am schlimmsten.","t":"Luftforureningen er værst om vinteren."},
         {"id":"urban.s08","de":"Seit es die Fußgängerzone gibt, ist es viel ruhiger.","t":"Siden gågaden kom, er her meget mere roligt."},
         {"id":"urban.s09","de":"Die Stadt braucht mehr Grünflächen.","t":"Byen har brug for flere grønne områder."},
-        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":"Jeg kunne aldrig bo i en storby."}
+        {"id":"urban.s10","de":"Ich könnte nie in einer Großstadt leben.","t":"Jeg kunne aldrig bo i en storby."},
+        {"id":"urban.s11","de":"Öffentliche Verkehrsmittel sind billig.","t":"Offentlig transport er billig."},
+        {"id":"urban.s12","de":"Im Zentrum gibt es eine Fußgängerzone.","t":"Der er en gågade i centrum."},
+        {"id":"urban.s14","de":"Hier gibt es eine Grünfläche.","t":"Her er der et grønt område."},
+        {"id":"urban.s15","de":"Das ist ein ruhiger Vorort.","t":"Det er en rolig forstad."},
+        {"id":"urban.s16","de":"Lärm und Luftverschmutzung sind ein Problem.","t":"Støj og luftforurening er et problem."},
+        {"id":"urban.s17","de":"Ich suche einen Parkplatz.","t":"Jeg leder efter en parkeringsplads."},
+        {"id":"urban.s20","de":"Es gibt eine gute Anbindung an die Stadt.","t":"Der er en god forbindelse til byen."}
       ]
     },
     {
@@ -4898,7 +5442,16 @@
         {"id":"tourism.s07","de":"Wir reisen lieber abseits der bekannten Orte.","t":"Vi rejser helst væk fra de kendte steder."},
         {"id":"tourism.s08","de":"Kreuzfahrtschiffe bringen tausende Besucher auf einmal.","t":"Krydstogtskibe bringer tusindvis af besøgende på én gang."},
         {"id":"tourism.s09","de":"Wie kann man nachhaltiger reisen?","t":"Hvordan kan man rejse mere bæredygtigt?"},
-        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":"Som gæst bør man opføre sig respektfuldt."}
+        {"id":"tourism.s10","de":"Als Gast sollte man sich respektvoll verhalten.","t":"Som gæst bør man opføre sig respektfuldt."},
+        {"id":"tourism.s11","de":"Tourismus bringt Einnahmen.","t":"Turisme giver indtægter."},
+        {"id":"tourism.s14","de":"Wir mieten eine Ferienwohnung.","t":"Vi lejer en ferielejlighed."},
+        {"id":"tourism.s15","de":"Im Hafen liegt ein Kreuzfahrtschiff.","t":"Der ligger et krydstogtskib i havnen."},
+        {"id":"tourism.s16","de":"Das ist eine schöne Landschaft.","t":"Det er et smukt landskab."},
+        {"id":"tourism.s17","de":"Die Stadt hat eine Touristensteuer.","t":"Byen har en turistskat."},
+        {"id":"tourism.s18","de":"Jetzt ist Nebensaison.","t":"Det er lavsæson nu."},
+        {"id":"tourism.s19","de":"Wir wollen niemanden verdrängen.","t":"Vi vil ikke fortrænge nogen."},
+        {"id":"tourism.s20","de":"Ökotourismus ist besser als Massentourismus.","t":"Økoturisme er bedre end masseturisme."},
+        {"id":"tourism.s21","de":"Er ist sehr respektvoll.","t":"Han er meget respektfuld."}
       ]
     },
     {
@@ -4930,7 +5483,15 @@
         {"id":"meetings.s07","de":"Die Zahlen sehen besser aus als erwartet.","t":"Tallene ser bedre ud end ventet."},
         {"id":"meetings.s08","de":"Hat jemand noch Fragen?","t":"Har nogen flere spørgsmål?"},
         {"id":"meetings.s09","de":"Da stimme ich Ihnen nicht ganz zu.","t":"Der er jeg ikke helt enig med dig."},
-        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":"Vi skal træffe en beslutning i dag."}
+        {"id":"meetings.s10","de":"Wir müssen heute noch eine Entscheidung treffen.","t":"Vi skal træffe en beslutning i dag."},
+        {"id":"meetings.s11","de":"Das ist eine gute Präsentation.","t":"Det er en god præsentation."},
+        {"id":"meetings.s12","de":"Haben wir eine Tagesordnung?","t":"Har vi en dagsorden?"},
+        {"id":"meetings.s13","de":"Wer schreibt das Protokoll?","t":"Hvem skriver referat?"},
+        {"id":"meetings.s15","de":"Feedback ist wichtig.","t":"Feedback er vigtigt."},
+        {"id":"meetings.s17","de":"Wir müssen heute entscheiden.","t":"Vi skal beslutte det i dag."},
+        {"id":"meetings.s18","de":"Das ist ein wichtiger Punkt.","t":"Det er et vigtigt punkt."},
+        {"id":"meetings.s19","de":"Da kann ich nur zustimmen.","t":"Det kan jeg kun være enig i."},
+        {"id":"meetings.s21","de":"Ich möchte das kurz zusammenfassen.","t":"Jeg vil gerne kort opsummere det."}
       ]
     },
     {
@@ -4962,7 +5523,16 @@
         {"id":"history.s07","de":"Wir haben die Ruinen eines römischen Tempels besichtigt.","t":"Vi besøgte ruinerne af et romersk tempel."},
         {"id":"history.s08","de":"Aus der Geschichte kann man viel lernen.","t":"Man kan lære meget af historien."},
         {"id":"history.s09","de":"Die Revolution hat das Land völlig verändert.","t":"Revolutionen forandrede landet fuldstændigt."},
-        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":"Her har der været fred i halvfjerds år."}
+        {"id":"history.s10","de":"Seit siebzig Jahren herrscht hier Frieden.","t":"Her har der været fred i halvfjerds år."},
+        {"id":"history.s11","de":"Das war ein langer Krieg.","t":"Det var en lang krig."},
+        {"id":"history.s12","de":"Damals gab es einen König.","t":"Dengang var der en konge."},
+        {"id":"history.s13","de":"Auf dem Platz steht ein Denkmal.","t":"Der står et mindesmærke på pladsen."},
+        {"id":"history.s14","de":"Hier steht eine alte Mauer.","t":"Her står en gammel mur."},
+        {"id":"history.s15","de":"Die Antike ist eine wichtige Epoche.","t":"Antikken er en vigtig epoke."},
+        {"id":"history.s16","de":"Die Insel ist eine ehemalige Kolonie.","t":"Øen er en tidligere koloni."},
+        {"id":"history.s17","de":"Es gab eine Revolution.","t":"Der var en revolution."},
+        {"id":"history.s18","de":"Hier liegt eine alte Ruine.","t":"Her ligger en gammel ruin."},
+        {"id":"history.s20","de":"Er ist Historiker.","t":"Han er historiker."}
       ]
     },
     {
@@ -4994,7 +5564,13 @@
         {"id":"climate.s07","de":"Klimaschutz kostet Geld, aber er lohnt sich.","t":"Klimabeskyttelse koster penge, men det kan betale sig."},
         {"id":"climate.s08","de":"Die Politik muss sich an die Folgen anpassen.","t":"Politikken må tilpasse sig konsekvenserne."},
         {"id":"climate.s09","de":"Das Artensterben nimmt dramatisch zu.","t":"Udryddelsen af arter tager dramatisk til."},
-        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Bæredygtig økonomi er fremtiden."}
+        {"id":"climate.s10","de":"Nachhaltiges Wirtschaften ist die Zukunft.","t":"Bæredygtig økonomi er fremtiden."},
+        {"id":"climate.s11","de":"CO2 ist ein Treibhausgas.","t":"CO2 er en drivhusgas."},
+        {"id":"climate.s13","de":"Das ist ein großer Gletscher.","t":"Det er en stor gletsjer."},
+        {"id":"climate.s14","de":"Gestern gab es eine Überschwemmung.","t":"I går var der en oversvømmelse."},
+        {"id":"climate.s16","de":"Wir brauchen eine Energiewende.","t":"Vi har brug for en energiomstilling."},
+        {"id":"climate.s20","de":"Eine Anpassung ist nötig.","t":"En tilpasning er nødvendig."},
+        {"id":"climate.s21","de":"Das Artensterben ist ein großes Problem.","t":"Udryddelse af arter er et stort problem."}
       ]
     },
     {
@@ -5026,7 +5602,13 @@
         {"id":"workplace.s07","de":"Die Weiterbildung findet online statt.","t":"Efteruddannelsen foregår online."},
         {"id":"workplace.s08","de":"Wir haben heute eine Videokonferenz mit dem Team.","t":"Vi har en videokonference med teamet i dag."},
         {"id":"workplace.s09","de":"Er möchte im nächsten Jahr kündigen.","t":"Han vil sige op næste år."},
-        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"Balancen mellem arbejde og fritid er meget vigtig for mig."}
+        {"id":"workplace.s10","de":"Die Work-Life-Balance ist mir sehr wichtig.","t":"Balancen mellem arbejde og fritid er meget vigtig for mig."},
+        {"id":"workplace.s11","de":"Homeoffice ist praktisch.","t":"Hjemmearbejde er praktisk."},
+        {"id":"workplace.s12","de":"Teamleitung ist nicht leicht.","t":"Teamledelse er ikke let."},
+        {"id":"workplace.s13","de":"Ich habe viele Überstunden.","t":"Jeg har meget overtid."},
+        {"id":"workplace.s15","de":"Das tägliche Pendeln ist anstrengend.","t":"Daglig pendling er trættende."},
+        {"id":"workplace.s16","de":"Die Firma bietet Weiterbildung an.","t":"Firmaet tilbyder efteruddannelse."},
+        {"id":"workplace.s18","de":"Das ist ein guter Arbeitsplatz.","t":"Det er en god arbejdsplads."}
       ]
     },
     {
@@ -5058,7 +5640,11 @@
         {"id":"integration.s07","de":"Die Herkunft spielt für mich keine Rolle.","t":"Herkomst betyder ikke noget for mig."},
         {"id":"integration.s08","de":"Er hat die Staatsbürgerschaft vor zwei Jahren bekommen.","t":"Han fik statsborgerskab for to år siden."},
         {"id":"integration.s09","de":"Jeder soll am gesellschaftlichen Leben teilhaben können.","t":"Alle skal kunne deltage i det sociale liv."},
-        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Et sprogkursus hjælper med at falde til."}
+        {"id":"integration.s10","de":"Ein Sprachkurs hilft beim Ankommen.","t":"Et sprogkursus hjælper med at falde til."},
+        {"id":"integration.s11","de":"Migration ist ein großes Thema.","t":"Migration er et stort emne."},
+        {"id":"integration.s12","de":"Er ist Einwanderer.","t":"Han er indvandrer."},
+        {"id":"integration.s17","de":"Er hat eine starke Bindung an die Stadt.","t":"Han har et stærkt tilhørsforhold til byen."},
+        {"id":"integration.s18","de":"Er möchte Asyl beantragen.","t":"Han vil søge asyl."}
       ]
     },
     {
@@ -5090,7 +5676,12 @@
         {"id":"healthcare.s07","de":"Die Operation war erfolgreich.","t":"Operationen lykkedes."},
         {"id":"healthcare.s08","de":"Die Pflege zu Hause übernehmen oft Angehörige.","t":"Plejen derhjemme varetages ofte af pårørende."},
         {"id":"healthcare.s09","de":"Vorsorgeuntersuchungen sind wichtig.","t":"Forebyggende undersøgelser er vigtige."},
-        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Til recepten betaler man en lille egenbetaling."}
+        {"id":"healthcare.s10","de":"Für das Rezept zahlt man eine kleine Zuzahlung.","t":"Til recepten betaler man en lille egenbetaling."},
+        {"id":"healthcare.s11","de":"Hast du eine Krankenkasse?","t":"Har du en sygesikring?"},
+        {"id":"healthcare.s15","de":"Wann ist Sprechstunde?","t":"Hvornår er der konsultationstid?"},
+        {"id":"healthcare.s16","de":"Das war eine schwere Operation.","t":"Det var en svær operation."},
+        {"id":"healthcare.s17","de":"In der Nähe ist ein Krankenhaus.","t":"Der er et sygehus i nærheden."},
+        {"id":"healthcare.s19","de":"Vorsorge ist besser als Behandlung.","t":"Forebyggelse er bedre end behandling."}
       ]
     },
     {
@@ -5122,7 +5713,10 @@
         {"id":"values.s07","de":"Die Kirche ist am Sonntag geöffnet.","t":"Kirken er åben om søndagen."},
         {"id":"values.s08","de":"Ein Gebet gibt vielen Menschen Trost.","t":"En bøn giver mange mennesker trøst."},
         {"id":"values.s09","de":"Mitgefühl ist eine wichtige Eigenschaft.","t":"Medfølelse er en vigtig egenskab."},
-        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Spørgsmålet om livets mening er stadig åbent."}
+        {"id":"values.s10","de":"Die Frage nach dem Sinn des Lebens bleibt offen.","t":"Spørgsmålet om livets mening er stadig åbent."},
+        {"id":"values.s11","de":"Das ist ein starker Glaube.","t":"Det er en stærk tro."},
+        {"id":"values.s12","de":"Ethik und Moral sind wichtig.","t":"Etik og moral er vigtige."},
+        {"id":"values.s14","de":"Alle wollen Gerechtigkeit und Respekt.","t":"Alle vil have retfærdighed og respekt."}
       ]
     }
   ],
