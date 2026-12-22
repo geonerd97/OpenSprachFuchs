@@ -10,11 +10,11 @@ OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duo
 
 ## Screenshots
 
-| Lernweg mit Stufen | Lektion | Gespräch |
+| Lernweg | Lektion | Gespräch |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/lernweg.webp" width="220" alt="Lernweg mit Stufen-Reitern A1 bis B2 und dem Fuchs neben der aktuellen Lektion"> | <img src="docs/screenshots/lektion.webp" width="220" alt="Bildaufgabe mit richtiger Antwort"> | <img src="docs/screenshots/gespraech.webp" width="220" alt="Gespräch im Restaurant auf Italienisch"> |
-| **Geschafft!** | **Üben & Gespräche** | **Widget** |
-| <img src="docs/screenshots/ergebnis.webp" width="220" alt="Ergebnis mit jubelndem Fuchs"> | <img src="docs/screenshots/ueben.webp" width="220" alt="Gesprächs-Kategorien im Üben-Tab"> | <img src="docs/screenshots/widget.webp" width="220" alt="Widget mit Serie und Tagesziel auf dem Startbildschirm"> |
+| <img src="docs/screenshots/lernweg.webp" width="220" alt="Lernweg als Weg durch den Wald: geschaffte Lektionen sind Bäume, der Fuchs steht an der aktuellen Lektion"> | <img src="docs/screenshots/lektion.webp" width="220" alt="Bildaufgabe mit richtiger Antwort"> | <img src="docs/screenshots/gespraech.webp" width="220" alt="Gespräch im Restaurant auf Italienisch"> |
+| **Geschafft!** | **Üben mit Wortwald** | **Widget** |
+| <img src="docs/screenshots/ergebnis.webp" width="220" alt="Ergebnis einer Lektion mit Baum und Fuchs"> | <img src="docs/screenshots/ueben.webp" width="220" alt="Üben-Tab mit Wortwald und Tagesaufgaben"> | <img src="docs/screenshots/widget.webp" width="220" alt="Widget mit Serie und Tagesziel auf dem Startbildschirm"> |
 
 ## Funktionen
 
@@ -156,7 +156,7 @@ Releases müssen immer mit **demselben Schlüssel** signiert sein, sonst lassen 
    keyAlias=opensprachfuchs
    keyPassword=…
    ```
-3. In [`android/app/build.gradle.kts`](android/app/build.gradle.kts) `versionCode` um 1 erhöhen und `versionName` setzen, z. B. `0.0.2`.
+3. In [`android/app/build.gradle.kts`](android/app/build.gradle.kts) `versionCode` um 1 erhöhen und `versionName` setzen, z. B. `0.3.1`. Die Release-Notizen als `docs/releases/<versionName>.md` anlegen; die ersten sechs Stichpunkte zeigt die App unter „Was ist neu“.
 4. Bauen und veröffentlichen. Das braucht die [GitHub CLI](https://cli.github.com) und `gh auth login`:
    ```bash
    tools/release.sh

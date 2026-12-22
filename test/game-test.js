@@ -812,6 +812,11 @@ g.view = "home";
     if (!p0.includes('class="trail"') || !p0.includes('class="tbubble') || !p0.includes("Lektion 1 · ") || !p0.includes('class="path-fox trail-fox')) fail("Lernweg ohne Waldpfad, Fuchs oder Start");
     if (p0.includes("Gieß") || p0.includes("sagt der Fuchs") || p0.includes("Fuchs sagt")) fail("Lernweg mit verspielten Texten");
     if ((p0.match(/class="node tree-node current/g) || []).length !== 1) fail("Nicht genau eine aktuelle Lektion auf dem Pfad");
+    // The den's bubble needs room beside it on a phone: the den stands near the edge, not in the middle.
+    g.cs().progress[g.UNITS()[0].id] = 10;
+    const den = g.homeHTML().match(/class="tnode" style="left:(\d+)%[^>]*><button class="node tree-node bonus-node current/);
+    if (!den || Math.abs(den[1] - 50) < 20) fail("Fuchsbau lässt der Sprechblase zu wenig Platz", den && den[1]);
+    g.cs().progress = {};
     if (g.treeKind(0).id !== "green" || g.treeKind(4).id !== "snow" || g.treeKind(5).id !== "green") fail("Baumarten gehen nicht reihum");
     const s0 = g.nextStep();
     g.click("start", { u: String(s0.u), l: String(s0.l) });

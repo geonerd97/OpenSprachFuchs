@@ -14,6 +14,9 @@ remote=$(git remote -v | awk -v r="github.com[/:]$repo(\\.git)? " '$0 ~ r && /\(
 [ -n "$remote" ] || { echo "Kein git-Remote für github.com/$repo gefunden."; exit 1; }
 tag="v$version"
 if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then echo "Release $tag gibt es schon. Erst versionCode und versionName erhöhen."; exit 1; fi
+# The bullet points become "Was ist neu" in the app's update dialog (the first six, see releaseNotes in account.js).
+notes="docs/releases/$version.md"
+[ -f "$notes" ] || { echo "Release-Notizen fehlen: $notes anlegen (Stichpunkte, die ersten sechs zeigt die App)."; exit 1; }
 if [ -n "$(git status --porcelain)" ]; then echo "Es gibt nicht committete Änderungen. Bitte erst committen."; exit 1; fi
 
 echo "Tests …"
@@ -30,5 +33,5 @@ git push "$remote" "$tag"
 # Versions below 1.0 are experimental and published as pre-releases.
 flags=()
 case "$version" in 0.*) flags+=(--prerelease); title="OpenSprachFuchs $version (experimentell)";; *) title="OpenSprachFuchs $version";; esac
-gh release create "$tag" --repo "$repo" "$out" --title "$title" --generate-notes ${flags[@]+"${flags[@]}"}
+gh release create "$tag" --repo "$repo" "$out" --title "$title" --notes-file "$notes" ${flags[@]+"${flags[@]}"}
 echo "Fertig: Release $tag veröffentlicht."

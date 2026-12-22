@@ -45,7 +45,8 @@ function wordTreeSVG(level, kind) {
    One wooden sign per unit. The unit being learned is a winding trail: its lessons as trees in a zigzag, then the den
    (bonus station) and, once all is done, the trophy (mastery, optional). Finished units shrink to a row of small trees,
    locked ones to a row of seeds, so a level of 25 units stays short. Positions are fixed numbers, nothing is measured. */
-const TRAIL_X = [30, 68, 34, 70, 28, 66, 36, 72, 30, 64, 50, 50];
+// The den (after the ten lessons) stands near the edge, so the bubble beside it has room for its longer text.
+const TRAIL_X = [30, 68, 34, 70, 28, 66, 36, 72, 30, 64, 22, 50];
 const TRAIL_ROW = 100, TRAIL_CUR = 136;
 function trailCurve(pts) {
   let d = `M${pts[0][0]} ${pts[0][1]}`;

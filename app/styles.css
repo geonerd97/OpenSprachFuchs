@@ -3,7 +3,7 @@
 /* No visible scroll bars (the page and inner lists still scroll by swiping). */
 html, * { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
-/* Layout: sticky stats bar, lesson path as a winding column of round nodes; lessons take over the screen with a fixed check bar at the bottom. */
+/* Layout: sticky stats bar, lesson path as a trail through the woods; lessons take over the screen with a fixed check bar at the bottom. */
 :root {
   --bg: #EEF3E6; --surface: #FFFFFF; --surface-2: #F3F6EE; --line: #D5E2C6; --ink: #1F2A1C; --ink-2: #4E5B47; --on-accent: #FFFFFF;
   --accent: #2F5D3A; --accent-deep: #1E3D26; --accent-soft: #DCE6D2;
@@ -113,8 +113,6 @@ svg { flex-shrink: 0; }
    optional mastery. The current lesson breathes a halo, which stops under "Bewegung reduzieren" like everything else. */
 .node.shake { animation: shake .35s; }
 /* opacity: 0 is the resting state, so with "Bewegung reduzieren" no halo is left standing around the tile. */
-@keyframes halo { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
-@keyframes bob { 50% { transform: translateY(-5px); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
 /* Lesson */
@@ -266,7 +264,6 @@ button.langchip:hover { border-color: var(--accent); color: var(--accent); }
 .statbtn { border: 0; background: none; padding: .2rem .3rem; border-radius: 10px; font: inherit; cursor: pointer; }
 .statbtn:hover { background: var(--surface-2); }
 .btn.heartbtn { --c: var(--heart); --cd: #A3292E; }
-.mutebtn.on { color: var(--bad); background: var(--bad-soft); }
 .search { width: 100%; box-sizing: border-box; border: 2px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: 600 1rem var(--body); padding: .6rem .8rem; }
 .pin-input { text-align: center; letter-spacing: .5em; font-size: 1.4rem; font-weight: 800; }
 .modal details summary { cursor: pointer; font-weight: 800; padding: .4rem 0; }
@@ -461,7 +458,7 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .qrbox { display: grid; gap: .5rem; justify-items: center; }
 .qr { background: #fff; border-radius: 12px; padding: 4px; width: min(200px, 70vw); height: auto; }
 
-/* Bonus stations (games.js): the fifth node of a unit and the mini games. */
+/* Bonus stations (games.js): the mini games. */
 .ws-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; width: min(100%, 380px); margin-inline: auto; touch-action: manipulation; }
 .ws-cell { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 800; font-size: clamp(.85rem, 4.4vw, 1.15rem); padding: 0; color: var(--ink); }
 .ws-cell.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
@@ -483,8 +480,7 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .story-line { display: flex; gap: .5rem; align-items: flex-start; margin: 0; font-size: 1.12rem; line-height: 1.6; }
 .story-line details { font-size: .85rem; color: var(--ink-2); }
 
-/* ---------- Redesign "Rhythmus" (2026-12): fox row on the path, the Today tab, week streak, memory, lesson extras ---------- */
-/* After the generic fox rules, so the fox stands in its row instead of beside the old column. */
+/* ---------- Week streak, memory, gifts, lesson extras (2026-12) ---------- */
 .stat small { font-size: .7rem; font-weight: 800; opacity: .8; margin-left: .05rem; }
 
 
@@ -510,7 +506,8 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .week-head { display: flex; align-items: center; gap: .9rem; }
 .week-flame { position: relative; display: grid; place-items: center; color: var(--flame); flex: none; }
 .week-flame b { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); color: #fff; font: 800 .85rem var(--display); }
-.week-flame.off { color: var(--lock-deep); }
+.week-flame.off { color: var(--seed-2); }
+.week-flame.off b { color: var(--ink); }
 .wdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
 .wd { display: grid; justify-items: center; gap: .2rem; }
 .wd i { width: 100%; max-width: 40px; aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); border: 2px solid var(--line); color: #17142B; }
@@ -518,7 +515,6 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .wd.today i { border-color: var(--accent); border-width: 3px; }
 .wd small { font-size: .75rem; color: var(--ink-2); font-weight: 800; }
 .wdays.big { width: 100%; }
-.goalrow { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
 .stepper { display: inline-flex; align-items: center; gap: .4rem; font-variant-numeric: tabular-nums; }
 .stepper .iconbtn { width: 2.2rem; height: 2.2rem; justify-content: center; align-items: center; border: 2px solid var(--line); border-radius: 12px; font-size: 1.2rem; font-weight: 800; color: var(--ink); }
 .stepper .iconbtn:disabled { opacity: .4; cursor: default; }
@@ -527,8 +523,7 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .seg button { border: 0; background: none; padding: .35rem .6rem; font-weight: 800; font-size: .85rem; color: var(--ink-2); }
 .seg button.on { background: var(--accent); color: var(--on-accent); }
 
-/* Memory: one tile per word of the unit. The fill height and the colour both show the stage (never colour alone);
-   in dark mode the scale is reversed (strong = light), see docs/farben-und-darkmode.md. */
+/* The head and the numbers of the word forest ("Üben"). */
 .mem-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
 .mem-head small { color: var(--ink-2); font-weight: 700; text-align: right; }
 .memstats { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .9rem; color: var(--ink-2); font-weight: 700; }
@@ -537,7 +532,6 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .memstats .due b { color: var(--gold-deep); }
 .memacts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .memacts .btn { min-width: 0; padding-inline: .5rem; }
-/* Today fits on one phone screen without scrolling (360 × 720 and up): tighter spacing above the tab bar. */
 
 /* Lesson extras: sound off for this lesson, the unit a mixed task comes from, the reason for an answer, how sure. */
 .quietbtn { align-items: center; gap: .3rem; font-weight: 800; font-size: .85rem; }
