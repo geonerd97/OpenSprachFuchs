@@ -563,6 +563,9 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .langchip .lang-name { font-weight: 700; letter-spacing: 0; text-transform: none; font-size: .8rem; }
 @media (max-width: 400px) { .langchip .lang-name { display: none; } }
 .stat.week { color: var(--accent); }
+.duebar { display: flex; justify-content: space-between; align-items: center; gap: .8rem; width: calc(100% - 32px); max-width: 608px; margin: 0 auto .6rem; min-height: 40px;
+  background: var(--gold-soft); color: var(--ink); border: 2px solid var(--gold); border-radius: 12px; padding: .3rem .8rem; font-size: .9rem; font-weight: 700; text-align: left; }
+.duebar b { color: var(--gold-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .unit { display: grid; gap: .7rem; min-width: 0; }
 .sign { display: flex; justify-content: space-between; align-items: center; gap: .8rem; background: var(--wood); color: var(--wood-ink); border-radius: 14px;
   padding: .75rem .95rem; box-shadow: 0 4px 0 var(--wood-deep); position: relative; }

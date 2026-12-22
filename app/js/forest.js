@@ -98,7 +98,7 @@ function trailHTML(u, ui_) {
     const it = items[cur], [x, cy] = pts[cur], right = x < 50;
     const what = it.bonus ? `Sonderstation · ${bk === "story" ? esc(storyFor(u.id).title) : info.name}` : `Lektion ${it.li + 1} · ${esc(it.lesson.name)}`;
     const go = it.bonus ? `<button class="btn wide" data-act="bonus" data-u="${ui_}">Spielen</button>` : `<button class="btn wide" data-act="start" data-u="${ui_}" data-l="${it.li}">Start</button>`;
-    fox = `<button class="path-fox trail-fox ${Date.now() < (ui.foxHopUntil || 0) ? "hop" : ""}" style="top:${cy}px;left:calc(${x}% ${right ? "+ 38px" : "- 94px"})" data-act="fox" aria-label="Fuchs: ${esc(foxLine())}">${foxFigureHTML(56)}</button>
+    fox = `<button class="path-fox trail-fox ${Date.now() < (ui.foxHopUntil || 0) ? "hop" : ""}" style="top:${cy}px;left:calc(${x}% ${right ? "+ 38px" : "- 94px"})" data-act="fox" aria-label="Fuchs">${foxFigureHTML(56)}</button>
       <div class="tbubble" style="top:${cy}px;${right ? `left:calc(${x}% + 94px);right:0` : `left:0;right:calc(${100 - x}% + 94px)`}"><b>${what}</b>${go}</div>`;
   }
   return `<div class="trail" style="height:${H}px">${trail}${nodes}${fox}</div>`;

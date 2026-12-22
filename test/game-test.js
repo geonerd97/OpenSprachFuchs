@@ -174,15 +174,25 @@ for (const code of codes) {
   g.cs().progress = {}; g.ui.level = null;
 }
 
-// The fox: next to the current lesson on the path, a new line when tapped, cheering on the result screen.
+// The fox: next to the current lesson on the path, hops when tapped, cheering on the result screen.
 {
   g.setCourse("es"); g.st.course = "es"; g.view = "home"; g.ui.tab = "path"; g.ui.level = null; g.ui.pop = null;
   const before = g.homeHTML();
   if ((before.match(/class="path-fox/g) || []).length !== 1 || !before.includes("img/fox.webp")) fail("Fuchs auf dem Lernweg fehlt");
-  const say = h => (h.match(/aria-label="Fuchs: ([^"]*)"/) || [])[1];
+  // Due words: announced in the top bar of the path. The fox only hops, it never starts a round by surprise.
+  g.st.courses.es = { progress: { [g.UNITS()[0].id]: 3 }, mistakes: [] };
+  if (g.homeHTML().includes('class="duebar"')) fail("Hinweis auf fällige Vokabeln ohne fällige Vokabeln");
+  const dueIds = g.UNITS()[0].words.slice(0, 5).map(w => "w:" + w.id);
+  dueIds.forEach((k, i) => { g.srs()[k] = { box: 1, due: Date.now() + (i ? 1 : -1) * 864e5 }; });
+  if (!g.homeHTML().includes("1 Vokabel fällig")) fail("Einzahl im Hinweis auf fällige Vokabeln falsch");
+  dueIds.forEach(k => { g.srs()[k].due = Date.now() - 1000; });
+  if (!g.homeHTML().includes("5 Vokabeln fällig") || !g.homeHTML().includes('data-act="review"')) fail("Lernweg nennt fällige Vokabeln nicht");
   g.click("fox");
-  const after = g.homeHTML();
-  if (!after.includes("path-fox") || say(after) === say(before) || !after.includes(" hop")) fail("Fuchs reagiert nicht aufs Antippen", say(before), say(after));
+  if (g.view !== "home" || !g.homeHTML().includes(" hop")) fail("Fuchs hüpft beim Antippen nicht oder startet eine Runde", g.view);
+  g.ui.tab = "practice"; if (g.homeHTML().includes('class="duebar"')) fail("Hinweis auf fällige Vokabeln außerhalb des Lernwegs"); g.ui.tab = "path";
+  g.click("review");
+  if (g.view !== "lesson" || g.L.kind !== "training" || ![g.L.cur, ...g.L.queue].some(x => dueIds.includes(x.key))) fail("Wiederholen übt die fälligen Vokabeln nicht");
+  g.view = "home"; g.L = null; g.st.courses.es = { progress: {}, mistakes: [] };
 }
 
 // Shared answer helper for flows below: answers every task of the running round of game `gm` correctly through the

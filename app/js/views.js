@@ -110,6 +110,11 @@ function ring(reached) {
     <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${reached ? 0 : c}" transform="rotate(-90 32 32)"/>
     <g transform="translate(20 20)" style="color:var(--gold)">${reached ? I.check(24) : I.star(24)}</g></svg>`;
 }
+/* Words due for repetition, from all open units. In the sticky top bar, because the path scrolls to the current lesson. */
+function dueBarHTML() {
+  const n = dueWords().length;
+  return n ? `<button class="duebar" data-act="review"><span>${n} ${n === 1 ? "Vokabel" : "Vokabeln"} fällig</span><b>Wiederholen</b></button>` : "";
+}
 function homeHTML() {
   const mistakes = cs().mistakes.length, ws = weekStreak();
   let nextH = "";
@@ -119,7 +124,7 @@ function homeHTML() {
       <div class="stats">
         <button class="stat week statbtn" data-act="week" title="Diese Woche ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge" aria-label="Woche: ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge">${I.cal(18)}${weekCount()}/${weekGoal()}</button>
         <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">${I.gem(18)}${st.gems}</button>
-        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div></header>
+        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${ui.tab === "path" ? dueBarHTML() : ""}</header>
     <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
     <nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
       <span class="tab-ico" aria-hidden="true">${t.ico(24)}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav>`;
@@ -705,20 +710,7 @@ function dialogsHTML() {
   }).join("");
   return `<div class="panel"><h3>Gespräche</h3>${rows}</div>`;
 }
-/* The fox from the logo: next to the current lesson on the path (tap it), cheering after every round, a bit sad when it didn't work out. */
-const FOX_HELLO = { en: "Let's go!", fr: "Allez, on y va!", es: "¡Vamos!", it: "Andiamo!", pt: "Vamos lá!", hr: "Idemo!", da: "Kom så!", tr: "Hadi gidelim!", nl: "Daar gaan we!" };
-function foxLine() {
-  const due = dueWords().length;
-  if (due) return `${due} ${due === 1 ? "Vokabel ist" : "Vokabeln sind"} fällig. Tipp mich an!`;
-  const lines = [FOX_HELLO[CODE] || "Los geht's!", "Ich glaub an dich!", "Drei kurze Runden reichen schon!", "Du schaffst das!", "Auf zur nächsten Lektion!"];
-  const ws = weekStreak();
-  if (ws > 1) lines.push(`🔥 ${ws} Wochen in Folge!`);
-  if (weekCount() >= weekGoal()) lines.push("Wochenziel geschafft, stark!");
-  if (dueWords().length) lines.push(`${dueWords().length} Vokabeln wollen wiederholt werden.`);
-  if (st.hearts < 3 && st.settings.hearts) lines.push("Üben füllt deine Herzen auf ❤️");
-  const seed = [...dayStr()].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-  return lines[(seed + (ui.foxN || 0)) % lines.length];
-}
+/* The fox from the logo: beside the next station of the path (hops when tapped), cheering after a round, a bit sad when it did not work out. */
 /* The fox wears the avatar (avatar.js): all its parts are layers inside .fox-av, the box that is animated. */
 const foxCheerHTML = big => `<div class="fox-cheer ${big ? "flip" : ""}" aria-hidden="true">${foxFigureHTML(136)}
   <span class="spark s1">✨</span><span class="spark s2">${big ? "🌟" : "⭐"}</span><span class="spark s3">✨</span>${big ? `<span class="spark s4">🎉</span>` : ""}</div>`;
