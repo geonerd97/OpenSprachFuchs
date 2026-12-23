@@ -865,6 +865,29 @@ g.view = "home";
     if (g.ui.modal !== "week" || !g.modalHTML().includes('class="wdays"')) fail("Woche öffnet sich nicht aus der Kopfzeile");
     g.ui.modal = null;
   }
+  // Christmas (16–27 December) and New Year (28 December – 2 January) come on by the date, every year.
+  {
+    for (const y of [2026, 2027, 2031]) for (const [m, d, want] of [[12, 15, ""], [12, 16, "xmas"], [12, 24, "xmas"], [12, 27, "xmas"], [12, 28, "newyear"], [12, 31, "newyear"], [1, 1, "newyear"], [1, 2, "newyear"], [1, 3, ""], [7, 1, ""]])
+      for (const at of [new Date(y, m - 1, d, 0, 0, 0), new Date(y, m - 1, d, 23, 59, 59)]) if (g.seasonOn(at) !== want) fail("Festtage falsch am", at, g.seasonOn(at));
+    const main = Object.keys(g.COURSES).filter(c => (g.COURSES[c].group || "main") === "main");
+    for (const s of ["xmas", "newyear"]) for (const c of main) if (!g.SEASON_HELLO[s][c]) fail("Festtagsgruß fehlt", s, c);
+    if (g.seasonLines("xmas", new Date(2026, 11, 24))[0] !== "Heute ist Heiligabend!" || g.seasonLines("newyear", new Date(2027, 0, 1))[0] !== "Frohes neues Jahr!") fail("Fuchs-Spruch passt nicht zum Tag");
+    if (g.seasonLines("").length) fail("Fuchs-Spruch außerhalb der Festtage");
+    const RealDate = Date, on = (m, d, f) => {
+      const at = new RealDate(2027, m - 1, d, 12).getTime();
+      global.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
+      try { return f(); } finally { global.Date = RealDate; }
+    };
+    g.setCourse("en"); g.st.course = "en"; g.view = "home"; g.ui.tab = "path"; g.ui.level = null; g.ui.foxSay = 0; g.cs().progress = {};
+    const hx = on(12, 24, () => g.homeHTML()), hn = on(12, 31, () => g.homeHTML()), h0 = on(7, 1, () => g.homeHTML());
+    if (!hx.includes("garland-xmas") || !hx.includes('class="season-say">Heute ist Heiligabend!')) fail("Lernweg ohne Weihnachtsschmuck oder Spruch");
+    if (!hn.includes("garland-newyear") || !hn.includes('class="season-say">Heute ist Silvester!')) fail("Lernweg ohne Silvesterschmuck oder Spruch");
+    if (h0.includes("garland") || h0.includes("season-say")) fail("Festtagsschmuck außerhalb der Festtage");
+    for (const i of [0, 4]) if (on(12, 24, () => g.treeSVG(g.treeKind(i))) === on(7, 1, () => g.treeSVG(g.treeKind(i)))) fail("Baum ohne Kugeln", i);
+    g.ui.foxSay = 1; if (!on(12, 24, () => g.homeHTML()).includes("Merry Christmas!")) fail("Antippen des Fuchses bringt keinen neuen Spruch");
+    g.ui.foxSay = 0;
+    if (!on(12, 31, () => g.foxCheerHTML(true)).includes("Happy New Year!") || !on(12, 24, () => g.foxSadHTML()).includes("Plätzchen") || on(7, 1, () => g.foxCheerHTML(true)).includes("fox-say")) fail("Jubelnder oder trauriger Fuchs ohne passenden Spruch");
+  }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
   {
     g.setCourse("fr"); g.st.course = "fr"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "path";

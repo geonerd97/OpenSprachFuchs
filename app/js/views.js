@@ -58,6 +58,7 @@ function render() {
   const modalBefore = shownOnce.modal || null;
   syncHearts(); syncDay();
   if (view === "home" && !UNITS.length) view = "langs";
+  syncSeason();
   // Packs without speech output and rounds without sound (quietLesson): no speaker buttons.
   if (app.classList) app.classList.toggle("nolisten", !!C.noListen || quietNow());
   // Light by default; dark follows the system unless chosen in the settings (docs/farben-und-darkmode.md).
@@ -124,7 +125,7 @@ function homeHTML() {
       <div class="stats">
         <button class="stat week statbtn" data-act="week" title="Diese Woche ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge" aria-label="Woche: ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge">${I.cal(18)}${weekCount()}/${weekGoal()}</button>
         <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">${I.gem(18)}${st.gems}</button>
-        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${ui.tab === "path" ? dueBarHTML() : ""}</header>
+        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${ui.tab === "path" ? dueBarHTML() : ""}${garlandHTML()}</header>
     <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
     <nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
       <span class="tab-ico" aria-hidden="true">${t.ico(24)}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav>`;
@@ -348,7 +349,7 @@ function resultHTML() {
   const r = result;
   const line = r.weekUp ? `<strong style="color:var(--flame-ink)">Wochenziel geschafft!</strong> ${r.weekUp} ${r.weekUp === 1 ? "Woche" : "Wochen"} in Folge.`
     : r.newDay ? `Lerntag ${weekCount()} von ${weekGoal()} diese Woche.` : "";
-  const head = r.lesson && UNITS[r.lesson.u] ? `<div class="result-tree" aria-hidden="true">${treeSVG(treeKind(r.lesson.u), 150, 166, true)}<span class="rt-fox">${foxFigureHTML(92)}</span></div>`
+  const head = r.lesson && UNITS[r.lesson.u] ? `<div class="result-tree" aria-hidden="true">${treeSVG(treeKind(r.lesson.u), 150, 166, true)}<span class="rt-fox">${seasonCheerHTML()}${foxFigureHTML(92)}</span></div>`
     : foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record));
   return `<div class="center"><div class="card">${head}
     <h1>${r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? "Vokabeln geübt!" : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
@@ -712,9 +713,9 @@ function dialogsHTML() {
 }
 /* The fox from the logo: beside the next station of the path (hops when tapped), cheering after a round, a bit sad when it did not work out. */
 /* The fox wears the avatar (avatar.js): all its parts are layers inside .fox-av, the box that is animated. */
-const foxCheerHTML = big => `<div class="fox-cheer ${big ? "flip" : ""}" aria-hidden="true">${foxFigureHTML(136)}
+const foxCheerHTML = big => `<div class="fox-cheer ${big ? "flip" : ""}" aria-hidden="true">${seasonCheerHTML()}${foxFigureHTML(136)}
   <span class="spark s1">✨</span><span class="spark s2">${big ? "🌟" : "⭐"}</span><span class="spark s3">✨</span>${big ? `<span class="spark s4">🎉</span>` : ""}</div>`;
-const foxSadHTML = () => `<div class="fox-sad" aria-hidden="true">${foxFigureHTML(120)}<span class="fox-say">Kopf hoch!</span></div>`;
+const foxSadHTML = () => `<div class="fox-sad" aria-hidden="true">${foxFigureHTML(120)}<span class="fox-say">${seasonSadText()}</span></div>`;
 const qrBox = () => `<div class="qrbox">${qrSVG(acct.key, 200)}<small class="muted">Zeig den Code niemandem.</small></div>`;
 const modal = (title, body) => `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${title}</h2>${body}</div></div>`;
 const brandHTML = () => `<div class="brand" style="justify-content:center"><span class="brand-mark">${logoHTML()}</span><span class="name">OpenSprachFuchs</span></div>`;
