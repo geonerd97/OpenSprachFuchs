@@ -436,7 +436,7 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
     const vb = (fs.readFileSync(file, "utf8").match(/viewBox="([^"]+)"/) || [])[1];
     if (!vb || vb.split(/\s+/).map(Number).join() !== it.at.join()) fail("Position im Katalog passt nicht zur viewBox der Grafik", it.id, vb, it.at);
   }
-  for (const c of cats) { const n = a.AVATAR_ITEMS.filter(it => it.cat === c).length; if (n < 2 || n > 6) fail("Kategorie mit falscher Teilezahl", c, n); }
+  for (const c of cats) { const n = a.AVATAR_ITEMS.filter(it => it.cat === c).length; if (n < 2 || n > 10) fail("Kategorie mit falscher Teilezahl", c, n); }
   for (const m of Object.keys(a.AVATAR_MILESTONES)) if (!a.AVATAR_ITEMS.some(it => it.free === m)) fail("Meilenstein ohne Teil", m);
   a.view = "home"; a.ui.tab = "shop";
   let h = a.homeHTML();

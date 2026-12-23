@@ -411,11 +411,10 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .avshop { display: grid; gap: .7rem; }
 .av-stage { display: grid; place-items: center; padding: 1.6rem 0 .2rem; }
 .av-stage .acc { animation: acc-pop .35s cubic-bezier(.3, 1.4, .5, 1); }
-.av-try { display: flex; gap: .5rem; align-items: center; border: 2px solid var(--gold); border-radius: 14px; padding: .6rem .7rem; }
-.av-try > span { flex: 1; min-width: 0; } .av-try small { display: block; color: var(--ink-2); }
-.av-try .btn { padding: .55rem .8rem; font-size: .78rem; white-space: nowrap; }
-.av-cats { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; }
-.av-cats::-webkit-scrollbar { display: none; }
+.av-try { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border: 2px solid var(--gold); border-radius: 14px; padding: .6rem .7rem; }
+.av-try > span { flex: 1 1 100%; min-width: 0; } .av-try small { display: block; color: var(--ink-2); }
+.av-try .btn { flex: 1 0 auto; padding: .55rem .8rem; font-size: .78rem; white-space: nowrap; }
+.av-cats { display: flex; flex-wrap: wrap; gap: .4rem; }
 .av-cat { flex: none; display: flex; gap: .3rem; align-items: center; border: 2px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
   font: inherit; font-size: .8rem; font-weight: 800; padding: .4rem .7rem; cursor: pointer; }
 .av-cat.on { border-color: var(--accent); color: var(--accent); }
