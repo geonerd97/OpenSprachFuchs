@@ -644,7 +644,7 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 #season { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 15; }
 #season.calm { z-index: -1; opacity: .7; }
 #season canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#season i { position: absolute; top: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(110, 150, 180, .35); opacity: .9; animation: snow 12s linear infinite; }
+#season i { position: absolute; top: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(84, 134, 172, .5); opacity: .95; animation: snow 12s linear infinite; }
 @keyframes snow { from { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--dx), 52vh, 0); } to { transform: translate3d(0, 104vh, 0); } }
 .garland { position: absolute; top: 100%; left: 0; display: block; pointer-events: none; }
 :root[data-season] .home { padding-top: calc(1.5rem + 24px); }
