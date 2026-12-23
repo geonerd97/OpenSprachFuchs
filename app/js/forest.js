@@ -18,10 +18,10 @@ function treeSVG(kind, w = 76, h = 84, ground = true) {
   if (kind.fir) return svgBox(w, h, `${g}<rect x="35" y="64" width="6" height="15" rx="2" fill="#6B4428"/>
     <path d="M38 4L54 28Q47 27 44 28L60 48Q51 47 47 48L64 68Q38 62 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#2E6B45"/>
     <path d="M38 4V64Q24 64 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#4C8C5C"/>
-    <path d="M38 4L47 17Q42 15 38 18Q34 15 29 17Z M30 31Q38 27 46 31L50 37Q44 34 38 37Q32 34 26 37Z M23 51Q38 46 53 51L57 56Q47 53 38 56Q29 53 19 56Z" fill="#FFFFFF"/>`);
+    <path d="M38 4L47 17Q42 15 38 18Q34 15 29 17Z M30 31Q38 27 46 31L50 37Q44 34 38 37Q32 34 26 37Z M23 51Q38 46 53 51L57 56Q47 53 38 56Q29 53 19 56Z" fill="#FFFFFF"/>${ground ? treeBaubles(kind) : ""}`);
   return svgBox(w, h, `${g}<path d="M38 78V48M38 62l-8-7M38 58l7-6" stroke="#6B4428" stroke-width="5" stroke-linecap="round" fill="none"/>
     <circle cx="38" cy="30" r="23" fill="${kind.c1}"/><circle cx="24" cy="40" r="14" fill="${kind.c1}"/><circle cx="52" cy="40" r="14" fill="${kind.c1}"/>
-    <circle cx="32" cy="25" r="13" fill="${kind.c2}"/><circle cx="21" cy="38" r="7" fill="${kind.c2}"/>`);
+    <circle cx="32" cy="25" r="13" fill="${kind.c2}"/><circle cx="21" cy="38" r="7" fill="${kind.c2}"/>${ground ? treeBaubles(kind) : ""}`);
 }
 const sproutSVG = (w = 76, h = 84) => svgBox(w, h, `<circle cx="38" cy="48" r="33" style="fill:var(--surface);stroke:var(--sprout)" stroke-width="4"/>
   <path d="M38 72V44" stroke="#5E8C3A" stroke-width="5" stroke-linecap="round"/><path d="M38 52c-12 0-16-8-16-14 9 0 16 4 16 14zM38 46c10 0 15-7 15-13-8 0-15 4-15 13z" fill="#7FB04B"/>
@@ -99,7 +99,7 @@ function trailHTML(u, ui_) {
     const what = it.bonus ? `Sonderstation · ${bk === "story" ? esc(storyFor(u.id).title) : info.name}` : `Lektion ${it.li + 1} · ${esc(it.lesson.name)}`;
     const go = it.bonus ? `<button class="btn wide" data-act="bonus" data-u="${ui_}">Spielen</button>` : `<button class="btn wide" data-act="start" data-u="${ui_}" data-l="${it.li}">Start</button>`;
     fox = `<button class="path-fox trail-fox ${Date.now() < (ui.foxHopUntil || 0) ? "hop" : ""}" style="top:${cy}px;left:calc(${x}% ${right ? "+ 38px" : "- 94px"})" data-act="fox" aria-label="Fuchs">${foxFigureHTML(56)}</button>
-      <div class="tbubble" style="top:${cy}px;${right ? `left:calc(${x}% + 94px);right:0` : `left:0;right:calc(${100 - x}% + 94px)`}"><b>${what}</b>${go}</div>`;
+      <div class="tbubble" style="top:${cy}px;${right ? `left:calc(${x}% + 94px);right:0` : `left:0;right:calc(${100 - x}% + 94px)`}">${seasonSayHTML()}<b>${what}</b>${go}</div>`;
   }
   return `<div class="trail" style="height:${H}px">${trail}${nodes}${fox}</div>`;
 }

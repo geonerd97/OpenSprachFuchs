@@ -638,3 +638,17 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .rt-fox .fox-av { filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .25)); animation: fox-cheer .8s cubic-bezier(.3, 1.4, .5, 1) .2s both, fox-jump 1.4s ease-in-out 1.1s infinite; }
 .weekmodal { text-align: left; }
 .weekmodal .linkbtn { justify-self: center; }
+
+/* ---------- Christmas and New Year, see season.js ---------- */
+#season { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 15; }
+#season.calm { z-index: -1; opacity: .7; }
+#season canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#season i { position: absolute; top: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(84, 134, 172, .5); opacity: .95; animation: snow 12s linear infinite; }
+@keyframes snow { from { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--dx), 52vh, 0); } to { transform: translate3d(0, 104vh, 0); } }
+.garland { position: absolute; top: 100%; left: 0; display: block; pointer-events: none; }
+:root[data-season] .home { padding-top: calc(1.5rem + 24px); }
+.season-say { font-size: .8rem; font-weight: 800; line-height: 1.25; color: var(--sprout); overflow-wrap: anywhere; }
+:root[data-season] .fox-cheer { margin-top: 2.4rem; }
+.fox-cheer .fox-say, .rt-fox .fox-say { z-index: 3; bottom: calc(100% + .9rem); }
+.rt-fox .fox-say { max-width: 116px; bottom: calc(100% + .6rem); }
+@media (prefers-reduced-motion: reduce) { #season { display: none; } }

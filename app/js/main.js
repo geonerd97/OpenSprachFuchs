@@ -64,7 +64,7 @@ function act(a, ds) {
     case "resumespeak": resumeSpeaking(); return;
     case "dialog": ui.pop = null; startDialog(ds.id); return;
     case "review": ui.pop = null; sfx("tap"); startTraining(true); return;
-    case "fox": ui.foxHopUntil = Date.now() + 700; sfx("tap"); render(); return;
+    case "fox": ui.foxHopUntil = Date.now() + 700; ui.foxSay = (ui.foxSay || 0) + 1; sfx("tap"); render(); return;
     case "dgroup": ui.dgroup = ui.dgroup === ds.g ? null : ds.g; render(); return;
     case "dlg": dialogPick(+ds.i); return;
     case "master": ui.pop = null; ui.mu = +ds.u; ui.modal = "master"; render(); return;
