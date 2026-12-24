@@ -47,7 +47,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
     ["voice kein Tag", dialect({ voice: "Kölsch" }), "voice"],
     ["tr kein Text", (() => { const p = dialect(); p.units[1].sentences[0].tr = 5; return p; })(), "tr muss"],
     ["tr leer im Gespräch", (() => { const p = dialect(); p.dialogs[0].turns[0].a[1].tr = " "; return p; })(), "tr muss"],
-    ["Format 3", dialect({ format: 3 }), "format"],
+    ["Format 4", dialect({ format: 4 }), "format"],
   ];
   for (const [name, p, word] of bad) { const e = errs(p); ok(e.some(x => x.includes(word)), "Ungültiges Paket nicht erkannt:", name, e); }
 
@@ -68,7 +68,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
   const ksh = dialect(), kshText = JSON.stringify(ksh);
   const kshEntry = P.indexEntry(ksh, kshText);
   const index = P.makeIndex([P.indexEntry(en, JSON.stringify(en)), kshEntry]);
-  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 3 }));
+  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 4 }));
   // The index names the checksum of the text served, as tools/packs.mjs does (`listed`: the text the index was made from).
   const sha = t => require("crypto").createHash("sha256").update(t).digest("hex");
   const serve = (pack, listed = pack) => async u => {
@@ -97,7 +97,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
   }
   const g = loadGame({}, { fetch: serve(kshText) });
   await g.fetchPackIndex();
-  ok(g.PACK_INDEX.packs.some(p => p.code === "ksh") && !g.PACK_INDEX.packs.some(p => p.code === "zzz"), "App liest packs2 nicht oder nimmt Format 3", g.PACK_INDEX.packs.map(p => p.code));
+  ok(g.PACK_INDEX.packs.some(p => p.code === "ksh") && !g.PACK_INDEX.packs.some(p => p.code === "zzz"), "App liest packs2 nicht oder nimmt Format 4", g.PACK_INDEX.packs.map(p => p.code));
   // Grouping in the language list: "Sprachen" first with English, then "Dialekte" with Kölsch.
   {
     const h = g.packListHTML(), iMain = h.indexOf("<h3>Sprachen</h3>"), iDia = h.indexOf("<h3>Dialekte</h3>");

@@ -50,6 +50,8 @@ function act(a, ds) {
     case "voicehide": st.voiceHidden = Object.assign({}, st.voiceHidden, { [CODE]: true }); save(); render(); return;
     case "ws": wordSearchTap(+ds.r, +ds.c); return;
     case "scr": scrambleTap(+ds.i); return;
+    case "key": typeKey(ds.ch); return;
+    case "keyswap": st.settings.scriptKeys = !ownKeyboard(); save(); render(); return;
     case "scrback": scrambleBack(); return;
     case "mem": memoryTap(+ds.i); return;
     case "guess": guessTap(ds.ch); return;

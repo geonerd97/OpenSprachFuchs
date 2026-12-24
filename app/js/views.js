@@ -205,18 +205,48 @@ function tabHTML(tab, { mistakes, nextH }) {
 }
 
 // Transcription of a word or sentence (pack field tr, format 2): a reading aid under the text, e.g. for dialects.
-const trHTML = tr => tr ? `<small class="umschrift">${esc(tr)}</small>` : "";
+// It can be switched off in the settings; word cards, which introduce a word, always show it.
+const trHTML = (tr, always) => tr && (always || st.settings.tr !== false) ? `<small class="umschrift">${esc(tr)}</small>` : "";
 // Alternatives of a word: in packs with `spellings` they are other ways to write it.
 const altHTML = (w, sep = "") => w.alt.length ? `${sep}${C.spellings ? "auch geschrieben" : "auch"}: ${w.alt.map(tt).join(", ")}` : "";
 function bubble(text, lang, tr) {
   const target = lang !== "de";
   return `<div class="bubble"><span class="who">${target ? esc(C.code) : "DE"}</span><div class="say">${target ? `<button class="speak sm" data-act="say" data-t="${esc(text)}" aria-label="Vorlesen">${I.speaker(18)}</button>` : ""}<span>${hintSpans(text, target ? "t" : "de")}${target ? trHTML(tr) : ""}</span></div></div>${hintBox()}`;
 }
+/* Keys of another script under the text field (pack field script.keys). The phone's own keyboard stays closed
+   (inputmode="none") unless the learner prefers it. */
+const scriptKeys = () => (C.script && C.script.keys) || null;
+const ownKeyboard = () => !!scriptKeys() && st.settings.scriptKeys !== false;
+function keyboardHTML() {
+  if (!scriptKeys() || L.checked) return "";
+  const swap = `<button class="linkbtn" data-act="keyswap">${ownKeyboard() ? "Eigene Tastatur benutzen" : `Tasten für ${esc(C.script.name)} zeigen`}</button>`;
+  if (!ownKeyboard()) return swap;
+  const rows = scriptKeys().map((r, i, all) => `<div class="krow">${signsOf(r).map(ch => `<button class="key" data-act="key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}${i === all.length - 1 ? `<button class="key wide" data-act="key" data-ch="back" aria-label="Löschen">⌫</button>` : ""}</div>`).join("");
+  return `<div class="keys" lang="${esc(CODE)}">${rows}<div class="krow"><button class="key space" data-act="key" data-ch=" ">Leerzeichen</button></div></div>${swap}`;
+}
+function typeKey(ch) {
+  const t = document.getElementById("typeInput"); if (!t || !L || L.checked) return;
+  const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a;
+  const cut = ch === "back" ? (a === b ? (signsOf(t.value.slice(0, a)).pop() || "").length : 0) : 0, add = ch === "back" ? "" : ch;
+  t.value = t.value.slice(0, a - cut) + add + t.value.slice(b);
+  L.typed = t.value; t.focus(); if (t.setSelectionRange) t.setSelectionRange(a - cut + add.length, a - cut + add.length);
+  updateCheckBtn();
+}
+function signCardHTML(w) {
+  const s = w.sign;
+  return `<div class="tag">Neues Zeichen</div><h2>Das ist neu für dich</h2>
+    <div class="intro sign"><button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
+      <div><b lang="${esc(CODE)}">${esc(w.t)}</b><span>${esc(w.de)}</span>${s.name ? `<small>Name: ${esc(s.name)}</small>` : ""}</div></div>
+    ${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ""}
+    ${s.forms && s.forms.length ? `<div class="forms">${s.forms.map(([n, f]) => `<span><b lang="${esc(CODE)}">${esc(f)}</b><small>${esc(n)}</small></span>`).join("")}</div>` : ""}`;
+}
 function tilesHTML(ex) {
   const picked = L.picked.map(id => `<button class="tile" data-act="unpick" data-id="${id}">${mixed(ex.tiles[id].t)}</button>`).join("");
   const bank = ex.tiles.map(t => `<button class="tile ${L.picked.includes(t.id) ? "ghost" : ""}" data-act="pick" data-id="${t.id}" ${L.picked.includes(t.id) ? 'tabindex="-1" aria-hidden="true"' : ""}>${mixed(t.t)}</button>`).join("");
   const dir = ex.type === "listen" || ex.srcLang === "de" ? rtlAttr() : "";
-  return `<div class="answer"${dir} aria-label="Deine Antwort">${picked}</div><div class="bank"${dir}>${bank}</div>`;
+  // Tiles show single letters; the word above them shows how Arabic letters join.
+  const joined = C.rtl && ex.spell ? `<p class="readword" lang="${esc(CODE)}"${dir}>${esc(L.picked.map(id => ex.tiles[id].t).join("")) || "&nbsp;"}</p>` : "";
+  return `${joined}<div class="answer"${dir} aria-label="Deine Antwort">${picked}</div><div class="bank"${dir}>${bank}</div>`;
 }
 function optClass(i, ex) {
   if (!L.checked) return L.sel === i ? "sel" : "";
@@ -226,13 +256,19 @@ function optClass(i, ex) {
 function exerciseHTML(ex) {
   switch (ex.type) {
     case "choice": {
-      const q = ex.rev ? ex.item.t : ex.item.de;
-      if (ex.audio) return `<div class="tag">Hören</div><h2>Was bedeutet das Wort?</h2><div class="listen-row">
+      const q = ex.rev || ex.audio ? ex.item.t : ex.item.de;
+      if (ex.mode) {
+        const read = ex.mode === "read";
+        return `<div class="tag">Lesen</div><h2>${read ? "Wie liest man das?" : `Welches Wort ist „${esc(ex.item.tr)}“?`}</h2>
+          ${read ? `<p class="readword" lang="${esc(CODE)}"${rtlAttr()}>${esc(ex.item.t)}</p>` : ""}
+          <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"><span class="num">${i + 1}</span><span>${read ? esc(o.tr) : tt(o.t)}</span></button>`).join("")}</div>`;
+      }
+      if (ex.audio) return `<div class="tag">Hören</div><h2>${ex.rev ? "Was bedeutet das Wort?" : ex.item.sign ? "Welches Zeichen hörst du?" : "Welches Wort hörst du?"}</h2><div class="listen-row">
         <button class="speak big" data-act="say" data-t="${esc(q)}" aria-label="Abspielen">${I.speaker(44)}</button>
         <button class="speak slow" data-act="say" data-slow="1" data-t="${esc(q)}" aria-label="Langsam abspielen">0,6×</button></div>
-        <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"><span class="num">${i + 1}</span>${esc(o.de)}</button>`).join("")}</div>
+        <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"><span class="num">${i + 1}</span><span>${ex.rev ? esc(o.de) : tt(o.t)}</span></button>`).join("")}</div>
         <div class="row" style="justify-content:center"><button class="btn ghost" data-act="nolisten">Kann gerade nicht hören</button></div>`;
-      const head = ex.rev ? `Was bedeutet „${tt(q)}“?` : `Wie sagt man „${esc(q)}“?`;
+      const head = ex.item.sign ? (ex.rev ? `Welcher Laut ist „${tt(q)}“?` : `Welches Zeichen steht für „${esc(q)}“?`) : ex.rev ? `Was bedeutet „${tt(q)}“?` : `Wie sagt man „${esc(q)}“?`;
       return `<div class="tag">Wortschatz</div><h2>${head}</h2>${ex.rev ? trHTML(ex.item.tr) : ""}
         ${ex.rev ? `<div class="row" style="align-items:center"><button class="speak" data-act="say" data-t="${esc(q)}" aria-label="Vorlesen">${I.speaker(22)}</button></div>` : ""}
         <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"${ex.rev ? "" : ` data-say="${esc(o.t)}"`}><span class="num">${i + 1}</span><span>${ex.rev ? esc(o.de) : tt(o.t)}</span></button>`).join("")}</div>`;
@@ -242,8 +278,9 @@ function exerciseHTML(ex) {
         <div class="pics">${ex.opts.map((o, i) => `<button class="pic ${optClass(i, ex)}" data-act="sel" data-i="${i}" data-say="${esc(o.t)}"><span class="em" aria-hidden="true">${esc(o.pic)}</span><span>${tt(o.t)}</span></button>`).join("")}</div>`;
     case "type":
       return `<div class="tag">Selbst schreiben</div><h2>${ex.word ? `Schreib das auf ${esc(C.name)}` : `Übersetze ins ${esc(C.name)}e`}</h2>${bubble(ex.src, "de")}
-        <textarea id="typeInput" class="type"${C.rtl ? ' dir="rtl"' : ""} lang="${esc(CODE)}" placeholder="Auf ${esc(C.name)} tippen" autocomplete="off" autocapitalize="off" spellcheck="false" ${L.checked ? "disabled" : ""}></textarea>`;
+        <textarea id="typeInput" class="type"${C.rtl ? ' dir="rtl"' : ""} lang="${esc(CODE)}" placeholder="Auf ${esc(C.name)} tippen" autocomplete="off" autocapitalize="off" spellcheck="false" ${ownKeyboard() ? 'inputmode="none"' : ""} ${L.checked ? "disabled" : ""}></textarea>${keyboardHTML()}`;
     case "bank":
+      if (ex.spell) return `<div class="tag">Buchstabieren</div><h2>Schreib „${esc(ex.src)}“</h2>${trHTML(ex.tr, true)}${tilesHTML(ex)}`;
       return `<div class="tag">Satz bauen</div><h2>${ex.srcLang === "de" ? "Übersetze diesen Satz" : "Übersetze ins Deutsche"}</h2>${bubble(ex.src, ex.srcLang, ex.tr)}${tilesHTML(ex)}`;
     case "listen":
       return `<div class="tag">Hören</div><h2>Was hörst du?</h2><div class="listen-row">
@@ -273,10 +310,11 @@ function exerciseHTML(ex) {
     }
     case "intro": {
       const w = ex.item, z = ex.sent;
+      if (w.sign) return signCardHTML(w);
       return `<div class="tag">Neues Wort</div><h2>Das ist neu für dich</h2>
         <div class="intro">${w.pic ? `<span class="em" aria-hidden="true">${esc(w.pic)}</span>` : ""}
           <button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
-          <div><b lang="${esc(CODE)}">${tt(w.t)}</b>${trHTML(w.tr)}<span>${esc(w.de)}</span>${w.alt.length ? `<small>${altHTML(w)}</small>` : ""}</div></div>
+          <div><b lang="${esc(CODE)}">${tt(w.t)}</b>${trHTML(w.tr, true)}<span>${esc(w.de)}</span>${w.alt.length ? `<small>${altHTML(w)}</small>` : ""}</div></div>
         ${z ? `<p class="muted" style="margin:0">${z.form ? `So kommt „${tt(z.form)}“ im Satz vor:` : "So kommt es im Satz vor:"}</p>${bubble(z.t, CODE, z.tr)}<details class="hint"><summary>Übersetzung</summary>${esc(z.de)}</details>` : ""}`;
     }
     case "game": return gameHTML();
@@ -633,6 +671,7 @@ function modalHTML() {
     ${APP && window.AndroidBridge.setReminder ? `${tg("reminder", "Tägliche Erinnerung")}
       ${st.settings.reminder ? `<div class="toggle"><span>Uhrzeit</span><input id="reminderTime" class="time-input" type="time" value="${esc(st.settings.reminderTime)}" aria-label="Uhrzeit der Erinnerung"></div>` : ""}
       ${ui.reminderNote ? `<small class="muted" role="status">${esc(ui.reminderNote)}</small>` : ""}` : ""}
+    ${C.script ? tg("tr", "Umschrift", "Aussprache in lateinischen Buchstaben unter dem Text") : ""}
     ${tg("decay", "Rückstufung bei Pause", `Nach ${DECAY_DAYS} Tagen eine Lektion zurück`)}
     ${tg("hearts", "Herzen")}
     ${APP && CONFIG.GITHUB_REPO ? tg("updates", "Nach App-Updates suchen") : ""}</div>

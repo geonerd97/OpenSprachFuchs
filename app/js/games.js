@@ -23,7 +23,7 @@ const bonusDone = id => !!((cs().bonus || {})[id]);
 function gameWords(ui_, min, maxLen = 9) {
   const out = [], seen = new Set();
   for (let i = ui_; i >= 0 && out.length < 12; i--) {
-    for (const w of shuffle(UNITS[i].words)) {
+    for (const w of shuffle(plainWords(UNITS[i].words))) {
       const word = w.t.replace(HARAKAT, "").replace(C.art, "").trim().toLocaleUpperCase(C.voice);
       if (!/^\p{L}+$/u.test(word) || word.length < 3 || word.length > maxLen || seen.has(word)) continue;
       seen.add(word); out.push({ word, t: w.t, de: w.de.split("/")[0].trim() });
@@ -153,11 +153,10 @@ function memoryTap(i) {
 }
 
 /* Word guessing: the German word as a hint, letters to tap; five wrong letters per word reveal it. */
-// The letters to mix in come from the script of the word; other alphabets take them from the words of the language.
-const otherLetters = word => /\p{Script=Latin}/u.test(word) ? "AEIOURSTNLMDCPBG"
-  : new Set([...ALL_WORDS.map(w => w.t).join("").replace(HARAKAT, "").toLocaleUpperCase(C.voice)].filter(c => /\p{L}/u.test(c)));
+// The letters to mix in: the signs a pack teaches, without those that carry a vowel sign.
+const otherLetters = () => SIGNS.length ? new Set(SIGNS.map(s => s.sign.char.toLocaleUpperCase(C.voice)).filter(c => /^\p{L}$/u.test(c))) : "AEIOURSTNLMDCPBG";
 function guessKeys(word) {
-  const own = [...new Set(word)], extra = shuffle([...otherLetters(word)].filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
+  const own = [...new Set(word)], extra = shuffle([...otherLetters()].filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
   return shuffle([...own, ...extra]);
 }
 function guessTap(ch) {

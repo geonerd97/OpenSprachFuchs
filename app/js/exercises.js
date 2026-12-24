@@ -21,14 +21,25 @@ const LESSON = {
 // The unit's words come in four smaller portions, each practised more, before six lessons that mix everything.
 const LESSONS = [LESSON.newWords, LESSON.newWords, LESSON.newWords, LESSON.newWords,
   LESSON.mixed, LESSON.words, LESSON.listen, LESSON.sentences, LESSON.write, LESSON.final];
-const lessonsFor = u => LESSONS;
+/* Units that teach another script (pack format 3): first the signs, then reading and spelling words made of them. */
+const SCRIPT_LESSON = {
+  signs: { name: "Neue Zeichen", desc: "Zeichen und ihre Laute.",
+    plan: ["choiceRev", "choice", "hear", "choiceRev", "match", "hear", "choice", "choiceRev", "hear", "choice", "choiceRev", "match", "choice"] },
+  read: { name: "Wörter lesen", desc: "Aus den Zeichen werden Wörter.",
+    plan: ["read", "choiceRev", "readRev", "spell", "hear", "read", "match", "spell", "readRev", "choiceRev", "hear", "spell", "read"] },
+  final: { name: "Lesen & Schreiben", desc: "Alle Zeichen und Wörter der Einheit.",
+    plan: ["spell", "read", "hear", "type", "readRev", "spell", "match", "type", "read", "choice", "hear", "type"] },
+};
+const SCRIPT_PLAN = [SCRIPT_LESSON.signs, SCRIPT_LESSON.signs, SCRIPT_LESSON.read, SCRIPT_LESSON.read, SCRIPT_LESSON.read, SCRIPT_LESSON.final];
+const lessonsFor = u => u.script ? SCRIPT_PLAN : LESSONS;
 const REFILL_PLAN = ["choice", "choiceRev", "listenWord", "pic", "type", "match", "choiceRev", "type"];
 const RIGHT_PER_HEART = 6; // practice rounds: +1 heart per 6 right answers
 const VOCAB_PLAN = ["choice", "choiceRev", "type", "match", "listenWord", "pic", "type", "choiceRev", "choice", "type", "listenWord", "match"];
 const MIX_PLAN = ["bank", "bankRev", "choice", "choiceRev", "gap", "listen", "typeSent", "type", "match", "bank", "listenWord", "speak"];
 // Mastery rounds: harder tasks, more typing and speaking.
 const MASTER_PLAN = ["typeSent", "type", "bankRev", "speak", "gap", "typeSent", "listen", "type", "bankRev", "typeSent", "gap", "type"];
-const FALLBACK = { speak: ["bank"], pic: ["choice"], listen: ["bank"], listenWord: ["choiceRev"], gap: ["bank", "choice"], match: ["choice"], typeSent: ["bank"], type: ["choice"], bankRev: ["bank"], bank: ["choice"], choiceRev: ["choice"], choice: [] };
+const FALLBACK = { speak: ["bank"], pic: ["choice"], listen: ["bank"], listenWord: ["choiceRev"], gap: ["bank", "choice"], match: ["choice"], typeSent: ["bank"], type: ["choice"], bankRev: ["bank"], bank: ["choice"], choiceRev: ["choice"], choice: [],
+  hear: ["choice"], read: ["choiceRev"], readRev: ["choice"], spell: ["choice"] };
 
 /* ---------- Helpers ---------- */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -44,10 +55,12 @@ const CONTR = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're"
 function norm(s) {
   s = String(s).toLowerCase().replace(HARAKAT, "").replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
     .replace(/[.,!?;:"«»„“”()¿¡؟،؛]/g, " ").replace(/-/g, " ");
+  if (C.script) for (const [from, to] of Object.entries(C.script.fold || {})) s = s.split(from).join(to);
   return s.split(/\s+/).filter(Boolean).map(t => CONTR[t] || t).join(" ").replace(/\bcan not\b/g, "cannot").trim();
 }
+// Without accents. Cyrillic й is a letter of its own, not an accented и.
 // Arabic: hamza and madda come off their letter like accents do; ى/ي and ة/ه are often written for each other.
-const plain = s => s.normalize("NFD").replace(/[̀-ͯ\u0653-\u0655]/g, "").replace(/\u0671/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
+const plain = s => s.normalize("NFD").replace(/и\u0306/g, "й").replace(/[\u0300-\u036f\u0653-\u0655]/g, "").replace(/\u0671/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 function lev(a, b) {
   const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
   for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
@@ -78,7 +91,8 @@ function takeFrom(p, items, kind) {
   return x;
 }
 function distractWords(p, w, n, field) {
-  const ok = x => norm(x.t) !== norm(w.t) && norm(x.de) !== norm(w.de);
+  const same = x => w.sign ? x.t === w.t : norm(x.t) === norm(w.t); // signs may differ only in a vowel sign
+  const ok = x => !x.sign === !w.sign && !same(x) && norm(x.de) !== norm(w.de);
   const seen = new Set([norm(w[field])]), out = [];
   for (const x of shuffle(p.words.filter(ok)).concat(shuffle(ALL_WORDS.filter(ok)))) {
     if (out.length >= n) break;
@@ -106,13 +120,14 @@ const GEN = {
     const w = takeFrom(p, cand, "w"); const opts = shuffle([w, ...sample(cand.filter(x => x !== w), 3)]);
     return { type: "pic", item: w, opts, ans: opts.indexOf(w), key: "w:" + w.id };
   },
-  type: p => { const w = takeFrom(p, p.words, "w"); return { type: "type", word: true, item: w, src: w.de, answers: [w.t, ...w.alt], target: w.t, key: "w:" + w.id }; },
+  type: p => { const words = plainWords(p.words); if (!words.length) return null; const w = takeFrom(p, words, "w"); return { type: "type", word: true, item: w, src: w.de, answers: [w.t, ...w.alt], target: w.t, key: "w:" + w.id }; },
   typeSent: p => { const s = takeFrom(p, p.sentences, "s"); return { type: "type", word: false, src: s.de, answers: [s.t, ...s.tAlt], target: s.t, key: "s:" + s.id }; },
   bank: p => { const s = takeFrom(p, p.sentences, "s"); return { type: "bank", src: s.de, srcLang: "de", answers: [s.t, ...s.tAlt], target: s.t, tiles: makeTiles(s.t, "t", p), key: "s:" + s.id }; },
   bankRev: p => { const s = takeFrom(p, p.sentences, "s"); return { type: "bank", src: s.t, tr: s.tr, srcLang: CODE, answers: [s.de, ...s.deAlt], target: s.de, tiles: makeTiles(s.de, "de", p), key: "s:" + s.id }; },
   listenWord: p => {
     if (!canListen()) return null;
-    const w = takeFrom(p, p.words, "w"); const opts = shuffle([w, ...distractWords(p, w, 3, "de")]);
+    const words = plainWords(p.words); if (!words.length) return GEN.hear(p);
+    const w = takeFrom(p, words, "w"); const opts = shuffle([w, ...distractWords(p, w, 3, "de")]);
     return { type: "choice", rev: true, audio: true, item: w, opts, ans: opts.indexOf(w), key: "w:" + w.id };
   },
   speak: p => {
@@ -129,7 +144,7 @@ const GEN = {
     return { type: "listen", text: s.t, de: s.de, answers: [s.t, ...s.tAlt], target: s.t, tiles: makeTiles(s.t, "t", p), key: "s:" + s.id };
   },
   gap: p => {
-    const single = [...new Set(ALL_WORDS.map(w => bare(w.t)).filter(x => !x.includes(" ")))];
+    const single = [...new Set(plainWords(ALL_WORDS).map(w => bare(w.t)).filter(x => !x.includes(" ")))];
     const known = new Set(single.map(x => x.toLowerCase()));
     const skip = new Set(C.skip);
     for (let tries = 0; tries < 6; tries++) {
@@ -139,7 +154,7 @@ const GEN = {
       if (!idx.length) idx = clean.map((t, i) => i).filter(i => clean[i].length >= 4);
       if (!idx.length) continue;
       const i = pick(idx), correct = clean[i], cap = i === 0 && /^\p{Lu}/u.test(correct);
-      const poolW = p.words.map(w => bare(w.t)).filter(x => !x.includes(" "));
+      const poolW = plainWords(p.words).map(w => bare(w.t)).filter(x => !x.includes(" "));
       const seen = new Set([correct.toLowerCase()]), dis = [];
       for (const x of shuffle(poolW).concat(shuffle(single))) {
         if (dis.length >= 3) break;
@@ -153,10 +168,39 @@ const GEN = {
     return null;
   },
   match: p => {
-    if (p.words.length < 4) return null;
-    const ws = sample(p.words, Math.min(5, p.words.length));
+    const kinds = [p.words.filter(w => w.sign), plainWords(p.words)].filter(l => l.length >= 4);
+    if (!kinds.length) return null;
+    const words = pick(kinds), ws = sample(words, Math.min(5, words.length));
     return { type: "match", pairs: ws, key: "m" };
   },
+};
+/* ---------- Another script (pack format 3) ----------
+   hear: listen and pick the sign or word; read / readRev: written word and transcription; spell: build the word from
+   its signs. Wrong options and extra tiles come from the pack's own signs and words, so any script works. */
+const plainWords = words => words.some(w => w.sign) ? words.filter(w => !w.sign) : words;
+const signsOf = text => String(text).toLowerCase().match(/\P{M}\p{M}*/gu) || []; // a sign together with its combining marks
+const readable = words => plainWords(words).filter(w => w.tr);
+function readTask(p, mode, field) {
+  const words = readable(p.words); if (words.length < 4) return null;
+  const w = takeFrom(p, words, "w"), seen = new Set([w[field]]), opts = [w];
+  // The most similar words make the wrong options, so that every sign has to be read.
+  const near = shuffle(words.concat(readable(ALL_WORDS).slice(0, 150))).sort((a, b) => lev(a.tr, w.tr) - lev(b.tr, w.tr));
+  for (const x of near) if (opts.length < 4 && !seen.has(x[field])) { seen.add(x[field]); opts.push(x); }
+  const mixed = shuffle(opts);
+  return { type: "choice", mode, rev: mode === "read", item: w, opts: mixed, ans: mixed.indexOf(w), key: "w:" + w.id };
+}
+GEN.read = p => readTask(p, "read", "tr");
+GEN.readRev = p => readTask(p, "readRev", "t");
+GEN.hear = p => {
+  if (!canListen()) return null;
+  const w = takeFrom(p, p.words, "w"), opts = shuffle([w, ...distractWords(p, w, 3, "t")]);
+  return { type: "choice", rev: false, audio: true, item: w, opts, ans: opts.indexOf(w), key: "w:" + w.id };
+};
+GEN.spell = p => {
+  const words = plainWords(p.words).filter(w => /^[\p{L}\p{M}]{2,10}$/u.test(w.t)); if (!words.length) return null;
+  const w = takeFrom(p, words, "w"), own = signsOf(w.t);
+  const extra = sample([...new Set(SIGNS.map(s => s.sign.char))].filter(c => !own.includes(c)), 3);
+  return { type: "bank", spell: true, item: w, src: w.de, srcLang: "de", tr: w.tr, answers: [w.t], target: w.t, tiles: shuffle(own.concat(extra)).map((t, id) => ({ id, t })), key: "w:" + w.id };
 };
 /* ---------- New words (issue #9) ----------
    A word is asked only after it was introduced: a card shows it with its meaning and in a sentence with tappable words.
@@ -196,7 +240,7 @@ const exWords = ex => ex.type === "match" ? ex.pairs : ex.key && ex.key.startsWi
 function withIntros(queue, sents) {
   const out = [], shown = new Set();
   for (const ex of queue) {
-    for (const w of exWords(ex)) if (!wordKnown(w) && !shown.has(w.id)) { shown.add(w.id); out.push({ type: "intro", item: w, sent: exampleFor(w, sents), key: "w:" + w.id }); }
+    for (const w of exWords(ex)) if (!wordKnown(w) && !shown.has(w.id)) { shown.add(w.id); out.push({ type: "intro", item: w, sent: w.sign ? null : exampleFor(w, sents), key: "w:" + w.id }); }
     out.push(ex);
   }
   return out;

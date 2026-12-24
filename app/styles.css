@@ -1,5 +1,6 @@
 /* Nunito (SIL Open Font License, app/fonts/OFL.txt): one variable file for all weights, Latin incl. accents, bundled so it works offline and nothing is loaded from Google. */
 @font-face { font-family: "Nunito"; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-cyrillic.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
 /* No visible scroll bars (the page and inner lists still scroll by swiping). */
 html, * { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
@@ -181,6 +182,17 @@ details.hint summary { cursor: pointer; font-weight: 700; }
 
 textarea.type { width: 100%; min-height: 8rem; resize: vertical; border: 2px solid var(--line); border-radius: 16px; background: var(--surface-2); color: var(--ink);
   font: 600 1.15rem/1.45 var(--body); padding: .9rem 1rem; box-sizing: border-box; }
+.keys { display: grid; gap: .35rem; }
+.krow { display: flex; gap: .25rem; justify-content: center; }
+.key { flex: 1 1 0; min-width: 0; max-width: 3.4rem; height: 46px; padding: 0; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 9px; background: var(--surface); color: var(--ink); font: 700 1.15rem var(--body); }
+.key:active { background: var(--accent-soft); }
+.key.wide { flex-grow: 1.6; } .key.space { max-width: 16rem; font-size: .9rem; color: var(--ink-2); }
+.readword { margin: 0; text-align: center; font-size: 2.6rem; font-weight: 800; overflow-wrap: anywhere; }
+.intro.sign b { font-size: 2.6rem; line-height: 1.15; }
+.forms { display: flex; flex-wrap: wrap; gap: .6rem; }
+.forms span { flex: 1 1 4.5rem; display: grid; justify-items: center; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: .5rem; }
+.forms b { font-size: 2rem; } .forms small { color: var(--ink-2); }
+textarea.type:has(~ .keys) { min-height: 4.6rem; }
 textarea.type:focus { border-color: var(--accent); background: var(--surface); }
 
 .l-foot { position: sticky; bottom: 0; border-top: 2px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); }

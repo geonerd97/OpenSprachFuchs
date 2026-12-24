@@ -10,8 +10,10 @@ const packs = { busy: "", error: "", loading: false };
 
 const list = v => Array.isArray(v) ? v : [v];
 /* Format 2 (packs/README.md) adds dialects: group, noTyping, noListen, speech (another tag for the speech output),
-   spellings (the alternatives in t are spellings) and tr (a transcription under the text). */
-const PACK_FORMAT = 2;
+   spellings (the alternatives in t are spellings) and tr (a transcription under the text).
+   Format 3 adds languages in another script: script (name, keys, fold), units with script: true that teach the signs,
+   and sign on the words of such a unit. */
+const PACK_FORMAT = 3;
 const PACK_GROUPS = [{ id: "main", title: "Sprachen" }, { id: "dialects", title: "Dialekte" }];
 const groupOf = p => PACK_GROUPS.some(g => g.id === p.group) ? p.group : "main";
 /** Index entries (or courses) sorted into PACK_GROUPS; groups without packs are left out. */
@@ -20,11 +22,11 @@ const packGroups = entries => PACK_GROUPS.map(g => Object.assign({}, g, { packs:
 const RTL_LANGS = ["ar", "he", "fa", "ur"];
 function courseFromPack(p) {
   return { code: p.short, name: p.name, rtl: RTL_LANGS.includes(String(p.voice).split("-")[0]), voice: p.voice, speech: p.speech || p.voice, c: p.color, note: p.note, art: new RegExp(p.articles || "(?!)", "i"),
-    group: groupOf(p), noTyping: !!p.noTyping, noListen: !!p.noListen, spellings: !!p.spellings,
+    script: p.script || null, group: groupOf(p), noTyping: !!p.noTyping, noListen: !!p.noListen, spellings: !!p.spellings,
     skip: p.gapSkip || [], gloss: p.glossary || {}, glossDe: p.glossaryDe || {}, units: p.units, dialogs: p.dialogs || [], dialogGroups: p.dialogGroups || {}, stories: p.stories || [] };
 }
 function validPack(p) {
-  return p && (p.format === 1 || p.format === PACK_FORMAT) && /^[a-z]{2,3}$/.test(p.code) && Array.isArray(p.units) && p.units.length > 0
+  return p && Number.isInteger(p.format) && p.format >= 1 && p.format <= PACK_FORMAT && /^[a-z]{2,3}$/.test(p.code) && Array.isArray(p.units) && p.units.length > 0
     && p.units.every(u => u.id && Array.isArray(u.words) && Array.isArray(u.sentences));
 }
 function storePacks() {
@@ -128,20 +130,23 @@ function addHint(map, key, value) {
   if (!l.includes(value) && l.length < 3) l.push(value);
 }
 const unitsFor = code => (COURSES[code] && COURSES[code].units) || [];
-const EMPTY_COURSE = { code: "", name: "", voice: "de-DE", speech: "de-DE", c: "#2456E8", note: "", rtl: false, art: /(?!)/, group: "main", noTyping: false, noListen: false, spellings: false,
+const EMPTY_COURSE = { code: "", name: "", voice: "de-DE", speech: "de-DE", c: "#2456E8", note: "", rtl: false, art: /(?!)/, script: null, group: "main", noTyping: false, noListen: false, spellings: false,
   skip: [], gloss: {}, glossDe: {}, units: [], dialogs: [], stories: [] };
 
-let C = EMPTY_COURSE, CODE = "", UNITS = [], ALL_WORDS = [], ALL_SENTS = [], KEY_UNIT = {};
+let C = EMPTY_COURSE, CODE = "", UNITS = [], ALL_WORDS = [], ALL_SENTS = [], KEY_UNIT = {}, SIGNS = [], SAY = {};
 function setCourse(code) {
   if (!COURSES[code]) code = Object.keys(COURSES)[0] || "";
   CODE = code; C = COURSES[code] || EMPTY_COURSE;
-  UNITS = C.units.map(u => ({ id: u.id, title: u.title, level: u.level, desc: u.desc, c: u.colors,
-    words: u.words.map(w => ({ id: w.id, t: list(w.t)[0], alt: list(w.t).slice(1), de: w.de, pic: w.pic || "", tr: w.tr || "" })),
+  UNITS = C.units.map(u => ({ id: u.id, title: u.title, level: u.level, desc: u.desc, c: u.colors, script: !!u.script,
+    words: u.words.map(w => ({ id: w.id, t: list(w.t)[0], alt: list(w.t).slice(1), de: w.de, pic: w.pic || "", tr: w.tr || "", sign: w.sign || null })),
     sentences: u.sentences.map(s => ({ id: s.id, t: list(s.t)[0], tAlt: list(s.t).slice(1), de: list(s.de)[0], deAlt: list(s.de).slice(1), tr: s.tr || "" })) }));
   ALL_WORDS = UNITS.flatMap(u => u.words); ALL_SENTS = UNITS.flatMap(u => u.sentences);
+  SIGNS = ALL_WORDS.filter(w => w.sign); SAY = {};
+  for (const w of SIGNS) SAY[w.t] = w.sign.say || w.sign.char;
   // Tap hints: target-language words to German and back, from the vocabulary plus the pack's glossary.
   HINT_T = {}; HINT_DE = {};
   for (const w of ALL_WORDS) {
+    if (w.sign) continue;
     for (const f of [w.t, ...w.alt]) { addHint(HINT_T, f, w.de); addHint(HINT_T, f.replace(C.art, ""), w.de); }
     for (const part of w.de.split("/")) {
       const p = part.replace(/\(.*?\)/g, "").trim();

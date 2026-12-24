@@ -23,6 +23,7 @@ const hasTTS = () => APP || browserTTS();
    C.speech is the pack's tag for the speech output (its `speech`, otherwise `voice`); packs with noListen stay silent. */
 function speak(text, slow, queued) {
   if (!st.settings.audio || C.noListen) return;
+  text = SAY[text] || text; // a sign is spoken by its name
   if (APP) {
     try {
       const b = window.AndroidBridge;
