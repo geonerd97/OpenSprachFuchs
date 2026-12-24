@@ -37,6 +37,16 @@ In Türkisch (482), Dänisch (456) und Kroatisch (431) sind Beispielsätze dazug
 - **Kroatisch:** Verben mit „se“ stehen zusammen („Nije lako preseliti se“, „Prijaviti se na let možete online“, „Srušiti se može svaki program“); im Alltag steht „se“ oft weiter vorn.
 - **Dänisch:** `lostfound` „Hun vil give besked i morgen“, `conflicts` „Han vil undskylde sig“ und „Det er på tide at forliges“.
 
+## Nachtrag 2026-12-24: Norwegisch
+
+Das Paket Norwegisch (Bokmål, `nb.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Weibliche Nomen stehen mit `en` und der Endung -en (*boken*, *solen*); -a (*boka*, *sola*) ist nur in einem Teil der Sätze als Alternative ergänzt. *klokka*, *hytta* und einmal *søpla* stehen in der Hauptlösung mit -a.
+- `healthcare`: Krankenkasse = „en helseforsikring“, Versichertenkarte = „et forsikringskort“. Norwegen hat keine Krankenkassen wie Deutschland.
+- `workplace.w07` Feierabend = „arbeidsdagens slutt“ (kein genaues Gegenstück).
+- `insurance.w14` Hotline = „en telefontjeneste“.
+- `integration.w11` Heimat = „et hjemland“.
+
 ## Zweifelsfälle für Muttersprachler
 
 Diese Einträge habe ich nicht oder nur vorsichtig geändert; hier lohnt ein Blick von jemandem, der die Sprache spricht.
