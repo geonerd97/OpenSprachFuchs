@@ -221,8 +221,8 @@ function keyboardHTML() {
   if (!scriptKeys() || L.checked) return "";
   const swap = `<button class="linkbtn" data-act="keyswap">${ownKeyboard() ? "Eigene Tastatur benutzen" : `Tasten für ${esc(C.script.name)} zeigen`}</button>`;
   if (!ownKeyboard()) return swap;
-  const rows = scriptKeys().map((r, i, all) => `<div class="krow">${signsOf(r).map(ch => `<button class="key" data-act="key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}${i === all.length - 1 ? `<button class="key wide" data-act="key" data-ch="back" aria-label="Löschen">⌫</button>` : ""}</div>`).join("");
-  return `<div class="keys" lang="${esc(CODE)}">${rows}<div class="krow"><button class="key space" data-act="key" data-ch=" ">Leerzeichen</button></div></div>${swap}`;
+  const rows = scriptKeys().map((r, i, all) => `<div class="krow">${signsOf(r).map(ch => `<button class="tkey" data-act="key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}${i === all.length - 1 ? `<button class="tkey wide" data-act="key" data-ch="back" aria-label="Löschen">⌫</button>` : ""}</div>`).join("");
+  return `<div class="keys" lang="${esc(CODE)}">${rows}<div class="krow"><button class="tkey space" data-act="key" data-ch=" ">Leerzeichen</button></div></div>${swap}`;
 }
 function typeKey(ch) {
   const t = document.getElementById("typeInput"); if (!t || !L || L.checked) return;
@@ -235,7 +235,7 @@ function typeKey(ch) {
 function signCardHTML(w) {
   const s = w.sign;
   return `<div class="tag">Neues Zeichen</div><h2>Das ist neu für dich</h2>
-    <div class="intro sign"><button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
+    <div class="intro signcard"><button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
       <div><b lang="${esc(CODE)}">${esc(w.t)}</b><span>${esc(w.de)}</span>${s.name ? `<small>Name: ${esc(s.name)}</small>` : ""}</div></div>
     ${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ""}
     ${s.forms && s.forms.length ? `<div class="forms">${s.forms.map(([n, f]) => `<span><b lang="${esc(CODE)}">${esc(f)}</b><small>${esc(n)}</small></span>`).join("")}</div>` : ""}`;

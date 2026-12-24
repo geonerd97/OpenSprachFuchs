@@ -14,6 +14,8 @@ const g = loadGame();
 const codes = Object.keys(g.COURSES);
 if (codes.length !== packFiles().length) fail("Nicht alle Sprachpakete installiert", codes);
 // The main languages share one structure (20 dialogues in 4 categories, 16 stories); dialects are smaller.
+// The tiles an answer is built from: words, or single signs in spelling tasks (pack format 3).
+const tileTexts = ex => (ex.spell ? [...ex.target] : ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean));
 const isMain = code => g.COURSES[code].group === "main";
 
 for (const code of codes) {
@@ -34,7 +36,7 @@ for (const code of codes) {
         if (["choice", "pic", "gap"].includes(ex.type)) { L.sel = ex.ans; if (ex.ans < 0) fail("keine richtige Option", code, ex.key); }
         else if (ex.type === "bank" || ex.type === "listen") {
           const used = new Set(); L.picked = [];
-          for (const t of ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean)) {
+          for (const t of tileTexts(ex)) {
             const tile = ex.tiles.find(x => x.t === t && !used.has(x.id));
             if (!tile) { fail("Wortkarte fehlt", code, t, ex.target); break; }
             used.add(tile.id); L.picked.push(tile.id);
@@ -125,6 +127,45 @@ console.log("Neue Wörter ohne Beispielsatz:", noSentence.size);
   g.st.courses.fr = { progress: {}, mistakes: [] }; g.ui.level = null;
 }
 
+// Another script (pack format 3): sign units first, reading and spelling only with signs taught so far, keys on the screen.
+for (const code of codes.filter(c => g.COURSES[c].script)) {
+  g.setCourse(code); g.st.course = code; g.st.courses[code] = { progress: {}, mistakes: [] }; g.st.settings.hearts = false;
+  const units = g.UNITS(), n = units.findIndex(u => !u.script), known = new Set();
+  if (n < 1 || units.slice(n).some(u => u.script)) fail("Schrift-Einheiten stehen nicht am Anfang", code);
+  const sounds = g.SIGNS().map(w => w.de);
+  if (new Set(sounds).size !== sounds.length) fail("Zwei Zeichen mit demselben Laut", code);
+  for (let u = 0; u < n; u++) {
+    if (g.lessonsOf(units[u]) !== 6) fail("Schrift-Einheit hat nicht 6 Lektionen", units[u].id);
+    for (const w of units[u].words) {
+      if (w.sign) { known.add(w.sign.char); continue; }
+      if (!w.tr) fail("Lesewort ohne Umschrift", w.id);
+      const open = [...w.t.toLowerCase()].filter(ch => ch !== " " && !known.has(ch));
+      if (open.length) fail("Lesewort mit unbekanntem Zeichen", w.id, w.t, open.join(""));
+    }
+    const kinds = new Set(), plan = [];
+    for (let li = 0; li < 6; li++) { g.startLesson(u, li); for (const ex of [g.L.cur, ...g.L.queue]) { plan.push(ex); kinds.add(ex.spell ? "spell" : ex.mode || (ex.audio ? "hear" : ex.type)); } for (const w of units[u].words) g.cs().seen[w.id] = 1; }
+    for (const k of ["read", "readRev", "spell", "hear", "match"]) if (!kinds.has(k)) fail("Schrift-Übung fehlt", units[u].id, k);
+    for (const ex of plan.filter(x => x.mode || x.spell)) {
+      const later = [...(ex.spell ? ex.tiles.map(t => t.t) : ex.opts.map(o => o.t)).join("").toLowerCase()].filter(ch => ch !== " " && !known.has(ch));
+      if (later.length) fail("Lese-Aufgabe zeigt noch nicht gelernte Zeichen", units[u].id, later.join(""));
+    }
+    if (plan.some(ex => ex.type === "type" && ex.item.sign)) fail("Einzelnes Zeichen als Tipp-Aufgabe", units[u].id);
+  }
+  // The keys on the screen reach every sign of the language; typing with them changes the text field.
+  const keys = new Set(g.C.script.keys.join(""));
+  if ([...known].some(ch => !keys.has(ch))) fail("Tastatur ohne Taste für", code, [...known].filter(ch => !keys.has(ch)).join(""));
+  const field = Object.assign(el(), { selectionStart: 0, selectionEnd: 0, setSelectionRange(a, b) { this.selectionStart = a; this.selectionEnd = b; } });
+  global.document.getElementById = id => id === "typeInput" ? field : el();
+  g.L.checked = false; const [k1, k2] = [...keys];
+  for (const ch of [k1, k2, "back", " ", k2]) g.typeKey(ch);
+  if (field.value !== k1 + " " + k2) fail("Bildschirmtastatur schreibt falsch", JSON.stringify(field.value));
+  global.document.getElementById = () => el();
+  for (const [from, to] of Object.entries(g.C.script.fold || {})) if (g.norm("а" + from) !== g.norm("а" + to)) fail("Gleichwertige Schreibweise abgelehnt", from, to);
+  g.st.settings.tr = false; g.startLesson(n, 0);
+  if (!g.exerciseHTML(g.L.cur).includes("umschrift")) fail("Wortkarte ohne Umschrift");
+  g.st.settings.tr = true; g.view = "home"; g.L = null; g.st.courses[code] = { progress: {}, mistakes: [] };
+}
+
 // Tap hints: every word in a sentence or dialogue line can be tapped for a translation (numbers aside).
 for (const code of codes) {
   g.setCourse(code);
@@ -210,7 +251,7 @@ function answerAll(gm = g) {
       if (["choice", "pic", "gap"].includes(ex.type)) L.sel = ex.ans;
       else if (ex.type === "bank" || ex.type === "listen") {
         const used = new Set(); L.picked = [];
-        for (const t of ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean)) { const tile = ex.tiles.find(x => x.t === t && !used.has(x.id)); used.add(tile.id); L.picked.push(tile.id); }
+        for (const t of tileTexts(ex)) { const tile = ex.tiles.find(x => x.t === t && !used.has(x.id)); used.add(tile.id); L.picked.push(tile.id); }
       } else if (ex.type === "type") global.document.getElementById = () => ({ value: ex.target });
       gm.ui.modal = null;
       gm.check(false);

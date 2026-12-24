@@ -172,11 +172,13 @@ const GEN = {
 const plainWords = words => words.some(w => w.sign) ? words.filter(w => !w.sign) : words;
 const signsOf = text => String(text).toLowerCase().match(/\P{M}\p{M}*/gu) || []; // a sign together with its combining marks
 const readable = words => plainWords(words).filter(w => w.tr);
+// Everything taught up to the unit of a word: wrong options and extra tiles never show signs that come later.
+const taughtWith = w => UNITS.slice(0, UNITS.findIndex(u => u.id === KEY_UNIT["w:" + w.id]) + 1).flatMap(u => u.words);
 function readTask(p, mode, field) {
   const words = readable(p.words); if (words.length < 4) return null;
   const w = takeFrom(p, words, "w"), seen = new Set([w[field]]), opts = [w];
   // The most similar words make the wrong options, so that every sign has to be read.
-  const near = shuffle(words.concat(readable(ALL_WORDS).slice(0, 150))).sort((a, b) => lev(a.tr, w.tr) - lev(b.tr, w.tr));
+  const near = shuffle(words.concat(readable(taughtWith(w)))).sort((a, b) => lev(a.tr, w.tr) - lev(b.tr, w.tr));
   for (const x of near) if (opts.length < 4 && !seen.has(x[field])) { seen.add(x[field]); opts.push(x); }
   const mixed = shuffle(opts);
   return { type: "choice", mode, rev: mode === "read", item: w, opts: mixed, ans: mixed.indexOf(w), key: "w:" + w.id };
@@ -191,7 +193,7 @@ GEN.hear = p => {
 GEN.spell = p => {
   const words = plainWords(p.words).filter(w => /^[\p{L}\p{M}]{2,10}$/u.test(w.t)); if (!words.length) return null;
   const w = takeFrom(p, words, "w"), own = signsOf(w.t);
-  const extra = sample([...new Set(SIGNS.map(s => s.sign.char))].filter(c => !own.includes(c)), 3);
+  const extra = sample([...new Set(taughtWith(w).filter(x => x.sign).map(x => x.sign.char))].filter(c => !own.includes(c)), 3);
   return { type: "bank", spell: true, item: w, src: w.de, srcLang: "de", tr: w.tr, answers: [w.t], target: w.t, tiles: shuffle(own.concat(extra)).map((t, id) => ({ id, t })), key: "w:" + w.id };
 };
 /* ---------- New words (issue #9) ----------

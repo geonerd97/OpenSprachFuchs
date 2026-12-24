@@ -51,6 +51,29 @@ const clone = x => JSON.parse(JSON.stringify(x));
   ];
   for (const [name, p, word] of bad) { const e = errs(p); ok(e.some(x => x.includes(word)), "Ungültiges Paket nicht erkannt:", name, e); }
 
+  // Format 3: another script, its keys and the units that teach its signs.
+  {
+    const script = (extra = {}) => {
+      const p = Object.assign(clone(en), { format: 3, code: "xs", name: "Test-Schrift", script: { name: "Testschrift", keys: ["аб", "вг"], fold: { "ё": "е" } } }, extra);
+      p.units = p.units.slice(0, 1); p.stories = []; p.dialogs = [];
+      p.units.unshift({ id: "abc1", title: "Schrift 1", level: "A1", colors: ["#2456E8", "#1A3FB0"], script: true, desc: "Zeichen", sentences: [],
+        words: [{ id: "abc1.w01", t: "А а", de: "a", sign: { char: "а", name: "a", say: "а", hint: "Wie a.", forms: [["groß", "А"], ["klein", "а"]] } }, { id: "abc1.w02", t: "ба", de: "Wort 1", tr: "ba" },
+          { id: "abc1.w03", t: "ваб", de: "Wort 2", tr: "wab" }, { id: "abc1.w04", t: "габ", de: "Wort 3", tr: "gab" }] });
+      return p;
+    };
+    ok(!errs(script()).length, "Format 3 abgelehnt", errs(script()));
+    ok(deepEq(JSON.parse(P.formatPack(script())), script()), "formatPack verliert Felder von Format 3");
+    ok(P.makeIndex([P.indexEntry(script(), "x")]).packs2.length === 1, "Format 3 steht nicht in packs2");
+    const broken = [
+      ["script in Format 2", script({ format: 2 }), "script"],
+      ["script ohne Namen", script({ script: { keys: ["аб"] } }), "name"],
+      ["Tasten als Text", script({ script: { name: "X", keys: "аб" } }), "keys"],
+      ["Zeichen ohne char", (() => { const p = script(); delete p.units[0].words[0].sign.char; return p; })(), "char"],
+      ["Zeichen in normaler Einheit", (() => { const p = script(); p.units[1].words[0].sign = { char: "а" }; return p; })(), "sign"],
+    ];
+    for (const [name, p, word] of broken) { const e = errs(p); ok(e.some(x => x.includes(word)), "Ungültiges Paket nicht erkannt:", name, e); }
+  }
+
   // The house format keeps the new fields, and a format-1 pack comes out byte for byte as before.
   ok(JSON.stringify(JSON.parse(P.formatPack(dialect()))) === JSON.stringify(dialect()) || deepEq(JSON.parse(P.formatPack(dialect())), dialect()), "formatPack verliert Felder von Format 2");
   ok(P.formatPack(en) === fs.readFileSync(path.join(ROOT, "packs", "en.json"), "utf8"), "formatPack ändert ein Paket mit Format 1");

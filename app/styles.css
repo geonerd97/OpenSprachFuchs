@@ -184,11 +184,11 @@ textarea.type { width: 100%; min-height: 8rem; resize: vertical; border: 2px sol
   font: 600 1.15rem/1.45 var(--body); padding: .9rem 1rem; box-sizing: border-box; }
 .keys { display: grid; gap: .35rem; }
 .krow { display: flex; gap: .25rem; justify-content: center; }
-.key { flex: 1 1 0; min-width: 0; max-width: 3.4rem; height: 46px; padding: 0; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 9px; background: var(--surface); color: var(--ink); font: 700 1.15rem var(--body); }
-.key:active { background: var(--accent-soft); }
-.key.wide { flex-grow: 1.6; } .key.space { max-width: 16rem; font-size: .9rem; color: var(--ink-2); }
+.tkey { flex: 1 1 0; min-width: 0; max-width: 3.4rem; height: 46px; padding: 0; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 9px; background: var(--surface); color: var(--ink); font: 700 1.15rem var(--body); }
+.tkey:active { background: var(--accent-soft); }
+.tkey.wide { flex-grow: 1.6; } .tkey.space { max-width: 16rem; font-size: .9rem; color: var(--ink-2); }
 .readword { margin: 0; text-align: center; font-size: 2.6rem; font-weight: 800; overflow-wrap: anywhere; }
-.intro.sign b { font-size: 2.6rem; line-height: 1.15; }
+.intro.signcard b { font-size: 2.6rem; line-height: 1.15; }
 .forms { display: flex; flex-wrap: wrap; gap: .6rem; }
 .forms span { flex: 1 1 4.5rem; display: grid; justify-items: center; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); padding: .5rem; }
 .forms b { font-size: 2rem; } .forms small { color: var(--ink-2); }
