@@ -33,7 +33,7 @@
     "mit": "mit",
     "bitte": "bitte",
     "han": "habe",
-    "ha": "habe",
+    "ha": "habe / haben",
     "scho": "schon",
     "gha": "gehabt",
     "i": "in",
@@ -385,7 +385,82 @@
     "öppe": "etwa",
     "isch mer wurscht": "ist mir egal",
     "guete": "guten",
-    "ab de sibne": "ab sieben Uhr"
+    "ab de sibne": "ab sieben Uhr",
+    "besser": "besser",
+    "billig": "billig",
+    "chef": "Chef",
+    "chliises": "kleines",
+    "choschted": "kosten",
+    "chum": "komme",
+    "dank": "Dank",
+    "die": "die / diese",
+    "dinere": "deiner",
+    "dini": "deine",
+    "dis": "dein",
+    "dorf": "Dorf",
+    "drüü": "drei (Uhr)",
+    "erchlärt": "erklärt",
+    "erscht": "erste",
+    "eues": "euer",
+    "fahr": "fahre",
+    "fahred": "fahren",
+    "fangt": "fängt / beginnt",
+    "gfallt's": "gefällt es",
+    "glas": "Glas",
+    "grosse": "großen",
+    "gseh": "sehen",
+    "gsehn": "sehe",
+    "gueti": "gute",
+    "hilft": "hilft",
+    "ihri": "ihre",
+    "jede": "jeden / jeder",
+    "kein": "keinen",
+    "lacht": "lacht",
+    "leider": "leider",
+    "lerned": "lernen",
+    "lieber": "lieber",
+    "luca": "Luca",
+    "läär": "leer",
+    "lüütet's": "klingelt es",
+    "mached": "machen",
+    "macht's": "macht es",
+    "muesch": "musst",
+    "mönet": "Monate",
+    "nachbere": "Nachbarn",
+    "neui": "neue",
+    "nina": "Nina",
+    "oder": "oder",
+    "passt": "passt",
+    "probiered": "probieren",
+    "probiert": "probiert",
+    "rappe": "Rappen",
+    "sammled": "sammeln",
+    "schluss": "Schluss",
+    "schnäll": "schnell",
+    "schwer": "schwer",
+    "sehr": "sehr",
+    "separat": "getrennt",
+    "sohn": "Sohn",
+    "stimmt": "stimmt",
+    "sueched": "suchen",
+    "sächzäh": "sechzehn",
+    "söll's": "soll es",
+    "tante": "Tante",
+    "tochter": "Tochter",
+    "trinksch": "trinkst",
+    "träg": "trage",
+    "tschuuted": "spielen Fußball",
+    "verbii": "vorbei",
+    "verchauft": "verkauft",
+    "verdient": "verdient",
+    "vieri": "vier (Uhr)",
+    "weli": "welche",
+    "wird": "wird",
+    "wohned": "wohnen",
+    "wärded": "werden",
+    "zahled": "zahlen",
+    "zäme": "zusammen",
+    "überchunnt": "bekommt"
   },
   "glossaryDe": {
     "zusammen": "mitenand",
@@ -446,7 +521,16 @@
     "ein gutes neues jahr": "es guets Neus",
     "frohe": "schöni",
     "dir": "der / dir",
-    "am nationalfeiertag": "am Erschte Auguscht"
+    "am nationalfeiertag": "am Erschte Auguscht",
+    "bauern": "Buur",
+    "beginnt": "fangt … aa",
+    "ein belegtes brötchen": "es Iiklämmts",
+    "fußball": "tschuute",
+    "spielen wir fußball": "tschuuted mir",
+    "lang": "lang",
+    "magst": "häsch … gern",
+    "möchtest": "wotsch",
+    "schirm": "Schirm"
   },
   "units": [
     {
@@ -789,6 +873,496 @@
         {"id":"ch-week.s13","de":"Nächste Woche habe ich Ferien.","t":"Nächscht Wuche han ich Ferie."},
         {"id":"ch-week.s14","de":"Im Winter wird es früh dunkel.","t":"Im Winter wird's früeh dunkel."},
         {"id":"ch-week.s15","de":"Am Wochenende schlafen wir lange.","t":"Am Wuchenänd schlafed mir lang."}
+      ]
+    },
+    {
+      "id": "ch-clothes", "title": "Chleider", "level": "A1", "colors": ["#C2417C","#8E2C59"],
+      "desc": "Finke, Jupe und Jagge: was man anzieht.",
+      "words": [
+        {"id":"ch-clothes.w01","de":"die Hose","t":["d Hose","Hose"],"pic":"👖"},
+        {"id":"ch-clothes.w02","de":"das Hemd","t":["s Hämp","Hämp","Hemd"],"pic":"👔"},
+        {"id":"ch-clothes.w03","de":"die Schuhe","t":["d Schue","Schue"],"pic":"👞"},
+        {"id":"ch-clothes.w04","de":"die Hausschuhe","t":["d Finke","Finke"],"pic":"🥿"},
+        {"id":"ch-clothes.w05","de":"die Jacke","t":["d Jagge","Jagge","Jacke"],"pic":"🧥"},
+        {"id":"ch-clothes.w06","de":"der Rock","t":["de Jupe","Jupe"],"pic":"👗"},
+        {"id":"ch-clothes.w07","de":"die Socken","t":["d Socke","Socke"],"pic":"🧦"},
+        {"id":"ch-clothes.w08","de":"die Brille","t":["d Brülle","Brülle"],"pic":"👓"},
+        {"id":"ch-clothes.w09","de":"der Pullover","t":["de Pulli","Pulli"]},
+        {"id":"ch-clothes.w10","de":"die Tasche","t":["d Täsche","Täsche"],"pic":"👜"},
+        {"id":"ch-clothes.w11","de":"anziehen","t":["aalegge","alegge"]},
+        {"id":"ch-clothes.w12","de":"ausziehen","t":"abzieh"}
+      ],
+      "sentences": [
+        {"id":"ch-clothes.s01","de":"Die Hose ist zu lang.","t":"D Hose isch z lang."},
+        {"id":"ch-clothes.s02","de":"Das Hemd ist weiß.","t":"S Hämp isch wiiss."},
+        {"id":"ch-clothes.s03","de":"Wo sind meine Schuhe?","t":"Wo sind mini Schue?"},
+        {"id":"ch-clothes.s04","de":"Zu Hause trage ich Hausschuhe.","t":"Dihei träg ich Finke."},
+        {"id":"ch-clothes.s05","de":"Die Jacke ist warm.","t":"D Jagge isch warm."},
+        {"id":"ch-clothes.s06","de":"Der Rock ist schön.","t":"De Jupe isch schön."},
+        {"id":"ch-clothes.s07","de":"Ich brauche neue Socken.","t":"Ich bruuche neui Socke."},
+        {"id":"ch-clothes.s08","de":"Ohne Brille sehe ich nichts.","t":"Ohni Brülle gsehn ich nüüt."},
+        {"id":"ch-clothes.s09","de":"Der Pullover ist zu klein.","t":"De Pulli isch z chlii."},
+        {"id":"ch-clothes.s10","de":"Was ist in deiner Tasche?","t":"Was isch i dinere Täsche?"},
+        {"id":"ch-clothes.s11","de":"Was soll ich anziehen?","t":"Was söll ich aalegge?"},
+        {"id":"ch-clothes.s12","de":"Du kannst die Schuhe ausziehen.","t":"Du chasch d Schue abzieh."}
+      ]
+    },
+    {
+      "id": "ch-drinks", "title": "Öppis z trinke", "level": "A1", "colors": ["#1F86C6","#156493"],
+      "desc": "Schale, Moscht und Iistee: bestellen, was den Durst löscht.",
+      "words": [
+        {"id":"ch-drinks.w01","de":"das Wasser","t":["s Wasser","Wasser"],"pic":"💧"},
+        {"id":"ch-drinks.w02","de":"der Kaffee","t":["de Kafi","Kafi"],"pic":"☕"},
+        {"id":"ch-drinks.w03","de":"der Tee","t":["de Tee","Tee"],"pic":"🍵"},
+        {"id":"ch-drinks.w04","de":"der Apfelsaft","t":["de Moscht","Moscht","Öpfelsaft"],"pic":"🧃"},
+        {"id":"ch-drinks.w05","de":"der Wein","t":["de Wii","Wii"],"pic":"🍷"},
+        {"id":"ch-drinks.w06","de":"das Bier","t":["s Bier","Bier"],"pic":"🍺"},
+        {"id":"ch-drinks.w07","de":"die Flasche","t":["d Fläsche","Fläsche"],"pic":"🍾"},
+        {"id":"ch-drinks.w08","de":"der Durst","t":["de Durscht","Durscht"]},
+        {"id":"ch-drinks.w09","de":"trinken","t":"trinke","pic":"🥤"},
+        {"id":"ch-drinks.w10","de":"der Milchkaffee","t":["d Schale","Schale"]},
+        {"id":"ch-drinks.w11","de":"der Eistee","t":["de Iistee","Iistee"]},
+        {"id":"ch-drinks.w12","de":"bestellen","t":"bstelle"}
+      ],
+      "sentences": [
+        {"id":"ch-drinks.s01","de":"Ein Glas Wasser, bitte.","t":"Es Glas Wasser, bitte."},
+        {"id":"ch-drinks.s02","de":"Der Kaffee ist heiß.","t":"De Kafi isch heiss."},
+        {"id":"ch-drinks.s03","de":"Trinkst du lieber Tee?","t":"Trinksch lieber Tee?"},
+        {"id":"ch-drinks.s04","de":"Der Apfelsaft ist kalt.","t":"De Moscht isch chalt."},
+        {"id":"ch-drinks.s05","de":"Möchten Sie Wein?","t":"Wänd Sie Wii?"},
+        {"id":"ch-drinks.s06","de":"Das Bier kostet sechs Franken.","t":"S Bier choschtet sächs Franke."},
+        {"id":"ch-drinks.s07","de":"Wo ist die Flasche?","t":"Wo isch d Fläsche?"},
+        {"id":"ch-drinks.s08","de":"Ich habe großen Durst.","t":"Ich han grosse Durscht."},
+        {"id":"ch-drinks.s09","de":"Was möchten Sie trinken?","t":"Was wänd Sie trinke?"},
+        {"id":"ch-drinks.s10","de":"Einen Milchkaffee, bitte.","t":"E Schale, bitte."},
+        {"id":"ch-drinks.s11","de":"Im Sommer trinke ich Eistee.","t":"Im Summer trinke ich Iistee."},
+        {"id":"ch-drinks.s12","de":"Können wir bestellen?","t":"Chömmer bstelle?"}
+      ]
+    },
+    {
+      "id": "ch-market", "title": "Uf em Märt", "level": "A1", "colors": ["#4E8A1C","#386614"],
+      "desc": "Chriesi, Chabis und Zwätschge: frisch vom Buur.",
+      "words": [
+        {"id":"ch-market.w01","de":"der Markt","t":["de Märt","Märt"]},
+        {"id":"ch-market.w02","de":"die Birne","t":["d Bire","Bire"],"pic":"🍐"},
+        {"id":"ch-market.w03","de":"die Kirschen","t":["d Chriesi","Chriesi"],"pic":"🍒"},
+        {"id":"ch-market.w04","de":"die Erdbeeren","t":["d Erdbeeri","Erdbeeri","Ärdbeeri"],"pic":"🍓"},
+        {"id":"ch-market.w05","de":"die Tomate","t":["d Tomate","Tomate"],"pic":"🍅"},
+        {"id":"ch-market.w06","de":"der Salat","t":["de Salat","Salat"],"pic":"🥗"},
+        {"id":"ch-market.w07","de":"der Kohl","t":["de Chabis","Chabis"],"pic":"🥬"},
+        {"id":"ch-market.w08","de":"die Pilze","t":["d Pilz","Pilz"],"pic":"🍄"},
+        {"id":"ch-market.w09","de":"die Zwetschge","t":["d Zwätschge","Zwätschge"]},
+        {"id":"ch-market.w10","de":"frisch","t":"früsch"},
+        {"id":"ch-market.w11","de":"reif","t":"riif"},
+        {"id":"ch-market.w12","de":"ein Kilo","t":"es Kilo","pic":"⚖️"},
+        {"id":"ch-market.w13","de":"der Bauer","t":["de Buur","Buur"],"pic":"🚜"}
+      ],
+      "sentences": [
+        {"id":"ch-market.s01","de":"Der Markt ist am Samstag.","t":"De Märt isch am Samschtig."},
+        {"id":"ch-market.s02","de":"Die Birne ist reif.","t":"D Bire isch riif."},
+        {"id":"ch-market.s03","de":"Im Sommer gibt es Kirschen.","t":"Im Summer git's Chriesi."},
+        {"id":"ch-market.s04","de":"Die Erdbeeren sind süß.","t":"D Erdbeeri sind süess."},
+        {"id":"ch-market.s05","de":"Die Tomate ist rot.","t":"D Tomate isch rot."},
+        {"id":"ch-market.s06","de":"Ich mache einen Salat.","t":"Ich mache en Salat."},
+        {"id":"ch-market.s07","de":"Der Kohl ist billig.","t":"De Chabis isch billig."},
+        {"id":"ch-market.s08","de":"Im Herbst sammeln wir Pilze.","t":"Im Herbscht sammled mir Pilz."},
+        {"id":"ch-market.s09","de":"Ich nehme eine Zwetschge.","t":"Ich nimm e Zwätschge."},
+        {"id":"ch-market.s10","de":"Ist das Brot frisch?","t":"Isch s Brot früsch?"},
+        {"id":"ch-market.s11","de":"Ein Kilo Kartoffeln, bitte.","t":"Es Kilo Härdöpfel, bitte."},
+        {"id":"ch-market.s12","de":"Der Bauer verkauft Äpfel.","t":"De Buur verchauft Öpfel."}
+      ]
+    },
+    {
+      "id": "ch-colors", "title": "Farbe", "level": "A1", "colors": ["#4B50D6","#3438A6"],
+      "desc": "Gääl, grüen und farbig: sagen, wie etwas aussieht.",
+      "words": [
+        {"id":"ch-colors.w01","de":"die Farbe","t":["d Farb","Farb"],"pic":"🎨"},
+        {"id":"ch-colors.w02","de":"rot","t":"rot","pic":"🔴"},
+        {"id":"ch-colors.w03","de":"blau","t":"blau","pic":"🔵"},
+        {"id":"ch-colors.w04","de":"grün","t":"grüen","pic":"🟢"},
+        {"id":"ch-colors.w05","de":"gelb","t":["gääl","gälb"],"pic":"🟡"},
+        {"id":"ch-colors.w06","de":"schwarz","t":"schwarz","pic":"⚫"},
+        {"id":"ch-colors.w07","de":"weiß","t":"wiiss","pic":"⚪"},
+        {"id":"ch-colors.w08","de":"braun","t":"bruun","pic":"🟤"},
+        {"id":"ch-colors.w09","de":"grau","t":"grau"},
+        {"id":"ch-colors.w10","de":"bunt","t":"farbig","pic":"🌈"},
+        {"id":"ch-colors.w11","de":"groß","t":"gross"},
+        {"id":"ch-colors.w12","de":"rund","t":"rund"}
+      ],
+      "sentences": [
+        {"id":"ch-colors.s01","de":"Welche Farbe magst du?","t":"Weli Farb häsch gern?"},
+        {"id":"ch-colors.s02","de":"Das Auto ist rot.","t":"S Auto isch rot."},
+        {"id":"ch-colors.s03","de":"Der See ist blau.","t":"De See isch blau."},
+        {"id":"ch-colors.s04","de":"Die Wiese ist grün.","t":"D Wise isch grüen."},
+        {"id":"ch-colors.s05","de":"Die Sonne ist gelb.","t":"D Sunne isch gääl."},
+        {"id":"ch-colors.s06","de":"Die Katze ist schwarz.","t":"S Büsi isch schwarz."},
+        {"id":"ch-colors.s07","de":"Der Schnee ist weiß.","t":"De Schnee isch wiiss."},
+        {"id":"ch-colors.s08","de":"Das Pferd ist braun.","t":"S Ross isch bruun."},
+        {"id":"ch-colors.s09","de":"Heute ist der Himmel grau.","t":"Hüt isch de Himmel grau."},
+        {"id":"ch-colors.s10","de":"Im Herbst ist der Wald bunt.","t":"Im Herbscht isch de Wald farbig."},
+        {"id":"ch-colors.s11","de":"Euer Haus ist groß.","t":"Eues Huus isch gross."},
+        {"id":"ch-colors.s12","de":"Der Tisch ist rund.","t":"De Tisch isch rund."}
+      ]
+    },
+    {
+      "id": "ch-numbers", "title": "Grossi Zahle", "level": "A1", "colors": ["#B7791F","#8A5A12"],
+      "desc": "Von ölf bis tuusig: Preise, Alter und Mengen.",
+      "words": [
+        {"id":"ch-numbers.w01","de":"elf","t":["ölf","elf"]},
+        {"id":"ch-numbers.w02","de":"zwölf","t":"zwölf"},
+        {"id":"ch-numbers.w03","de":"zwanzig","t":"zwänzg"},
+        {"id":"ch-numbers.w04","de":"dreißig","t":"driissg"},
+        {"id":"ch-numbers.w05","de":"vierzig","t":"vierzg"},
+        {"id":"ch-numbers.w06","de":"fünfzig","t":"füfzg"},
+        {"id":"ch-numbers.w07","de":"sechzig","t":"sächzg"},
+        {"id":"ch-numbers.w08","de":"siebzig","t":"sibezg"},
+        {"id":"ch-numbers.w09","de":"achtzig","t":"achzg"},
+        {"id":"ch-numbers.w10","de":"neunzig","t":"nüünzg"},
+        {"id":"ch-numbers.w11","de":"hundert","t":"hundert","pic":"💯"},
+        {"id":"ch-numbers.w12","de":"tausend","t":"tuusig"},
+        {"id":"ch-numbers.w13","de":"die Hälfte","t":["d Hälfti","Hälfti"]}
+      ],
+      "sentences": [
+        {"id":"ch-numbers.s01","de":"Es sind elf Kinder.","t":"Es sind ölf Chind."},
+        {"id":"ch-numbers.s02","de":"Ein Jahr hat zwölf Monate.","t":"Es Jahr hät zwölf Mönet."},
+        {"id":"ch-numbers.s03","de":"Das kostet zwanzig Franken.","t":"Das choschtet zwänzg Franke."},
+        {"id":"ch-numbers.s04","de":"Der Bus kommt in dreißig Minuten.","t":"De Bus chunnt i driissg Minute."},
+        {"id":"ch-numbers.s05","de":"Mein Vater ist vierzig.","t":"Min Vatter isch vierzg."},
+        {"id":"ch-numbers.s06","de":"Haben Sie fünfzig Rappen?","t":"Händ Sie füfzg Rappe?"},
+        {"id":"ch-numbers.s07","de":"Hier darf man sechzig fahren.","t":"Da dörf mer sächzg fahre."},
+        {"id":"ch-numbers.s08","de":"Meine Oma ist siebzig.","t":"Mis Grosi isch sibezg."},
+        {"id":"ch-numbers.s09","de":"Das Hemd kostet achtzig Franken.","t":"S Hämp choschtet achzg Franke."},
+        {"id":"ch-numbers.s10","de":"Das Zimmer kostet neunzig Franken.","t":"S Zimmer choschtet nüünzg Franke."},
+        {"id":"ch-numbers.s11","de":"Im Dorf wohnen hundert Leute.","t":"Im Dorf wohned hundert Lüüt."},
+        {"id":"ch-numbers.s12","de":"Tausend Dank!","t":"Tuusig Dank!"},
+        {"id":"ch-numbers.s13","de":"Ich esse nur die Hälfte.","t":"Ich isse nur d Hälfti."}
+      ]
+    },
+    {
+      "id": "ch-weather", "title": "Wind & Wulche", "level": "A1", "colors": ["#C2417C","#8E2C59"],
+      "desc": "Näbel, Föhn und tüppigi Täg: das Wetter genauer.",
+      "words": [
+        {"id":"ch-weather.w01","de":"der Wind","t":["de Wind","Wind"],"pic":"💨"},
+        {"id":"ch-weather.w02","de":"die Wolke","t":["d Wulche","Wulche"],"pic":"☁️"},
+        {"id":"ch-weather.w03","de":"der Nebel","t":["de Näbel","Näbel"],"pic":"🌫️"},
+        {"id":"ch-weather.w04","de":"das Gewitter","t":["s Gwitter","Gwitter"],"pic":"⛈️"},
+        {"id":"ch-weather.w05","de":"der Himmel","t":["de Himmel","Himmel"]},
+        {"id":"ch-weather.w06","de":"der Regenschirm","t":["de Schirm","Schirm"],"pic":"☂️"},
+        {"id":"ch-weather.w07","de":"warm","t":"warm"},
+        {"id":"ch-weather.w08","de":"sonnig","t":"sunnig"},
+        {"id":"ch-weather.w09","de":"regnen","t":"rägne"},
+        {"id":"ch-weather.w10","de":"schneien","t":"schneie","pic":"🌨️"},
+        {"id":"ch-weather.w11","de":"das Eis (gefroren)","t":["s Iis","Iis"],"pic":"🧊"},
+        {"id":"ch-weather.w12","de":"schwül","t":"tüppig"},
+        {"id":"ch-weather.w13","de":"der Föhn","t":["de Föhn","Föhn"]}
+      ],
+      "sentences": [
+        {"id":"ch-weather.s01","de":"Der Wind ist stark.","t":"De Wind isch starch."},
+        {"id":"ch-weather.s02","de":"Da kommt eine Wolke.","t":"Da chunnt e Wulche."},
+        {"id":"ch-weather.s03","de":"Im Herbst gibt es viel Nebel.","t":"Im Herbscht git's vill Näbel."},
+        {"id":"ch-weather.s04","de":"Das Gewitter ist vorbei.","t":"S Gwitter isch verbii."},
+        {"id":"ch-weather.s05","de":"Der Himmel ist blau.","t":"De Himmel isch blau."},
+        {"id":"ch-weather.s06","de":"Nimm den Schirm mit!","t":"Nimm de Schirm mit!"},
+        {"id":"ch-weather.s07","de":"Heute ist es warm und sonnig.","t":"Hüt isch es warm und sunnig."},
+        {"id":"ch-weather.s08","de":"Es fängt an zu regnen.","t":"Es fangt aa rägne."},
+        {"id":"ch-weather.s09","de":"Morgen soll es schneien.","t":"Morn söll's schneie."},
+        {"id":"ch-weather.s10","de":"Auf der Straße ist Eis.","t":"Uf de Strass hät's Iis."},
+        {"id":"ch-weather.s11","de":"Heute ist es schwül.","t":"Hüt isch es tüppig."},
+        {"id":"ch-weather.s12","de":"Der Föhn macht mir Kopfweh.","t":"De Föhn macht mer Chopfweh."}
+      ]
+    },
+    {
+      "id": "ch-people", "title": "Lüüt beschriibe", "level": "A1", "colors": ["#1F86C6","#156493"],
+      "desc": "Nätt, frech oder gschiid: wie jemand ist und aussieht.",
+      "words": [
+        {"id":"ch-people.w01","de":"jung","t":"jung"},
+        {"id":"ch-people.w02","de":"alt","t":"alt"},
+        {"id":"ch-people.w03","de":"die Haare","t":["d Haar","Haar"]},
+        {"id":"ch-people.w04","de":"der Bart","t":["de Bart","Bart"],"pic":"🧔"},
+        {"id":"ch-people.w05","de":"blond","t":"blond","pic":"👱"},
+        {"id":"ch-people.w06","de":"nett","t":"nätt"},
+        {"id":"ch-people.w07","de":"freundlich","t":"fründlich","pic":"🙂"},
+        {"id":"ch-people.w08","de":"stark","t":"starch","pic":"💪"},
+        {"id":"ch-people.w09","de":"faul","t":"fuul"},
+        {"id":"ch-people.w10","de":"klug","t":"gschiid","pic":"🤓"},
+        {"id":"ch-people.w11","de":"frech","t":"frech","pic":"😜"},
+        {"id":"ch-people.w12","de":"lachen","t":"lache","pic":"😂"}
+      ],
+      "sentences": [
+        {"id":"ch-people.s01","de":"Der Lehrer ist noch jung.","t":"De Lehrer isch no jung."},
+        {"id":"ch-people.s02","de":"Wie alt bist du?","t":"Wie alt bisch du?"},
+        {"id":"ch-people.s03","de":"Ihre Haare sind lang.","t":"Ihri Haar sind lang."},
+        {"id":"ch-people.s04","de":"Mein Opa hat einen Bart.","t":"Min Grosspapi hät en Bart."},
+        {"id":"ch-people.s05","de":"Sie ist blond.","t":"Sie isch blond."},
+        {"id":"ch-people.s06","de":"Die Nachbarn sind nett.","t":"D Nachbere sind nätt."},
+        {"id":"ch-people.s07","de":"Die Frau ist sehr freundlich.","t":"D Frau isch sehr fründlich."},
+        {"id":"ch-people.s08","de":"Mein Bruder ist stark.","t":"Min Brüeder isch starch."},
+        {"id":"ch-people.s09","de":"Am Sonntag bin ich faul.","t":"Am Sunntig bin ich fuul."},
+        {"id":"ch-people.s10","de":"Deine Tochter ist klug.","t":"Dini Tochter isch gschiid."},
+        {"id":"ch-people.s11","de":"Der Junge ist frech.","t":"De Bueb isch frech."},
+        {"id":"ch-people.s12","de":"Da muss ich lachen.","t":"Da mues ich lache."}
+      ]
+    },
+    {
+      "id": "ch-routine", "title": "Min Tag", "level": "A1", "colors": ["#4E8A1C","#386614"],
+      "desc": "Uufstah, zmörgele, schaffe, schlafe: ein ganz normaler Tag.",
+      "words": [
+        {"id":"ch-routine.w01","de":"aufstehen","t":["uufstah","ufstah"],"pic":"⏰"},
+        {"id":"ch-routine.w02","de":"duschen","t":"dusche","pic":"🚿"},
+        {"id":"ch-routine.w03","de":"frühstücken","t":"zmörgele","pic":"🍳"},
+        {"id":"ch-routine.w04","de":"Zähne putzen","t":"Zäh putze","pic":"🪥"},
+        {"id":"ch-routine.w05","de":"nach Hause gehen","t":"hei gah"},
+        {"id":"ch-routine.w06","de":"fernsehen","t":"Fernseh luege","pic":"📺"},
+        {"id":"ch-routine.w07","de":"schlafen","t":"schlafe","pic":"😴"},
+        {"id":"ch-routine.w08","de":"ins Bett","t":"is Bett","pic":"🛏️"},
+        {"id":"ch-routine.w09","de":"der Morgen","t":["de Morge","Morge"],"pic":"🌅"},
+        {"id":"ch-routine.w10","de":"der Mittag","t":["de Mittag","Mittag"]},
+        {"id":"ch-routine.w11","de":"der Abend","t":["de Abig","Abig","Aabig"],"pic":"🌆"},
+        {"id":"ch-routine.w12","de":"die Nacht","t":["d Nacht","Nacht"],"pic":"🌙"},
+        {"id":"ch-routine.w13","de":"jeden Tag","t":"jede Tag"}
+      ],
+      "sentences": [
+        {"id":"ch-routine.s01","de":"Ich muss um sechs aufstehen.","t":"Ich mues am sächsi uufstah."},
+        {"id":"ch-routine.s02","de":"Ich gehe schnell duschen.","t":"Ich gang schnäll go dusche."},
+        {"id":"ch-routine.s03","de":"Am Sonntag wollen wir gemütlich frühstücken.","t":"Am Sunntig wämmer gmüetlich zmörgele."},
+        {"id":"ch-routine.s04","de":"Kinder, Zähne putzen!","t":"Chind, Zäh putze!"},
+        {"id":"ch-routine.s05","de":"Ich möchte nach Hause gehen.","t":"Ich möcht hei gah."},
+        {"id":"ch-routine.s06","de":"Wir wollen fernsehen.","t":"Mir wänd Fernseh luege."},
+        {"id":"ch-routine.s07","de":"Das Baby will nicht schlafen.","t":"S Bebi wott nöd schlafe."},
+        {"id":"ch-routine.s08","de":"Die Kinder gehen ins Bett.","t":"D Chind gönd is Bett."},
+        {"id":"ch-routine.s09","de":"Am Morgen trinke ich Kaffee.","t":"Am Morge trinke ich Kafi."},
+        {"id":"ch-routine.s10","de":"Am Mittag esse ich ein Brot.","t":"Am Mittag isse ich es Brot."},
+        {"id":"ch-routine.s11","de":"Am Abend bin ich müde.","t":"Am Abig bin ich müed."},
+        {"id":"ch-routine.s12","de":"Die Nacht war kurz.","t":"D Nacht isch churz gsi."},
+        {"id":"ch-routine.s13","de":"Sie geht jeden Tag spazieren.","t":"Sie gaht jede Tag go spaziere."}
+      ]
+    },
+    {
+      "id": "ch-school", "title": "I de Schuel", "level": "A1", "colors": ["#4B50D6","#3438A6"],
+      "desc": "Vom Chindsgi bis zu de Ufzgi: rund um die Schule.",
+      "words": [
+        {"id":"ch-school.w01","de":"die Schule","t":["d Schuel","Schuel"],"pic":"🏫"},
+        {"id":"ch-school.w02","de":"der Lehrer","t":["de Lehrer","Lehrer"],"pic":"👨‍🏫"},
+        {"id":"ch-school.w03","de":"die Lehrerin","t":["d Lehreri","Lehreri"],"pic":"👩‍🏫"},
+        {"id":"ch-school.w04","de":"das Buch","t":["s Buech","Buech"],"pic":"📕"},
+        {"id":"ch-school.w05","de":"das Heft","t":["s Heft","Heft"],"pic":"📓"},
+        {"id":"ch-school.w06","de":"der Bleistift","t":["de Bliistift","Bliistift"],"pic":"✏️"},
+        {"id":"ch-school.w07","de":"der Schulranzen","t":["de Schuelthek","Schuelthek","Thek"],"pic":"🎒"},
+        {"id":"ch-school.w08","de":"rechnen","t":"rächne","pic":"🧮"},
+        {"id":"ch-school.w09","de":"die Frage","t":["d Frag","Frag"],"pic":"❓"},
+        {"id":"ch-school.w10","de":"die Hausaufgaben","t":["d Ufzgi","Ufzgi","Huusufgabe"]},
+        {"id":"ch-school.w11","de":"die Pause","t":["d Pause","Pause"]},
+        {"id":"ch-school.w12","de":"der Kindergarten","t":["de Chindsgi","Chindsgi"],"pic":"🧸"}
+      ],
+      "sentences": [
+        {"id":"ch-school.s01","de":"Die Schule beginnt um acht.","t":"D Schuel fangt am achti aa."},
+        {"id":"ch-school.s02","de":"Der Lehrer erklärt alles.","t":"De Lehrer erchlärt alles."},
+        {"id":"ch-school.s03","de":"Die Lehrerin ist krank.","t":"D Lehreri isch chrank."},
+        {"id":"ch-school.s04","de":"Das Buch ist spannend.","t":"S Buech isch spannend."},
+        {"id":"ch-school.s05","de":"Wo ist dein Heft?","t":"Wo isch dis Heft?"},
+        {"id":"ch-school.s06","de":"Hast du einen Bleistift?","t":"Häsch en Bliistift?"},
+        {"id":"ch-school.s07","de":"Der Schulranzen ist schwer.","t":"De Schuelthek isch schwer."},
+        {"id":"ch-school.s08","de":"Heute lernen wir rechnen.","t":"Hüt lerned mir rächne."},
+        {"id":"ch-school.s09","de":"Ich habe eine Frage.","t":"Ich han e Frag."},
+        {"id":"ch-school.s10","de":"Hast du die Hausaufgaben gemacht?","t":"Häsch d Ufzgi gmacht?"},
+        {"id":"ch-school.s11","de":"In der Pause spielen wir Fußball.","t":"I de Pause tschuuted mir."},
+        {"id":"ch-school.s12","de":"Mein Sohn geht in den Kindergarten.","t":"Min Sohn gaht in Chindsgi."}
+      ]
+    },
+    {
+      "id": "ch-jobs", "title": "Brüef", "level": "A1", "colors": ["#B7791F","#8A5A12"],
+      "desc": "Beck, Pöschtler und Coiffeur: wer was arbeitet.",
+      "words": [
+        {"id":"ch-jobs.w01","de":"der Beruf","t":["de Bruef","Bruef"]},
+        {"id":"ch-jobs.w02","de":"der Bäcker","t":["de Beck","Beck"],"pic":"🥖"},
+        {"id":"ch-jobs.w03","de":"der Metzger","t":["de Metzger","Metzger"],"pic":"🥩"},
+        {"id":"ch-jobs.w04","de":"der Koch","t":["de Choch","Choch"],"pic":"👨‍🍳"},
+        {"id":"ch-jobs.w05","de":"die Verkäuferin","t":["d Verchäuferi","Verchäuferi"]},
+        {"id":"ch-jobs.w06","de":"der Polizist","t":["de Polizischt","Polizischt"],"pic":"👮"},
+        {"id":"ch-jobs.w07","de":"der Friseur","t":["de Coiffeur","Coiffeur"],"pic":"💇"},
+        {"id":"ch-jobs.w08","de":"der Briefträger","t":["de Pöschtler","Pöschtler"],"pic":"📬"},
+        {"id":"ch-jobs.w09","de":"die Krankenschwester","t":["d Chrankeschwöschter","Chrankeschwöschter"],"pic":"👩‍⚕️"},
+        {"id":"ch-jobs.w10","de":"der Arbeiter","t":["de Büezer","Büezer"],"pic":"👷"},
+        {"id":"ch-jobs.w11","de":"der Schreiner","t":["de Schriiner","Schriiner"],"pic":"🪚"},
+        {"id":"ch-jobs.w12","de":"das Geld","t":["s Gäld","Gäld"],"pic":"💰"}
+      ],
+      "sentences": [
+        {"id":"ch-jobs.s01","de":"Was sind Sie von Beruf?","t":"Was sind Sie vo Bruef?"},
+        {"id":"ch-jobs.s02","de":"Der Bäcker steht früh auf.","t":"De Beck staht früeh uuf."},
+        {"id":"ch-jobs.s03","de":"Der Metzger verkauft Wurst.","t":"De Metzger verchauft Wurscht."},
+        {"id":"ch-jobs.s04","de":"Der Koch macht eine Suppe.","t":"De Choch macht e Suppe."},
+        {"id":"ch-jobs.s05","de":"Die Verkäuferin ist freundlich.","t":"D Verchäuferi isch fründlich."},
+        {"id":"ch-jobs.s06","de":"Der Polizist hilft uns.","t":"De Polizischt hilft eus."},
+        {"id":"ch-jobs.s07","de":"Ich muss zum Friseur.","t":"Ich mues zum Coiffeur."},
+        {"id":"ch-jobs.s08","de":"Der Briefträger kommt am Morgen.","t":"De Pöschtler chunnt am Morge."},
+        {"id":"ch-jobs.s09","de":"Meine Tante ist Krankenschwester.","t":"Mini Tante isch Chrankeschwöschter."},
+        {"id":"ch-jobs.s10","de":"Der Arbeiter hat Feierabend.","t":"De Büezer hät Fiirabig."},
+        {"id":"ch-jobs.s11","de":"Der Schreiner macht einen Tisch.","t":"De Schriiner macht en Tisch."},
+        {"id":"ch-jobs.s12","de":"Er verdient viel Geld.","t":"Er verdient vill Gäld."}
+      ]
+    },
+    {
+      "id": "ch-travel", "title": "Uf Reis", "level": "A1", "colors": ["#C2417C","#8E2C59"],
+      "desc": "Koffere, Pass und Kondüktör: gut ankommen.",
+      "words": [
+        {"id":"ch-travel.w01","de":"die Reise","t":["d Reis","Reis"]},
+        {"id":"ch-travel.w02","de":"der Koffer","t":["de Koffere","Koffere"],"pic":"🧳"},
+        {"id":"ch-travel.w03","de":"der Flughafen","t":["de Flughafe","Flughafe"],"pic":"🛫"},
+        {"id":"ch-travel.w04","de":"das Flugzeug","t":["s Flugzüüg","Flugzüüg","Flüüger"],"pic":"✈️"},
+        {"id":"ch-travel.w05","de":"der Pass","t":["de Pass","Pass"],"pic":"🛂"},
+        {"id":"ch-travel.w06","de":"die Karte","t":["d Charte","Charte"],"pic":"🗺️"},
+        {"id":"ch-travel.w07","de":"das Hotel","t":["s Hotel","Hotel"],"pic":"🏨"},
+        {"id":"ch-travel.w08","de":"das Schiff","t":["s Schiff","Schiff"],"pic":"🚢"},
+        {"id":"ch-travel.w09","de":"das Auto","t":["s Auto","Auto"],"pic":"🚗"},
+        {"id":"ch-travel.w10","de":"der Schaffner","t":["de Kondüktör","Kondüktör"]},
+        {"id":"ch-travel.w11","de":"ankommen","t":["aacho","acho"]},
+        {"id":"ch-travel.w12","de":"warten","t":"warte","pic":"⏳"}
+      ],
+      "sentences": [
+        {"id":"ch-travel.s01","de":"Gute Reise!","t":"Gueti Reis!"},
+        {"id":"ch-travel.s02","de":"Der Koffer ist schwer.","t":"De Koffere isch schwer."},
+        {"id":"ch-travel.s03","de":"Wie komme ich zum Flughafen?","t":"Wie chum ich zum Flughafe?"},
+        {"id":"ch-travel.s04","de":"Das Flugzeug hat Verspätung.","t":"S Flugzüüg hät Verspötig."},
+        {"id":"ch-travel.s05","de":"Hast du den Pass?","t":"Häsch de Pass?"},
+        {"id":"ch-travel.s06","de":"Hast du eine Karte von Zürich?","t":"Häsch e Charte vo Züri?"},
+        {"id":"ch-travel.s07","de":"Das Hotel liegt am See.","t":"S Hotel liit am See."},
+        {"id":"ch-travel.s08","de":"Das Schiff fährt um zwei.","t":"S Schiff fahrt am zwei."},
+        {"id":"ch-travel.s09","de":"Wir fahren mit dem Auto.","t":"Mir fahred mit em Auto."},
+        {"id":"ch-travel.s10","de":"Der Schaffner will die Fahrkarte sehen.","t":"De Kondüktör wott s Billett gseh."},
+        {"id":"ch-travel.s11","de":"Wann werden wir ankommen?","t":"Wänn wärded mir aacho?"},
+        {"id":"ch-travel.s12","de":"Wir müssen zehn Minuten warten.","t":"Mir müend zäh Minute warte."}
+      ]
+    },
+    {
+      "id": "ch-birthday", "title": "Geburtstag & Fäscht", "level": "A1", "colors": ["#1F86C6","#156493"],
+      "desc": "Iiladig, Turte und Proscht: zusammen feiern.",
+      "words": [
+        {"id":"ch-birthday.w01","de":"der Geburtstag","t":["de Geburtstag","Geburtstag"],"pic":"🎂"},
+        {"id":"ch-birthday.w02","de":"das Fest","t":["s Fäscht","Fäscht"],"pic":"🎉"},
+        {"id":"ch-birthday.w03","de":"die Einladung","t":["d Iiladig","Iiladig"],"pic":"💌"},
+        {"id":"ch-birthday.w04","de":"die Torte","t":["d Turte","Turte"],"pic":"🍰"},
+        {"id":"ch-birthday.w05","de":"der Gast","t":["de Gascht","Gascht"]},
+        {"id":"ch-birthday.w06","de":"der Freund","t":["de Fründ","Fründ"]},
+        {"id":"ch-birthday.w07","de":"die Freundin","t":["d Fründin","Fründin"]},
+        {"id":"ch-birthday.w08","de":"der Luftballon","t":["de Ballon","Ballon"],"pic":"🎈"},
+        {"id":"ch-birthday.w09","de":"singen","t":"singe","pic":"🎤"},
+        {"id":"ch-birthday.w10","de":"feiern","t":"fiire","pic":"🥳"},
+        {"id":"ch-birthday.w11","de":"schenken","t":"schänke","pic":"🎁"},
+        {"id":"ch-birthday.w12","de":"Alles Gute!","t":"Alles Gueti!"},
+        {"id":"ch-birthday.w13","de":"Prost!","t":"Proscht!","pic":"🥂"}
+      ],
+      "sentences": [
+        {"id":"ch-birthday.s01","de":"Heute habe ich Geburtstag.","t":"Hüt han ich Geburtstag."},
+        {"id":"ch-birthday.s02","de":"Das Fest war schön.","t":"S Fäscht isch schön gsi."},
+        {"id":"ch-birthday.s03","de":"Danke für die Einladung!","t":"Merci für d Iiladig!"},
+        {"id":"ch-birthday.s04","de":"Die Torte ist mit Schokolade.","t":"D Turte isch mit Schoggi."},
+        {"id":"ch-birthday.s05","de":"Der erste Gast ist da.","t":"De erscht Gascht isch da."},
+        {"id":"ch-birthday.s06","de":"Mein Freund kommt auch.","t":"Min Fründ chunnt au."},
+        {"id":"ch-birthday.s07","de":"Meine Freundin wird dreißig.","t":"Mini Fründin wird driissg."},
+        {"id":"ch-birthday.s08","de":"Der Luftballon ist rot.","t":"De Ballon isch rot."},
+        {"id":"ch-birthday.s09","de":"Wollen wir singen?","t":"Wämmer singe?"},
+        {"id":"ch-birthday.s10","de":"Am Samstag wollen wir feiern.","t":"Am Samschtig wämmer fiire."},
+        {"id":"ch-birthday.s11","de":"Was soll ich ihr schenken?","t":"Was söll ich ihre schänke?"},
+        {"id":"ch-birthday.s12","de":"Alles Gute zum Geburtstag!","t":"Alles Gueti zum Geburtstag!"},
+        {"id":"ch-birthday.s13","de":"Prost zusammen!","t":"Proscht mitenand!"}
+      ]
+    },
+    {
+      "id": "ch-verbs", "title": "Mache & Tue", "level": "A1", "colors": ["#4E8A1C","#386614"],
+      "desc": "Gah, cho, näh, gä: die wichtigsten Verben.",
+      "words": [
+        {"id":"ch-verbs.w01","de":"machen","t":"mache"},
+        {"id":"ch-verbs.w02","de":"gehen","t":["gah","go"]},
+        {"id":"ch-verbs.w03","de":"kommen","t":"cho"},
+        {"id":"ch-verbs.w04","de":"nehmen","t":"näh"},
+        {"id":"ch-verbs.w05","de":"geben","t":"gä"},
+        {"id":"ch-verbs.w06","de":"haben","t":"ha"},
+        {"id":"ch-verbs.w07","de":"sein","t":"sii"},
+        {"id":"ch-verbs.w08","de":"können","t":"chöne"},
+        {"id":"ch-verbs.w09","de":"suchen","t":"sueche","pic":"🔍"},
+        {"id":"ch-verbs.w10","de":"finden","t":"finde"},
+        {"id":"ch-verbs.w11","de":"kaufen","t":"chaufe","pic":"🛍️"},
+        {"id":"ch-verbs.w12","de":"sitzen","t":"sitze","pic":"🪑"}
+      ],
+      "sentences": [
+        {"id":"ch-verbs.s01","de":"Was willst du machen?","t":"Was wotsch mache?"},
+        {"id":"ch-verbs.s02","de":"Ich muss jetzt gehen.","t":"Ich mues jetzt gah."},
+        {"id":"ch-verbs.s03","de":"Du kannst gern kommen.","t":"Du chasch gern cho."},
+        {"id":"ch-verbs.s04","de":"Ich will den Zug nehmen.","t":"Ich wott de Zug näh."},
+        {"id":"ch-verbs.s05","de":"Kannst du mir das Salz geben?","t":"Chasch mer s Salz gä?"},
+        {"id":"ch-verbs.s06","de":"Kann ich ein Glas Wasser haben?","t":"Chan ich es Glas Wasser ha?"},
+        {"id":"ch-verbs.s07","de":"Du musst ruhig sein.","t":"Du muesch ruhig sii."},
+        {"id":"ch-verbs.s08","de":"Das musst du nicht können.","t":"Das muesch nöd chöne."},
+        {"id":"ch-verbs.s09","de":"Ich muss den Schlüssel suchen.","t":"Ich mues de Schlüssel sueche."},
+        {"id":"ch-verbs.s10","de":"Ich kann ihn nicht finden.","t":"Ich chan ihn nöd finde."},
+        {"id":"ch-verbs.s11","de":"Wo kann ich das kaufen?","t":"Wo chan ich das chaufe?"},
+        {"id":"ch-verbs.s12","de":"Hier kannst du sitzen.","t":"Da chasch sitze."}
+      ]
+    },
+    {
+      "id": "ch-questions", "title": "Frage & Antworte", "level": "A1", "colors": ["#4B50D6","#3438A6"],
+      "desc": "Werum, wänn, wohi: fragen und kurz antworten.",
+      "words": [
+        {"id":"ch-questions.w01","de":"warum","t":"werum"},
+        {"id":"ch-questions.w02","de":"wann","t":"wänn"},
+        {"id":"ch-questions.w03","de":"wie viel","t":"wie vill"},
+        {"id":"ch-questions.w04","de":"wohin","t":"wohi"},
+        {"id":"ch-questions.w05","de":"woher","t":"vo wo"},
+        {"id":"ch-questions.w06","de":"welcher","t":"wele"},
+        {"id":"ch-questions.w07","de":"jemand","t":"öpper"},
+        {"id":"ch-questions.w08","de":"niemand","t":"niemer"},
+        {"id":"ch-questions.w09","de":"etwas","t":"öppis"},
+        {"id":"ch-questions.w10","de":"nichts","t":"nüüt"},
+        {"id":"ch-questions.w11","de":"manchmal","t":"mängisch"},
+        {"id":"ch-questions.w12","de":"jetzt","t":"jetzt"}
+      ],
+      "sentences": [
+        {"id":"ch-questions.s01","de":"Warum kommst du nicht?","t":"Werum chunnsch nöd?"},
+        {"id":"ch-questions.s02","de":"Wann fährt der Bus?","t":"Wänn fahrt de Bus?"},
+        {"id":"ch-questions.s03","de":"Wie viel Geld hast du?","t":"Wie vill Gäld häsch?"},
+        {"id":"ch-questions.s04","de":"Wohin gehst du?","t":"Wohi gahsch?"},
+        {"id":"ch-questions.s05","de":"Woher kommst du?","t":"Vo wo chunnsch?"},
+        {"id":"ch-questions.s06","de":"Welcher Zug fährt nach Bern?","t":"Wele Zug fahrt uf Bern?"},
+        {"id":"ch-questions.s07","de":"Ist jemand zu Hause?","t":"Isch öpper dihei?"},
+        {"id":"ch-questions.s08","de":"Niemand weiß es.","t":"Niemer weiss es."},
+        {"id":"ch-questions.s09","de":"Möchtest du etwas essen?","t":"Wotsch öppis ässe?"},
+        {"id":"ch-questions.s10","de":"Ich sehe nichts.","t":"Ich gsehn nüüt."},
+        {"id":"ch-questions.s11","de":"Manchmal fahre ich Fahrrad.","t":"Mängisch fahr ich Velo."},
+        {"id":"ch-questions.s12","de":"Jetzt habe ich Hunger.","t":"Jetzt han ich Hunger."}
+      ]
+    },
+    {
+      "id": "ch-snacks", "title": "Zvieri & Dessert", "level": "A1", "colors": ["#B7791F","#8A5A12"],
+      "desc": "Gomfi, Zältli und Iiklämmts: die kleinen Mahlzeiten.",
+      "words": [
+        {"id":"ch-snacks.w01","de":"der Imbiss am Nachmittag","t":["de Zvieri","Zvieri"]},
+        {"id":"ch-snacks.w02","de":"das belegte Brötchen","t":["s Iiklämmts","Iiklämmts"],"pic":"🥪"},
+        {"id":"ch-snacks.w03","de":"das Brot","t":["s Brot","Brot"],"pic":"🍞"},
+        {"id":"ch-snacks.w04","de":"die Marmelade","t":["d Gomfi","Gomfi","Konfi"]},
+        {"id":"ch-snacks.w05","de":"der Honig","t":["de Honig","Honig","Hung"],"pic":"🍯"},
+        {"id":"ch-snacks.w06","de":"die Suppe","t":["d Suppe","Suppe"],"pic":"🍲"},
+        {"id":"ch-snacks.w07","de":"das Bonbon","t":["s Zältli","Zältli"],"pic":"🍬"},
+        {"id":"ch-snacks.w08","de":"der Nachtisch","t":["s Dessert","Dessert"],"pic":"🍮"},
+        {"id":"ch-snacks.w09","de":"der Hunger","t":["de Hunger","Hunger"]},
+        {"id":"ch-snacks.w10","de":"essen","t":"ässe","pic":"🍴"},
+        {"id":"ch-snacks.w11","de":"schneiden","t":"schniide"},
+        {"id":"ch-snacks.w12","de":"süß","t":"süess"},
+        {"id":"ch-snacks.w13","de":"salzig","t":"salzig","pic":"🧂"},
+        {"id":"ch-snacks.w14","de":"satt","t":"satt"}
+      ],
+      "sentences": [
+        {"id":"ch-snacks.s01","de":"Um vier machen wir Pause und essen etwas.","t":"Am vieri nämed mir de Zvieri."},
+        {"id":"ch-snacks.s02","de":"Ich nehme ein belegtes Brötchen.","t":"Ich nimm es Iiklämmts."},
+        {"id":"ch-snacks.s03","de":"Ich esse Brot mit Marmelade.","t":"Ich isse Brot mit Gomfi."},
+        {"id":"ch-snacks.s04","de":"Der Honig kommt vom Bauern.","t":"De Honig chunnt vom Buur."},
+        {"id":"ch-snacks.s05","de":"Die Suppe ist zu salzig.","t":"D Suppe isch z salzig."},
+        {"id":"ch-snacks.s06","de":"Das Kind möchte ein Bonbon.","t":"S Chind möcht es Zältli."},
+        {"id":"ch-snacks.s07","de":"Zum Nachtisch gibt es Eis.","t":"Zum Dessert git's Glace."},
+        {"id":"ch-snacks.s08","de":"Der Hunger ist groß.","t":"De Hunger isch gross."},
+        {"id":"ch-snacks.s09","de":"Wann wollen wir essen?","t":"Wänn wämmer ässe?"},
+        {"id":"ch-snacks.s10","de":"Kannst du das Brot schneiden?","t":"Chasch s Brot schniide?"},
+        {"id":"ch-snacks.s11","de":"Der Kuchen ist mir zu süß.","t":"De Chueche isch mer z süess."},
+        {"id":"ch-snacks.s12","de":"Ich bin satt.","t":"Ich bi satt."}
       ]
     },
     {
@@ -1376,6 +1950,93 @@
             {"de":"Wer kocht, muss nicht abwaschen.","t":"Wer chochet, mues nöd abwäsche."}
           ] }
       ]
+    },
+    {
+      "id": "ch-d-chleider", "title": "Im Kleiderladen", "em": "👖", "desc": "Eine Hose suchen, anprobieren und kaufen.",
+      "turns": [
+        { "p": {"de":"Hallo! Suchen Sie etwas?","t":"Grüezi! Sueched Sie öppis?"},
+          "a": [
+            {"de":"Ja, ich brauche eine Hose.","t":"Ja, ich bruuche e Hose."},
+            {"de":"Die Suppe ist zu salzig.","t":"D Suppe isch z salzig."},
+            {"de":"Alles Gute zum Geburtstag!","t":"Alles Gueti zum Geburtstag!"}
+          ] },
+        { "p": {"de":"Welche Farbe möchten Sie?","t":"Weli Farb wänd Sie?"},
+          "a": [
+            {"de":"Blau oder schwarz, bitte.","t":"Blau oder schwarz, bitte."},
+            {"de":"Der Bus kommt in dreißig Minuten.","t":"De Bus chunnt i driissg Minute."},
+            {"de":"Der Lehrer ist noch jung.","t":"De Lehrer isch no jung."}
+          ] },
+        { "p": {"de":"Hier, probieren Sie diese.","t":"Da, probiered Sie die."},
+          "a": [
+            {"de":"Sie ist mir zu klein.","t":"Sie isch mer z chlii."},
+            {"de":"Die Lehrerin ist krank.","t":"D Lehreri isch chrank."},
+            {"de":"Ich habe großen Durst.","t":"Ich han grosse Durscht."}
+          ] },
+        { "p": {"de":"Und diese hier?","t":"Und die da?"},
+          "a": [
+            {"de":"Die passt gut, ich nehme sie.","t":"Die passt guet, ich nimm sie."},
+            {"de":"Nimm den Schirm mit!","t":"Nimm de Schirm mit!"},
+            {"de":"Im Herbst sammeln wir Pilze.","t":"Im Herbscht sammled mir Pilz."}
+          ] }
+      ]
+    },
+    {
+      "id": "ch-d-kafi", "title": "Im Café", "em": "☕", "desc": "Bestellen und getrennt zahlen.",
+      "turns": [
+        { "p": {"de":"Was möchten Sie trinken?","t":"Was wänd Sie trinke?"},
+          "a": [
+            {"de":"Einen Milchkaffee, bitte.","t":"E Schale, bitte."},
+            {"de":"Meine Oma ist siebzig.","t":"Mis Grosi isch sibezg."},
+            {"de":"Wir fahren mit dem Auto.","t":"Mir fahred mit em Auto."}
+          ] },
+        { "p": {"de":"Möchten Sie auch einen Kuchen?","t":"Wänd Sie au en Chueche?"},
+          "a": [
+            {"de":"Nein danke, ich habe keinen Hunger.","t":"Nei merci, ich han kein Hunger."},
+            {"de":"Der Himmel ist blau.","t":"De Himmel isch blau."},
+            {"de":"Ich muss jetzt gehen.","t":"Ich mues jetzt gah."}
+          ] },
+        { "p": {"de":"Zahlen Sie zusammen?","t":"Zahled Sie zäme?"},
+          "a": [
+            {"de":"Nein, getrennt, bitte.","t":"Nei, separat, bitte."},
+            {"de":"Nein, sie ist blond.","t":"Nei, sie isch blond."},
+            {"de":"Der Luftballon ist rot.","t":"De Ballon isch rot."}
+          ] },
+        { "p": {"de":"Das macht fünf Franken fünfzig.","t":"Das macht füf Franke füfzg."},
+          "a": [
+            {"de":"Hier, stimmt so.","t":"Da, stimmt so."},
+            {"de":"Niemand weiß es.","t":"Niemer weiss es."},
+            {"de":"Gute Reise!","t":"Gueti Reis!"}
+          ] }
+      ]
+    },
+    {
+      "id": "ch-d-kennelerne", "title": "Sich kennenlernen", "em": "👋", "desc": "Name, Herkunft und Beruf.",
+      "turns": [
+        { "p": {"de":"Hallo! Ich bin Nina. Und du?","t":"Hoi! Ich bi d Nina. Und du?"},
+          "a": [
+            {"de":"Ich heiße Luca.","t":"Ich heisse Luca."},
+            {"de":"Der Koch macht eine Suppe.","t":"De Choch macht e Suppe."},
+            {"de":"Das Gewitter ist vorbei.","t":"S Gwitter isch verbii."}
+          ] },
+        { "p": {"de":"Woher kommst du?","t":"Vo wo chunnsch?"},
+          "a": [
+            {"de":"Ich komme aus Deutschland.","t":"Ich chume us Düütschland."},
+            {"de":"Ich muss zum Friseur.","t":"Ich mues zum Coiffeur."},
+            {"de":"Zu Hause trage ich Hausschuhe.","t":"Dihei träg ich Finke."}
+          ] },
+        { "p": {"de":"Was arbeitest du?","t":"Was schaffsch du?"},
+          "a": [
+            {"de":"Ich bin Koch.","t":"Ich bi Choch."},
+            {"de":"Ich sehe nichts.","t":"Ich gsehn nüüt."},
+            {"de":"Ich nehme eine Zwetschge.","t":"Ich nimm e Zwätschge."}
+          ] },
+        { "p": {"de":"Gefällt es dir in der Schweiz?","t":"Gfallt's dir i de Schwiiz?"},
+          "a": [
+            {"de":"Ja, die Leute sind sehr nett.","t":"Ja, d Lüüt sind sehr nätt."},
+            {"de":"Ja, die Hose ist zu lang.","t":"Ja, d Hose isch z lang."},
+            {"de":"Ein Kilo Kartoffeln, bitte.","t":"Es Kilo Härdöpfel, bitte."}
+          ] }
+      ]
     }
   ],
   "stories": [
@@ -1413,6 +2074,60 @@
         {"q":"Wann kommt Paul an?","a":["Am Montag","Am Mittwoch","Am Samstag"]},
         {"q":"Was kauft er am Dienstag?","a":["Eine Mütze","Eine Fahrkarte","Einen Käse"]},
         {"q":"Wohin geht er bei Sonne?","a":["An den See","Ins Kino","In die Kirche"]}
+      ]
+    },
+    {
+      "id": "ch-numbers.story", "unit": "ch-numbers", "title": "Auf dem Markt", "em": "🍒",
+      "lines": [
+        {"de":"Am Samstag geht Nina auf den Markt.","t":"Am Samschtig gaht d Nina uf de Märt."},
+        {"de":"Sie hat nur zwanzig Franken dabei.","t":"Sie hät nur zwänzg Franke debii."},
+        {"de":"Zuerst kauft sie ein Kilo Kirschen.","t":"Zerscht chauft sie es Kilo Chriesi."},
+        {"de":"Die Kirschen kosten zwölf Franken.","t":"D Chriesi choschted zwölf Franke."},
+        {"de":"Dann sieht sie einen schönen Käse.","t":"Dänn gseht sie en schöne Chäs."},
+        {"de":"Der Käse ist leider zu teuer.","t":"De Chäs isch leider z tüür."},
+        {"de":"Der Bauer gibt ihr ein kleines Stück.","t":"De Buur git ihre es chliises Stuck."},
+        {"de":"Nina sagt danke und lacht.","t":"D Nina seit merci und lacht."}
+      ],
+      "questions": [
+        {"q":"Wie viel Geld hat Nina dabei?","a":["Zwanzig Franken","Zwölf Franken","Hundert Franken"]},
+        {"q":"Was kauft sie zuerst?","a":["Kirschen","Käse","Äpfel"]},
+        {"q":"Was gibt ihr der Bauer?","a":["Ein kleines Stück Käse","Eine Tüte","Eine Birne"]}
+      ]
+    },
+    {
+      "id": "ch-jobs.story", "unit": "ch-jobs", "title": "Der junge Bäcker", "em": "🥖",
+      "lines": [
+        {"de":"Luca ist sechzehn und lernt Bäcker.","t":"De Luca isch sächzäh und lernt Beck."},
+        {"de":"Er muss jeden Tag um drei aufstehen.","t":"Er mues jede Tag am drüü uufstah."},
+        {"de":"In der Nacht ist es ruhig in der Stadt.","t":"I de Nacht isch es ruhig i de Stadt."},
+        {"de":"Er fährt mit dem Fahrrad zur Arbeit.","t":"Er fahrt mit em Velo go schaffe."},
+        {"de":"Heute macht er hundert Brötchen.","t":"Hüt macht er hundert Weggli."},
+        {"de":"Der Chef probiert eins und lacht.","t":"De Chef probiert eis und lacht."},
+        {"de":"Es hat zu viel Salz.","t":"Es hät z vill Salz."},
+        {"de":"Morgen macht Luca es besser.","t":"Morn macht's de Luca besser."}
+      ],
+      "questions": [
+        {"q":"Wann steht Luca auf?","a":["Um drei","Um sechs","Um acht"]},
+        {"q":"Was macht er heute?","a":["Hundert Brötchen","Eine Torte","Eine Suppe"]},
+        {"q":"Was ist das Problem?","a":["Zu viel Salz","Zu wenig Zucker","Das Fahrrad ist weg"]}
+      ]
+    },
+    {
+      "id": "ch-snacks.story", "unit": "ch-snacks", "title": "Das letzte Stück", "em": "🍰",
+      "lines": [
+        {"de":"Um vier machen wir eine Pause.","t":"Am vieri mached mir e Pause."},
+        {"de":"Auf dem Tisch steht ein Kuchen.","t":"Uf em Tisch staht en Chueche."},
+        {"de":"Jeder bekommt ein Stück.","t":"Jede überchunnt es Stuck."},
+        {"de":"Am Schluss ist noch ein Stück da.","t":"Am Schluss isch no eis Stuck da."},
+        {"de":"Niemand will es nehmen.","t":"Niemer wott's näh."},
+        {"de":"Dann klingelt es an der Tür.","t":"Dänn lüütet's a de Tüür."},
+        {"de":"Es ist die Oma mit dem Hund.","t":"Es isch s Grosi mit em Hund."},
+        {"de":"Jetzt ist der Teller leer, und der Hund ist satt.","t":"Jetzt isch de Täller läär, und de Hund isch satt."}
+      ],
+      "questions": [
+        {"q":"Was steht auf dem Tisch?","a":["Ein Kuchen","Eine Suppe","Ein Käse"]},
+        {"q":"Wer kommt an die Tür?","a":["Die Oma mit dem Hund","Der Briefträger","Der Bäcker"]},
+        {"q":"Wer hat das letzte Stück gegessen?","a":["Der Hund","Die Oma","Niemand"]}
       ]
     },
     {
