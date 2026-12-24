@@ -235,7 +235,7 @@ function typeKey(ch) {
 function signCardHTML(w) {
   const s = w.sign;
   return `<div class="tag">Neues Zeichen</div><h2>Das ist neu für dich</h2>
-    <div class="intro sign"><button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
+    <div class="intro signcard"><button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
       <div><b lang="${esc(CODE)}">${esc(w.t)}</b><span>${esc(w.de)}</span>${s.name ? `<small>Name: ${esc(s.name)}</small>` : ""}</div></div>
     ${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ""}
     ${s.forms && s.forms.length ? `<div class="forms">${s.forms.map(([n, f]) => `<span><b lang="${esc(CODE)}">${esc(f)}</b><small>${esc(n)}</small></span>`).join("")}</div>` : ""}`;

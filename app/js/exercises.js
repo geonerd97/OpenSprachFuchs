@@ -53,8 +53,9 @@ const CONTR = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're"
   "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "weren't": "were not", "you'll": "you will", "we'll": "we will",
   "they'll": "they will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "geht's": "geht es", "gibt's": "gibt es" };
 function norm(s) {
-  s = String(s).toLowerCase().replace(HARAKAT, "").replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
+  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
     .replace(/[.,!?;:"«»„“”()¿¡؟،؛]/g, " ").replace(/-/g, " ");
+  if (C.rtl) s = s.replace(HARAKAT, "");
   if (C.script) for (const [from, to] of Object.entries(C.script.fold || {})) s = s.split(from).join(to);
   return s.split(/\s+/).filter(Boolean).map(t => CONTR[t] || t).join(" ").replace(/\bcan not\b/g, "cannot").trim();
 }
@@ -198,8 +199,8 @@ GEN.hear = p => {
 };
 GEN.spell = p => {
   const words = plainWords(p.words).filter(w => /^[\p{L}\p{M}]{2,10}$/u.test(w.t)); if (!words.length) return null;
-  const w = takeFrom(p, words, "w"), own = signsOf(w.t);
-  const extra = sample([...new Set(SIGNS.map(s => s.sign.char))].filter(c => !own.includes(c)), 3);
+  const w = takeFrom(p, words, "w"), own = signsOf(w.t), marked = x => /\p{M}/u.test(x); // vowel signs only among words that have them
+  const extra = sample([...new Set(SIGNS.map(s => s.sign.char))].filter(c => !own.includes(c) && marked(c) === marked(w.t)), 3);
   return { type: "bank", spell: true, item: w, src: w.de, srcLang: "de", tr: w.tr, answers: [w.t], target: w.t, tiles: shuffle(own.concat(extra)).map((t, id) => ({ id, t })), key: "w:" + w.id };
 };
 /* ---------- New words (issue #9) ----------

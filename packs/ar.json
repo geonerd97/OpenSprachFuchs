@@ -2843,7 +2843,17 @@
     "eier": "بيض",
     "tür": "باب",
     "junge": "شباب",
-    "haben sie": "هل عندكم"
+    "haben sie": "هل عندكم",
+    "haustier": "حيوان أليف",
+    "zwölf": "اثنا عشر",
+    "kostenvoranschlag": "تقدير التكاليف",
+    "medien": "وسائل الإعلام",
+    "sozialen medien": "وسائل التواصل الاجتماعي",
+    "soziale medien": "وسائل التواصل الاجتماعي",
+    "stärken": "نقاط القوة",
+    "vorurteile": "أحكام مسبقة",
+    "zentralbank": "البنك المركزي",
+    "ferienwohnungen": "شقق العطلات"
   },
   "units": [
     {

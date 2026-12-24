@@ -34,7 +34,7 @@ for (const code of codes) {
         if (["choice", "pic", "gap"].includes(ex.type)) { L.sel = ex.ans; if (ex.ans < 0) fail("keine richtige Option", code, ex.key); }
         else if (ex.type === "bank" || ex.type === "listen") {
           const used = new Set(); L.picked = [];
-          for (const t of ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean)) {
+          for (const t of ex.spell ? g.signsOf(ex.target) : ex.target.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean)) {
             const tile = ex.tiles.find(x => x.t === t && !used.has(x.id));
             if (!tile) { fail("Wortkarte fehlt", code, t, ex.target); break; }
             used.add(tile.id); L.picked.push(tile.id);
@@ -133,7 +133,7 @@ for (const code of codes) {
   for (const d of C.dialogs) for (const t of d.turns) texts.push(t.p.t, ...t.a.map(a => a.t));
   for (const x of C.stories || []) for (const l of x.lines) texts.push(l.t);
   const missing = new Set();
-  for (const t of texts) for (const w of g.hintSpans(t, "t").replace(/<button[^>]*>.*?<\/button>/g, " ").split(" "))
+  for (const t of texts) for (const w of g.hintSpans(t, "t").replace(/<button[^>]*>.*?<\/button>|<\/?span[^>]*>/g, " ").split(" "))
     if (w.trim() && !/^[\d.,:%€$?!¿¡-]+$/.test(w.trim())) missing.add(w.trim());
   if (missing.size) fail(`Tipp-Hilfe fehlt (${code})`, [...missing].slice(0, 20).join(", "));
   // Issue #8: the German sentences shown for translating into the language need a hint for every word, too.
@@ -210,7 +210,7 @@ function answerAll(gm = g) {
       if (["choice", "pic", "gap"].includes(ex.type)) L.sel = ex.ans;
       else if (ex.type === "bank" || ex.type === "listen") {
         const used = new Set(); L.picked = [];
-        for (const t of ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean)) { const tile = ex.tiles.find(x => x.t === t && !used.has(x.id)); used.add(tile.id); L.picked.push(tile.id); }
+        for (const t of ex.spell ? g.signsOf(ex.target) : ex.target.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean)) { const tile = ex.tiles.find(x => x.t === t && !used.has(x.id)); used.add(tile.id); L.picked.push(tile.id); }
       } else if (ex.type === "type") global.document.getElementById = () => ({ value: ex.target });
       gm.ui.modal = null;
       gm.check(false);
