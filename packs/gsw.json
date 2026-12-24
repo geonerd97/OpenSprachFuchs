@@ -270,14 +270,122 @@
     "wott": "will",
     "wott's": "will es",
     "wämmer": "wollen wir",
-    "wänn": "wann",
+    "wänn": "wenn / wann",
     "zabig": "am Abend",
     "zerscht": "zuerst",
     "zue": "zu",
     "zum": "zum",
     "ässed": "essen",
     "über": "über",
-    "vo wo": "woher"
+    "vo wo": "woher",
+    "abwäsche": "abwaschen",
+    "alli": "alle",
+    "als": "als",
+    "am erschte auguscht": "am Nationalfeiertag",
+    "bett": "Bett",
+    "bin": "bin",
+    "bliib": "bleib",
+    "brot": "Brot",
+    "chopfweh": "Kopfweh",
+    "churz": "kurz",
+    "chömmer": "können wir",
+    "chönnted": "könnten",
+    "chüe": "Kühe",
+    "der": "dir",
+    "drei": "drei",
+    "drii": "hinein",
+    "dunkel": "dunkel",
+    "duume": "Daumen",
+    "eusi": "unsere",
+    "fahre": "fahre",
+    "fertig": "fertig",
+    "fieber": "Fieber",
+    "find's": "finde es",
+    "fleisch": "Fleisch",
+    "früsches": "frisches",
+    "füürwerch": "Feuerwerk",
+    "ghört": "gehört",
+    "gliich": "egal / gleich",
+    "gliichfalls": "gleichfalls",
+    "grilliert": "gegrillt",
+    "gseht": "sieht",
+    "guets": "gutes",
+    "gwitteret": "gewittert",
+    "heissi": "heiße",
+    "hämmer": "haben wir",
+    "hütte": "Hütte",
+    "italie": "Italien",
+    "klar": "klar",
+    "lift": "Lift / Aufzug",
+    "liged": "liegen",
+    "lise": "lese",
+    "los": "los",
+    "luscht": "Lust",
+    "mich": "mich",
+    "mim": "meinem / meiner",
+    "minute": "Minuten",
+    "mitbracht": "mitgebracht",
+    "mitbringe": "mitbringen",
+    "nach": "nach",
+    "nacht": "Nacht",
+    "es guets neus": "ein gutes neues Jahr",
+    "neus": "neues",
+    "nächscht": "nächste",
+    "nächschte": "nächsten",
+    "nächt": "Nächte",
+    "pass": "pass",
+    "pass uuf": "pass auf",
+    "problem": "Problem",
+    "redsch": "redest",
+    "reserviert": "reserviert",
+    "rezept": "Rezept",
+    "rutschig": "rutschig",
+    "rächt": "recht",
+    "salz": "Salz",
+    "sauwätter": "Sauwetter",
+    "schaffsch": "arbeitest",
+    "schlafed": "schlafen",
+    "schlittle": "Schlitten fahren",
+    "schneit": "schneit",
+    "schöni": "schöne / frohe",
+    "sibne": "sieben (Uhr)",
+    "sich": "sich",
+    "sind's": "sind es",
+    "so": "so",
+    "sofort": "sofort",
+    "sorge": "Sorgen",
+    "spannend": "spannend",
+    "stock": "Stock",
+    "stönd": "stehen",
+    "sächsi": "sechs (Uhr)",
+    "tecke": "decken",
+    "tisch": "Tisch",
+    "trinked": "trinken",
+    "truck": "drücke",
+    "tue": "gib / tu",
+    "under": "unter",
+    "uufmache": "aufmachen",
+    "verchleided": "verkleiden",
+    "verloffe": "verlaufen",
+    "verspötig": "Verspätung",
+    "warte": "warte",
+    "uf de wecker": "auf die Nerven",
+    "weisch": "weißt (du)",
+    "wenig": "wenig",
+    "wer": "wer",
+    "wiisswii": "Weißwein",
+    "will": "weil",
+    "wird's": "wird es",
+    "wuchenänd": "Wochenende",
+    "wänn's": "wenn es",
+    "zur": "zur",
+    "züglisch": "umziehst",
+    "älter": "älter",
+    "öb's": "ob es",
+    "öppe": "etwa",
+    "isch mer wurscht": "ist mir egal",
+    "guete": "guten",
+    "ab de sibne": "ab sieben Uhr"
   },
   "glossaryDe": {
     "zusammen": "mitenand",
@@ -318,7 +426,27 @@
     "ein": "en / e / es",
     "eine": "e",
     "einen": "en",
-    "war": "isch … gsi"
+    "war": "isch … gsi",
+    "wurst": "Wurscht",
+    "mir wurst": "mer Wurscht",
+    "ob": "öb",
+    "beine": "Bei",
+    "daumen": "Duume",
+    "mag": "han … gern",
+    "mache": "mach",
+    "auf die nerven": "uf de Wecker",
+    "rufe": "lüüt … aa",
+    "speisekarte": "Charte",
+    "uhr": "Uhr",
+    "bis sechs uhr": "bis am sächsi",
+    "viele": "vill",
+    "waren": "sind … gsi",
+    "schlitten fahren": "schlittle",
+    "äpfel": "Öpfel",
+    "ein gutes neues jahr": "es guets Neus",
+    "frohe": "schöni",
+    "dir": "der / dir",
+    "am nationalfeiertag": "am Erschte Auguscht"
   },
   "units": [
     {
@@ -345,7 +473,10 @@
         {"id":"ch-hello.s04","de":"Vielen Dank!","t":["Merci vilmal!","Merci viu mau!"]},
         {"id":"ch-hello.s05","de":"Entschuldigung, das habe ich nicht verstanden.","t":["Exgüsi, das han ich nöd verstande.","Exgüsi, ich ha das nöd verstande."]},
         {"id":"ch-hello.s06","de":"Auf Wiedersehen!","t":["Uf Widerluege!","Uf Wiederluege!"]},
-        {"id":"ch-hello.s07","de":"Einen schönen Tag noch!","t":["En schöne Tag no!","Schöne Tag no!"]}
+        {"id":"ch-hello.s07","de":"Einen schönen Tag noch!","t":["En schöne Tag no!","Schöne Tag no!"]},
+        {"id":"ch-hello.s08","de":"Guten Abend zusammen!","t":"Guete Abig mitenand!"},
+        {"id":"ch-hello.s09","de":"Ja, mir geht es auch gut.","t":"Ja, mir gaht's au guet."},
+        {"id":"ch-hello.s10","de":"Danke, gleichfalls!","t":"Merci, gliichfalls!"}
       ]
     },
     {
@@ -377,7 +508,10 @@
         {"id":"ch-day.s08","de":"Was gibt es zum Mittagessen?","t":"Was git's zum Zmittag?"},
         {"id":"ch-day.s09","de":"Wo ist mein Handy?","t":"Wo isch mis Natel?"},
         {"id":"ch-day.s10","de":"Ich will nur schauen.","t":"Ich wott nur luege."},
-        {"id":"ch-day.s11","de":"Der Hund ist niedlich!","t":"De Hund isch härzig!"}
+        {"id":"ch-day.s11","de":"Der Hund ist niedlich!","t":"De Hund isch härzig!"},
+        {"id":"ch-day.s12","de":"Nach dem Frühstück gehe ich arbeiten.","t":"Nach em Zmorge gang ich go schaffe."},
+        {"id":"ch-day.s13","de":"Die Oma kauft heute Karotten.","t":"S Grosi chauft hüt Rüebli."},
+        {"id":"ch-day.s14","de":"Kommst du zum Abendessen?","t":"Chunnsch zum Znacht?"}
       ]
     },
     {
@@ -409,7 +543,10 @@
         {"id":"ch-time.s07","de":"Es ist Viertel nach zwei.","t":"Es isch Viertel ab zwei."},
         {"id":"ch-time.s08","de":"Eins, zwei, drei!","t":"Eis, zwei, drü!"},
         {"id":"ch-time.s09","de":"Es sind noch fünf Tage.","t":"Es sind no füf Täg."},
-        {"id":"ch-time.s10","de":"Neun Leute kommen.","t":"Nüün Lüüt chömed."}
+        {"id":"ch-time.s10","de":"Neun Leute kommen.","t":"Nüün Lüüt chömed."},
+        {"id":"ch-time.s11","de":"Gestern war ich bis sechs Uhr im Büro.","t":"Geschter bin ich bis am sächsi im Büro gsi."},
+        {"id":"ch-time.s12","de":"Wir kommen zehn Minuten später.","t":"Mir chömed zäh Minute spöter."},
+        {"id":"ch-time.s13","de":"Um halb acht gibt es Frühstück.","t":"Am halbi achti git's Zmorge."}
       ]
     },
     {
@@ -439,7 +576,10 @@
         {"id":"ch-go.s07","de":"Nein, es ist ganz nah.","t":["Nei, es isch ganz nöch.","Nei, es isch grad i de Nöchi."]},
         {"id":"ch-go.s08","de":"Der Bus kommt gleich.","t":"De Bus chunnt grad."},
         {"id":"ch-go.s09","de":"Die Post ist links.","t":"D Poscht isch links."},
-        {"id":"ch-go.s10","de":"Das Fahrrad steht auf dem Gehweg.","t":"S Velo staht uf em Trottoir."}
+        {"id":"ch-go.s10","de":"Das Fahrrad steht auf dem Gehweg.","t":"S Velo staht uf em Trottoir."},
+        {"id":"ch-go.s11","de":"Der Bahnhof ist nicht weit von hier.","t":"De Bahnhof isch nöd wiit vo da."},
+        {"id":"ch-go.s12","de":"Der Zug hat fünf Minuten Verspätung.","t":"De Zug hät füf Minute Verspötig."},
+        {"id":"ch-go.s13","de":"Ich fahre mit dem Bus nach Zürich.","t":"Ich fahre mit em Bus uf Züri."}
       ]
     },
     {
@@ -470,7 +610,10 @@
         {"id":"ch-family.s07","de":"Das Mädchen und der Junge spielen.","t":"S Meitli und de Bueb spieled."},
         {"id":"ch-family.s08","de":"Wie heißt die Frau?","t":"Wie heisst d Frau?"},
         {"id":"ch-family.s09","de":"Der Mann ist verheiratet.","t":"De Maa isch ghürate."},
-        {"id":"ch-family.s10","de":"Wie soll das Baby heißen?","t":"Wie söll s Bebi heisse?"}
+        {"id":"ch-family.s10","de":"Wie soll das Baby heißen?","t":"Wie söll s Bebi heisse?"},
+        {"id":"ch-family.s11","de":"Meine Schwester ist älter als ich.","t":"Mini Schwöschter isch älter als ich."},
+        {"id":"ch-family.s12","de":"Die Kinder sind bei der Oma.","t":"D Chind sind bim Grosi."},
+        {"id":"ch-family.s13","de":"Mein Bruder hat zwei Kinder.","t":"Min Brüeder hät zwei Chind."}
       ]
     },
     {
@@ -501,7 +644,10 @@
         {"id":"ch-home.s07","de":"Das Fenster ist offen.","t":"S Fäischter isch offe."},
         {"id":"ch-home.s08","de":"Die Jacke ist im Schrank.","t":"D Jagge isch im Chaschte."},
         {"id":"ch-home.s09","de":"Ich muss das Zimmer aufräumen.","t":"Ich mues s Zimmer uufruume."},
-        {"id":"ch-home.s10","de":"Der Stuhl steht bei der Treppe.","t":"De Stuel staht bi de Stäge."}
+        {"id":"ch-home.s10","de":"Der Stuhl steht bei der Treppe.","t":"De Stuel staht bi de Stäge."},
+        {"id":"ch-home.s11","de":"Die Schlüssel liegen auf dem Tisch.","t":"D Schlüssel liged uf em Tisch."},
+        {"id":"ch-home.s12","de":"Unsere Wohnung hat drei Zimmer.","t":"Eusi Wohnig hät drü Zimmer."},
+        {"id":"ch-home.s13","de":"Kannst du das Fenster aufmachen?","t":"Chasch s Fäischter uufmache?"}
       ]
     },
     {
@@ -533,7 +679,10 @@
         {"id":"ch-animals.s08","de":"Schau, ein Schmetterling!","t":"Lueg, en Summervogel!"},
         {"id":"ch-animals.s09","de":"Das Eichhörnchen ist auf dem Baum.","t":"S Eichhörnli isch uf em Baum."},
         {"id":"ch-animals.s10","de":"Die Blume ist schön.","t":"D Blueme isch schön."},
-        {"id":"ch-animals.s11","de":"Im Wald ist es ruhig.","t":"Im Wald isch es ruhig."}
+        {"id":"ch-animals.s11","de":"Im Wald ist es ruhig.","t":"Im Wald isch es ruhig."},
+        {"id":"ch-animals.s12","de":"Der Hund will in den Wald.","t":"De Hund wott in Wald."},
+        {"id":"ch-animals.s13","de":"Die Katze schläft unter dem Baum.","t":"S Büsi schlaft under em Baum."},
+        {"id":"ch-animals.s14","de":"Auf der Wiese stehen viele Kühe.","t":"Uf de Wise stönd vill Chüe."}
       ]
     },
     {
@@ -565,7 +714,10 @@
         {"id":"ch-shop.s08","de":"Der Apfel ist süß.","t":"De Öpfel isch süess."},
         {"id":"ch-shop.s09","de":"Ich schneide die Zwiebel.","t":"Ich schniide d Böle."},
         {"id":"ch-shop.s10","de":"Möchten Sie die Quittung?","t":"Wänd Sie d Quittig?"},
-        {"id":"ch-shop.s11","de":"Hast du Kleingeld?","t":"Häsch Münz?"}
+        {"id":"ch-shop.s11","de":"Hast du Kleingeld?","t":"Häsch Münz?"},
+        {"id":"ch-shop.s12","de":"Haben Sie auch frisches Brot?","t":"Händ Sie au früsches Brot?"},
+        {"id":"ch-shop.s13","de":"Das ist mir zu teuer.","t":"Das isch mer z tüür."},
+        {"id":"ch-shop.s14","de":"Ich nehme noch drei Äpfel.","t":"Ich nimm no drei Öpfel."}
       ]
     },
     {
@@ -598,7 +750,10 @@
         {"id":"ch-body.s09","de":"Mein Rücken und mein Hals tun weh.","t":"Min Rugge und min Hals tüend weh."},
         {"id":"ch-body.s10","de":"Mach den Mund auf!","t":"Mach s Muul uuf!"},
         {"id":"ch-body.s11","de":"Die Nase läuft.","t":"D Nase lauft."},
-        {"id":"ch-body.s12","de":"Gute Besserung!","t":"Gueti Besserig!"}
+        {"id":"ch-body.s12","de":"Gute Besserung!","t":"Gueti Besserig!"},
+        {"id":"ch-body.s13","de":"Ich habe seit gestern Kopfweh.","t":"Ich han sit geschter Chopfweh."},
+        {"id":"ch-body.s14","de":"Mein Kind hat Fieber.","t":"Mis Chind hät Fieber."},
+        {"id":"ch-body.s15","de":"Bleib heute im Bett!","t":"Bliib hüt im Bett!"}
       ]
     },
     {
@@ -630,7 +785,10 @@
         {"id":"ch-week.s09","de":"Im Frühling blühen die Blumen.","t":"Im Früelig blüehed d Blueme."},
         {"id":"ch-week.s10","de":"Der Sommer ist heiß.","t":"De Summer isch heiss."},
         {"id":"ch-week.s11","de":"Im Herbst ist es oft neblig.","t":"Im Herbscht isch es oft näblig."},
-        {"id":"ch-week.s12","de":"Im Winter ist es kalt.","t":"Im Winter isch es chalt."}
+        {"id":"ch-week.s12","de":"Im Winter ist es kalt.","t":"Im Winter isch es chalt."},
+        {"id":"ch-week.s13","de":"Nächste Woche habe ich Ferien.","t":"Nächscht Wuche han ich Ferie."},
+        {"id":"ch-week.s14","de":"Im Winter wird es früh dunkel.","t":"Im Winter wird's früeh dunkel."},
+        {"id":"ch-week.s15","de":"Am Wochenende schlafen wir lange.","t":"Am Wuchenänd schlafed mir lang."}
       ]
     },
     {
@@ -658,7 +816,12 @@
         {"id":"ch-food.s06","de":"Guten Appetit!","t":"En Guete!"},
         {"id":"ch-food.s07","de":"Ich nehme die Rösti mit Wurst.","t":["Ich nimm d Rösti mit Wurscht.","Ich nime d Rösti mit Wurscht."]},
         {"id":"ch-food.s08","de":"Rösti macht man aus Kartoffeln.","t":"Rösti macht mer us Härdöpfel."},
-        {"id":"ch-food.s09","de":"Das kann viel kosten.","t":"Das cha vill choschte."}
+        {"id":"ch-food.s09","de":"Das kann viel kosten.","t":"Das cha vill choschte."},
+        {"id":"ch-food.s10","de":"Könnten wir bitte die Speisekarte haben?","t":"Chönnted mir bitte d Charte ha?"},
+        {"id":"ch-food.s11","de":"Ich hätte gern etwas ohne Fleisch.","t":"Ich hätt gern öppis ohni Fleisch."},
+        {"id":"ch-food.s12","de":"Das hat super geschmeckt, danke.","t":"Das isch super fein gsi, merci."},
+        {"id":"ch-food.s13","de":"Zum Fondue trinken wir Weißwein.","t":"Zum Fondue trinked mir Wiisswii."},
+        {"id":"ch-food.s14","de":"Wurst mag ich nicht, aber Käse sehr.","t":"Wurscht han ich nöd gern, aber Chäs mega."}
       ]
     },
     {
@@ -688,7 +851,12 @@
         {"id":"ch-talk.s06","de":"Das weiß ich nicht.","t":["Das weiss ich nöd.","Das weiss i nöd."]},
         {"id":"ch-talk.s07","de":"Erzähl mal!","t":["Verzell emal!","Verzell mal!"]},
         {"id":"ch-talk.s08","de":"Ich will es wissen.","t":"Ich wott's wüsse."},
-        {"id":"ch-talk.s09","de":"Kannst du mir etwas erzählen?","t":"Chasch mer öppis verzelle?"}
+        {"id":"ch-talk.s09","de":"Kannst du mir etwas erzählen?","t":"Chasch mer öppis verzelle?"},
+        {"id":"ch-talk.s10","de":"Wenn die Sonne scheint, gehe ich an den See.","t":"Wänn d Sunne schiint, gang ich an See."},
+        {"id":"ch-talk.s11","de":"Weißt du, ob es morgen regnet?","t":"Weisch, öb's morn rägnet?"},
+        {"id":"ch-talk.s12","de":"Ich habe gehört, dass du umziehst.","t":"Ich han ghört, dass du züglisch."},
+        {"id":"ch-talk.s13","de":"So ein Sauwetter!","t":"So es Sauwätter!"},
+        {"id":"ch-talk.s14","de":"In den Ferien waren wir in Italien.","t":"I de Ferie simmer in Italie gsi."}
       ]
     },
     {
@@ -718,7 +886,12 @@
         {"id":"ch-city.s07","de":"Wo muss ich aussteigen?","t":"Wo mues ich uusstiige?"},
         {"id":"ch-city.s08","de":"Die Haltestelle ist dort.","t":["D Haltistell isch dört.","D Haltistell isch det."]},
         {"id":"ch-city.s09","de":"Das Wasser vom Brunnen kann man trinken.","t":"S Wasser vom Brunne cha mer trinke."},
-        {"id":"ch-city.s10","de":"Die Straße ist gesperrt.","t":"D Strass isch gsperrt."}
+        {"id":"ch-city.s10","de":"Die Straße ist gesperrt.","t":"D Strass isch gsperrt."},
+        {"id":"ch-city.s11","de":"Können Sie mir sagen, wo die Post ist?","t":"Chönd Sie mir säge, wo d Poscht isch?"},
+        {"id":"ch-city.s12","de":"An der nächsten Haltestelle müssen wir aussteigen.","t":"A de nächschte Haltistell müend mir uusstiige."},
+        {"id":"ch-city.s13","de":"Zu Fuß sind es etwa zehn Minuten.","t":"Z Fuess sind's öppe zäh Minute."},
+        {"id":"ch-city.s14","de":"Entschuldigung, ich habe mich verlaufen.","t":"Exgüsi, ich han mich verloffe."},
+        {"id":"ch-city.s15","de":"Hier darf man nicht parken.","t":"Da dörf mer nöd parkiere."}
       ]
     },
     {
@@ -748,7 +921,12 @@
         {"id":"ch-mountain.s07","de":"Die Aussicht ist super!","t":"D Ussicht isch super!"},
         {"id":"ch-mountain.s08","de":"Hast du ein Taschenmesser?","t":"Häsch es Sackmässer?"},
         {"id":"ch-mountain.s09","de":"Zuerst machen wir Brotzeit.","t":"Zerscht nämed mir de Znüni."},
-        {"id":"ch-mountain.s10","de":"Zu Fuß gehen wir wieder hinunter.","t":"Z Fuess gömmer wider abe."}
+        {"id":"ch-mountain.s10","de":"Zu Fuß gehen wir wieder hinunter.","t":"Z Fuess gömmer wider abe."},
+        {"id":"ch-mountain.s11","de":"Wenn es gewittert, gehen wir sofort hinunter.","t":"Wänn's gwitteret, gömmer sofort abe."},
+        {"id":"ch-mountain.s12","de":"Pass auf, der Weg ist rutschig!","t":"Pass uuf, de Wäg isch rutschig!"},
+        {"id":"ch-mountain.s13","de":"Vom Gipfel sieht man bis nach Zürich.","t":"Vom Gipfel gseht mer bis uf Züri."},
+        {"id":"ch-mountain.s14","de":"Wie lange brauchen wir bis zur Hütte?","t":"Wie lang bruuched mir bis zur Hütte?"},
+        {"id":"ch-mountain.s15","de":"Meine Beine tun weh vom Wandern.","t":"Mini Bei tüend weh vom Wandere."}
       ]
     },
     {
@@ -780,7 +958,12 @@
         {"id":"ch-leisure.s09","de":"Am Sonntag gehen wir spazieren.","t":"Am Sunntig gömmer go spaziere."},
         {"id":"ch-leisure.s10","de":"Mit dir kann man gut plaudern.","t":"Mit dir cha mer guet schwätze."},
         {"id":"ch-leisure.s11","de":"Hast du morgen Zeit?","t":"Häsch morn Ziit?"},
-        {"id":"ch-leisure.s12","de":"Wollen wir heute Abend grillen?","t":"Wämmer hüt zabig grilliere?"}
+        {"id":"ch-leisure.s12","de":"Wollen wir heute Abend grillen?","t":"Wämmer hüt zabig grilliere?"},
+        {"id":"ch-leisure.s13","de":"Wenn du willst, können wir ins Kino.","t":"Wänn wotsch, chömmer is Kino."},
+        {"id":"ch-leisure.s14","de":"Ich habe keine Lust, heute etwas zu machen.","t":"Ich ha kei Luscht, hüt öppis z mache."},
+        {"id":"ch-leisure.s15","de":"Am Wochenende haben wir gegrillt.","t":"Am Wuchenänd hämmer grilliert."},
+        {"id":"ch-leisure.s16","de":"Nach der Arbeit gehe ich gern schwimmen.","t":"Nach de Arbet gang ich gern go schwümme."},
+        {"id":"ch-leisure.s17","de":"Das Buch, das ich lese, ist spannend.","t":"S Buech, wo ich lise, isch spannend."}
       ]
     },
     {
@@ -813,7 +996,12 @@
         {"id":"ch-winter.s09","de":"Die Kerze brennt.","t":"D Cherze brännt."},
         {"id":"ch-winter.s10","de":"Zieh die Mütze an!","t":"Leg d Chappe aa!"},
         {"id":"ch-winter.s11","de":"Ich friere ohne Handschuhe.","t":"Ich früüre ohni Händsche."},
-        {"id":"ch-winter.s12","de":"Im Februar ist Fasching.","t":"Im Februar isch Fasnacht."}
+        {"id":"ch-winter.s12","de":"Im Februar ist Fasching.","t":"Im Februar isch Fasnacht."},
+        {"id":"ch-winter.s13","de":"Wenn es schneit, gehen wir Schlitten fahren.","t":"Wänn's schneit, gömmer go schlittle."},
+        {"id":"ch-winter.s14","de":"Am Fasching verkleiden sich alle.","t":"A de Fasnacht verchleided sich alli."},
+        {"id":"ch-winter.s15","de":"Ich habe dir ein Geschenk mitgebracht.","t":"Ich han dir es Gschänk mitbracht."},
+        {"id":"ch-winter.s16","de":"Frohe Weihnachten und ein gutes neues Jahr!","t":"Schöni Wiehnacht und es guets Neus!"},
+        {"id":"ch-winter.s17","de":"Im Winter trinke ich gern heiße Schokolade.","t":"Im Winter trinke ich gern heissi Schoggi."}
       ]
     },
     {
@@ -845,7 +1033,12 @@
         {"id":"ch-feel.s09","de":"Hast du Angst?","t":"Häsch Angscht?"},
         {"id":"ch-feel.s10","de":"Vielleicht komme ich auch.","t":"Villicht chume ich au."},
         {"id":"ch-feel.s11","de":"Genau, das finde ich auch.","t":"Gnau, das find ich au."},
-        {"id":"ch-feel.s12","de":"Schade, dass du schon gehst.","t":"Schad, dass du scho gahsch."}
+        {"id":"ch-feel.s12","de":"Schade, dass du schon gehst.","t":"Schad, dass du scho gahsch."},
+        {"id":"ch-feel.s13","de":"Das ist mir egal.","t":"Das isch mer gliich."},
+        {"id":"ch-feel.s14","de":"Ich finde es schade, dass er nicht kommt.","t":"Ich find's schad, dass er nöd chunnt."},
+        {"id":"ch-feel.s15","de":"Da hast du recht.","t":"Da häsch rächt."},
+        {"id":"ch-feel.s16","de":"Das geht mir auf die Nerven.","t":"Das gaht mer uf de Wecker."},
+        {"id":"ch-feel.s17","de":"Mach dir keine Sorgen!","t":"Mach der kei Sorge!"}
       ]
     },
     {
@@ -877,7 +1070,12 @@
         {"id":"ch-work.s09","de":"Wir müssen uns beeilen.","t":"Mir müend pressiere."},
         {"id":"ch-work.s10","de":"Das habe ich vergessen.","t":"Das han ich vergässe."},
         {"id":"ch-work.s11","de":"Kannst du mir helfen?","t":"Chasch mer hälfe?"},
-        {"id":"ch-work.s12","de":"Ich muss früh aufstehen.","t":"Ich mues früeh uufstah."}
+        {"id":"ch-work.s12","de":"Ich muss früh aufstehen.","t":"Ich mues früeh uufstah."},
+        {"id":"ch-work.s13","de":"Weil ich viel arbeite, habe ich wenig Zeit.","t":"Will ich vill schaffe, han ich wenig Ziit."},
+        {"id":"ch-work.s14","de":"Ich rufe dich an, wenn ich fertig bin.","t":"Ich lüüt der aa, wänn ich fertig bi."},
+        {"id":"ch-work.s15","de":"Heute mache ich früher Feierabend.","t":"Hüt mach ich früener Fiirabig."},
+        {"id":"ch-work.s16","de":"Seit wann arbeitest du hier?","t":"Sit wänn schaffsch du da?"},
+        {"id":"ch-work.s17","de":"Das muss bis morgen fertig sein.","t":"Das mues bis morn fertig sii."}
       ]
     },
     {
@@ -908,7 +1106,12 @@
         {"id":"ch-kitchen.s08","de":"Das Gemüse kommt vom Markt.","t":"S Gmües chunnt vom Märt."},
         {"id":"ch-kitchen.s09","de":"Willst du ein Stück Kuchen?","t":"Wotsch es Stuck Chueche?"},
         {"id":"ch-kitchen.s10","de":"Es gibt Nudeln mit Käse.","t":"Es git Hörnli mit Chäs."},
-        {"id":"ch-kitchen.s11","de":"Darf ich probieren?","t":"Dörf ich probiere?"}
+        {"id":"ch-kitchen.s11","de":"Darf ich probieren?","t":"Dörf ich probiere?"},
+        {"id":"ch-kitchen.s12","de":"Wenn das Wasser kocht, gib die Nudeln hinein.","t":"Wänn s Wasser chochet, tue d Hörnli drii."},
+        {"id":"ch-kitchen.s13","de":"Kannst du bitte den Tisch decken?","t":"Chasch bitte de Tisch tecke?"},
+        {"id":"ch-kitchen.s14","de":"Es fehlt noch ein bisschen Salz.","t":"Es fählt no es bitzeli Salz."},
+        {"id":"ch-kitchen.s15","de":"Wer kocht, muss nicht abwaschen.","t":"Wer chochet, mues nöd abwäsche."},
+        {"id":"ch-kitchen.s16","de":"Das Rezept habe ich von meiner Oma.","t":"S Rezept han ich vo mim Grosi."}
       ]
     },
     {
@@ -938,7 +1141,12 @@
         {"id":"ch-swiss.s07","de":"Der Müll kommt in den Sack.","t":"De Güsel chunnt in Sack."},
         {"id":"ch-swiss.s08","de":"Hast du einen Kugelschreiber?","t":"Häsch en Chugi?"},
         {"id":"ch-swiss.s09","de":"Heute ist Nationalfeiertag.","t":"Hüt isch de Erscht Auguscht."},
-        {"id":"ch-swiss.s10","de":"Sprich bitte langsamer!","t":"Red bitte langsamer!"}
+        {"id":"ch-swiss.s10","de":"Sprich bitte langsamer!","t":"Red bitte langsamer!"},
+        {"id":"ch-swiss.s11","de":"Ich verstehe dich, wenn du langsam redest.","t":"Ich verstah dich, wänn du langsam redsch."},
+        {"id":"ch-swiss.s12","de":"Wie sagt man das auf Schweizerdeutsch?","t":"Wie seit mer das uf Schwiizertüütsch?"},
+        {"id":"ch-swiss.s13","de":"Das ist mir wurst.","t":"Das isch mer Wurscht."},
+        {"id":"ch-swiss.s14","de":"Ich drücke dir die Daumen!","t":"Ich truck der d Duume!"},
+        {"id":"ch-swiss.s15","de":"Am Nationalfeiertag gibt es ein Feuerwerk.","t":"Am Erschte Auguscht git's es Füürwerch."}
       ]
     }
   ],
@@ -1108,6 +1316,64 @@
             {"de":"Gern, vielen Dank!","t":"Gern, merci vilmal!"},
             {"de":"Schade, der Laden ist zu.","t":"Schad, de Lade isch zue."},
             {"de":"Zieh die Mütze an!","t":"Leg d Chappe aa!"}
+          ] }
+      ]
+    },
+    {
+      "id": "ch-d-telefon", "title": "Am Telefon", "em": "📞", "desc": "Sich verspäten und kurz absprechen.",
+      "turns": [
+        { "p": {"de":"Hallo, hast du kurz Zeit?","t":"Hoi, häsch churz Ziit?"},
+          "a": [
+            {"de":"Ja, klar. Was ist los?","t":"Ja, klar. Was isch los?"},
+            {"de":"Das Rezept habe ich von meiner Oma.","t":"S Rezept han ich vo mim Grosi."},
+            {"de":"Pass auf, der Weg ist rutschig!","t":"Pass uuf, de Wäg isch rutschig!"}
+          ] },
+        { "p": {"de":"Ich komme später, der Zug hat Verspätung.","t":"Ich chume spöter, de Zug hät Verspötig."},
+          "a": [
+            {"de":"Kein Problem, ich warte auf dich.","t":"Kes Problem, ich warte uf dich."},
+            {"de":"Im Winter wird es früh dunkel.","t":"Im Winter wird's früeh dunkel."},
+            {"de":"Das Buch, das ich lese, ist spannend.","t":"S Buech, wo ich lise, isch spannend."}
+          ] },
+        { "p": {"de":"Soll ich noch etwas mitbringen?","t":"Söll ich no öppis mitbringe?"},
+          "a": [
+            {"de":"Ja, ein Brot, wenn der Laden noch offen ist.","t":"Ja, es Brot, wänn de Lade no offe isch."},
+            {"de":"Ja, ich habe mich verlaufen.","t":"Ja, ich han mich verloffe."},
+            {"de":"Nein, mein Kind hat Fieber.","t":"Nei, mis Chind hät Fieber."}
+          ] },
+        { "p": {"de":"Gut, bis später!","t":"Guet, bis spöter!"},
+          "a": [
+            {"de":"Bis später, tschüss!","t":"Bis spöter, tschüss!"},
+            {"de":"Wie sagt man das auf Schweizerdeutsch?","t":"Wie seit mer das uf Schwiizertüütsch?"},
+            {"de":"Das ist mir zu teuer.","t":"Das isch mer z tüür."}
+          ] }
+      ]
+    },
+    {
+      "id": "ch-d-hotel", "title": "Im Hotel", "em": "🏨", "desc": "Ankommen, nach Lift und Frühstück fragen.",
+      "turns": [
+        { "p": {"de":"Guten Abend! Haben Sie reserviert?","t":"Guete Abig! Händ Sie reserviert?"},
+          "a": [
+            {"de":"Ja, ein Zimmer für zwei Nächte.","t":"Ja, es Zimmer für zwei Nächt."},
+            {"de":"Ja, an der nächsten Haltestelle.","t":"Ja, a de nächschte Haltistell."},
+            {"de":"Nein, das ist mir egal.","t":"Nei, das isch mer gliich."}
+          ] },
+        { "p": {"de":"Das Zimmer ist im dritten Stock.","t":"S Zimmer isch im dritte Stock."},
+          "a": [
+            {"de":"Gibt es einen Lift?","t":"Git's en Lift?"},
+            {"de":"Seit wann arbeitest du hier?","t":"Sit wänn schaffsch du da?"},
+            {"de":"Da hast du recht.","t":"Da häsch rächt."}
+          ] },
+        { "p": {"de":"Ja, gleich rechts um die Ecke.","t":"Ja, grad rächts um de Egge."},
+          "a": [
+            {"de":"Und wann gibt es Frühstück?","t":"Und wänn git's Zmorge?"},
+            {"de":"Das muss bis morgen fertig sein.","t":"Das mues bis morn fertig sii."},
+            {"de":"Mach dir keine Sorgen!","t":"Mach der kei Sorge!"}
+          ] },
+        { "p": {"de":"Ab sieben Uhr. Schlafen Sie gut!","t":"Ab de sibne. Schlafed Sie guet!"},
+          "a": [
+            {"de":"Danke, gute Nacht!","t":"Merci, guet Nacht!"},
+            {"de":"Danke, ich friere ohne Handschuhe.","t":"Merci, ich früüre ohni Händsche."},
+            {"de":"Wer kocht, muss nicht abwaschen.","t":"Wer chochet, mues nöd abwäsche."}
           ] }
       ]
     }
