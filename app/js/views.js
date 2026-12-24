@@ -221,8 +221,8 @@ function keyboardHTML() {
   if (!scriptKeys() || L.checked) return "";
   const swap = `<button class="linkbtn" data-act="keyswap">${ownKeyboard() ? "Eigene Tastatur benutzen" : `Tasten für ${esc(C.script.name)} zeigen`}</button>`;
   if (!ownKeyboard()) return swap;
-  const rows = scriptKeys().map((r, i, all) => `<div class="krow">${signsOf(r).map(ch => `<button class="key" data-act="key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}${i === all.length - 1 ? `<button class="key wide" data-act="key" data-ch="back" aria-label="Löschen">⌫</button>` : ""}</div>`).join("");
-  return `<div class="keys" lang="${esc(CODE)}">${rows}<div class="krow"><button class="key space" data-act="key" data-ch=" ">Leerzeichen</button></div></div>${swap}`;
+  const rows = scriptKeys().map((r, i, all) => `<div class="krow">${signsOf(r).map(ch => `<button class="tkey" data-act="key" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}${i === all.length - 1 ? `<button class="tkey wide" data-act="key" data-ch="back" aria-label="Löschen">⌫</button>` : ""}</div>`).join("");
+  return `<div class="keys" lang="${esc(CODE)}">${rows}<div class="krow"><button class="tkey space" data-act="key" data-ch=" ">Leerzeichen</button></div></div>${swap}`;
 }
 function typeKey(ch) {
   const t = document.getElementById("typeInput"); if (!t || !L || L.checked) return;

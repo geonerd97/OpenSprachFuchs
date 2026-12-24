@@ -37,6 +37,35 @@ In Türkisch (482), Dänisch (456) und Kroatisch (431) sind Beispielsätze dazug
 - **Kroatisch:** Verben mit „se“ stehen zusammen („Nije lako preseliti se“, „Prijaviti se na let možete online“, „Srušiti se može svaki program“); im Alltag steht „se“ oft weiter vorn.
 - **Dänisch:** `lostfound` „Hun vil give besked i morgen“, `conflicts` „Han vil undskylde sig“ und „Det er på tide at forliges“.
 
+## Nachtrag 2026-12-24: Norwegisch
+
+Das Paket Norwegisch (Bokmål, `nb.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Weibliche Nomen stehen mit `en` und der Endung -en (*boken*, *solen*); -a (*boka*, *sola*) ist nur in einem Teil der Sätze als Alternative ergänzt. *klokka*, *hytta* und einmal *søpla* stehen in der Hauptlösung mit -a.
+- `healthcare`: Krankenkasse = „en helseforsikring“, Versichertenkarte = „et forsikringskort“. Norwegen hat keine Krankenkassen wie Deutschland.
+- `workplace.w07` Feierabend = „arbeidsdagens slutt“ (kein genaues Gegenstück).
+- `insurance.w14` Hotline = „en telefontjeneste“.
+- `integration.w11` Heimat = „et hjemland“.
+
+## Nachtrag 2026-12-24: Russisch
+
+Das Paket Russisch (`ru.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Betonung: Die Umschrift markiert die betonte Silbe (*spassíbo*). Sie entstand aus einem Betonungswörterbuch für dieses Paket; mehrdeutige Formen (*за́мок*/*замо́к*, *сто́ит*/*стои́т*) wurden einzeln zugeordnet.
+- Umschrift nach deutscher Art (ж = sh, ш = sch, з = s, с = s/ss), ohne Vokalabschwächung (*wodá*, gesprochen eher „wadá“).
+- Weibliche Formen der Vergangenheit sind als Alternative ergänzt, aber nicht in jedem Satz.
+- `mobility.s08`: Der deutsche Satz „wenn ich kein Auto brauche“ ist in allen Paketen fraglich; Russisch sagt „kein eigenes Auto“.
+
+## Nachtrag 2026-12-24: Arabisch
+
+Das Paket Arabisch (`ar.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Hocharabisch in vereinfachter Form: Endungen der Fälle fehlen in der Umschrift, nach Zahlen und als Objekt steht das Akkusativ-Alif nicht überall.
+- Verben stehen in der Wortliste als Verbalnomen (Masdar), die Ich-Form ist als Alternative eingetragen.
+- Anrede durchgehend in der männlichen Einzahl, auch für das deutsche „Sie“.
+- Umschrift nach deutscher Art (ش = sch, ج = dsch, خ = ch, ي = j), dazu ʿ ʾ ḥ ṣ ḍ ṭ ẓ.
+- Tipp-Hilfe: Wörter mit Vorsilben sind zum Teil automatisch aus dem Grundwort abgeleitet („mit/in Karte“).
+
 ## Zweifelsfälle für Muttersprachler
 
 Diese Einträge habe ich nicht oder nur vorsichtig geändert; hier lohnt ein Blick von jemandem, der die Sprache spricht.
