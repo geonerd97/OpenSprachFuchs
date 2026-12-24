@@ -23,7 +23,7 @@ const bonusDone = id => !!((cs().bonus || {})[id]);
 function gameWords(ui_, min, maxLen = 9) {
   const out = [], seen = new Set();
   for (let i = ui_; i >= 0 && out.length < 12; i--) {
-    for (const w of shuffle(UNITS[i].words)) {
+    for (const w of shuffle(plainWords(UNITS[i].words))) {
       const word = w.t.replace(C.art, "").trim().toLocaleUpperCase(C.voice);
       if (!/^\p{L}+$/u.test(word) || word.length < 3 || word.length > maxLen || seen.has(word)) continue;
       seen.add(word); out.push({ word, t: w.t, de: w.de.split("/")[0].trim() });
@@ -154,7 +154,8 @@ function memoryTap(i) {
 
 /* Word guessing: the German word as a hint, letters to tap; five wrong letters per word reveal it. */
 function guessKeys(word) {
-  const own = [...new Set(word)], extra = shuffle([..."AEIOURSTNLMDCPBG"].filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
+  const own = [...new Set(word)], letters = SIGNS.length ? [...new Set(SIGNS.map(s => s.sign.char.toLocaleUpperCase(C.voice)))] : [..."AEIOURSTNLMDCPBG"];
+  const extra = shuffle(letters.filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
   return shuffle([...own, ...extra]);
 }
 function guessTap(ch) {

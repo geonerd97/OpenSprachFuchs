@@ -9,7 +9,7 @@ const LESSONS_PER_UNIT = 10, MAX_HEARTS = 5, REGEN_MS = 40 * 60 * 1000, BONUS_HE
 const DEF = { gems: 20, freezes: 0, boostUntil: 0, history: {}, bestStreak: 0, badges: {}, perfect: 0, placementPassed: false, xp: 0, streak: 0,
   lastDay: null, day: null, dayLessons: 0, hearts: MAX_HEARTS, heartsTs: 0, course: "", courses: {}, lessons: 0, listenOffUntil: 0, speakOffUntil: 0,
   onboarded: false, friends: {}, dayReported: "", reportQueue: [], weeks: {}, weeksV: 0, bestWeeks: 0,
-  settings: { sound: true, audio: true, hearts: true, listen: true, decay: true, speak: true, reminder: false, reminderTime: "19:00", updates: true, weekGoal: 4 } };
+  settings: { sound: true, audio: true, hearts: true, listen: true, decay: true, speak: true, tr: true, scriptKeys: true, reminder: false, reminderTime: "19:00", updates: true, weekGoal: 4 } };
 function fromSaved(saved) {
   const s = Object.assign(JSON.parse(JSON.stringify(DEF)), saved || {});
   s.settings = Object.assign({}, DEF.settings, (saved && saved.settings) || {});
@@ -129,7 +129,9 @@ function save() {
 
 const cs = (code = CODE) => st.courses[code] || (st.courses[code] = { progress: {}, mistakes: [], lessonsV: LESSONS_V });
 // Lessons per unit: 10 everywhere (4 before 2026-10-26 and since then 7 in A1, 4 elsewhere; see migrateLessons).
-const lessonsOf = u => u ? LESSONS_PER_UNIT : 0;
+// Units that teach the signs of another script are shorter.
+const SCRIPT_LESSONS = 6;
+const lessonsOf = u => !u ? 0 : u.script ? SCRIPT_LESSONS : LESSONS_PER_UNIT;
 const lessonsTotal = code => unitsFor(code).reduce((a, u) => a + lessonsOf(u), 0);
 /* Saves from before the longer units: a unit whose lessons were all done under the old count stays finished
    (and its bonus station stays as it was), so nobody loses progress or finds the next unit locked again.

@@ -14,8 +14,8 @@ function seasonOn(d) {
 const seasonNow = () => SEASON_PREVIEW === null ? seasonOn(new Date()) : SEASON_PREVIEW;
 
 const SEASON_HELLO = {
-  xmas: { en: "Merry Christmas!", fr: "Joyeux Noël !", es: "¡Feliz Navidad!", it: "Buon Natale!", pt: "Feliz Natal!", hr: "Sretan Božić!", da: "Glædelig jul!", tr: "Mutlu Noeller!", nl: "Vrolijk kerstfeest!" },
-  newyear: { en: "Happy New Year!", fr: "Bonne année !", es: "¡Feliz Año Nuevo!", it: "Buon anno!", pt: "Feliz Ano Novo!", hr: "Sretna Nova godina!", da: "Godt nytår!", tr: "Mutlu yıllar!", nl: "Gelukkig nieuwjaar!" },
+  xmas: { en: "Merry Christmas!", fr: "Joyeux Noël !", es: "¡Feliz Navidad!", it: "Buon Natale!", pt: "Feliz Natal!", hr: "Sretan Božić!", da: "Glædelig jul!", tr: "Mutlu Noeller!", nl: "Vrolijk kerstfeest!", ru: "С Рождеством!" },
+  newyear: { en: "Happy New Year!", fr: "Bonne année !", es: "¡Feliz Año Nuevo!", it: "Buon anno!", pt: "Feliz Ano Novo!", hr: "Sretna Nova godina!", da: "Godt nytår!", tr: "Mutlu yıllar!", nl: "Gelukkig nieuwjaar!", ru: "С Новым годом!" },
 };
 function seasonLines(s = seasonNow(), d = new Date()) {
   const day = d.getDate();
