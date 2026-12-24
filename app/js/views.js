@@ -207,15 +207,16 @@ function tabHTML(tab, { mistakes, nextH }) {
 // Transcription of a word or sentence (pack field tr, format 2): a reading aid under the text, e.g. for dialects.
 const trHTML = tr => tr ? `<small class="umschrift">${esc(tr)}</small>` : "";
 // Alternatives of a word: in packs with `spellings` they are other ways to write it.
-const altHTML = (w, sep = "") => w.alt.length ? `${sep}${C.spellings ? "auch geschrieben" : "auch"}: ${w.alt.map(esc).join(", ")}` : "";
+const altHTML = (w, sep = "") => w.alt.length ? `${sep}${C.spellings ? "auch geschrieben" : "auch"}: ${w.alt.map(tt).join(", ")}` : "";
 function bubble(text, lang, tr) {
   const target = lang !== "de";
   return `<div class="bubble"><span class="who">${target ? esc(C.code) : "DE"}</span><div class="say">${target ? `<button class="speak sm" data-act="say" data-t="${esc(text)}" aria-label="Vorlesen">${I.speaker(18)}</button>` : ""}<span>${hintSpans(text, target ? "t" : "de")}${target ? trHTML(tr) : ""}</span></div></div>${hintBox()}`;
 }
 function tilesHTML(ex) {
-  const picked = L.picked.map(id => `<button class="tile" data-act="unpick" data-id="${id}">${esc(ex.tiles[id].t)}</button>`).join("");
-  const bank = ex.tiles.map(t => `<button class="tile ${L.picked.includes(t.id) ? "ghost" : ""}" data-act="pick" data-id="${t.id}" ${L.picked.includes(t.id) ? 'tabindex="-1" aria-hidden="true"' : ""}>${esc(t.t)}</button>`).join("");
-  return `<div class="answer" aria-label="Deine Antwort">${picked}</div><div class="bank">${bank}</div>`;
+  const picked = L.picked.map(id => `<button class="tile" data-act="unpick" data-id="${id}">${mixed(ex.tiles[id].t)}</button>`).join("");
+  const bank = ex.tiles.map(t => `<button class="tile ${L.picked.includes(t.id) ? "ghost" : ""}" data-act="pick" data-id="${t.id}" ${L.picked.includes(t.id) ? 'tabindex="-1" aria-hidden="true"' : ""}>${mixed(t.t)}</button>`).join("");
+  const dir = ex.type === "listen" || ex.srcLang === "de" ? rtlAttr() : "";
+  return `<div class="answer"${dir} aria-label="Deine Antwort">${picked}</div><div class="bank"${dir}>${bank}</div>`;
 }
 function optClass(i, ex) {
   if (!L.checked) return L.sel === i ? "sel" : "";
@@ -231,17 +232,17 @@ function exerciseHTML(ex) {
         <button class="speak slow" data-act="say" data-slow="1" data-t="${esc(q)}" aria-label="Langsam abspielen">0,6×</button></div>
         <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"><span class="num">${i + 1}</span>${esc(o.de)}</button>`).join("")}</div>
         <div class="row" style="justify-content:center"><button class="btn ghost" data-act="nolisten">Kann gerade nicht hören</button></div>`;
-      const head = ex.rev ? `Was bedeutet „${esc(q)}“?` : `Wie sagt man „${esc(q)}“?`;
+      const head = ex.rev ? `Was bedeutet „${tt(q)}“?` : `Wie sagt man „${esc(q)}“?`;
       return `<div class="tag">Wortschatz</div><h2>${head}</h2>${ex.rev ? trHTML(ex.item.tr) : ""}
         ${ex.rev ? `<div class="row" style="align-items:center"><button class="speak" data-act="say" data-t="${esc(q)}" aria-label="Vorlesen">${I.speaker(22)}</button></div>` : ""}
-        <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"${ex.rev ? "" : ` data-say="${esc(o.t)}"`}><span class="num">${i + 1}</span><span>${ex.rev ? esc(o.de) : esc(o.t)}</span></button>`).join("")}</div>`;
+        <div class="choices">${ex.opts.map((o, i) => `<button class="choice ${optClass(i, ex)}" data-act="sel" data-i="${i}"${ex.rev ? "" : ` data-say="${esc(o.t)}"`}><span class="num">${i + 1}</span><span>${ex.rev ? esc(o.de) : tt(o.t)}</span></button>`).join("")}</div>`;
     }
     case "pic":
       return `<div class="tag">Bilder</div><h2>Welches Bild ist „${esc(ex.item.de)}“?</h2>
-        <div class="pics">${ex.opts.map((o, i) => `<button class="pic ${optClass(i, ex)}" data-act="sel" data-i="${i}" data-say="${esc(o.t)}"><span class="em" aria-hidden="true">${esc(o.pic)}</span><span>${esc(o.t)}</span></button>`).join("")}</div>`;
+        <div class="pics">${ex.opts.map((o, i) => `<button class="pic ${optClass(i, ex)}" data-act="sel" data-i="${i}" data-say="${esc(o.t)}"><span class="em" aria-hidden="true">${esc(o.pic)}</span><span>${tt(o.t)}</span></button>`).join("")}</div>`;
     case "type":
       return `<div class="tag">Selbst schreiben</div><h2>${ex.word ? `Schreib das auf ${esc(C.name)}` : `Übersetze ins ${esc(C.name)}e`}</h2>${bubble(ex.src, "de")}
-        <textarea id="typeInput" class="type" lang="${esc(CODE)}" placeholder="Auf ${esc(C.name)} tippen" autocomplete="off" autocapitalize="off" spellcheck="false" ${L.checked ? "disabled" : ""}></textarea>`;
+        <textarea id="typeInput" class="type"${C.rtl ? ' dir="rtl"' : ""} lang="${esc(CODE)}" placeholder="Auf ${esc(C.name)} tippen" autocomplete="off" autocapitalize="off" spellcheck="false" ${L.checked ? "disabled" : ""}></textarea>`;
     case "bank":
       return `<div class="tag">Satz bauen</div><h2>${ex.srcLang === "de" ? "Übersetze diesen Satz" : "Übersetze ins Deutsche"}</h2>${bubble(ex.src, ex.srcLang, ex.tr)}${tilesHTML(ex)}`;
     case "listen":
@@ -251,9 +252,9 @@ function exerciseHTML(ex) {
         <div class="row" style="justify-content:center"><button class="btn ghost" data-act="nolisten">Kann gerade nicht hören</button></div>`;
     case "gap":
       return `<div class="tag">Lückentext</div><h2>Fülle die Lücke</h2>
-        <p class="gap-sent">${hintSpans(ex.before, "t")}${ex.before && !/[¿¡]$/.test(ex.before) ? " " : ""}<span class="slot">${L.sel !== null ? esc(ex.opts[L.sel]) : "&nbsp;"}</span>${hintSpans(ex.after, "t")}</p>
+        <p class="gap-sent"${rtlAttr()}>${hintSpans(ex.before, "t")}${ex.before && !/[¿¡]$/.test(ex.before) ? " " : ""}<span class="slot">${L.sel !== null ? tt(ex.opts[L.sel]) : "&nbsp;"}</span>${hintSpans(ex.after, "t")}</p>
         ${hintBox()}<p class="hint">${esc(ex.de)}</p>
-        <div class="bank">${ex.opts.map((o, i) => `<button class="tile ${L.sel === i ? "sel" : ""}" data-act="sel" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+        <div class="bank">${ex.opts.map((o, i) => `<button class="tile ${L.sel === i ? "sel" : ""}" data-act="sel" data-i="${i}">${tt(o)}</button>`).join("")}</div>`;
     case "speak": {
       const state = L.mic || "idle";
       const msg = state === "listening" ? "Ich höre zu … sprich jetzt." : state === "error" ? micErrText(L.micErr) : "Tippe aufs Mikrofon und sprich den Satz nach.";
@@ -267,7 +268,7 @@ function exerciseHTML(ex) {
       const bubbles = d.log.map(x => `<div class="msg ${x.who}"><div class="say">${x.who === "p" ? `<button class="speak sm" data-act="say" data-t="${esc(x.line.t)}" aria-label="Vorlesen">${I.speaker(16)}</button>` : ""}
         <span>${hintSpans(x.line.t, "t")}${trHTML(x.line.tr)}<details><summary>Übersetzung</summary>${esc(x.line.de)}</details></span></div></div>`).join("");
       const opts = !L.checked && turn ? `<div class="choices">${d.order.map((idx, i) => { const l = turn.a[idx], wrong = d.wrong.includes(i);
-        return `<button class="choice ${wrong ? "wrong" : ""}" data-act="dlg" data-i="${i}" ${wrong ? "disabled" : ""}><span class="num">${i + 1}</span><span>${esc(l.t)}${wrong ? `<small class="tr">„${esc(l.de)}“ passt hier nicht.</small>` : ""}</span></button>`; }).join("")}</div>` : "";
+        return `<button class="choice ${wrong ? "wrong" : ""}" data-act="dlg" data-i="${i}" ${wrong ? "disabled" : ""}><span class="num">${i + 1}</span><span>${tt(l.t)}${wrong ? `<small class="tr">„${esc(l.de)}“ passt hier nicht.</small>` : ""}</span></button>`; }).join("")}</div>` : "";
       return `<div class="tag">Gespräch</div><h2>${esc(sc.em || "")} ${esc(sc.title)}</h2><div class="chat">${bubbles}</div>${hintBox()}${opts}`;
     }
     case "intro": {
@@ -275,15 +276,15 @@ function exerciseHTML(ex) {
       return `<div class="tag">Neues Wort</div><h2>Das ist neu für dich</h2>
         <div class="intro">${w.pic ? `<span class="em" aria-hidden="true">${esc(w.pic)}</span>` : ""}
           <button class="speak" data-act="say" data-t="${esc(w.t)}" aria-label="Vorlesen">${I.speaker(22)}</button>
-          <div><b lang="${esc(CODE)}">${esc(w.t)}</b>${trHTML(w.tr)}<span>${esc(w.de)}</span>${w.alt.length ? `<small>${altHTML(w)}</small>` : ""}</div></div>
-        ${z ? `<p class="muted" style="margin:0">${z.form ? `So kommt „${esc(z.form)}“ im Satz vor:` : "So kommt es im Satz vor:"}</p>${bubble(z.t, CODE, z.tr)}<details class="hint"><summary>Übersetzung</summary>${esc(z.de)}</details>` : ""}`;
+          <div><b lang="${esc(CODE)}">${tt(w.t)}</b>${trHTML(w.tr)}<span>${esc(w.de)}</span>${w.alt.length ? `<small>${altHTML(w)}</small>` : ""}</div></div>
+        ${z ? `<p class="muted" style="margin:0">${z.form ? `So kommt „${tt(z.form)}“ im Satz vor:` : "So kommt es im Satz vor:"}</p>${bubble(z.t, CODE, z.tr)}<details class="hint"><summary>Übersetzung</summary>${esc(z.de)}</details>` : ""}`;
     }
     case "game": return gameHTML();
     case "match": {
       const m = L.m, cls = (side, i) => m.done.has(i) ? "done" : (m.flash && m.flash[side] === i) ? "flash" : (m.okFlash === i) ? "ok" : (m[side] === i ? "sel" : "");
       return `<div class="tag">Paare</div><h2>Finde die Paare</h2><div class="match">
         <div class="col">${m.left.map(i => `<button class="mt ${cls("l", i)}" data-act="ml" data-i="${i}">${esc(ex.pairs[i].de)}</button>`).join("")}</div>
-        <div class="col">${m.right.map(i => `<button class="mt ${cls("r", i)}" data-act="mr" data-i="${i}">${esc(ex.pairs[i].t)}</button>`).join("")}</div></div>`;
+        <div class="col">${m.right.map(i => `<button class="mt ${cls("r", i)}" data-act="mr" data-i="${i}">${tt(ex.pairs[i].t)}</button>`).join("")}</div></div>`;
     }
   }
   return "";
@@ -307,8 +308,8 @@ function footerHTML() {
   }
   const r = L.res;
   const praise = pick(["Super!", "Richtig!", "Gut gemacht!", "Genau!", "Klasse!", "Perfekt!"]);
-  const head = r.accents ? "Richtig! Achte auf die Akzente" : r.typo ? "Fast! Kleiner Tippfehler" : praise;
-  const heard = ex.type === "speak" && r.given ? `<p>Verstanden: „${esc(r.given)}“</p>` : "";
+  const head = r.accents ? `Richtig! Achte auf die ${C.rtl ? "Schreibweise" : "Akzente"}` : r.typo ? "Fast! Kleiner Tippfehler" : praise;
+  const heard = ex.type === "speak" && r.given ? `<p>Verstanden: „${mixed(r.given)}“</p>` : "";
   const combo = r.ok && L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge${L.comboNow ? ` · Combo-Bonus +${L.comboNow} XP` : ""}</p>` : "";
   const why = explainAnswer(ex, r);
   const whyHTML = why ? `<p class="why"><b>Warum?</b> ${esc(why)}</p>` : "";
@@ -316,8 +317,8 @@ function footerHTML() {
   const conf = confidenceAsked() ? `<div class="conf" role="group" aria-label="Wie sicher warst du?"><span class="conf-q">Wie sicher?</span>
       ${[[0, "Geraten"], [2, "Sofort gewusst"]].map(([c, n]) => `<button class="chip ${L.conf === c ? "on" : ""}" data-act="conf" data-c="${c}" aria-pressed="${L.conf === c}">${n}</button>`).join("")}
       <small class="conf-when">${L.conf === 0 ? "Kommt morgen wieder" : L.conf === 2 ? `Kommt ${whenText(confidenceDays(2))} wieder` : ""}</small></div>` : "";
-  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${esc(correctText(ex))}</p>` : ""}${heard}${whyHTML}${combo}${conf}`
-    : `<h3>Richtige Lösung:</h3><p>${esc(correctText(ex))}</p>${heard}${whyHTML}`;
+  const body = r.ok ? `<h3>${head}</h3>${r.typo || r.accents || ex.type === "listen" || ex.type === "choice" || ex.type === "pic" ? `<p>${correctHTML(ex)}</p>` : ""}${heard}${whyHTML}${combo}${conf}`
+    : `<h3>Richtige Lösung:</h3><p>${correctHTML(ex)}</p>${heard}${whyHTML}`;
   const t = targetOf(ex);
   const next = `<button class="btn ${r.ok ? "good" : "bad"}" id="contBtn" data-act="cont">Weiter</button>`;
   return `<footer class="l-foot ${r.ok ? "ok" : "bad"}"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${r.ok ? I.check(32) : I.x(30)}</span><div>${body}</div>
@@ -377,7 +378,7 @@ function memoryGrowHTML(m) {
   if (!m || !m.rows.length) return "";
   const seg = (b, a) => [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < b + 1 ? "was" : i < a + 1 ? "new" : ""}"></i>`).join("");
   return `<div class="memgrow"><h3>${m.grown ? `${m.grown} ${m.grown === 1 ? "Vokabel" : "Vokabeln"} gelernt` : "Vokabeln"}</h3>
-    ${m.rows.map(x => `<div class="mrow"><b>${esc(x.t)}</b><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span></div>`).join("")}</div>`;
+    ${m.rows.map(x => `<div class="mrow"><b>${tt(x.t)}</b><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span></div>`).join("")}</div>`;
 }
 /* ---------- The week screen ----------
    After the first finished round of a day the week grows by one learning day. That gets its own small screen: the
@@ -461,7 +462,7 @@ function modalHTML() {
       const dots = [1, 2, 3, 4, 5].map(i => `<i class="${box >= i ? "on" : ""}"></i>`).join("");
       const q = [w.t, w.de, ...w.alt].join(" ").toLowerCase();
       return `<div class="wrow" data-q="${esc(q)}"><button class="speak sm" data-act="say" data-t="${esc(w.t)}" aria-label="${esc(w.t)} vorlesen">${I.speaker(16)}</button>
-        <span><b>${esc(w.t)}</b>${trHTML(w.tr)}<small>${esc(w.de)}${altHTML(w, " · ")}</small>${whole ? `<small class="unit">${esc(u.title)}</small>` : ""}</span>
+        <span><b>${tt(w.t)}</b>${trHTML(w.tr)}<small>${esc(w.de)}${altHTML(w, " · ")}</small>${whole ? `<small class="unit">${esc(u.title)}</small>` : ""}</span>
         <span class="dots" title="${box < 0 ? "noch nicht geübt" : "Lernstand " + Math.min(box, 5) + " von 5"}">${dots}</span></div>`; }).join("");
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${whole ? `Alle Wörter (${esc(C.name)})` : esc(units[0].title)}</h2>
       <input id="wordSearch" class="search" type="search" placeholder="Suchen, auf Deutsch oder ${esc(C.name)}" autocomplete="off" aria-label="Wörter durchsuchen">
@@ -478,9 +479,9 @@ function modalHTML() {
     const ex = L.cur;
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Fehler melden</h2>
       <p class="muted">Wird öffentlich auf GitHub gesammelt, ohne Bezug zu deinem Konto. Bitte nichts Persönliches schreiben.</p>
-      <div class="wlist"><div><small class="muted">Aufgabe</small><b style="display:block">${esc(promptText(ex))}</b></div>
-        <div><small class="muted">Erwartet</small><b style="display:block">${esc(correctText(ex))}</b></div>
-        ${L.res.given ? `<div><small class="muted">Deine Antwort</small><b style="display:block">${esc(L.res.given)}</b></div>` : ""}</div>
+      <div class="wlist"><div><small class="muted">Aufgabe</small><b style="display:block">${mixed(promptText(ex))}</b></div>
+        <div><small class="muted">Erwartet</small><b style="display:block">${correctHTML(ex)}</b></div>
+        ${L.res.given ? `<div><small class="muted">Deine Antwort</small><b style="display:block">${mixed(L.res.given)}</b></div>` : ""}</div>
       <textarea id="reportNote" class="type" style="min-height:5rem;font-size:1rem" placeholder="Was stimmt nicht? (optional)" aria-label="Anmerkung"></textarea>
       <button class="btn wide" data-act="sendreport">Melden</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }

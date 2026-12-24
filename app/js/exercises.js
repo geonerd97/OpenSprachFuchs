@@ -42,18 +42,25 @@ const CONTR = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're"
   "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not", "weren't": "were not", "you'll": "you will", "we'll": "we will",
   "they'll": "they will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "geht's": "geht es", "gibt's": "gibt es" };
 function norm(s) {
-  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
-    .replace(/[.,!?;:"«»„“”()¿¡]/g, " ").replace(/-/g, " ");
+  s = String(s).toLowerCase().replace(HARAKAT, "").replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
+    .replace(/[.,!?;:"«»„“”()¿¡؟،؛]/g, " ").replace(/-/g, " ");
   return s.split(/\s+/).filter(Boolean).map(t => CONTR[t] || t).join(" ").replace(/\bcan not\b/g, "cannot").trim();
 }
-const plain = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+// Arabic: hamza and madda come off their letter like accents do; ى/ي and ة/ه are often written for each other.
+const plain = s => s.normalize("NFD").replace(/[̀-ͯ\u0653-\u0655]/g, "").replace(/\u0671/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 function lev(a, b) {
   const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
   for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
   return prev[n];
 }
-const tokens = s => s.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean);
+const tokens = s => s.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean);
 const bare = w => w.replace(C.art, "");
+/* Text in the language for the page. Right-to-left languages get their own direction, otherwise full stops and word order
+   end up on the wrong side of the German layout; for all others the text stays as it is. */
+const rtlAttr = () => C.rtl ? ` dir="rtl" lang="${esc(CODE)}"` : "";
+const tt = x => C.rtl ? `<bdi class="rtl"${rtlAttr()}>${esc(x)}</bdi>` : esc(x);
+// For text that can be German or the language (answers, hints): the first letter decides.
+const mixed = x => C.rtl ? `<bdi dir="auto">${esc(x)}</bdi>` : esc(x);
 
 /* ---------- Exercise generators ---------- */
 // Each item comes once per round, the round's new words (p.focus) up to p.repeat times, taken in turns.
@@ -169,9 +176,11 @@ const knownOr = words => { const k = words.filter(wordKnown); return k.length >=
 function exampleFor(w, sents) {
   const pad = x => " " + cleanKey(x).replace(/'/g, "' ") + " ";
   // Plurals count too: "cows" for "cow", "chevaux" is too far off.
+  // Arabic writes "the", "and", "in", "for" onto the word (الكتاب, وكتاب, للبيت) and the accusative as a final alif.
+  const [pre, post] = CODE === "ar" ? ["(?:[وف]?(?:لل|[بلك]?(?:ال)?))", "ا?"] : ["", "(?:s|es|x)?"];
   const matcher = list => {
     const res = [...new Set(list.flatMap(f => [f, bare(f)]).map(f => pad(f).trim()))].filter(Boolean)
-      .map(f => new RegExp(" " + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:s|es|x)? "));
+      .map(f => new RegExp(" " + pre + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + post + " "));
     return z => { const t = pad(z.t); return res.some(r => r.test(t)); };
   };
   const more = () => ALL_SENTS.concat(C.dialogs.flatMap(d => d.turns.flatMap(x => [x.p, ...x.a])), C.stories.flatMap(z => z.lines));

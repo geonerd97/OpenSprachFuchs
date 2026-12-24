@@ -181,11 +181,11 @@ function correctText(ex) {
    A phrase never reaches across a comma or the end of a sentence (closing quotes still belong to it). */
 const HINT_PHRASE = 5;
 function hintSpans(text, lang) {
-  if (L && (L.kind === "master" || L.kind === "placement")) return esc(text);
+  if (L && (L.kind === "master" || L.kind === "placement")) return lang === "de" ? esc(text) : tt(text);
   const dict = lang === "de" ? HINT_DE : HINT_T, toks = String(text).split(" ").filter(Boolean), out = [];
   for (let i = 0; i < toks.length;) {
     let hit = null, max = 1;
-    while (max < HINT_PHRASE && i + max < toks.length && !(/[,.;:!?…]["“”»)]*$/.test(toks[i + max - 1]) && /\p{L}/u.test(toks[i + max]))) max++;
+    while (max < HINT_PHRASE && i + max < toks.length && !(/[,.;:!?…؟،؛]["“”»)]*$/.test(toks[i + max - 1]) && /\p{L}/u.test(toks[i + max]))) max++;
     for (let n = max; n >= 1 && !hit; n--) {
       const words = toks.slice(i, i + n).join(" "), h = dict[cleanKey(words)];
       if (h) hit = { words, n, h: h.join(" / ") };
@@ -196,9 +196,12 @@ function hintSpans(text, lang) {
       i += hit.n;
     } else { out.push(esc(toks[i])); i++; }
   }
-  return out.join(" ");
+  const html = out.join(" ");
+  return C.rtl && lang !== "de" ? `<span class="rtl"${rtlAttr()}>${html}</span>` : html;
 }
-const hintBox = () => L && L.hint ? `<div class="hintbox" role="status"><b>${esc(L.hint.w)}</b> = ${esc(L.hint.h)}</div>` : "";
+const hintBox = () => L && L.hint ? `<div class="hintbox" role="status"><b>${mixed(L.hint.w)}</b> = ${mixed(L.hint.h)}</div>` : "";
+const correctHTML = ex => !C.rtl ? esc(correctText(ex)) : ex.type === "choice" && ex.rev ? `${tt(ex.item.t)} = ${esc(ex.item.de)}`
+  : ex.type === "choice" || ex.type === "pic" ? `${esc(ex.item.de)} = ${tt(ex.item.t)}` : mixed(correctText(ex));
 function targetOf(ex) {
   if (ex.type === "choice" || ex.type === "pic") return ex.item.t;
   if (ex.type === "gap") return ex.full;
@@ -334,7 +337,7 @@ function explainAnswer(ex, res) {
     const diff = A.map((x, i) => i).filter(i => A[i] !== G[i]);
     if (!diff.length) return "";
     if (diff.length > 1 && [...A].sort().join(" ") === [...G].sort().join(" ")) return "Die Wörter stimmen, nur die Reihenfolge nicht.";
-    if (diff.every(i => plain(A[i]) === plain(G[i]))) return `Achte auf die Akzente: ${diff.map(i => q(A[i])).join(", ")} statt ${diff.map(i => q(G[i])).join(", ")}.`;
+    if (diff.every(i => plain(A[i]) === plain(G[i]))) return `Achte auf die ${C.rtl ? "Schreibweise" : "Akzente"}: ${diff.map(i => q(A[i])).join(", ")} statt ${diff.map(i => q(G[i])).join(", ")}.`;
     if (diff.length === 1) {
       const a = A[diff[0]], b = G[diff[0]];
       if (a.startsWith(b) && a.length - b.length <= 3) return `Die Endung fehlt: ${q(a)} statt ${q(b)}.`;
