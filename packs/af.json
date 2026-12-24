@@ -2226,7 +2226,7 @@
         {"id":"describe.s10","de":"Wer ist der Mann mit dem Bart?","t":"Wie is die man met die baard?"},
         {"id":"describe.s11","de":"Er ist klein und blond.","t":["Hy is klein en blond.","Hy is kort en blond."]},
         {"id":"describe.s15","de":"Wie soll das aussehen?","t":"Hoe moet dit lyk?"},
-        {"id":"describe.s16","de":"Mein Lehrer ist noch jung.","t":"My onderwyser is nog jonk."}
+        {"id":"describe.s17","de":"Mein Lehrer ist noch jung.","t":"My onderwyser is nog jonk."}
       ]
     },
     {
@@ -2620,7 +2620,7 @@
         {"id":"plans.s13","de":"Wir wollen die Reise planen.","t":"Ons wil die reis beplan."},
         {"id":"plans.s14","de":"Heute Abend gibt es ein Konzert.","t":["Vanaand is daar 'n konsert.","Daar is vanaand 'n konsert."]},
         {"id":"plans.s15","de":"Gibt es hier ein Kino?","t":["Is hier 'n bioskoop?","Is daar 'n bioskoop hier?","Is daar hier 'n bioskoop?"]},
-        {"id":"plans.s16","de":"Bist du am Samstag frei?","t":"Is jy Saterdag vry?"}
+        {"id":"plans.s17","de":"Bist du am Samstag frei?","t":"Is jy Saterdag vry?"}
       ]
     },
     {
@@ -3997,7 +3997,7 @@
         {"id":"diet.s15","de":"Ist das Essen gesund oder ungesund?","t":"Is die kos gesond of ongesond?"},
         {"id":"diet.s16","de":"Kalorien sind nicht alles.","t":"Kalorieë is nie alles nie."},
         {"id":"diet.s17","de":"Abends will ich immer naschen.","t":["Saans wil ek altyd peusel.","Saans wil ek altyd snoep."]},
-        {"id":"diet.s18","de":"Ist das Brot glutenfrei?","t":"Is die brood glutenvry?"},
+        {"id":"diet.s20","de":"Ist das Brot glutenfrei?","t":"Is die brood glutenvry?"},
         {"id":"diet.s19","de":"Ich möchte abnehmen.","t":["Ek wil gewig verloor.","Ek wil graag gewig verloor."]}
       ]
     },
@@ -4150,7 +4150,7 @@
         {"id":"traditions.s14","de":"Das ist ein buntes Kostüm.","t":["Dit is 'n kleurryke kostuum.","Dit is 'n bont kostuum.","Dis 'n kleurryke kostuum.","Dis 'n bont kostuum."]},
         {"id":"traditions.s15","de":"Zu Ostern gibt es ein Festessen.","t":["Met Paasfees is daar 'n feesmaal.","Met Pase is daar 'n feesmaal."]},
         {"id":"traditions.s16","de":"Das Kind trägt eine Laterne.","t":"Die kind dra 'n lantern."},
-        {"id":"traditions.s17","de":"Der Umzug ist bunt.","t":["Die optog is kleurryk.","Die optog is bont."]}
+        {"id":"traditions.s18","de":"Der Umzug ist bunt.","t":["Die optog is kleurryk.","Die optog is bont."]}
       ]
     },
     {
@@ -4485,7 +4485,7 @@
         {"id":"lifestyle.s13","de":"Es tut gut, sich zu entspannen.","t":["Dit is goed om te ontspan.","Dit doen 'n mens goed om te ontspan.","Dis goed om te ontspan."]},
         {"id":"lifestyle.s14","de":"Sein Gewicht ist normal.","t":"Sy gewig is normaal."},
         {"id":"lifestyle.s17","de":"Das ist eine schlechte Gewohnheit.","t":["Dit is 'n slegte gewoonte.","Dis 'n slegte gewoonte."]},
-        {"id":"lifestyle.s18","de":"Ich möchte nicht zunehmen.","t":"Ek wil nie gewig optel nie."}
+        {"id":"lifestyle.s19","de":"Ich möchte nicht zunehmen.","t":"Ek wil nie gewig optel nie."}
       ]
     },
     {
