@@ -35,7 +35,8 @@ const HEADERS = `/
   Content-Security-Policy: ${CSP}; frame-ancestors 'none'
 `;
 
-const files = dir => readdirSync(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : [p]; });
+const entries = dir => readdirSync(dir).filter(f => f !== ".DS_Store");
+const files = dir => entries(dir).flatMap(f => { const p = join(dir, f); return statSync(p).isDirectory() ? files(p) : [p]; });
 
 function build(out) {
   // Start clean, but keep what tools/packs.mjs wrote.
@@ -51,7 +52,7 @@ function build(out) {
       put(rel, html.replace('<link rel="stylesheet" href="styles.css">', HEAD + '<link rel="stylesheet" href="styles.css">'));
     } else put(rel, readFileSync(p));
   }
-  for (const f of readdirSync(WEB)) if (f !== "sw.js") put(f, readFileSync(join(WEB, f)));
+  for (const f of entries(WEB)) if (f !== "sw.js") put(f, readFileSync(join(WEB, f)));
   // The service worker caches every file; its version changes with their content, so browsers pick up each update.
   const list = ["./", ...written.filter(f => f !== "index.html" && !f.endsWith(".txt")).sort()];
   const hash = createHash("sha256");
