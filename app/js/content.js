@@ -18,8 +18,10 @@ const PACK_GROUPS = [{ id: "main", title: "Sprachen" }, { id: "dialects", title:
 const groupOf = p => PACK_GROUPS.some(g => g.id === p.group) ? p.group : "main";
 /** Index entries (or courses) sorted into PACK_GROUPS; groups without packs are left out. */
 const packGroups = entries => PACK_GROUPS.map(g => Object.assign({}, g, { packs: entries.filter(p => groupOf(p) === g.id) })).filter(g => g.packs.length);
+// Languages written from right to left; the pack needs no field for it, its voice tag says enough.
+const RTL_LANGS = ["ar", "he", "fa", "ur"];
 function courseFromPack(p) {
-  return { code: p.short, name: p.name, voice: p.voice, speech: p.speech || p.voice, c: p.color, note: p.note, art: new RegExp(p.articles || "(?!)", "i"),
+  return { code: p.short, name: p.name, rtl: RTL_LANGS.includes(String(p.voice).split("-")[0]), voice: p.voice, speech: p.speech || p.voice, c: p.color, note: p.note, art: new RegExp(p.articles || "(?!)", "i"),
     script: p.script || null, group: groupOf(p), noTyping: !!p.noTyping, noListen: !!p.noListen, spellings: !!p.spellings,
     skip: p.gapSkip || [], gloss: p.glossary || {}, glossDe: p.glossaryDe || {}, units: p.units, dialogs: p.dialogs || [], dialogGroups: p.dialogGroups || {}, stories: p.stories || [] };
 }
@@ -118,7 +120,9 @@ async function checkPackUpdates() {
 /* ---------- The active course ----------
    setCourse() flattens one pack into UNITS: words { id, t, alt, de, pic, tr } and sentences { id, t, tAlt, de, deAlt, tr }.
    Progress is keyed by the stable ids ("w:basics.w01"), so corrections in a pack keep what was learned. */
-const cleanKey = x => String(x).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"«»„“”()¿¡]/g, "").replace(/\s+/g, " ").trim();
+// Arabic vowel signs (harakat) and the stretching line: optional in writing, so they never count when texts are compared.
+const HARAKAT = /[\u0610-\u061A\u0640\u064B-\u0652\u0670]/g;
+const cleanKey = x => String(x).toLowerCase().replace(HARAKAT, "").replace(/[’‘`´]/g, "'").replace(/[.,!?;:"«»„“”()¿¡؟،؛]/g, "").replace(/\s+/g, " ").trim();
 let HINT_T = {}, HINT_DE = {};
 function addHint(map, key, value) {
   key = cleanKey(key); if (!key || !value) return;
@@ -126,7 +130,7 @@ function addHint(map, key, value) {
   if (!l.includes(value) && l.length < 3) l.push(value);
 }
 const unitsFor = code => (COURSES[code] && COURSES[code].units) || [];
-const EMPTY_COURSE = { code: "", name: "", voice: "de-DE", speech: "de-DE", c: "#2456E8", note: "", art: /(?!)/, script: null, group: "main", noTyping: false, noListen: false, spellings: false,
+const EMPTY_COURSE = { code: "", name: "", voice: "de-DE", speech: "de-DE", c: "#2456E8", note: "", rtl: false, art: /(?!)/, script: null, group: "main", noTyping: false, noListen: false, spellings: false,
   skip: [], gloss: {}, glossDe: {}, units: [], dialogs: [], stories: [] };
 
 let C = EMPTY_COURSE, CODE = "", UNITS = [], ALL_WORDS = [], ALL_SENTS = [], KEY_UNIT = {}, SIGNS = [], SAY = {};

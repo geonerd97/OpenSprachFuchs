@@ -56,6 +56,16 @@ Das Paket Russisch (`ru.json`) ist neu, geschrieben von Claude (KI) und noch von
 - Weibliche Formen der Vergangenheit sind als Alternative ergänzt, aber nicht in jedem Satz.
 - `mobility.s08`: Der deutsche Satz „wenn ich kein Auto brauche“ ist in allen Paketen fraglich; Russisch sagt „kein eigenes Auto“.
 
+## Nachtrag 2026-12-24: Arabisch
+
+Das Paket Arabisch (`ar.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Hocharabisch in vereinfachter Form: Endungen der Fälle fehlen in der Umschrift, nach Zahlen und als Objekt steht das Akkusativ-Alif nicht überall.
+- Verben stehen in der Wortliste als Verbalnomen (Masdar), die Ich-Form ist als Alternative eingetragen.
+- Anrede durchgehend in der männlichen Einzahl, auch für das deutsche „Sie“.
+- Umschrift nach deutscher Art (ش = sch, ج = dsch, خ = ch, ي = j), dazu ʿ ʾ ḥ ṣ ḍ ṭ ẓ.
+- Tipp-Hilfe: Wörter mit Vorsilben sind zum Teil automatisch aus dem Grundwort abgeleitet („mit/in Karte“).
+
 ## Zweifelsfälle für Muttersprachler
 
 Diese Einträge habe ich nicht oder nur vorsichtig geändert; hier lohnt ein Blick von jemandem, der die Sprache spricht.

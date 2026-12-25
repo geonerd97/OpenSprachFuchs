@@ -112,7 +112,7 @@ export function checkPack(pack, file) {
       if (!isTexts(s.de)) err(sat, "de fehlt");
       if (!isTexts(s.t)) err(sat, "t fehlt");
       checkTr(s, sat);
-      for (const x of [...texts(s.t), ...texts(s.de)]) if (/\s[.,!?;:]/.test(x)) warn(sat, `frei stehendes Satzzeichen in „${x}“ (Lückentext überspringt den Satz)`);
+      for (const x of [...texts(s.t), ...texts(s.de)]) if (/\s[.,!?;:؟،؛]/.test(x)) warn(sat, `frei stehendes Satzzeichen in „${x}“ (Lückentext überspringt den Satz)`);
     }
   }
   for (const [di, d] of (pack.dialogs || []).entries()) {

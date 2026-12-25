@@ -54,19 +54,27 @@ const CONTR = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're"
   "they'll": "they will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "geht's": "geht es", "gibt's": "gibt es" };
 function norm(s) {
   s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae")
-    .replace(/[.,!?;:"«»„“”()¿¡]/g, " ").replace(/-/g, " ");
+    .replace(/[.,!?;:"«»„“”()¿¡؟،؛]/g, " ").replace(/-/g, " ");
+  if (C.rtl) s = s.replace(HARAKAT, "");
   if (C.script) for (const [from, to] of Object.entries(C.script.fold || {})) s = s.split(from).join(to);
   return s.split(/\s+/).filter(Boolean).map(t => CONTR[t] || t).join(" ").replace(/\bcan not\b/g, "cannot").trim();
 }
 // Without accents. Cyrillic й is a letter of its own, not an accented и.
-const plain = s => s.normalize("NFD").replace(/и\u0306/g, "й").replace(/[\u0300-\u036f]/g, "");
+// Arabic: hamza and madda come off their letter like accents do; ى/ي and ة/ه are often written for each other.
+const plain = s => s.normalize("NFD").replace(/и\u0306/g, "й").replace(/[\u0300-\u036f\u0653-\u0655]/g, "").replace(/\u0671/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647");
 function lev(a, b) {
   const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
   for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
   return prev[n];
 }
-const tokens = s => s.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean);
+const tokens = s => s.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean);
 const bare = w => w.replace(C.art, "");
+/* Text in the language for the page. Right-to-left languages get their own direction, otherwise full stops and word order
+   end up on the wrong side of the German layout; for all others the text stays as it is. */
+const rtlAttr = () => C.rtl ? ` dir="rtl" lang="${esc(CODE)}"` : "";
+const tt = x => C.rtl ? `<bdi class="rtl"${rtlAttr()}>${esc(x)}</bdi>` : esc(x);
+// For text that can be German or the language (answers, hints): the first letter decides.
+const mixed = x => C.rtl ? `<bdi dir="auto">${esc(x)}</bdi>` : esc(x);
 
 /* ---------- Exercise generators ---------- */
 // Each item comes once per round, the round's new words (p.focus) up to p.repeat times, taken in turns.
@@ -84,7 +92,8 @@ function takeFrom(p, items, kind) {
   return x;
 }
 function distractWords(p, w, n, field) {
-  const ok = x => !x.sign === !w.sign && norm(x.t) !== norm(w.t) && norm(x.de) !== norm(w.de);
+  const same = x => w.sign ? x.t === w.t : norm(x.t) === norm(w.t); // signs may differ only in a vowel sign
+  const ok = x => !x.sign === !w.sign && !same(x) && norm(x.de) !== norm(w.de);
   const seen = new Set([norm(w[field])]), out = [];
   for (const x of shuffle(p.words.filter(ok)).concat(shuffle(ALL_WORDS.filter(ok)))) {
     if (out.length >= n) break;
@@ -192,8 +201,8 @@ GEN.hear = p => {
 };
 GEN.spell = p => {
   const words = plainWords(p.words).filter(w => /^[\p{L}\p{M}]{2,10}$/u.test(w.t)); if (!words.length) return null;
-  const w = takeFrom(p, words, "w"), own = signsOf(w.t);
-  const extra = sample([...new Set(taughtWith(w).filter(x => x.sign).map(x => x.sign.char))].filter(c => !own.includes(c)), 3);
+  const w = takeFrom(p, words, "w"), own = signsOf(w.t), marked = x => /\p{M}/u.test(x); // vowel signs only among words that have them
+  const extra = sample([...new Set(taughtWith(w).filter(x => x.sign).map(x => x.sign.char))].filter(c => !own.includes(c) && marked(c) === marked(w.t)), 3);
   return { type: "bank", spell: true, item: w, src: w.de, srcLang: "de", tr: w.tr, answers: [w.t], target: w.t, tiles: shuffle(own.concat(extra)).map((t, id) => ({ id, t })), key: "w:" + w.id };
 };
 /* ---------- New words (issue #9) ----------
@@ -214,9 +223,11 @@ const knownOr = words => { const k = words.filter(wordKnown); return k.length >=
 function exampleFor(w, sents) {
   const pad = x => " " + cleanKey(x).replace(/'/g, "' ") + " ";
   // Plurals count too: "cows" for "cow", "chevaux" is too far off.
+  // Arabic writes "the", "and", "in", "for" onto the word (الكتاب, وكتاب, للبيت) and the accusative as a final alif.
+  const [pre, post] = CODE === "ar" ? ["(?:[وف]?(?:لل|[بلك]?(?:ال)?))", "ا?"] : ["", "(?:s|es|x)?"];
   const matcher = list => {
     const res = [...new Set(list.flatMap(f => [f, bare(f)]).map(f => pad(f).trim()))].filter(Boolean)
-      .map(f => new RegExp(" " + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:s|es|x)? "));
+      .map(f => new RegExp(" " + pre + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + post + " "));
     return z => { const t = pad(z.t); return res.some(r => r.test(t)); };
   };
   const more = () => ALL_SENTS.concat(C.dialogs.flatMap(d => d.turns.flatMap(x => [x.p, ...x.a])), C.stories.flatMap(z => z.lines));

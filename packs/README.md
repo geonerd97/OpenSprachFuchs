@@ -167,7 +167,7 @@ Schweizerdeutsch sähe gleich aus mit `"code": "gsw"`, `"voice": "gsw-CH"`; die 
 
 ## Andere Schrift (Format 3)
 
-Sprachen, die nicht mit lateinischen Buchstaben geschrieben werden (Russisch), brauchen `"format": 3`. Alle Felder aus Format 2 gelten weiter. Apps bis 0.3.1 kennen Format 3 nicht und zeigen solche Pakete gar nicht an. Nichts davon hängt an einer bestimmten Schrift: Zeichen, Tasten und falsche Antworten kommen immer aus dem Paket.
+Sprachen, die nicht mit lateinischen Buchstaben geschrieben werden (Russisch, Arabisch), brauchen `"format": 3`. Alle Felder aus Format 2 gelten weiter. Apps bis 0.3.1 kennen Format 3 nicht und zeigen solche Pakete gar nicht an. Nichts davon hängt an einer bestimmten Schrift: Zeichen, Tasten und falsche Antworten kommen immer aus dem Paket.
 
 | Feld | Wo | Bedeutung |
 |---|---|---|
@@ -192,6 +192,8 @@ Ein Zeichen: `t` ist die Darstellung in Aufgaben, `de` der Laut (innerhalb der S
 ```
 
 Übungen: Laut ↔ Zeichen, Zeichen oder Wort hören und erkennen, Wort ↔ Umschrift, Wort aus Zeichen legen, Paare. Zeichen landen wie Wörter in „Vokabeln üben“, tauchen aber nicht in Tipp-Aufgaben, Lückentexten, der Tipp-Hilfe und den Buchstabenspielen auf.
+
+**Von rechts nach links:** Die App erkennt solche Sprachen am `voice`-Tag (`ar`, `he`, `fa`, `ur`), ein eigenes Feld ist nicht nötig. Arabische Vokalzeichen (Harakat) zählen beim Vergleichen von Antworten und in der Tipp-Hilfe nicht mit.
 
 **Umschrift an und aus:** In den Einstellungen gibt es dafür den Schalter „Umschrift“; Wortkarten zeigen sie immer.
 

@@ -15,7 +15,7 @@ const codes = Object.keys(g.COURSES);
 if (codes.length !== packFiles().length) fail("Nicht alle Sprachpakete installiert", codes);
 // The main languages share one structure (20 dialogues in 4 categories, 16 stories); dialects are smaller.
 // The tiles an answer is built from: words, or single signs in spelling tasks (pack format 3).
-const tileTexts = ex => (ex.spell ? [...ex.target] : ex.target.replace(/[.,!?¿¡]/g, "").split(" ").filter(Boolean));
+const tileTexts = ex => (ex.spell ? g.signsOf(ex.target) : ex.target.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean));
 const isMain = code => g.COURSES[code].group === "main";
 
 for (const code of codes) {
@@ -137,7 +137,7 @@ for (const code of codes.filter(c => g.COURSES[c].script)) {
   for (let u = 0; u < n; u++) {
     if (g.lessonsOf(units[u]) !== 6) fail("Schrift-Einheit hat nicht 6 Lektionen", units[u].id);
     for (const w of units[u].words) {
-      if (w.sign) { known.add(w.sign.char); continue; }
+      if (w.sign) { for (const ch of w.sign.char) known.add(ch); continue; }
       if (!w.tr) fail("Lesewort ohne Umschrift", w.id);
       const open = [...w.t.toLowerCase()].filter(ch => ch !== " " && !known.has(ch));
       if (open.length) fail("Lesewort mit unbekanntem Zeichen", w.id, w.t, open.join(""));
@@ -153,7 +153,8 @@ for (const code of codes.filter(c => g.COURSES[c].script)) {
   }
   // The keys on the screen reach every sign of the language; typing with them changes the text field.
   const keys = new Set(g.C.script.keys.join(""));
-  if ([...known].some(ch => !keys.has(ch))) fail("Tastatur ohne Taste für", code, [...known].filter(ch => !keys.has(ch)).join(""));
+  const noKey = [...known].filter(ch => !keys.has(ch) && !/\p{M}/u.test(ch)); // vowel signs are optional in writing
+  if (noKey.length) fail("Tastatur ohne Taste für", code, noKey.join(""));
   const field = Object.assign(el(), { selectionStart: 0, selectionEnd: 0, setSelectionRange(a, b) { this.selectionStart = a; this.selectionEnd = b; } });
   global.document.getElementById = id => id === "typeInput" ? field : el();
   g.L.checked = false; const [k1, k2] = [...keys];
@@ -174,7 +175,7 @@ for (const code of codes) {
   for (const d of C.dialogs) for (const t of d.turns) texts.push(t.p.t, ...t.a.map(a => a.t));
   for (const x of C.stories || []) for (const l of x.lines) texts.push(l.t);
   const missing = new Set();
-  for (const t of texts) for (const w of g.hintSpans(t, "t").replace(/<button[^>]*>.*?<\/button>/g, " ").split(" "))
+  for (const t of texts) for (const w of g.hintSpans(t, "t").replace(/<button[^>]*>.*?<\/button>|<\/?span[^>]*>/g, " ").split(" "))
     if (w.trim() && !/^[\d.,:%€$?!¿¡-]+$/.test(w.trim())) missing.add(w.trim());
   if (missing.size) fail(`Tipp-Hilfe fehlt (${code})`, [...missing].slice(0, 20).join(", "));
   // Issue #8: the German sentences shown for translating into the language need a hint for every word, too.

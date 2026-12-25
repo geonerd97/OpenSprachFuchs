@@ -24,7 +24,7 @@ function gameWords(ui_, min, maxLen = 9) {
   const out = [], seen = new Set();
   for (let i = ui_; i >= 0 && out.length < 12; i--) {
     for (const w of shuffle(plainWords(UNITS[i].words))) {
-      const word = w.t.replace(C.art, "").trim().toLocaleUpperCase(C.voice);
+      const word = w.t.replace(HARAKAT, "").replace(C.art, "").trim().toLocaleUpperCase(C.voice);
       if (!/^\p{L}+$/u.test(word) || word.length < 3 || word.length > maxLen || seen.has(word)) continue;
       seen.add(word); out.push({ word, t: w.t, de: w.de.split("/")[0].trim() });
     }
@@ -153,9 +153,10 @@ function memoryTap(i) {
 }
 
 /* Word guessing: the German word as a hint, letters to tap; five wrong letters per word reveal it. */
+// The letters to mix in: the signs a pack teaches, without those that carry a vowel sign.
+const otherLetters = () => SIGNS.length ? new Set(SIGNS.map(s => s.sign.char.toLocaleUpperCase(C.voice)).filter(c => /^\p{L}$/u.test(c))) : "AEIOURSTNLMDCPBG";
 function guessKeys(word) {
-  const own = [...new Set(word)], letters = SIGNS.length ? [...new Set(SIGNS.map(s => s.sign.char.toLocaleUpperCase(C.voice)))] : [..."AEIOURSTNLMDCPBG"];
-  const extra = shuffle(letters.filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
+  const own = [...new Set(word)], extra = shuffle([...otherLetters()].filter(c => !own.includes(c))).slice(0, Math.max(4, 12 - own.length));
   return shuffle([...own, ...extra]);
 }
 function guessTap(ch) {
@@ -219,23 +220,23 @@ function gameHTML() {
       const cls = onWord(r, c) ? "found" : g.first && g.first[0] === r && g.first[1] === c ? "sel" : g.flash && g.flash.split(";").includes(`${r},${c}`) ? "flash" : "";
       return `<button class="ws-cell ${cls}" data-act="ws" data-r="${r}" data-c="${c}">${esc(ch)}</button>`; }).join("")).join("");
     return `<div class="tag">${info.em} ${info.name}</div><h2>Finde die Wörter</h2>
-      <div class="ws-grid" style="--n:${g.N}">${cells}</div>
-      <ul class="ws-list">${g.words.map((w, i) => `<li class="${g.found.has(i) ? "found" : ""}">${esc(w.de)}${g.found.has(i) ? ` = <b>${esc(w.t)}</b>` : ""}</li>`).join("")}</ul>`;
+      <div class="ws-grid"${rtlAttr()} style="--n:${g.N}">${cells}</div>
+      <ul class="ws-list">${g.words.map((w, i) => `<li class="${g.found.has(i) ? "found" : ""}">${esc(w.de)}${g.found.has(i) ? ` = <b>${tt(w.t)}</b>` : ""}</li>`).join("")}</ul>`;
   }
   if (g.kind === "scramble") {
     const w = g.words[Math.min(g.i, g.words.length - 1)];
     return `<div class="tag">${info.em} ${info.name} · ${Math.min(g.i + 1, g.words.length)} von ${g.words.length}</div><h2>Wie heißt „${esc(w.de)}“?</h2>
-      <div class="scr-answer ${g.shake ? "shake" : ""}">${[...Array(g.tiles.length).keys()].map(k => `<span class="scr-slot">${g.picked[k] !== undefined ? esc(g.tiles[g.picked[k]]) : ""}</span>`).join("")}</div>
+      <div class="scr-answer ${g.shake ? "shake" : ""}"${rtlAttr()}>${[...Array(g.tiles.length).keys()].map(k => `<span class="scr-slot">${g.picked[k] !== undefined ? esc(g.tiles[g.picked[k]]) : ""}</span>`).join("")}</div>
       <div class="bank">${g.tiles.map((ch, i) => `<button class="tile ${g.picked.includes(i) ? "used" : ""}" data-act="scr" data-i="${i}" ${g.picked.includes(i) ? "disabled" : ""}>${esc(ch)}</button>`).join("")}</div>
       <div class="row" style="justify-content:center"><button class="btn ghost" data-act="scrback">⌫ Zurück</button></div>`;
   }
   if (g.kind === "memory") return `<div class="tag">${info.em} ${info.name}</div><h2>Finde die Paare</h2>
       <div class="mem-grid">${g.cards.map((cd, i) => { const up = g.open.includes(i) || g.found.has(cd.p), w = g.words[cd.p];
-        return `<button class="mem-card ${up ? "up" : ""} ${g.found.has(cd.p) ? "found" : ""} ${cd.side === "de" ? "de" : ""}" data-act="mem" data-i="${i}" aria-label="${up ? esc(cd.side === "t" ? w.t : w.de) : "Verdeckte Karte"}">${up ? esc(cd.side === "t" ? w.t : w.de) : "🦊"}</button>`; }).join("")}</div>`;
+        return `<button class="mem-card ${up ? "up" : ""} ${g.found.has(cd.p) ? "found" : ""} ${cd.side === "de" ? "de" : ""}" data-act="mem" data-i="${i}" aria-label="${up ? esc(cd.side === "t" ? w.t : w.de) : "Verdeckte Karte"}">${up ? cd.side === "t" ? tt(w.t) : esc(w.de) : "🦊"}</button>`; }).join("")}</div>`;
   if (g.kind === "guess") {
     const w = g.words[Math.min(g.i, g.words.length - 1)];
     return `<div class="tag">${info.em} ${info.name} · ${Math.min(g.i + 1, g.words.length)} von ${g.words.length}</div><h2>Gesucht: „${esc(w.de)}“</h2>
-      <div class="guess-word">${[...w.word].map(ch => `<span class="scr-slot">${g.guessed.has(ch) || g.reveal ? esc(ch) : ""}</span>`).join("")}</div>
+      <div class="guess-word"${rtlAttr()}>${[...w.word].map(ch => `<span class="scr-slot">${g.guessed.has(ch) || g.reveal ? esc(ch) : ""}</span>`).join("")}</div>
       <p class="muted" style="text-align:center;margin:0">${"❤️".repeat(Math.max(0, g.lives))}${"🤍".repeat(5 - Math.max(0, g.lives))}</p>
       <div class="bank">${g.keys.map(ch => `<button class="tile ${g.guessed.has(ch) ? (w.word.includes(ch) ? "used good" : "used") : ""}" data-act="guess" data-ch="${esc(ch)}" ${g.guessed.has(ch) ? "disabled" : ""}>${esc(ch)}</button>`).join("")}</div>`;
   }

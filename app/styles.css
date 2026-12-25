@@ -664,3 +664,9 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .fox-cheer .fox-say, .rt-fox .fox-say { z-index: 3; bottom: calc(100% + .9rem); }
 .rt-fox .fox-say { max-width: 116px; bottom: calc(100% + .6rem); }
 @media (prefers-reduced-motion: reduce) { #season { display: none; } }
+/* Right-to-left languages: the system font draws the letters, a little larger; spacing would tear joined letters apart. */
+.rtl { font-size: 1.18em; line-height: 1.7; letter-spacing: 0; }
+.rtl .rtl { font-size: 1em; }
+.answer[dir="rtl"], .bank[dir="rtl"], textarea[dir="rtl"], .gap-sent[dir="rtl"] { letter-spacing: 0; font-size: 1.18em; }
+.gap-sent[dir="rtl"] { font-size: 1.6rem; }
+.gap-sent[dir="rtl"] .rtl { font-size: 1em; }
