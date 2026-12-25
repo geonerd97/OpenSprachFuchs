@@ -157,7 +157,7 @@ function evaluate(ex) {
   if (ex.type === "speak") return speechMatch(L.heard || [], ex.answers);
   if (ex.type === "choice" || ex.type === "pic" || ex.type === "gap") return { ok: L.sel === ex.ans };
   if (ex.type === "bank" || ex.type === "listen") {
-    const said = norm(L.picked.map(id => ex.tiles[id].t).join(" "));
+    const said = norm(L.picked.map(id => ex.tiles[id].t).join(ex.spell ? "" : " "));
     return { ok: ex.answers.some(a => norm(a) === said) };
   }
   if (ex.type === "type") {
@@ -172,6 +172,7 @@ function evaluate(ex) {
   return { ok: false };
 }
 function correctText(ex) {
+  if (ex.mode) return `${ex.item.t} = ${ex.item.tr}`;
   if (ex.type === "choice") return ex.rev ? `${ex.item.t} = ${ex.item.de}` : `${ex.item.de} = ${ex.item.t}`;
   if (ex.type === "pic") return `${ex.item.de} = ${ex.item.t}`;
   if (ex.type === "gap") return ex.full;
@@ -207,15 +208,17 @@ function targetOf(ex) {
   return null;
 }
 function givenText(ex) {
+  if (ex.mode === "read") return ex.opts[L.sel] ? ex.opts[L.sel].tr : "";
   if (ex.type === "choice") return ex.opts[L.sel] ? (ex.rev ? ex.opts[L.sel].de : ex.opts[L.sel].t) : "";
   if (ex.type === "pic") return ex.opts[L.sel] ? ex.opts[L.sel].t : "";
   if (ex.type === "gap") return ex.opts[L.sel] || "";
-  if (ex.type === "bank" || ex.type === "listen") return L.picked.map(id => ex.tiles[id].t).join(" ");
+  if (ex.type === "bank" || ex.type === "listen") return L.picked.map(id => ex.tiles[id].t).join(ex.spell ? "" : " ");
   if (ex.type === "type") { const t = document.getElementById("typeInput"); return t ? t.value : ""; }
   if (ex.type === "speak") return (L.heard || [])[0] || "";
   return "";
 }
 function promptText(ex) {
+  if (ex.mode === "readRev") return ex.item.tr;
   if (ex.type === "choice") return ex.audio ? `(gehört) ${ex.item.t}` : ex.rev ? ex.item.t : ex.item.de;
   if (ex.type === "pic") return ex.item.de;
   if (ex.type === "gap") return `${ex.before} ___ ${ex.after} (${ex.de})`;
@@ -326,6 +329,7 @@ function explainAnswer(ex, res) {
   if (!ex || !res || !["type", "bank", "listen"].includes(ex.type)) return "";
   const given = res.given || "";
   if (!given.trim() || given === "(übersprungen)") return "";
+  if (C.script && ex.type === "type" && /[a-z]/i.test(given) && !/[a-z]/i.test(ex.target)) return `Schreib in der Schrift „${C.script.name}“.`;
   const g = norm(given), sols = (ex.answers || []).map(norm);
   if (!sols.length) return "";
   const best = sols.reduce((a, b) => lev(plain(b), plain(g)) < lev(plain(a), plain(g)) ? b : a);

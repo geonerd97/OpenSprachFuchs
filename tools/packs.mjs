@@ -23,6 +23,7 @@ const TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;  // BCP-47 tag as the app needs 
 export const GROUPS = ["main", "dialects"];
 // Fields from format 2 on (packs/README.md). Older apps (up to 0.1.6) know only format 1 and never see format-2 packs.
 const FORMAT2 = ["group", "noTyping", "noListen", "speech", "spellings"];
+// Format 3: languages in another script (field script, units that teach its signs). Apps up to 0.3.1 never see them.
 export const groupOf = p => p.group || "main";
 
 export function packFiles() {
@@ -41,8 +42,23 @@ export function checkPack(pack, file) {
   const errors = [], warnings = [];
   const err = (where, msg) => errors.push(`${file}: ${where}: ${msg}`);
   const warn = (where, msg) => warnings.push(`${file}: ${where}: ${msg}`);
-  if (pack.format !== 1 && pack.format !== 2) err("format", "muss 1 oder 2 sein");
-  for (const k of FORMAT2) if (pack[k] !== undefined && pack.format !== 2) err(k, "gibt es erst ab \"format\": 2");
+  if (![1, 2, 3].includes(pack.format)) err("format", "muss 1, 2 oder 3 sein");
+  if (pack.script !== undefined) {
+    const s = pack.script || {};
+    if (pack.format !== 3) err("script", "gibt es erst ab \"format\": 3");
+    if (!isText(s.name)) err("script", "name (Name der Schrift) fehlt");
+    if (s.keys !== undefined && (!Array.isArray(s.keys) || !s.keys.length || !s.keys.every(isText))) err("script", "keys muss eine Liste von Tastenreihen sein");
+    if (s.fold !== undefined && (typeof s.fold !== "object" || Array.isArray(s.fold) || !Object.entries(s.fold).every(([k, v]) => k && typeof v === "string"))) err("script", "fold muss ein Objekt Zeichen → Ersatz sein");
+  }
+  const checkSign = (w, u, where) => {
+    const s = w.sign;
+    if (s === undefined) return;
+    if (!pack.script || !u.script) { err(where, "sign gibt es nur in Einheiten mit \"script\": true eines Pakets mit script"); return; }
+    if (!s || !isText(s.char)) err(where, "sign braucht char");
+    else for (const k of ["name", "say", "hint"]) if (s[k] !== undefined && !isText(s[k])) err(where, `sign.${k} muss ein Text sein`);
+    if (s && s.forms !== undefined && (!Array.isArray(s.forms) || !s.forms.every(f => Array.isArray(f) && f.length === 2 && f.every(isText)))) err(where, "sign.forms: Liste aus [Name, Form]");
+  };
+  for (const k of FORMAT2) if (pack[k] !== undefined && !(pack.format >= 2)) err(k, "gibt es erst ab \"format\": 2");
   if (pack.group !== undefined && !GROUPS.includes(pack.group)) err("group", `muss eines von ${GROUPS.join(", ")} sein`);
   for (const k of ["noTyping", "noListen", "spellings"]) if (pack[k] !== undefined && typeof pack[k] !== "boolean") err(k, "muss true oder false sein");
   if (pack.speech !== undefined && !TAG.test(pack.speech)) err("speech", "BCP-47-Tag wie \"de-CH\"");
@@ -50,7 +66,7 @@ export function checkPack(pack, file) {
   // Transcription (tr) on words, sentences, dialogue and story lines: a text, format 2 only.
   const checkTr = (x, where) => {
     if (!x || x.tr === undefined) return;
-    if (pack.format !== 2) err(where, "tr gibt es erst ab \"format\": 2");
+    if (!(pack.format >= 2)) err(where, "tr gibt es erst ab \"format\": 2");
     else if (!isText(x.tr)) err(where, "tr muss ein Text sein");
   };
   if (!/^[a-z]{2,3}$/.test(pack.code || "")) err("code", "zwei oder drei Kleinbuchstaben, z. B. \"it\"");
@@ -77,6 +93,7 @@ export function checkPack(pack, file) {
     for (const k of ["title", "desc"]) if (!isText(u[k])) err(at, `${k} fehlt`);
     if (!LEVELS.includes(u.level)) err(at, `level muss eines von ${LEVELS.join(", ")} sein`);
     if (!Array.isArray(u.colors) || u.colors.length !== 2 || !u.colors.every(c => HEX.test(c))) err(at, "colors: zwei Farben #RRGGBB");
+    if (u.script !== undefined && (u.script !== true || !pack.script)) err(at, "script: true gibt es nur in Paketen mit script");
     if (!Array.isArray(u.words) || u.words.length < 4) err(at, "mindestens 4 Wörter");
     if (!Array.isArray(u.sentences)) err(at, "sentences fehlt");
     for (const w of u.words || []) {
@@ -86,6 +103,7 @@ export function checkPack(pack, file) {
       if (!isTexts(w.de) || Array.isArray(w.de)) err(wat, "de muss ein Text sein");
       if (!isTexts(w.t)) err(wat, "t fehlt");
       checkTr(w, wat);
+      checkSign(w, u, wat);
     }
     for (const s of u.sentences || []) {
       const sat = `${at}, Satz ${s.id}`;
@@ -116,11 +134,11 @@ export function checkPack(pack, file) {
 /** The house format: readable diffs, one word, sentence or dialogue line per line. */
 export function formatPack(p) {
   const j = v => JSON.stringify(v);
-  const head = ["format", "code", "name", "short", "voice", ...FORMAT2, "color", "note", "articles", "gapSkip"]
-    .filter(k => p[k] !== undefined || !FORMAT2.includes(k)).map(k => `  ${j(k)}: ${j(p[k])}`);
+  const head = ["format", "code", "name", "short", "voice", ...FORMAT2, "script", "color", "note", "articles", "gapSkip"]
+    .filter(k => p[k] !== undefined || !(FORMAT2.includes(k) || k === "script")).map(k => `  ${j(k)}: ${j(p[k])}`);
   const obj = (name, o) => `  ${j(name)}: {\n${Object.entries(o || {}).map(([k, v]) => `    ${j(k)}: ${j(v)}`).join(",\n")}\n  }`;
   const gloss = obj("glossary", p.glossary) + (p.glossaryDe ? ",\n" + obj("glossaryDe", p.glossaryDe) : "");
-  const unit = u => `    {\n      "id": ${j(u.id)}, "title": ${j(u.title)}, "level": ${j(u.level)}, "colors": ${j(u.colors)},\n      "desc": ${j(u.desc)},\n`
+  const unit = u => `    {\n      "id": ${j(u.id)}, "title": ${j(u.title)}, "level": ${j(u.level)}, "colors": ${j(u.colors)},${u.script ? ` "script": true,` : ""}\n      "desc": ${j(u.desc)},\n`
     + `      "words": [\n${u.words.map(w => `        ${j(w)}`).join(",\n")}\n      ],\n`
     + `      "sentences": [\n${u.sentences.map(s => `        ${j(s)}`).join(",\n")}\n      ]\n    }`;
   const dialog = d => `    {\n      "id": ${j(d.id)},${d.group ? ` "group": ${j(d.group)},` : ""} "title": ${j(d.title)}, "em": ${j(d.em)}, "desc": ${j(d.desc)},\n      "turns": [\n`
@@ -153,7 +171,7 @@ export function indexEntry(p, body) {
     units: p.units.length, words: p.units.reduce((a, u) => a + u.words.length, 0),
     size: Buffer.byteLength(body), sha256: createHash("sha256").update(body).digest("hex") };
 }
-/** index.json: format-1 packs in `packs` (the only list apps up to 0.1.6 read), format-2 packs in `packs2`. */
+/** index.json: format-1 packs in `packs` (the only list apps up to 0.1.6 read), later formats in `packs2`. */
 export function makeIndex(entries) {
   return { format: 1, packs: entries.filter(e => e.format === 1), packs2: entries.filter(e => e.format !== 1) };
 }

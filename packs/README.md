@@ -61,7 +61,7 @@ Eine neue Sprache braucht in der App keine Codeänderung: Die Datei `packs/<code
 
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `format` | ja | `1`, oder `2` für die Felder in [Dialekte](#dialekte-format-2) |
+| `format` | ja | `1`, `2` für die Felder in [Dialekte](#dialekte-format-2), `3` für Sprachen mit [anderer Schrift](#andere-schrift-format-3) |
 | `code` | ja | zwei oder drei Kleinbuchstaben, gleich dem Dateinamen |
 | `name` | ja | deutscher Name der Sprache; steht im Hinweis „Keine Stimme für …“ („kann kein ‹name›“), muss also hinter „kein“ passen (Türkisch, Niederländisch) |
 | `short` | ja | Kürzel, Großbuchstaben (`TR`, `NL`) |
@@ -165,7 +165,37 @@ Kopf eines Dialekt-Pakets (ohne Inhalt):
 
 Schweizerdeutsch sähe gleich aus mit `"code": "gsw"`, `"voice": "gsw-CH"`; die Kürzel `ksh`/`gsw` sind die Dateinamen (`ksh.json`, `gsw.json`).
 
-**`index.json`:** Jeder Eintrag hat `group` und `format`. Pakete mit Format 1 stehen in `packs`, Pakete mit Format 2 in `packs2` (ältere Apps lesen nur `packs`). Die App führt beide Listen zusammen und zeigt sie in der Sprachauswahl nach Gruppen: „Sprachen“, dann „Dialekte“.
+## Andere Schrift (Format 3)
+
+Sprachen, die nicht mit lateinischen Buchstaben geschrieben werden (Russisch), brauchen `"format": 3`. Alle Felder aus Format 2 gelten weiter. Apps bis 0.3.1 kennen Format 3 nicht und zeigen solche Pakete gar nicht an. Nichts davon hängt an einer bestimmten Schrift: Zeichen, Tasten und falsche Antworten kommen immer aus dem Paket.
+
+| Feld | Wo | Bedeutung |
+|---|---|---|
+| `script.name` | Kopf | Name der Schrift („Kyrillisch“) |
+| `script.keys` | Kopf, freiwillig | Tastenreihen als Texte. Die App zeigt sie bei Tipp-Aufgaben unter dem Textfeld; wer mag, schaltet auf die eigene Tastatur um |
+| `script.fold` | Kopf, freiwillig | Ersetzungen vor dem Vergleich von Antworten, z. B. `{"ё": "е"}`: beide Schreibweisen gelten als richtig |
+| `script: true` | Einheit | Schrift-Einheit: 6 statt 10 Lektionen (2× Neue Zeichen, 3× Wörter lesen, Lesen & Schreiben). Steht vor den normalen Einheiten, zuerst die Zeichen, dann Lesewörter nur aus schon bekannten Zeichen. `sentences` darf leer sein |
+| `sign` | Wort einer Schrift-Einheit | macht aus dem Eintrag ein Zeichen statt eines Worts |
+| `tr` | überall | Umschrift. In Schrift-Einheiten für jedes Lesewort nötig, daraus entstehen die Leseübungen |
+
+Ein Zeichen: `t` ist die Darstellung in Aufgaben, `de` der Laut (innerhalb der Sprache eindeutig).
+
+```jsonc
+{"id": "abc1.w03", "t": "М м", "de": "m",
+ "sign": {
+   "char": "м",                               // Pflicht: das einzelne Zeichen (Buchstabier-Karten)
+   "name": "em",                              // Name des Zeichens
+   "say": "эм",                               // was die Sprachausgabe liest, sonst char
+   "hint": "Wie m in Maus.",                  // Erklärung auf der Zeichenkarte
+   "forms": [["groß", "М"], ["klein", "м"]]   // beliebig viele benannte Formen
+ }}
+```
+
+Übungen: Laut ↔ Zeichen, Zeichen oder Wort hören und erkennen, Wort ↔ Umschrift, Wort aus Zeichen legen, Paare. Zeichen landen wie Wörter in „Vokabeln üben“, tauchen aber nicht in Tipp-Aufgaben, Lückentexten, der Tipp-Hilfe und den Buchstabenspielen auf.
+
+**Umschrift an und aus:** In den Einstellungen gibt es dafür den Schalter „Umschrift“; Wortkarten zeigen sie immer.
+
+**`index.json`:** Jeder Eintrag hat `group` und `format`. Pakete mit Format 1 stehen in `packs`, Pakete ab Format 2 in `packs2` (ältere Apps lesen nur `packs`). Die App führt beide Listen zusammen und zeigt sie in der Sprachauswahl nach Gruppen: „Sprachen“, dann „Dialekte“.
 
 **APK:** Gradle baut mit `tools/packs.mjs bundle` einen eigenen Ordner mit eigenem `index.json` für `assets/packs/`. Darin sind alle Pakete der Gruppe `main`, Dialekte nur mit `./gradlew assembleDebug -PbundleDialects=true`. Die Hauptsprachen bleiben damit offline installierbar; Dialekte lädt die App vom Backend. Die Web-App bekommt wie bisher alle Pakete (`build`), lädt aber auch nur, was der Nutzer auswählt.
 

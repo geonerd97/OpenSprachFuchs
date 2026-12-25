@@ -2,7 +2,7 @@
 
 # OpenSprachFuchs
 
-Eine freie Sprachlern-App für Android und den Browser (auch iPhone und iPad), inspiriert von Duolingo: ohne Werbung, ohne Tracking, ohne Abo. Gemacht für Deutschsprachige, die für Alltag und Urlaub **Englisch, Französisch, Spanisch, Italienisch, brasilianisches Portugiesisch, Kroatisch, Dänisch, Türkisch, Niederländisch, Norwegisch oder Afrikaans** lernen wollen.
+Eine freie Sprachlern-App für Android und den Browser (auch iPhone und iPad), inspiriert von Duolingo: ohne Werbung, ohne Tracking, ohne Abo. Gemacht für Deutschsprachige, die für Alltag und Urlaub **Englisch, Französisch, Spanisch, Italienisch, brasilianisches Portugiesisch, Kroatisch, Dänisch, Türkisch, Niederländisch, Norwegisch, Afrikaans oder Russisch** lernen wollen.
 
 OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duolingo zu tun.
 
@@ -25,6 +25,7 @@ OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duo
   - Lückentext, Hören und selbst tippen
   - Nachsprechen über die Spracherkennung des Handys
   - Mini-Gespräche
+  - Schriftzeichen lernen, lesen und buchstabieren (Russisch), mit Bildschirmtastatur und Umschrift
 - **Sonderstationen:** nach den Lektionen jeder Stufe ein letzter Knopf mit Extra-XP und Edelsteinen, der die nächste Stufe öffnet. Abwechselnd Wortsuche, Buchstabensalat, Memory und Wortraten mit den Wörtern der Stufe, an jeder fünften Stufe eine Kurzgeschichte zum Lesen und Hören mit Verständnisfragen
 - **Lernhilfen:**
   - Wörter in Sätzen antippen zeigt die Übersetzung

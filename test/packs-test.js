@@ -47,9 +47,32 @@ const clone = x => JSON.parse(JSON.stringify(x));
     ["voice kein Tag", dialect({ voice: "Kölsch" }), "voice"],
     ["tr kein Text", (() => { const p = dialect(); p.units[1].sentences[0].tr = 5; return p; })(), "tr muss"],
     ["tr leer im Gespräch", (() => { const p = dialect(); p.dialogs[0].turns[0].a[1].tr = " "; return p; })(), "tr muss"],
-    ["Format 3", dialect({ format: 3 }), "format"],
+    ["Format 4", dialect({ format: 4 }), "format"],
   ];
   for (const [name, p, word] of bad) { const e = errs(p); ok(e.some(x => x.includes(word)), "Ungültiges Paket nicht erkannt:", name, e); }
+
+  // Format 3: another script, its keys and the units that teach its signs.
+  {
+    const script = (extra = {}) => {
+      const p = Object.assign(clone(en), { format: 3, code: "xs", name: "Test-Schrift", script: { name: "Testschrift", keys: ["аб", "вг"], fold: { "ё": "е" } } }, extra);
+      p.units = p.units.slice(0, 1); p.stories = []; p.dialogs = [];
+      p.units.unshift({ id: "abc1", title: "Schrift 1", level: "A1", colors: ["#2456E8", "#1A3FB0"], script: true, desc: "Zeichen", sentences: [],
+        words: [{ id: "abc1.w01", t: "А а", de: "a", sign: { char: "а", name: "a", say: "а", hint: "Wie a.", forms: [["groß", "А"], ["klein", "а"]] } }, { id: "abc1.w02", t: "ба", de: "Wort 1", tr: "ba" },
+          { id: "abc1.w03", t: "ваб", de: "Wort 2", tr: "wab" }, { id: "abc1.w04", t: "габ", de: "Wort 3", tr: "gab" }] });
+      return p;
+    };
+    ok(!errs(script()).length, "Format 3 abgelehnt", errs(script()));
+    ok(deepEq(JSON.parse(P.formatPack(script())), script()), "formatPack verliert Felder von Format 3");
+    ok(P.makeIndex([P.indexEntry(script(), "x")]).packs2.length === 1, "Format 3 steht nicht in packs2");
+    const broken = [
+      ["script in Format 2", script({ format: 2 }), "script"],
+      ["script ohne Namen", script({ script: { keys: ["аб"] } }), "name"],
+      ["Tasten als Text", script({ script: { name: "X", keys: "аб" } }), "keys"],
+      ["Zeichen ohne char", (() => { const p = script(); delete p.units[0].words[0].sign.char; return p; })(), "char"],
+      ["Zeichen in normaler Einheit", (() => { const p = script(); p.units[1].words[0].sign = { char: "а" }; return p; })(), "sign"],
+    ];
+    for (const [name, p, word] of broken) { const e = errs(p); ok(e.some(x => x.includes(word)), "Ungültiges Paket nicht erkannt:", name, e); }
+  }
 
   // The house format keeps the new fields, and a format-1 pack comes out byte for byte as before.
   ok(JSON.stringify(JSON.parse(P.formatPack(dialect()))) === JSON.stringify(dialect()) || deepEq(JSON.parse(P.formatPack(dialect())), dialect()), "formatPack verliert Felder von Format 2");
@@ -68,7 +91,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
   const ksh = dialect(), kshText = JSON.stringify(ksh);
   const kshEntry = P.indexEntry(ksh, kshText);
   const index = P.makeIndex([P.indexEntry(en, JSON.stringify(en)), kshEntry]);
-  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 3 }));
+  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 4 }));
   // The index names the checksum of the text served, as tools/packs.mjs does (`listed`: the text the index was made from).
   const sha = t => require("crypto").createHash("sha256").update(t).digest("hex");
   const serve = (pack, listed = pack) => async u => {
@@ -97,7 +120,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
   }
   const g = loadGame({}, { fetch: serve(kshText) });
   await g.fetchPackIndex();
-  ok(g.PACK_INDEX.packs.some(p => p.code === "ksh") && !g.PACK_INDEX.packs.some(p => p.code === "zzz"), "App liest packs2 nicht oder nimmt Format 3", g.PACK_INDEX.packs.map(p => p.code));
+  ok(g.PACK_INDEX.packs.some(p => p.code === "ksh") && !g.PACK_INDEX.packs.some(p => p.code === "zzz"), "App liest packs2 nicht oder nimmt Format 4", g.PACK_INDEX.packs.map(p => p.code));
   // Grouping in the language list: "Sprachen" first with English, then "Dialekte" with Kölsch.
   {
     const h = g.packListHTML(), iMain = h.indexOf("<h3>Sprachen</h3>"), iDia = h.indexOf("<h3>Dialekte</h3>");

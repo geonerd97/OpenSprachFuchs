@@ -47,6 +47,15 @@ Das Paket Norwegisch (Bokmål, `nb.json`) ist neu, geschrieben von Claude (KI) u
 - `insurance.w14` Hotline = „en telefontjeneste“.
 - `integration.w11` Heimat = „et hjemland“.
 
+## Nachtrag 2026-12-24: Russisch
+
+Das Paket Russisch (`ru.json`) ist neu, geschrieben von Claude (KI) und noch von niemandem geprüft. Zuerst ansehen:
+
+- Betonung: Die Umschrift markiert die betonte Silbe (*spassíbo*). Sie entstand aus einem Betonungswörterbuch für dieses Paket; mehrdeutige Formen (*за́мок*/*замо́к*, *сто́ит*/*стои́т*) wurden einzeln zugeordnet.
+- Umschrift nach deutscher Art (ж = sh, ш = sch, з = s, с = s/ss), ohne Vokalabschwächung (*wodá*, gesprochen eher „wadá“).
+- Weibliche Formen der Vergangenheit sind als Alternative ergänzt, aber nicht in jedem Satz.
+- `mobility.s08`: Der deutsche Satz „wenn ich kein Auto brauche“ ist in allen Paketen fraglich; Russisch sagt „kein eigenes Auto“.
+
 ## Zweifelsfälle für Muttersprachler
 
 Diese Einträge habe ich nicht oder nur vorsichtig geändert; hier lohnt ein Blick von jemandem, der die Sprache spricht.
