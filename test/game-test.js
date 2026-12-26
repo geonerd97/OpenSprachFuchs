@@ -980,12 +980,19 @@ g.view = "home";
     if (g.ui.modal !== "week" || !g.modalHTML().includes('class="wdays"')) fail("Woche öffnet sich nicht aus der Kopfzeile");
     g.ui.modal = null;
   }
-  // Christmas (16–27 December) and New Year (28 December – 2 January) come on by the date, every year.
+  // The festive days come on by the date, every year.
   {
+    const saved = { history: g.st.history, keyCreated: g.st.keyCreated, since: g.st.since };
+    Object.assign(g.st, { history: {}, keyCreated: undefined, since: undefined }); // no anniversary in between
+    const movable = { 2027: [[3, 27, "easter"], [3, 29, "easter"], [3, 26, ""], [3, 30, ""], [5, 6, "father"], [5, 9, "mother"], [5, 2, ""]],
+      2028: [[4, 15, "easter"], [4, 16, "easter"], [4, 17, "easter"], [4, 18, ""], [5, 25, "father"], [5, 14, "mother"]],
+      2038: [[4, 24, "easter"], [4, 26, "easter"], [6, 3, "father"], [5, 9, "mother"]] };
+    for (const y of Object.keys(movable)) for (const [m, d, want] of [...movable[y], [2, 13, ""], [2, 14, "valentine"], [2, 15, ""], [10, 30, ""], [10, 31, "halloween"], [11, 1, ""], [11, 11, "martin"], [12, 5, ""], [12, 6, "nikolaus"], [12, 7, ""]])
+      for (const at of [new Date(+y, m - 1, d, 0, 0, 0), new Date(+y, m - 1, d, 23, 59, 59)]) if (g.seasonOn(at) !== want) fail("Festtage falsch am", at, g.seasonOn(at));
     for (const y of [2026, 2027, 2031]) for (const [m, d, want] of [[12, 15, ""], [12, 16, "xmas"], [12, 24, "xmas"], [12, 27, "xmas"], [12, 28, "newyear"], [12, 31, "newyear"], [1, 1, "newyear"], [1, 2, "newyear"], [1, 3, ""], [7, 1, ""]])
       for (const at of [new Date(y, m - 1, d, 0, 0, 0), new Date(y, m - 1, d, 23, 59, 59)]) if (g.seasonOn(at) !== want) fail("Festtage falsch am", at, g.seasonOn(at));
     const main = Object.keys(g.COURSES).filter(c => (g.COURSES[c].group || "main") === "main");
-    for (const s of ["xmas", "newyear"]) for (const c of main) if (!g.SEASON_HELLO[s][c]) fail("Festtagsgruß fehlt", s, c);
+    for (const s of Object.keys(g.SEASON_HELLO)) for (const c of main) if (!g.SEASON_HELLO[s][c]) fail("Festtagsgruß fehlt", s, c);
     if (g.seasonLines("xmas", new Date(2026, 11, 24))[0] !== "Heute ist Heiligabend!" || g.seasonLines("newyear", new Date(2027, 0, 1))[0] !== "Frohes neues Jahr!") fail("Fuchs-Spruch passt nicht zum Tag");
     if (g.seasonLines("").length) fail("Fuchs-Spruch außerhalb der Festtage");
     const RealDate = Date, on = (m, d, f) => {
@@ -1002,6 +1009,25 @@ g.view = "home";
     g.ui.foxSay = 1; if (!on(12, 24, () => g.homeHTML()).includes("Merry Christmas!")) fail("Antippen des Fuchses bringt keinen neuen Spruch");
     g.ui.foxSay = 0;
     if (!on(12, 31, () => g.foxCheerHTML(true)).includes("Happy New Year!") || !on(12, 24, () => g.foxSadHTML()).includes("Plätzchen") || on(7, 1, () => g.foxCheerHTML(true)).includes("fox-say")) fail("Jubelnder oder trauriger Fuchs ohne passenden Spruch");
+    for (const [m, d, s] of [[2, 14, "valentine"], [3, 28, "easter"], [5, 6, "father"], [5, 9, "mother"], [10, 31, "halloween"], [11, 11, "martin"], [12, 6, "nikolaus"]]) {
+      const h = on(m, d, () => g.homeHTML());
+      if (!h.includes("garland-" + s) || !h.includes("season-say") || /undefined|NaN/.test(h)) fail("Lernweg ohne Schmuck", s);
+      if (on(m, d, () => g.treeSVG(g.treeKind(0))) === on(7, 1, () => g.treeSVG(g.treeKind(0)))) fail("Baum ohne Schmuck", s);
+    }
+    for (const s of Object.keys(g.SEASON_HELLO)) if (!g.SEASON_LINES[s] || !g.SEASON_AIR[s] || /undefined|NaN/.test(g.SEASON_AIR[s]())) fail("Festtag unvollständig", s);
+    // The anniversary: the first day known, also after old days left the history, on two devices and after a reset.
+    g.st.history = { "2027-03-05": { lessons: 1 }, "2027-07-01": { lessons: 1 } }; g.st.keyCreated = "2027-03-09";
+    if (g.startDay() !== "2027-03-05") fail("Erster Tag falsch", g.startDay());
+    for (const [y, m, d, want] of [[2027, 3, 5, 0], [2028, 3, 4, 0], [2028, 3, 5, 1], [2029, 3, 5, 2], [2028, 3, 6, 0]]) if (g.anniversaryYears(new Date(y, m - 1, d, 12)) !== want) fail("Jahrestag falsch", y, m, d);
+    if (g.seasonLines("anniversary", new Date(2029, 2, 5))[0] !== "Du lernst seit genau 2 Jahren!") fail("Spruch zum Jahrestag falsch");
+    g.pruneHistory(); g.st.history = {}; g.st.keyCreated = undefined;
+    if (g.startDay() !== "2027-03-05") fail("Erster Tag geht mit dem Verlauf verloren");
+    for (const [a, b] of [[1, 2], [2, 1]]) if (g.mergeSaves({ since: "2027-03-05", savedAt: a }, { since: "2027-05-01", savedAt: b }).since !== "2027-03-05") fail("Zusammenführen nimmt den späteren ersten Tag");
+    g.st.since = "2028-02-29";
+    if (g.anniversaryYears(new Date(2029, 1, 28)) !== 1 || g.anniversaryYears(new Date(2032, 1, 28)) || g.anniversaryYears(new Date(2032, 1, 29)) !== 4) fail("Jahrestag am 29. Februar falsch");
+    g.st.since = "2026-12-24";
+    if (!on(12, 24, () => g.homeHTML()).includes("garland-anniversary") || !on(12, 24, () => g.seasonLines()).includes("Heute ist Heiligabend!")) fail("Jahrestag an einem Festtag falsch");
+    Object.assign(g.st, saved);
   }
   // A lesson without sound: listening and speaking become reading and typing, for this lesson only.
   {

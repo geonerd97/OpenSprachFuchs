@@ -164,7 +164,7 @@ function act(a, ds) {
       // syncedAt belongs to the account, not to the progress: without it the next upload looks like one from a
       // device that never synced, and the older save on the server would be merged back in.
       const keep = { onboarded: true, course: st.course, friends: st.friends, dayReported: st.dayReported, syncedAt: st.syncedAt,
-        myName: st.myName, keyCreated: st.keyCreated, keyChecked: st.keyChecked, keyRemindAt: st.keyRemindAt, kids: st.kids };
+        myName: st.myName, keyCreated: st.keyCreated, keyChecked: st.keyChecked, keyRemindAt: st.keyRemindAt, kids: st.kids, since: startDay() };
       st = Object.assign(fromSaved(null), keep); setCourse(st.course); save(); ui.modal = null; render(); return;
     }
     case "closemodal": ui.modal = null; ui.pinFor = null; ui.parentUntil = 0; render(); return;

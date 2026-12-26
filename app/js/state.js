@@ -55,6 +55,8 @@ function mergeSaves(x, y) {
   const [early, late] = (older.lastDay || "") > (newer.lastDay || "") ? [newer, older] : [older, newer];
   m.lastDay = late.lastDay || early.lastDay || null; m.streak = joinStreaks(early, late);
   mergeCuts(m, older, newer);
+  const since = [older.since, newer.since].filter(Boolean).sort()[0]; // the start: the earlier day, not the later one
+  if (since) m.since = since;
   // The fox (avatar.js): owned parts are joined, so nothing bought on one device gets lost; what the fox wears and the
   // background come whole from the save that changed the look last (avatar.at), on a tie from the newer save.
   const ao = older.avatar, an = newer.avatar;
@@ -259,7 +261,14 @@ function trackAnswer(ex, ok) {
   const c = cs(), us = c.unitStats || (c.unitStats = {}), e = us[uid] || (us[uid] = { r: 0, w: 0 });
   if (ok) e.r++; else e.w++;
 }
+/** The day the player started (YYYY-MM-DD, "" if unknown), for the anniversary (season.js): the first day in the history or
+   the day the key was made. st.since keeps it once old days leave the history. Days before the app existed come from a wrong clock. */
+function startDay() {
+  return [st.since, st.keyCreated, ...Object.keys(st.history || {})].filter(k => isDate(k) && k >= "2026-10-01").sort()[0] || "";
+}
 function pruneHistory() {
+  const since = startDay();
+  if (since) st.since = since;
   const keys = Object.keys(st.history || {}).sort();
   for (const k of keys.slice(0, Math.max(0, keys.length - 400))) delete st.history[k];
 }
