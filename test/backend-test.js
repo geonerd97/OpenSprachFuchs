@@ -121,6 +121,53 @@ function fakeD1() {
   ok(await anna2.signIn(anna.acct.key.toLowerCase().replace(/-/g, " ").replace(/0/g, "o")), "App: Anmelden mit Schlüssel", anna2.acct.note);
   ok(anna2.st.xp === 123, "App: Spielstand nicht übernommen", anna2.st.xp);
   ok(anna2.st.keyChecked, "Anmelden mit Schlüssel zählt nicht als geprüft");
+  // iPod touch (iOS 15): Safari has no CompressionStream/DecompressionStream before 16.4, the backup must open anyway.
+  {
+    const zlib = require("zlib"), gz = (data, o) => new Uint8Array(zlib.gzipSync(data, o));
+    const noise = require("crypto").randomBytes(70000), text = Buffer.from(JSON.stringify(Array.from({ length: 9000 }, (_, i) => ({ ["w:basics.w" + i]: i * 7919 % 1009, de: "Grüße" }))));
+    for (const [name, data] of [["leer", Buffer.alloc(0)], ["ein Byte", Buffer.from("a")], ["Wiederholung", Buffer.alloc(100000, "ab")], ["Zufall", noise], ["Text", text]])
+      for (const o of [{ level: 0 }, { level: 1 }, { level: 9 }, { strategy: zlib.constants.Z_FIXED }, { strategy: zlib.constants.Z_HUFFMAN_ONLY }])
+        ok(Buffer.from(anna.gunzip(gz(data, o))).equals(data), "Entpacker: falsches Ergebnis", name, JSON.stringify(o));
+    const packed = gz(text);
+    for (const [name, broken] of [["abgeschnitten", packed.slice(0, packed.length >> 1)], ["kein gzip", packed.slice(1)]]) {
+      let threw = false;
+      try { anna.gunzip(broken); } catch (e) { threw = true; }
+      ok(threw, "Entpacker: beschädigte Daten angenommen", name);
+    }
+
+    // An account of its own, deleted at the end, so that the tests below find Anna's backup unchanged.
+    const ina = loadGame({}, { fetch: appFetch });
+    await ina.createAccount();
+    ina.st.xp = 123; ina.st.savedAt = Date.now(); await ina.pushSave();
+    ok(Buffer.from(DB.db.prepare("SELECT save FROM accounts ORDER BY id DESC").get().save, "base64")[0] === 1, "Sicherung ist nicht komprimiert, der Test prüft nichts");
+    const streams = [global.CompressionStream, global.DecompressionStream];
+    global.CompressionStream = global.DecompressionStream = undefined;
+    try {
+      const old = loadGame({}, { fetch: appFetch });
+      ok(await old.signIn(ina.acct.key) && old.st.xp === 123, "iPod: Spielstand nicht übernommen", old.acct.note, old.st.xp);
+
+      // A device that signed in before the fix: key stored, own progress, never matched the backup. The start merges both.
+      const stuck = loadGame({}, { fetch: appFetch, store: { "opensprachfuchs-account": JSON.stringify({ key: ina.acct.key, pending: false }),
+        "opensprachfuchs-state": JSON.stringify({ onboarded: true, course: "en", xp: 5, savedAt: Date.now(), courses: { en: { progress: { food: 1 }, mistakes: [], lessonsV: 3 } } }) } });
+      await stuck.initAccount();
+      ok(stuck.st.xp === 123 && stuck.cs("en").progress.food === 1, "iPod: Stände beim Start nicht zusammengeführt", stuck.st.xp);
+
+      // The other way round: what the iPod uploads is uncompressed (version 2) and opens on every device.
+      const plain = await old.encryptState({ xp: 7 }, old.acct.aes);
+      [global.CompressionStream, global.DecompressionStream] = streams;
+      ok(Buffer.from(plain, "base64")[0] === 2 && (await ina.decryptState(plain, ina.acct.aes)).xp === 7, "Sicherung vom iPod nicht lesbar");
+    } finally { [global.CompressionStream, global.DecompressionStream] = streams; }
+
+    // A backup that cannot be loaded: no sign-in, the device keeps its progress and says why.
+    for (const [name, status, data] of [["unlesbar", 200, { savedAt: 1, data: "QUJD" }], ["Serverfehler", 500, {}]]) {
+      const lost = loadGame({}, { fetch: (url, o) => (/api\/save$/.test(url) ? Promise.resolve(new Response(JSON.stringify(data), { status })) : appFetch(url, o)) });
+      lost.st.xp = 9;
+      ok(!(await lost.signIn(ina.acct.key)) && lost.acct.note && !lost.acct.key && lost.acct.status === "none" && lost.st.xp === 9 && !lost.store["opensprachfuchs-account"],
+        "Anmeldung trotz nicht geladener Sicherung", name, lost.acct.status);
+    }
+    global.fetch = appFetch; // loadGame() sets it for all games
+    ok(await ina.deleteAccount(), "iPod: Testkonto nicht gelöscht");
+  }
   // Issues #16, #17: both phones change the progress before they meet the backup (e.g. a phone that was off for a while
   // saves on start). Nothing may get lost: the saves are merged instead of one replacing the other.
   {

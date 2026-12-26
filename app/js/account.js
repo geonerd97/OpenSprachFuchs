@@ -48,7 +48,7 @@ async function encryptState(obj, aes) {
 async function decryptState(text, aes) {
   const raw = unb64(text);
   let data = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(1, 13) }, aes, raw.slice(13)));
-  if (raw[0] === 1) data = await pipeBytes(data, new DecompressionStream("gzip"));
+  if (raw[0] === 1) data = typeof DecompressionStream === "function" ? await pipeBytes(data, new DecompressionStream("gzip")) : gunzip(data);
   return JSON.parse(new TextDecoder().decode(data));
 }
 
@@ -103,18 +103,20 @@ async function signIn(input) {
   if (!key) { acct.note = "Ein Schlüssel hat 16 Zeichen, zum Beispiel K7QM-4XD2-PL9A-H3TV."; return false; }
   acct.note = "Prüfe den Schlüssel …"; render();
   const before = { key: acct.key, pending: acct.pending, token: acct.token, aes: acct.aes, friendCode: acct.friendCode };
+  const failed = note => { Object.assign(acct, before, { note }); storeAccount(); return false; };
   await useKey(key, false);
   const r = await api("GET", "account");
-  if (r.status !== 200) {
-    Object.assign(acct, before); storeAccount();
-    acct.note = r.status === 401 || r.status === 404 ? "Zu diesem Schlüssel gibt es kein Konto. Stimmt jedes Zeichen?" : "Keine Verbindung.";
-    return false;
+  if (r.status !== 200) return failed(r.status === 401 || r.status === 404 ? "Zu diesem Schlüssel gibt es kein Konto. Stimmt jedes Zeichen?" : "Keine Verbindung.");
+  // Without the backup the sign-in does not count: the path would show the old progress and nobody would see why.
+  const s = await api("GET", "save");
+  if (s.status !== 200 && s.status !== 404) return failed("Keine Verbindung.");
+  let saved = null;
+  if (s.status === 200) {
+    try { saved = await decryptState(s.data.data, acct.aes); }
+    catch (e) { return failed("Der gesicherte Spielstand ließ sich auf diesem Gerät nicht öffnen. Die Anmeldung wurde abgebrochen, die Sicherung ist unverändert."); }
   }
   acct.friendCode = r.data.friendCode || ""; acct.status = "ok"; acct.note = "";
-  const s = await api("GET", "save");
-  if (s.status === 200 && s.data.data) {
-    try { adopt(await decryptState(s.data.data, acct.aes), s.data.savedAt); } catch (e) { acct.note = "Der gesicherte Spielstand ließ sich nicht entschlüsseln."; }
-  } else await pushSave();
+  if (saved) adopt(saved, s.data.savedAt); else await pushSave();
   st.onboarded = true; st.keyChecked = true; save();
   loadFriends(); checkPackUpdates();
   return true;
