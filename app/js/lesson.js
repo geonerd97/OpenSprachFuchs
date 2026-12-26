@@ -182,7 +182,7 @@ function correctText(ex) {
    A phrase never reaches across a comma or the end of a sentence (closing quotes still belong to it). */
 const HINT_PHRASE = 5;
 function hintSpans(text, lang) {
-  if (L && (L.kind === "master" || L.kind === "placement")) return lang === "de" ? esc(text) : tt(text);
+  if (L && ["master", "placement", "level"].includes(L.kind)) return lang === "de" ? esc(text) : tt(text);
   const dict = lang === "de" ? HINT_DE : HINT_T, toks = String(text).split(" ").filter(Boolean), out = [];
   for (let i = 0; i < toks.length;) {
     let hit = null, max = 1;
@@ -243,6 +243,12 @@ function check(skip) {
   if (!skip && !answerReady()) return;
   const ex = L.cur, res = skip ? { ok: false } : evaluate(ex), c = cs();
   res.given = skip ? "(übersprungen)" : givenText(ex);
+  if (L.kind === "level") {
+    L.checked = true; L.res = res; L.reported = false;
+    levelAnswer(res.ok); sfx(res.ok ? "good" : "bad");
+    const t = targetOf(ex); if (res.ok && t && ex.type !== "listen" && !listenPaused()) speak(t);
+    save(); render(); return;
+  }
   noteBefore(ex);
   L.checked = true; L.res = res; L.reported = false;
   trackAnswer(ex, res.ok);
@@ -362,6 +368,7 @@ function cont() {
   if (st.settings.hearts && L.kind === "lesson" && st.hearts <= 0) { ui.fail = "hearts"; view = "fail"; render(); return; }
   if (L.kind === "placement" && L.mistakes >= PLACEMENT_MAX) { ui.fail = "placement"; view = "fail"; render(); return; }
   if (L.kind === "master" && L.mistakes > MASTER_ALLOWED[L.level]) { ui.fail = "master"; ui.mu = L.unit; ui.ml = L.level; view = "fail"; render(); return; }
+  if (L.kind === "level") levelAdvance();
   if (!L.queue.length) { finish(); return; }
   nextExercise(); render();
 }
@@ -370,7 +377,7 @@ function finish() {
   const perfect = L.mistakes === 0, goalBefore = st.dayLessons >= 1;
   clearInterval(blitzTimer);
   const bonusFirst = L.kind === "bonus" && !bonusDone(UNITS[L.unit].id);
-  let xp = L.kind === "bonus" ? (bonusFirst ? BONUS_XP : BONUS_REPLAY_XP) : L.kind === "blitz" ? Math.min(30, L.score) : L.kind === "placement" || L.kind === "master" ? 20 : L.kind === "training" ? 10 : 10 + (perfect ? 5 : 0);
+  let xp = L.kind === "bonus" ? (bonusFirst ? BONUS_XP : BONUS_REPLAY_XP) : L.kind === "blitz" ? Math.min(30, L.score) : L.kind === "placement" || L.kind === "master" ? 20 : L.kind === "training" || L.kind === "level" ? 10 : 10 + (perfect ? 5 : 0);
   const comboBonus = L.kind === "blitz" ? 0 : L.bonus || 0;
   xp += comboBonus;
   const boosted = Date.now() < (st.boostUntil || 0);
@@ -384,7 +391,7 @@ function finish() {
   cs().last = Math.max(cs().last || 0, Date.now());
   // When this course was played and where it grew, so that a merge keeps progress made after a take-back (mergeCuts).
   { const c = cs(), now = Date.now(), gain = c.gainAt || (c.gainAt = {}); c.playedAt = now;
-    if (["lesson", "bonus", "master", "placement"].includes(L.kind) && UNITS[L.unit]) for (let i = L.kind === "placement" ? 0 : L.unit; i <= L.unit; i++) gain[UNITS[i].id] = now; }
+    if (["lesson", "bonus", "master"].includes(L.kind) && UNITS[L.unit]) gain[UNITS[L.unit].id] = now; }
   if (perfect && L.kind === "lesson") { st.perfect = (st.perfect || 0) + 1; bump(rec, "perfect"); }
   let blitz = null;
   if (L.kind === "blitz") {
@@ -401,7 +408,8 @@ function finish() {
   if (L.kind === "dialog") { const c = cs(); c.dialogs = c.dialogs || {}; c.dialogs[L.scene.id] = true; dialog = L.scene.title; }
   let bonus = "";
   if (L.kind === "bonus") { const c = cs(); c.bonus = c.bonus || {}; c.bonus[UNITS[L.unit].id] = true; bonus = bonusTitle(L.game); }
-  if (L.kind === "placement") { const c = cs(); c.bonus = c.bonus || {}; for (let i = 0; i <= L.unit; i++) { c.progress[UNITS[i].id] = lessonsOf(UNITS[i]); c.bonus[UNITS[i].id] = true; } st.placementPassed = true; }
+  if (L.kind === "placement") { unlockThrough(L.unit); st.placementPassed = true; }
+  if (L.kind === "level") { cs().levelAsked = true; if (L.step > 0) st.placementPassed = true; }
   const before = shownStreak();
   let freezeUsed = 0;
   if (st.lastDay !== dayStr()) {
@@ -433,10 +441,11 @@ function finish() {
   gems += miles.length * MILE_GEMS; st.gems += miles.length * MILE_GEMS;
   const parts = checkAvatarMilestones(); // free parts for the fox (avatar.js), after the progress of this round counts
   save();
-  const answered = L.done + L.mistakes;
-  result = { xp, perfect, acc: Math.round(100 * L.done / Math.max(1, answered)), secs: Math.round((Date.now() - L.startedAt) / 1000),
+  const right = L.kind === "level" ? L.right : L.done, answered = right + L.mistakes;
+  result = { xp, perfect, acc: Math.round(100 * right / Math.max(1, answered)), secs: Math.round((Date.now() - L.startedAt) / 1000),
     streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, miles, parts,
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
+    level: L.kind === "level" ? { steps: L.steps, passed: L.step } : null,
     comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
     unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1,
     lesson: L.kind === "lesson" ? { u: L.unit, n: L.lesson + 1 } : null,
