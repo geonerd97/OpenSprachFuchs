@@ -651,12 +651,33 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .weekmodal { text-align: left; }
 .weekmodal .linkbtn { justify-self: center; }
 
-/* ---------- Christmas and New Year, see season.js ---------- */
+/* ---------- Festive days, see season.js ---------- */
 #season { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 15; }
 #season.calm { z-index: -1; opacity: .7; }
 #season canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#season i { position: absolute; top: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(84, 134, 172, .5); opacity: .95; animation: snow 12s linear infinite; }
-@keyframes snow { from { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--dx), 52vh, 0); } to { transform: translate3d(0, 104vh, 0); } }
+#season i { position: absolute; display: block; animation: 12s linear infinite; }
+#season svg { display: block; overflow: visible; }
+#season .flake { top: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(84, 134, 172, .5); opacity: .95; animation-name: season-snow; }
+#season .fall { top: -60px; animation-name: season-fall; }
+#season .rise { top: 100%; animation-name: season-rise; }
+#season .cross { left: -100px; animation-name: season-cross; }
+#season .cross.back { animation-direction: reverse; }
+#season .cross.back svg { scale: -1 1; }
+#season .glow { width: 7px; height: 7px; border-radius: 50%; background: #FFD166; box-shadow: 0 0 10px 4px rgba(245, 166, 35, .55); animation: season-glow 4s ease-in-out infinite; }
+#season .sway { animation: season-sway 3.4s ease-in-out infinite alternate; }
+#season .swing { transform-origin: 50% 25%; animation: season-sway 1.9s ease-in-out infinite alternate; }
+#season .spin { animation: season-spin 9s linear infinite; }
+#season .hop { animation: season-hop .8s ease-in-out infinite; }
+#season .flap { animation: season-flap .32s ease-in-out infinite alternate; }
+@keyframes season-snow { from { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--dx), 52vh, 0); } to { transform: translate3d(0, 104vh, 0); } }
+@keyframes season-fall { from { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--dx), calc(50vh + 30px), 0); } to { transform: translate3d(0, calc(100vh + 70px), 0); } }
+@keyframes season-rise { from { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--dx), calc(-50vh - 50px), 0); } to { transform: translate3d(0, calc(-100vh - 110px), 0); } }
+@keyframes season-cross { from { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(calc(50vw + 50px), var(--dx), 0); } to { transform: translate3d(calc(100vw + 110px), 0, 0); } }
+@keyframes season-sway { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes season-spin { to { transform: rotate(360deg); } }
+@keyframes season-hop { 0%, 100% { transform: none; } 45% { transform: translateY(-26px) rotate(-6deg); } }
+@keyframes season-flap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+@keyframes season-glow { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
 .garland { position: absolute; top: 100%; left: 0; display: block; pointer-events: none; }
 :root[data-season] .home { padding-top: calc(1.5rem + 24px); }
 .season-say { font-size: .8rem; font-weight: 800; line-height: 1.25; color: var(--sprout); overflow-wrap: anywhere; }
