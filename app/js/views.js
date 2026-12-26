@@ -409,7 +409,7 @@ function resultHTML() {
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}+${r.xp}</b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
-    ${r.level ? levelButtonsHTML(r.level) : `<button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>`}
+    ${r.level ? "" : `<button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>`}
     ${r.blitz ? `<button class="btn gold wide" data-act="blitz">Noch eine Blitzrunde</button>` : ""}
     ${r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Weiter auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}</div></div>`;
 }

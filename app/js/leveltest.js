@@ -13,7 +13,7 @@ function levelSteps() {
     const id = u.script ? "script" : u.level, cur = steps[steps.length - 1];
     if (cur && cur.id === id) { cur.last = i; return; }
     steps.push({ id, first: i, last: i, tag: u.script ? "Schrift" : u.level, right: 0, wrong: 0,
-      name: u.script ? (C.script ? C.script.name : "Schrift") : LEVEL_NAMES[u.level] ? `${LEVEL_NAMES[u.level]} (${u.level})` : u.level });
+      name: u.script ? "Schrift" : LEVEL_NAMES[u.level] ? `${LEVEL_NAMES[u.level]} (${u.level})` : u.level });
   });
   return steps;
 }
@@ -70,7 +70,7 @@ function levelModalHTML() {
 const levelTitle = r => r.passed === r.steps.length ? "Alle Stufen geschafft!" : `Dein Start: ${esc(r.steps[r.passed].name)}`;
 function levelResultHTML(r) {
   const rows = r.steps.filter(s => s.right + s.wrong).map((s, i) => `<div class="lvrow"><b>${esc(s.name)}</b><span>${s.right} von ${s.right + s.wrong} richtig</span><span class="${i < r.passed ? "ok" : "no"}">${i < r.passed ? "✓ sicher" : "hier ansetzen"}</span></div>`).join("");
-  return `<div class="lvrows">${rows}</div>`;
+  return `<div class="lvrows">${rows}</div>${levelButtonsHTML(r)}`;
 }
 function levelButtonsHTML(r) {
   const all = r.passed === r.steps.length, last = all ? UNITS.length - 1 : r.steps[r.passed].first - 1;

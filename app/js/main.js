@@ -247,6 +247,7 @@ document.addEventListener("keydown", e => {
 /* Small helpers for the views above. */
 /** Back on the path (issue #7): show the current lesson instead of the top, so a long path needs no scrolling back. */
 function scrollToCurrent() {
+  if (view === "home" && ui.tab === "path" && levelNoticeDue()) { window.scrollTo(0, 0); return; } // a new course: the level test comes first
   const node = view === "home" && ui.tab === "path" && typeof document.querySelector === "function" ? document.querySelector(".node.current") : null;
   if (node && node.scrollIntoView) node.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
 }
