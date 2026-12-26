@@ -288,6 +288,35 @@ function checkBadges() {
   for (const b of fresh) st.badges[b.id] = dayStr();
   return fresh;
 }
+/* Long-term milestones: each series has fixed steps; with `every` it goes on in steps of that size after the last one
+   (which has to be a multiple of it), so it never ends. st.miles[id] keeps the highest step reached, also when the value
+   drops later (words, reset), and merging two saves keeps the larger one. A series without an entry (older save, new
+   series) is first brought up to date without a reward, otherwise all steps of the past would be paid out at once. */
+const MILE_GEMS = 25;
+const sumCourses = f => Object.keys(st.courses || {}).reduce((a, c) => a + f(st.courses[c], c), 0);
+const MILES = [
+  { id: "xp", em: "⚡", name: "Erfahrung", unit: "XP", steps: [5000, 10000, 25000, 50000, 100000], every: 50000, value: () => st.xp || 0 },
+  { id: "rounds", em: "🌲", name: "Ausdauer", unit: "Runden", steps: [100, 250, 500, 1000], every: 500, value: () => st.lessons || 0 },
+  { id: "words", em: "📚", name: "Wortschatz", unit: "sichere Wörter", steps: [100, 250, 500, 1000], every: 500, value: () => sumCourses((c, code) => sureWords(code)) },
+  { id: "days", em: "🔥", name: "Lange Serie", unit: "Tage am Stück", steps: [50, 100, 200, 365], every: 365, value: () => st.bestStreak || 0 },
+  { id: "weeks", em: "📅", name: "Wochenziele", unit: "Wochen mit erreichtem Ziel", steps: [10, 26, 52], every: 52, value: () => Object.keys(st.weeks || {}).length },
+  { id: "perfect", em: "💎", name: "Fehlerfrei", unit: "fehlerfreie Lektionen", steps: [25, 50, 100, 250, 500], every: 250, value: () => st.perfect || 0 },
+  { id: "gold", em: "🥇", name: "Goldsammler", unit: "Einheiten auf Gold", steps: [5, 10, 25, 50, 100], every: 50, value: () => sumCourses(c => Object.values(c.mastery || {}).filter(v => v >= 3).length) },
+  { id: "talks", em: "💬", name: "Plaudertasche", unit: "verschiedene Gespräche", steps: [5, 10, 20, 40], every: 20, value: () => sumCourses(c => Object.keys(c.dialogs || {}).length) },
+];
+const mileReached = (m, v) => v >= m.steps[m.steps.length - 1] ? Math.floor(v / m.every) * m.every : m.steps.filter(s => s <= v).pop() || 0;
+const mileNext = (m, v) => m.steps.find(s => s > v) || (Math.floor(v / m.every) + 1) * m.every;
+const mileText = (m, n) => `${n.toLocaleString("de-DE")} ${m.unit}`;
+/** Notes newly reached steps and returns them (at most one per series, the highest). */
+function checkMiles() {
+  const saved = st.miles || (st.miles = {}), fresh = [];
+  for (const m of MILES) {
+    const n = mileReached(m, m.value()), old = saved[m.id];
+    if (old !== undefined && n > old) fresh.push({ id: m.id, em: m.em, text: mileText(m, n) });
+    saved[m.id] = Math.max(old || 0, n);
+  }
+  return fresh;
+}
 /* Resets the current course from unit `from` on: lesson progress, word stages, open mistakes, the bonus stations,
    the mastery medals and the unit statistics. */
 function resetCourseFrom(from) {

@@ -33,7 +33,7 @@ OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duo
   - Wiederholung mit Lernstufen (Spaced Repetition)
 - **Motivation:**
   - XP, Tagesziel, Serie, Combo-Bonus
-  - Blitzrunde, Tagesaufgaben, Abzeichen, Statistik
+  - Blitzrunde, Tagesaufgaben, Abzeichen, langfristige Meilensteine, Statistik
   - Meisterschaft (Bronze, Silber, Gold)
   - Edelsteine und Shop
 - **Freunde:**

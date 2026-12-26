@@ -283,7 +283,7 @@ if (!st.onboarded) {
   try { stored = localStorage.getItem(ACCOUNT_KEY); } catch (e) {}
   if (stored) st.onboarded = true; else view = "welcome";
 }
-checkBadges(); checkAvatarMilestones(); syncWeeks();
+checkBadges(); checkAvatarMilestones(); syncWeeks(); checkMiles();
 ui.decay = applyDecay();
 syncReminder(); reportDay();
 render(); scrollToCurrent(); appStarted = true; checkVoice();
