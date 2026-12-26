@@ -140,6 +140,10 @@ function act(a, ds) {
     case "words": ui.pop = null; ui.wu = +ds.u; ui.modal = "words"; render(); { const f = document.getElementById("wordSearch"); if (f && !("ontouchstart" in window)) f.focus(); } return;
     case "placement": ui.pop = null; ui.pu = +ds.u; ui.modal = "placement"; render(); return;
     case "startplacement": startPlacement(ui.pu); return;
+    case "leveltest": ui.pop = null; ui.modal = "leveltest"; render(); return;
+    case "startleveltest": startLevelTest(); return;
+    case "levelhide": cs().levelAsked = true; save(); render(); return;
+    case "enterlevel": enterLevel(+ds.u); act("resultdone", {}); return;
     case "stats": ui.pop = null; ui.bar = null; view = "stats"; render(); window.scrollTo(0, 0); return;
     case "bar": ui.bar = +ds.i; render(); return;
     case "report": ui.modal = "report"; render(); return;

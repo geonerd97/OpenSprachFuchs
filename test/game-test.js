@@ -288,6 +288,56 @@ if (!g.st.reportQueue.length || !g.st.reportQueue[0].item || g.st.reportQueue[0]
 g.statsHTML(); g.ui.bar = 3; g.statsHTML();
 if (!g.st.history || !Object.keys(g.st.history).length) fail("Tagesstatistik leer");
 
+// Level test (leveltest.js): in every language all right answers pass every level, failing suggests the level that failed,
+// and nothing opens before the learner picks a level. The word memory stays as it was.
+{
+  const g = loadGame(); // a game of its own, so the daily quests of the tests below stay untouched
+  for (const code of codes) {
+    g.st.courses[code] = { progress: {}, mistakes: [], lessonsV: 3 }; g.setCourse(code); g.st.course = code; g.ui.tab = "path";
+    const units = g.UNITS(), steps = g.levelSteps();
+    if (steps[0].first !== 0 || steps[steps.length - 1].last !== units.length - 1 || steps.some((s, i) => i && s.first !== steps[i - 1].last + 1)) fail("Stufen des Einstufungstests lückenhaft", code);
+    if (!g.homeHTML().includes('data-act="leveltest"')) fail("Hinweis auf den Einstufungstest fehlt", code);
+    g.click("leveltest"); if (!g.modalHTML().includes('data-act="startleveltest"')) fail("Dialog des Einstufungstests fehlt", code);
+    g.click("startleveltest");
+    if (g.view !== "lesson" || g.L.kind !== "level") { fail("Einstufungstest startet nicht", code); continue; }
+    answerAll(g);
+    if (g.view !== "result" || !g.result.level || g.result.level.passed !== steps.length) { fail("Fehlerfreier Einstufungstest endet nicht mit allen Stufen", code); continue; }
+    if (g.result.acc !== 100) fail("Genauigkeit im Einstufungstest falsch", code, g.result.acc);
+    if (units.some(u => g.done(u.id))) fail("Einstufungstest schaltet ungefragt frei", code);
+    if (Object.keys(g.srs()).length || Object.keys(g.seenWords()).length || g.cs().mistakes.length) fail("Einstufungstest verändert den Lernstand der Wörter", code);
+    if (!g.resultHTML().includes(`data-act="enterlevel" data-u="${units.length - 1}"`)) fail("Knopf zum Freischalten fehlt", code);
+    if (g.levelNoticeDue()) fail("Hinweis bleibt nach dem Einstufungstest", code);
+
+    // Right answers in the first level, then "Weiß ich nicht" until the test ends.
+    g.startLevelTest();
+    for (let guard = 0; guard < 40 && g.view === "lesson"; guard++) {
+      if (g.L.step === 0) {
+        const ex = g.L.cur;
+        if (["choice", "gap"].includes(ex.type)) g.L.sel = ex.ans;
+        else if (ex.type === "bank" || ex.type === "listen") {
+          const used = new Set(); g.L.picked = [];
+          for (const t of tileTexts(ex)) { const tile = ex.tiles.find(x => x.t === t && !used.has(x.id)); used.add(tile.id); g.L.picked.push(tile.id); }
+        } else global.document.getElementById = () => ({ value: ex.target });
+        g.check(false); global.document.getElementById = () => el();
+      } else g.check(true);
+      g.lessonHTML(); g.cont();
+    }
+    if (g.view !== "result" || g.result.level.passed !== 1 || g.result.level.steps[1].wrong !== g.LEVEL_FAIL) { fail("Einstufungstest empfiehlt die falsche Stufe", code); continue; }
+    const last = steps[1].first - 1;
+    if (!g.resultHTML().includes(`data-act="enterlevel" data-u="${last}"`)) fail("Empfohlene Stufe fehlt im Ergebnis", code);
+    g.click("enterlevel", { u: String(last) });
+    if (units.some((u, i) => g.unitComplete(i) !== (i <= last))) fail("Einstieg schaltet die falschen Einheiten frei", code);
+    if (!g.unitUnlocked(last + 1)) fail("Empfohlene Stufe bleibt gesperrt", code);
+
+    g.startLevelTest();
+    for (let i = 0; i < g.LEVEL_FAIL; i++) { g.check(true); g.cont(); }
+    if (g.view !== "result" || g.result.level.passed !== 0) fail("Einstufungstest endet nicht nach den erlaubten Fehlern", code, g.view);
+    else if (g.resultHTML().includes('data-act="enterlevel"')) fail("Ohne bestandene Stufe gibt es nichts freizuschalten", code);
+    if (!g.unitComplete(last)) fail("Schlechter Test nimmt Fortschritt weg", code);
+    g.view = "home"; g.L = null; g.st.courses[code] = { progress: {}, mistakes: [], lessonsV: 3 };
+  }
+}
+
 // Hearts (issue #4, halved): at most 5, +1 per 6 right answers, one every 40 minutes, older saves are capped.
 if (g.MAX_HEARTS !== 5) fail("Höchstzahl Herzen ist nicht 5", g.MAX_HEARTS);
 if (g.fromSaved({ hearts: 9, courses: {} }).hearts !== 5) fail("Alter Spielstand mit mehr als 5 Herzen nicht gekappt");
