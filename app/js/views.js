@@ -56,6 +56,7 @@ function render() {
   const active = typeof document.activeElement !== "undefined" ? document.activeElement : null;
   const focused = focusKey(active), caret = active && typeof active.selectionStart === "number" ? active.selectionStart : null;
   const modalBefore = shownOnce.modal || null;
+  const fxOld = fxBefore();
   syncHearts(); syncDay();
   if (view === "home" && !UNITS.length) view = "langs";
   syncSeason();
@@ -81,6 +82,7 @@ function render() {
   if (view === "lesson" && L.cur && L.cur.type === "type" && !L.checked) {
     const t = document.getElementById("typeInput"); if (t) { t.value = L.typed || ""; t.focus(); }
   }
+  fxAfter(fxOld);
 }
 function restoreFocus(focused, caret, modalBefore) {
   if (!app.querySelectorAll || typeof document.activeElement === "undefined") return; // not in a browser (tests)
@@ -124,7 +126,7 @@ function homeHTML() {
       <button class="langchip" data-act="courses" title="Du lernst ${esc(C.name)}. Sprache wechseln" aria-label="Sprache wechseln, aktuell ${esc(C.name)}"><span class="lang-code">${esc(C.code)}</span><span class="lang-name">${esc(C.name)}</span></button>
       <div class="stats">
         <button class="stat week statbtn" data-act="week" title="Diese Woche ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge" aria-label="Woche: ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge">${I.cal(18)}${weekCount()}/${weekGoal()}</button>
-        <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">${I.gem(18)}${st.gems}</button>
+        <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">${I.gem(18)}<span class="n">${st.gems}</span></button>
         <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${ui.tab === "path" ? dueBarHTML() : ""}${garlandHTML()}</header>
     <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
     <nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
@@ -398,13 +400,13 @@ function resultHTML() {
     ${line ? `<p class="muted" style="font-size:1.05rem">${line}</p>` : ""}
     ${r.blitz ? `<p class="muted" style="font-size:1.05rem">${r.blitz.record ? `<strong style="color:var(--gold-deep)">Neuer Rekord in ${esc(C.name)}!</strong>` : `Dein Rekord in ${esc(C.name)}: ${r.blitz.best}`}</p>` : ""}
     ${r.comboBonus ? `<p class="combo-note">🔥 Beste Serie: ${r.bestCombo} in Folge · Combo-Bonus +${r.comboBonus} XP</p>` : r.bestCombo >= 5 ? `<p class="combo-note">🔥 Beste Serie: ${r.bestCombo} in Folge</p>` : ""}
-    <p class="stat gem" style="font-size:1.15rem;justify-content:center">💎 +${r.gems} ${r.gems === 1 ? "Edelstein" : "Edelsteine"}${r.boosted ? ` · <span style="color:var(--gold-deep)">Doppel-XP aktiv</span>` : ""}</p>
+    <p class="stat gem" style="font-size:1.15rem;justify-content:center"><span>💎 +<span data-count="${r.gems}">${r.gems}</span> ${r.gems === 1 ? "Edelstein" : "Edelsteine"}</span>${r.boosted ? ` · <span style="color:var(--gold-deep)">Doppel-XP aktiv</span>` : ""}</p>
     ${r.freezeUsed ? `<p class="muted">🧊 ${r.freezeUsed === 1 ? "Ein Serienschutz hat" : r.freezeUsed + " Serienschutze haben"} deine Serie gerettet.</p>` : ""}
     ${r.quests && r.quests.length ? `<div class="rewards">${r.quests.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}
     ${r.badges && r.badges.length ? `<div class="badge-new">${r.badges.map(b => `<span>${b.em} Neues Abzeichen: ${esc(b.name)}</span>`).join("")}</div>` : ""}
     ${r.parts && r.parts.length ? `<div class="badge-new">${r.parts.map(it => `<span>🦊 Geschenk für deinen Fuchs: ${esc(it.name)} <button class="linkbtn" data-act="avshow" data-cat="${it.cat}">Anprobieren</button></span>`).join("")}</div>` : ""}
     ${memoryGrowHTML(r.memory)}
-    <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}+${r.xp}</b></div>
+    <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}<span>+<span data-count="${r.xp}">${r.xp}</span></span></b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
     <button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>
