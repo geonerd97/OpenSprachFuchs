@@ -451,7 +451,7 @@ function streakHTML() {
 function milesHTML() {
   return MILES.map(m => {
     const v = m.value(), got = Math.max((st.miles || {})[m.id] || 0, mileReached(m, v)), next = mileNext(m, Math.max(v, got));
-    return `<div class="quest"><span>${m.em} ${esc(m.name)}<small class="mile-sub">${esc(m.unit)}${got ? ` · ✓ ${got.toLocaleString("de-DE")}` : ""}</small></span>
+    return `<div class="quest"><span>${m.em} ${esc(m.name)}<small class="mile-sub">${esc(m.unit)}${got ? ` · ✓&nbsp;${got.toLocaleString("de-DE")}` : ""}</small></span>
       <small>${v.toLocaleString("de-DE")} / ${next.toLocaleString("de-DE")}</small><span class="meter"><i style="width:${Math.min(100, 100 * v / next)}%"></i></span></div>`;
   }).join("");
 }
