@@ -124,7 +124,7 @@ function pathUnitsHTML() {
     const medal = masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : "";
     const sign = `<div class="sign ${open ? "" : "locked"}"><div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} Wörter">Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2></div>
       <div class="sign-side">${medal}<small>${open ? `${Math.min(d, n)} von ${n}<br>Lektionen` : ""}</small>
-        ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">Wörter</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Einstufungstest: Einheiten überspringen">Test</button>`}</div></div>`;
+        ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">Wörter</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Test: Einheiten überspringen">Test</button>`}</div></div>`;
     const body = !open ? `<div class="seeds" aria-hidden="true">${Array.from({ length: n }, () => seedSVG(26, 30)).join("")}</div>`
       : complete ? groveHTML(u, ui_) : trailHTML(u, ui_);
     return `<section class="unit ${open ? "" : "locked"} ${complete ? "complete" : ""}">${sign}${body}</section>`;

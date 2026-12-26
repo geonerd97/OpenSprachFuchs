@@ -373,6 +373,11 @@ input.search.key { text-align: center; text-transform: uppercase; font-size: 1.1
 .friend small { display: block; color: var(--ink-2); font-size: .82rem; }
 .friend .btn { padding: .45rem .7rem; font-size: .85rem; }
 .notice { border-color: var(--gold); }
+/* Level test: one row per level that was asked */
+.lvrows { display: grid; gap: .45rem; text-align: left; }
+.lvrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .6rem; border: 2px solid var(--line); border-radius: 14px; padding: .55rem .8rem; font-size: .92rem; }
+.lvrow span { color: var(--ink-2); font-weight: 700; } .lvrow .ok, .lvrow .no { grid-column: 1 / -1; font-size: .85rem; }
+.lvrow .ok { color: var(--good); }
 .packs .code { width: 40px; height: 40px; border-radius: 11px; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
 .card .shop { width: 100%; text-align: left; }
 .packgroup { width: 100%; text-align: left; display: grid; gap: .5rem; margin: .4rem 0 .8rem; }

@@ -185,6 +185,7 @@ function tabHTML(tab, { mistakes, nextH }) {
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
       <button class="btn wide" data-act="train">Gemischt üben</button>
       <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter aller Einheiten</button>
+      <button class="btn ghost wide" data-act="leveltest">Einstufungstest</button>
       ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
     ${dialogsHTML()}`;
   if (tab === "friends" && !kidsFriendsOff()) return friendsPanelHTML();
@@ -343,7 +344,7 @@ function footerHTML() {
     ${L.checked && !L.res.ok ? `<p style="margin:0;font-weight:700">${esc(correctText(ex))}</p>` : ""}</div></footer>`;
   if (!L.checked) {
     if (ex.type === "match") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted">Finde die Paare.</p></div></footer>`;
-    return `<footer class="l-foot"><div class="l-foot-in"><button class="btn ghost" data-act="skip">Überspringen</button>
+    return `<footer class="l-foot"><div class="l-foot-in"><button class="btn ghost" data-act="skip">${L.kind === "level" ? "Weiß ich nicht" : "Überspringen"}</button>
       <button class="btn good" id="checkBtn" data-act="check" ${answerReady() ? "" : "disabled"}>Prüfen</button></div></footer>`;
   }
   const r = L.res;
@@ -376,7 +377,7 @@ function lessonHTML() {
       ${bar}
       ${!C.noListen && L.kind !== "blitz" && !(L.cur && L.cur.type === "game") ? `<button class="iconbtn quietbtn ${L.quiet ? "on" : ""}" data-act="quiet" aria-pressed="${L.quiet}"
         title="${L.quiet ? "Ton für diese Lektion wieder einschalten" : "Ton für diese Lektion aus: nur lesen und tippen"}" aria-label="Ohne Ton: nur lesen und tippen">${L.quiet ? I.quiet(22) : I.speaker(22)}<span>${L.quiet ? "Ohne Ton" : ""}</span></button>` : ""}
-      <span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span></div>
+      ${L.kind === "level" ? `<span class="stat" style="font-weight:800" title="Stufe im Test">${esc(L.steps[Math.min(L.step, L.steps.length - 1)].tag)}</span>` : `<span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span>`}</div>
     <main class="l-main${changed("ex", L.cur) ? " enter" : ""}">${fromUnitHTML(L.cur)}${exerciseHTML(L.cur)}</main>${changed("foot", L.checked ? L.cur : null) && L.checked ? footerHTML().replace('class="l-foot', 'class="l-foot enter') : footerHTML()}</div>`;
 }
 /* Practice rounds mix the units (interleaving): each task says which unit it comes from. */
@@ -393,9 +394,10 @@ function resultHTML() {
   const head = r.lesson && UNITS[r.lesson.u] ? `<div class="result-tree" aria-hidden="true">${treeSVG(treeKind(r.lesson.u), 150, 166, true)}<span class="rt-fox">${seasonCheerHTML()}${foxFigureHTML(92)}</span></div>`
     : foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record));
   return `<div class="center"><div class="card">${head}
-    <h1>${r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? "Vokabeln geübt!" : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
+    <h1>${r.level ? levelTitle(r.level) : r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? "Vokabeln geübt!" : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
     ${r.heartsGained ? `<p class="stat heart" style="font-size:1.15rem;justify-content:center;font-weight:800">${I.heart(24)} +${r.heartsGained} ${r.heartsGained === 1 ? "Herz" : "Herzen"}</p>`
       : r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<p class="muted">Für ein Herz braucht es ${RIGHT_PER_HEART} richtige Antworten. Versuch es gleich noch einmal!</p>` : ""}
+    ${r.level ? levelResultHTML(r.level) : ""}
     ${r.placement ? `<p class="muted" style="font-size:1.05rem">Alle Einheiten bis „${esc(r.placement)}“ sind jetzt freigeschaltet.</p>` : ""}
     ${line ? `<p class="muted" style="font-size:1.05rem">${line}</p>` : ""}
     ${r.blitz ? `<p class="muted" style="font-size:1.05rem">${r.blitz.record ? `<strong style="color:var(--gold-deep)">Neuer Rekord in ${esc(C.name)}!</strong>` : `Dein Rekord in ${esc(C.name)}: ${r.blitz.best}`}</p>` : ""}
@@ -409,7 +411,7 @@ function resultHTML() {
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}<span>+<span data-count="${r.xp}">${r.xp}</span></span></b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
-    <button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>
+    ${r.level ? "" : `<button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>`}
     ${r.blitz ? `<button class="btn gold wide" data-act="blitz">Noch eine Blitzrunde</button>` : ""}
     ${r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Weiter auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}</div></div>`;
 }
@@ -509,9 +511,10 @@ function modalHTML() {
       <div class="wlist">${rows || `<p class="muted">Noch keine Einheit freigeschaltet.</p>`}</div><p class="muted" id="wordNone" hidden>Kein Wort gefunden.</p>
       <button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;
   }
+  if (ui.modal === "leveltest") return levelModalHTML();
   if (ui.modal === "placement") {
     const [first, target] = placementRange(ui.pu), a = UNITS[first], b = UNITS[target];
-    return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Einstufungstest</h2>
+    return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Einheiten überspringen</h2>
       <p class="muted">${PLACEMENT_PLAN.length} Aufgaben, höchstens ${PLACEMENT_MAX - 1} Fehler. Danach ist alles bis „${esc(b.title)}“ offen.</p>
       <button class="btn wide" data-act="startplacement">Test starten</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }
@@ -632,8 +635,8 @@ function modalHTML() {
         : `<button class="btn ghost wide" data-act="removefriend" data-id="${f.id}">Anfrage zurückziehen</button>`}
       <button class="btn ghost wide" data-act="closemodal">Schließen</button>`);
   }
-  if (ui.modal === "quit") return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Lektion beenden?</h2>
-    <p class="muted">Dein Fortschritt in dieser Lektion geht verloren.</p><button class="btn wide" data-act="closemodal">Weiterlernen</button>
+  if (ui.modal === "quit") return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${L && L.kind === "level" ? "Test abbrechen?" : "Lektion beenden?"}</h2>
+    <p class="muted">${L && L.kind === "level" ? "Der Test beginnt dann wieder von vorne." : "Dein Fortschritt in dieser Lektion geht verloren."}</p><button class="btn wide" data-act="closemodal">Weiterlernen</button>
     <button class="btn ghost wide" data-act="home">Beenden</button></div></div>`;
   if (ui.modal === "gift" && ui.gift) {
     const g = ui.gift, open = g.state === "open";
@@ -735,7 +738,7 @@ function levelsHTML() {
       <b><span>${esc(LEVEL_NAMES[l] || l)}</span>${all ? " ✓" : ""}</b>${locked ? `<span class="lock">${I.lock(12)}</span>` : `<span class="meter"><i style="width:${100 * fin / idx.length}%"></i></span>`}</button>`;
   }).join("");
   const first = UNITS.findIndex(u => u.level === cur);
-  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">Noch gesperrt. Mit „Test“ an einer Einheit springst du direkt hierher.</p>` : "";
+  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">Noch gesperrt. Mit „Test“ an einer Einheit springst du direkt hierher. <button class="linkbtn" data-act="leveltest">Stufe bestimmen</button></p>` : "";
   return `<div class="levels" role="tablist" aria-label="Niveaustufen">${tabs}</div>${hint}`;
 }
 /* Conversations, grouped by category (restaurant, taxi, ...): a row per category with its progress; tapping it shows its dialogues. */
@@ -808,6 +811,7 @@ function langsHTML() {
 }
 function noticesHTML() {
   const ups = packUpdates(), out = [];
+  if (levelNoticeDue()) out.push(levelNoticeHTML());
   if (noVoice() && st.settings.audio && !(st.voiceHidden || {})[CODE]) out.push(`<div class="panel notice"><h3>🔇 Keine Stimme für ${esc(C.name)}</h3>
     <p class="muted">Hörübungen werden zu Leseübungen.${APP && voice.state !== "missing" ? " Tipp: „Speech Services by Google“ oder RHVoice." : ""}</p>
     ${APP ? `<button class="btn wide" data-act="installvoice">Stimme installieren</button>` : ""}
