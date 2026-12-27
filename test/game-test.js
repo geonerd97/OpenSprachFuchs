@@ -512,6 +512,29 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
   g.st.boostUntil = 0; g.ui.modal = "shop"; g.modalHTML(); g.ui.modal = null; g.resultHTML();
 }
 
+// Long-term milestones: steps in order, endless, paid once, never lost, and nothing paid for the past.
+{
+  const m = loadGame(), xp = m.MILES.find(x => x.id === "xp");
+  for (const x of m.MILES) {
+    const last = x.steps[x.steps.length - 1];
+    if (x.steps.some((s, i) => i && s <= x.steps[i - 1]) || last % x.every) fail("Meilenstein-Stufen passen nicht zusammen", x.id);
+    if (m.mileReached(x, x.steps[0] - 1) !== 0 || m.mileReached(x, x.steps[0]) !== x.steps[0]) fail("Erste Meilenstein-Stufe falsch", x.id);
+    if (m.mileReached(x, last + x.every) !== last + x.every || m.mileNext(x, last) !== last + x.every) fail("Meilenstein endet nach der letzten Stufe", x.id);
+  }
+  m.st.miles = undefined; m.st.xp = 30000;
+  if (m.checkMiles().length || m.st.miles.xp !== 25000) fail("Alter Spielstand bekommt Meilensteine nachträglich bezahlt", JSON.stringify(m.st.miles));
+  m.st.xp = 49999;
+  m.startLesson(0, 0); answerAll(m);
+  if (!m.result.miles.some(x => x.id === "xp") || m.st.miles.xp !== 50000 || m.result.gems < m.MILE_GEMS || !m.resultHTML().includes("50.000 XP")) fail("Meilenstein 50.000 XP fehlt im Ergebnis", JSON.stringify(m.result.miles));
+  if (m.checkMiles().length) fail("Meilenstein doppelt vergeben");
+  const older = m.fromSaved({ savedAt: 1, miles: { xp: 50000, days: 0 } }), newer = m.fromSaved({ savedAt: 2, miles: { xp: 5000, days: 100 } });
+  const both = m.mergeSaves(older, newer).miles;
+  if (both.xp !== 50000 || both.days !== 100) fail("Zusammenführen verliert Meilensteine", JSON.stringify(both));
+  m.st.xp = 0;
+  m.checkMiles();
+  if (m.st.miles.xp !== 50000 || xp.value() !== 0) fail("Erreichter Meilenstein geht verloren");
+  if (!m.statsHTML().includes("Meilensteine")) fail("Statistik ohne Meilensteine");
+}
 // The fox as avatar (avatar.js): the catalogue, try-on and buying in the shop, merging two saves, milestone gifts and
 // the parts as layers of every fox (on the path, cheering, sad).
 {

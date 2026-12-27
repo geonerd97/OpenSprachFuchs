@@ -406,6 +406,7 @@ function resultHTML() {
     ${r.freezeUsed ? `<p class="muted">🧊 ${r.freezeUsed === 1 ? "Ein Serienschutz hat" : r.freezeUsed + " Serienschutze haben"} deine Serie gerettet.</p>` : ""}
     ${r.quests && r.quests.length ? `<div class="rewards">${r.quests.map(m => `<span>${esc(m)}</span>`).join("")}</div>` : ""}
     ${r.badges && r.badges.length ? `<div class="badge-new">${r.badges.map(b => `<span>${b.em} Neues Abzeichen: ${esc(b.name)}</span>`).join("")}</div>` : ""}
+    ${r.miles && r.miles.length ? `<div class="badge-new">${r.miles.map(m => `<span>${m.em} Meilenstein: ${esc(m.text)} · +${MILE_GEMS} 💎</span>`).join("")}</div>` : ""}
     ${r.parts && r.parts.length ? `<div class="badge-new">${r.parts.map(it => `<span>🦊 Geschenk für deinen Fuchs: ${esc(it.name)} <button class="linkbtn" data-act="avshow" data-cat="${it.cat}">Anprobieren</button></span>`).join("")}</div>` : ""}
     ${memoryGrowHTML(r.memory)}
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}<span>+<span data-count="${r.xp}">${r.xp}</span></span></b></div>
@@ -451,6 +452,13 @@ function streakHTML() {
       ${pairs.length > shown.length ? `<p class="muted">und ${pairs.length - shown.length} weitere</p>` : ""}</div>` : ""}
     <button class="btn wide" id="contBtn" data-act="home">Weiter</button></div></div>`;
 }
+function milesHTML() {
+  return MILES.map(m => {
+    const v = m.value(), got = Math.max((st.miles || {})[m.id] || 0, mileReached(m, v)), next = mileNext(m, Math.max(v, got));
+    return `<div class="quest"><span>${m.em} ${esc(m.name)}<small class="mile-sub">${esc(m.unit)}${got ? ` · ✓&nbsp;${got.toLocaleString("de-DE")}` : ""}</small></span>
+      <small>${v.toLocaleString("de-DE")} / ${next.toLocaleString("de-DE")}</small><span class="meter"><i style="width:${Math.min(100, 100 * v / next)}%"></i></span></div>`;
+  }).join("");
+}
 function statsHTML() {
   const h = st.history || {}, days = [];
   for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayStr(d); days.push({ k, d, r: h[k] || { xp: 0, lessons: 0, right: 0, wrong: 0 } }); }
@@ -482,6 +490,7 @@ function statsHTML() {
       <div class="plot">${bars}</div><div class="xlabels" aria-hidden="true">${xl}</div><p class="chart-note" aria-live="polite">${label(sel)}</p></section>
     <section style="display:grid;gap:.8rem"><h2>Sprachen</h2><div class="langs">${langs}</div></section>
     <section class="panel"><h2>Themen in ${esc(C.name)}</h2>${unitsBlock}</section>
+    <section class="panel"><h2>Meilensteine</h2><p class="muted">Jede neue Stufe bringt ${MILE_GEMS} 💎.</p><div class="quests">${milesHTML()}</div></section>
     <section style="display:grid;gap:.8rem"><h2>Abzeichen (${Object.keys(st.badges || {}).length} von ${BADGES.length})</h2><div class="badges">${badges}</div></section></main>`;
 }
 function failHTML() {

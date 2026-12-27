@@ -438,11 +438,13 @@ function finish() {
     heartsGained = st.hearts - before;
   }
   const quests = claimQuests();
+  const miles = checkMiles(); // after the quests, their XP count too
+  gems += miles.length * MILE_GEMS; st.gems += miles.length * MILE_GEMS;
   const parts = checkAvatarMilestones(); // free parts for the fox (avatar.js), after the progress of this round counts
   save();
   const right = L.kind === "level" ? L.right : L.done, answered = right + L.mistakes;
   result = { xp, perfect, acc: Math.round(100 * right / Math.max(1, answered)), secs: Math.round((Date.now() - L.startedAt) / 1000),
-    streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, parts,
+    streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, miles, parts,
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
     level: L.kind === "level" ? { steps: L.steps, passed: L.step } : null,
     comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
