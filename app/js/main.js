@@ -73,7 +73,7 @@ function act(a, ds) {
     case "startmaster": ui.modal = null; startMaster(+ds.u); return;
     case "shop": ui.pop = null; ui.shopMsg = ""; ui.avMsg = ""; ui.avTry = null; ui.modal = null; ui.tab = "shop"; view = "home"; render(); window.scrollTo(0, 0); return;
     case "tab": ui.parentUntil = 0; if (ds.tab === "friends" && kidsFriendsOff()) return; ui.pop = null; ui.shopMsg = ""; ui.tab = ds.tab; if (ds.tab === "friends") loadFriends(); render(); scrollToCurrent(); return;
-    case "buy": if (buy(ds.id)) { sfx("win"); reportDay(); } render(); return;
+    case "buy": if (buy(ds.id)) { sfx("win"); reportDay(); fxSoon(() => boughtFx(ds.id)); } render(); return;
     // The fox's wardrobe (avatar.js, avatarShopHTML in views.js)
     case "avshow": ui.avCat = ds.cat; ui.avTry = null; ui.avMsg = ""; ui.modal = null; ui.tab = "shop"; view = "home"; render(); window.scrollTo(0, 0); return;
     case "avcat": ui.avCat = ds.cat; ui.avTry = null; ui.avMsg = ""; sfx("tap"); render(); return;
@@ -88,7 +88,7 @@ function act(a, ds) {
     case "avoff": wearPart(ds.cat, null); ui.avTry = null; ui.avMsg = ""; render(); return;
     case "avbuy": ui.buyId = ds.id; ui.modal = "buypart"; render(); return;
     case "doavbuy": { const it = avatarItem(ui.buyId); ui.modal = null;
-      if (it && buyPart(it.id)) { sfx("win"); ui.avTry = null; ui.avCat = it.cat; ui.avMsg = `${it.name} gehört jetzt deinem Fuchs.`; }
+      if (it && buyPart(it.id)) { sfx("win"); fxSoon(partFx); ui.avTry = null; ui.avCat = it.cat; ui.avMsg = `${it.name} gehört jetzt deinem Fuchs.`; }
       render(); return; }
     case "refill": startTraining(true, true); return;
     case "hearts": ui.pop = null; ui.modal = "hearts"; render(); return;
@@ -130,7 +130,7 @@ function act(a, ds) {
     case "acceptfriend": acceptFriend(ds.id, val("friendName")).then(() => { ui.modal = null; render(); }); return;
     case "renamefriend": renameFriend(ds.id, val("friendName")); ui.modal = null; render(); return;
     case "removefriend": removeFriend(ds.id).then(() => { ui.modal = null; render(); }); return;
-    case "gift": sendGift(ds.id); return;
+    case "gift": { const r = giftRect(ds.id); sendGift(ds.id).then(x => { if (x && x.status === 200) giftFx(r); }); return; }
     case "claimgifts": claimGifts(); return;
     case "openupdate": downloadUpdate(); return;
     case "updateinfo": ui.modal = "appupdate"; render(); return;
