@@ -535,6 +535,51 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
   if (m.st.miles.xp !== 50000 || xp.value() !== 0) fail("Erreichter Meilenstein geht verloren");
   if (!m.statsHTML().includes("Meilensteine")) fail("Statistik ohne Meilensteine");
 }
+// Badges: unique, none for a fresh player, each new one at its limit, and with the round that earns it.
+{
+  const day = (i, r = {}) => { const d = new Date(2026, 9, 1 + i); return [`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, Object.assign({ xp: 10, lessons: 1, right: 1, wrong: 0 }, r)]; };
+  const days = (n, r) => Object.fromEntries(Array.from({ length: n }, (_, i) => day(i, r)));
+  const hist = o => Object.fromEntries(Object.entries(o).map(([k, r]) => [k, Object.assign({ xp: 0, lessons: 1, right: 0, wrong: 0 }, r)]));
+  const b = loadGame(), C = b.COURSES, of = (list, v) => Object.fromEntries(list.map(x => [x.id, v]));
+  if (new Set(b.BADGES.map(x => x.id)).size !== b.BADGES.length || new Set(b.BADGES.map(x => x.name)).size !== b.BADGES.length) fail("Abzeichen doppelt");
+  const has = (id, state) => { b.st = b.fromSaved(state); return !!b.BADGES.find(x => x.id === id).test(); };
+  for (const x of b.BADGES) if (has(x.id, {})) fail("Abzeichen ohne Leistung", x.id);
+  const progress = (code, units) => ({ courses: { [code]: { progress: Object.fromEntries(units.map(u => [u.id, b.lessonsOf(u)])) } } });
+  const langs = n => ({ courses: Object.fromEntries(Object.keys(C).slice(0, n).map(c => [c, { progress: { [C[c].units[0].id]: 1 } }])) });
+  const words = n => ({ courses: { en: { progress: {}, srs: Object.fromEntries(Array.from({ length: n }, (_, i) => ["w:" + i, { box: 6, due: 0 }])) } } });
+  const a1 = C.en.units.filter(u => u.level === "A1"), signs = C.ru.units.filter(u => u.script);
+  const cases = [
+    ["rounds10", { history: days(1, { lessons: 9 }) }, { history: days(1, { lessons: 10 }) }],
+    ["perfect5", { history: days(2, { perfect: 4 }) }, { history: days(1, { perfect: 5 }) }],
+    ["reviews50", { history: days(2, { reviews: 49 }) }, { history: days(1, { reviews: 50 }) }],
+    ["listen25", { history: days(2, { listenRight: 24 }) }, { history: days(1, { listenRight: 25 }) }],
+    ["blitz25", { courses: { en: { progress: {}, blitzBest: 24 } } }, { courses: { en: { progress: {}, blitzBest: 25 } } }],
+    ["days100", { history: days(99) }, { history: days(100) }],
+    ["festive", { history: hist({ "2026-10-31": {}, "2026-12-24": {}, "2026-12-25": {}, "2026-11-11": { lessons: 0 } }) }, { history: hist({ "2026-10-31": {}, "2026-12-24": {}, "2027-02-14": {} }) }],
+    ["memory100", words(99), words(100)],
+    ["goldlevel", { courses: { en: { progress: {}, mastery: of(a1.slice(1), 3) } } }, { courses: { en: { progress: {}, mastery: of(a1, 3) } } }],
+    ["goldlevel", { courses: { ksh: { progress: {}, mastery: of(C.ksh.units, 3) } } }, { courses: { en: { progress: {}, mastery: of(a1, 3) } } }],
+    ["alltalks", { courses: { en: { progress: {}, dialogs: of(C.en.dialogs.slice(1), true) } } }, { courses: { en: { progress: {}, dialogs: of(C.en.dialogs, true) } } }],
+    ["polyglot6", langs(5), langs(6)],
+    ["script", progress("ru", signs.slice(1)), progress("ru", signs)],
+    ["dialect", progress("en", a1), progress("ksh", C.ksh.units.slice(0, 1))],
+    ["wardrobe10", { avatar: { owned: Array.from({ length: 9 }, (_, i) => "p" + i) } }, { avatar: { owned: Array.from({ length: 10 }, (_, i) => "p" + i) } }],
+  ];
+  for (const [id, not, yes] of cases) {
+    if (has(id, not)) fail("Abzeichen zu früh", id);
+    if (!has(id, yes)) fail("Abzeichen fehlt", id);
+  }
+  const RealDate = Date;
+  for (const [today, want] of [["2027-10-04T12:00:00", false], ["2027-10-05T12:00:00", true]]) {
+    global.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(today); } };
+    let got; try { got = has("year", { since: "2026-10-05" }); } finally { global.Date = RealDate; }
+    if (got !== want) fail("Abzeichen „Ein Jahr dabei“ am falschen Tag", today);
+  }
+  const n = loadGame(); n.setCourse("ksh"); n.st.course = "ksh";
+  n.startLesson(0, 0); answerAll(n);
+  if (!n.result.badges.some(x => x.id === "dialect") || !n.resultHTML().includes("Mundart")) fail("Abzeichen kommt nicht mit der Lektion, die es verdient");
+  if ((n.statsHTML().match(/class="bdg /g) || []).length !== n.BADGES.length) fail("Statistik zeigt nicht alle Abzeichen");
+}
 // The fox as avatar (avatar.js): the catalogue, try-on and buying in the shop, merging two saves, milestone gifts and
 // the parts as layers of every fox (on the path, cheering, sad).
 {

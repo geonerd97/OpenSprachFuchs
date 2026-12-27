@@ -421,10 +421,10 @@ function finish() {
   }
   st.bestStreak = Math.max(st.bestStreak || 0, st.streak);
   pruneHistory();
-  const fresh = checkBadges();
+  if (L.kind === "lesson") { const id = UNITS[L.unit].id; if (L.lesson === done(id)) { cs().progress[id] = done(id) + 1; ui.grown = { code: CODE, id: `${L.unit}-${L.lesson}` }; } }
+  const fresh = checkBadges(); // after the progress, so that a badge for a lesson or unit comes with it
   gems += fresh.length * 10;
   st.gems = (st.gems || 0) + gems;
-  if (L.kind === "lesson") { const id = UNITS[L.unit].id; if (L.lesson === done(id)) { cs().progress[id] = done(id) + 1; ui.grown = { code: CODE, id: `${L.unit}-${L.lesson}` }; } }
   if (bonusFirst) ui.grown = { code: CODE, id: `${L.unit}-b` }; // played on the path (motion.js)
   // Finishing the last unit of a level opens the next level's tab on the path.
   const nextUnit = UNITS[L.unit + 1];
