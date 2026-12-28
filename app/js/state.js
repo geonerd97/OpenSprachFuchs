@@ -274,6 +274,17 @@ function pruneHistory() {
 }
 const unitsDone = code => unitsFor(code).filter(u => done(u.id, code) >= lessonsOf(u)).length;
 const sureWords = code => Object.values((st.courses[code] || {}).srs || {}).filter(e => e.box >= 3).length;
+const sumCourses = f => Object.keys(st.courses || {}).reduce((a, c) => a + f(st.courses[c], c), 0);
+const learnedDays = () => Object.keys(st.history || {}).filter(learnedOn);
+const bestDay = key => Object.values(st.history || {}).reduce((a, r) => Math.max(a, r[key] || 0), 0);
+const mainCourses = () => Object.keys(COURSES).filter(c => COURSES[c].group === "main"); // dialects are much shorter
+const goldLevel = code => {
+  const m = (st.courses[code] || {}).mastery || {}, units = unitsFor(code).filter(u => !u.script);
+  return [...new Set(units.map(u => u.level))].some(l => units.filter(u => u.level === l).every(u => m[u.id] >= 3));
+};
+const allTalks = code => { const d = (st.courses[code] || {}).dialogs || {}, all = COURSES[code].dialogs; return all.length > 0 && all.every(x => d[x.id]); };
+const allSigns = code => { const units = unitsFor(code).filter(u => u.script); return units.length > 0 && units.every(u => done(u.id, code) >= lessonsOf(u)); };
+const fullYear = () => { const s = startDay(); return !!s && `${+s.slice(0, 4) + 1}${s.slice(4)}` <= dayStr(); };
 const BADGES = [
   { id: "first", em: "🎉", name: "Erste Lektion", desc: "Die erste Lektion geschafft.", test: () => st.lessons >= 1 },
   { id: "streak3", em: "🔥", name: "3 Tage am Stück", desc: "Drei Tage in Folge gelernt.", test: () => st.bestStreak >= 3 },
@@ -290,7 +301,25 @@ const BADGES = [
   { id: "placement", em: "🚀", name: "Überflieger", desc: "Einen Einstufungstest bestanden.", test: () => !!st.placementPassed },
   { id: "gold", em: "🥇", name: "Goldmeister", desc: "Eine Einheit auf Gold gemeistert.", test: () => Object.values(st.courses).some(c => Object.values(c.mastery || {}).some(v => v >= 3)) },
   { id: "talk", em: "💬", name: "Gesprächig", desc: "Ein Gespräch zu Ende geführt.", test: () => Object.values(st.courses).some(c => Object.keys(c.dialogs || {}).length > 0) },
+  { id: "rounds10", em: "🏃", name: "Dauerläufer", desc: "Zehn Runden an einem Tag abgeschlossen.", test: () => bestDay("lessons") >= 10 },
+  { id: "perfect5", em: "🎯", name: "Volltreffer", desc: "Fünf fehlerfreie Lektionen an einem Tag.", test: () => bestDay("perfect") >= 5 },
+  { id: "reviews50", em: "🧹", name: "Auffrischer", desc: "50 fällige Vokabeln an einem Tag wiederholt.", test: () => bestDay("reviews") >= 50 },
+  { id: "listen25", em: "👂", name: "Gutes Gehör", desc: "25 Hörübungen an einem Tag richtig.", test: () => bestDay("listenRight") >= 25 },
+  { id: "blitz25", em: "⏱️", name: "Blitzschnell", desc: "25 Punkte in einer Blitzrunde.", test: () => Object.values(st.courses).some(c => (c.blitzBest || 0) >= 25) },
+  { id: "days100", em: "🌳", name: "100 Lerntage", desc: "An 100 Tagen gelernt, Pausen sind erlaubt.", test: () => learnedDays().length >= 100 },
+  { id: "year", em: "🎂", name: "Ein Jahr dabei", desc: "Vor einem Jahr mit dem Lernen angefangen.", test: fullYear },
+  { id: "festive", em: "🎊", name: "Festtagsfuchs", desc: "An drei verschiedenen Festtagen gelernt.",
+    test: () => new Set(learnedDays().map(k => seasonOn(new Date(k + "T00:00:00"))).filter(Boolean)).size >= 3 },
+  { id: "memory100", em: "🐘", name: "Elefantengedächtnis", desc: "100 Vokabeln auf der höchsten Lernstufe.",
+    test: () => sumCourses(c => Object.values(c.srs || {}).filter(e => e.box >= SRS_DAYS.length - 1).length) >= 100 },
+  { id: "goldlevel", em: "🏆", name: "Goldene Stufe", desc: "Alle Einheiten einer Stufe auf Gold, in einer Hauptsprache.", test: () => mainCourses().some(goldLevel) },
+  { id: "alltalks", em: "🎭", name: "Redegewandt", desc: "Alle Gespräche einer Hauptsprache geführt.", test: () => mainCourses().some(allTalks) },
+  { id: "polyglot6", em: "🧳", name: "Weltenbummler", desc: "In sechs Sprachen eine Lektion geschafft.", test: () => Object.keys(st.courses).filter(c => courseDone(c) >= 1).length >= 6 },
+  { id: "script", em: "🔤", name: "Schriftkundig", desc: "Alle Schrift-Einheiten einer Sprache abgeschlossen.", test: () => Object.keys(COURSES).some(allSigns) },
+  { id: "dialect", em: "🥨", name: "Mundart", desc: "Eine Lektion in einem Dialekt geschafft.", test: () => Object.keys(COURSES).some(c => COURSES[c].group === "dialects" && courseDone(c) >= 1) },
+  { id: "wardrobe10", em: "👒", name: "Voller Kleiderschrank", desc: "Zehn Teile für den Fuchs gesammelt.", test: () => ((st.avatar || {}).owned || []).length >= 10 },
 ];
+/* Badges the progress already covers are noted without gems at the start and after signing in; finish() pays for new ones. */
 function checkBadges() {
   st.badges = st.badges || {};
   const fresh = BADGES.filter(b => !st.badges[b.id] && b.test());
@@ -302,7 +331,6 @@ function checkBadges() {
    drops later (words, reset), and merging two saves keeps the larger one. A series without an entry (older save, new
    series) is first brought up to date without a reward, otherwise all steps of the past would be paid out at once. */
 const MILE_GEMS = 25;
-const sumCourses = f => Object.keys(st.courses || {}).reduce((a, c) => a + f(st.courses[c], c), 0);
 const MILES = [
   { id: "xp", em: "⚡", name: "Erfahrung", unit: "XP", steps: [5000, 10000, 25000, 50000, 100000], every: 50000, value: () => st.xp || 0 },
   { id: "rounds", em: "🌲", name: "Ausdauer", unit: "Runden", steps: [100, 250, 500, 1000], every: 500, value: () => st.lessons || 0 },
