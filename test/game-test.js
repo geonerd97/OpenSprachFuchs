@@ -457,6 +457,39 @@ g.ui.modal = "resetcourse"; g.modalHTML(); g.ui.modal = "resetfrom"; g.ui.ru = 5
   g.resultHTML();
 }
 
+// "Finde die Paare": a wrong pair counts as one mistake per task, costs one heart, ends the combo and sends the word back.
+{
+  const hearts0 = g.st.hearts, on0 = g.st.settings.hearts, timer0 = global.setTimeout;
+  g.setCourse("fr"); g.st.course = "fr"; g.st.settings.hearts = true; g.st.hearts = 5;
+  g.startLesson(0, 0);
+  const ex = g.generate("match", { words: g.UNITS()[0].words, sentences: [], used: new Set(), prefer: new Set() });
+  g.L.queue = [ex]; g.nextExercise(); g.L.combo = 4;
+  const key = i => "w:" + ex.pairs[i].id;
+  g.srs()[key(0)] = { box: 3, due: 0 };
+  g.click("ml", { i: 0 }); g.click("mr", { i: 1 });
+  if (g.L.mistakes !== 1 || g.st.hearts !== 4 || g.L.combo !== 0 || g.srs()[key(0)].box !== 0) fail("Falsches Paar zählt nicht als Fehler", g.L.mistakes, g.st.hearts, g.L.combo);
+  g.click("ml", { i: 2 }); g.click("mr", { i: 1 });
+  if (g.L.mistakes !== 1 || g.st.hearts !== 4) fail("Zweites falsches Paar kostet noch einmal", g.L.mistakes, g.st.hearts);
+  global.setTimeout = f => { f(); return 0; };
+  ex.pairs.forEach((_, i) => { g.click("ml", { i }); g.click("mr", { i }); });
+  global.setTimeout = timer0;
+  if (!g.L.checked || !g.L.res.ok) fail("Paare lassen sich nach einem Fehler nicht lösen");
+  g.cont();
+  if (g.view !== "result" || g.result.perfect) fail("Lektion mit falschem Paar gilt als fehlerfrei", g.view);
+  g.st.settings.hearts = on0; g.st.hearts = hearts0;
+}
+// The pairs of one task never share a word or a meaning ("bonjour" = hallo and guten Morgen), in any language.
+for (const code of codes) {
+  g.setCourse(code); g.st.course = code;
+  const parts = s => s.split("/").map(p => g.norm(p.replace(/\(.*?\)/g, ""))).filter(Boolean);
+  for (const u of g.UNITS()) for (let k = 0; k < 5; k++) {
+    const ex = g.generate("match", { words: u.words, sentences: u.sentences, used: new Set(), prefer: new Set() });
+    if (ex.type !== "match") continue;
+    const t = ex.pairs.map(w => w.sign ? w.t : g.norm(w.t)), de = ex.pairs.flatMap(w => w.sign ? [w.de] : [...new Set(parts(w.de))]);
+    if (new Set(t).size !== t.length || new Set(de).size !== de.length) fail("Paare nicht eindeutig", code, u.id, t, de);
+  }
+}
+
 // Daily quests: three per day, paid out once when met, bonus chest after all three.
 {
   g.st.quests = null;
@@ -1265,6 +1298,11 @@ g.view = "home";
     // Play time: 15 minutes, 16 used → locked; parents give 30 minutes.
     g.kidsSet("limit", 15); g.kidsStore({ day: g.kidsUsed().day, ms: 16 * 60000, extraUntil: 0 });
     if (g.kidsLock() !== "time" || !g.kidsLockHTML("time").includes('data-act="kidsunlock"')) fail("Spielzeit sperrt nicht");
+    // The result and fail pages offer another round; when the time is up it leads to the lock screen instead.
+    for (const [a, v] of [["blitz", "result"], ["refill", "fail"], ["startmaster", "fail"]]) {
+      g.L = null; g.view = v; g.ui.modal = null; g.click(a, { u: 0 });
+      if (g.view !== "home" || g.L) fail("Neue Runde trotz abgelaufener Spielzeit", a, g.view);
+    }
     g.ui.parentUntil = 0; g.ui.modal = null; g.click("kidsunlock"); if (g.ui.modal !== "pin") fail("Freigeben ohne PIN");
     g.kidsCheckPin("1234"); if (g.kidsLock()) fail("Freigabe der Eltern wirkt nicht");
     g.kidsStore({ day: g.kidsUsed().day, ms: 0, extraUntil: 0 });

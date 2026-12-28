@@ -101,6 +101,14 @@ function distractWords(p, w, n, field) {
   }
   return out;
 }
+/* Two words that must not stand in the same "Finde die Paare": with a common form ("bonjour" for hallo and guten Morgen)
+   or meaning, a pair that is right in itself would count as wrong. */
+function pairClash(a, b) {
+  const forms = w => w.sign ? [w.t] : [w.t, ...w.alt].map(norm);
+  const meanings = w => w.sign ? [w.de] : w.de.split("/").map(p => norm(p.replace(/\(.*?\)/g, ""))).filter(Boolean);
+  const common = f => f(a).some(x => f(b).includes(x));
+  return common(forms) || common(meanings);
+}
 function makeTiles(text, field, p) {
   const toks = tokens(text), lower = new Set(toks.map(t => t.toLowerCase()));
   const src = p.sentences.concat(sample(ALL_SENTS, 12)).map(s => s[field]);
@@ -171,8 +179,12 @@ const GEN = {
   match: p => {
     const kinds = [p.words.filter(w => w.sign), plainWords(p.words)].filter(l => l.length >= 4);
     if (!kinds.length) return null;
-    const words = pick(kinds), ws = sample(words, Math.min(5, words.length));
-    return { type: "match", pairs: ws, key: "m" };
+    for (const words of shuffle(kinds)) {
+      const ws = [];
+      for (const w of shuffle(words)) if (ws.length < 5 && !ws.some(x => pairClash(x, w))) ws.push(w);
+      if (ws.length >= 4) return { type: "match", pairs: ws, key: "m" };
+    }
+    return null;
   },
 };
 /* ---------- Another script (pack format 3) ----------
