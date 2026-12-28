@@ -16,6 +16,9 @@ const KIDS_PROTECTED = new Set(["settings", "kidsettings", "managepacks", "reloa
 // Actions that need friends to be allowed.
 const KIDS_FRIENDS = new Set(["addfriend", "doaddfriend", "friend", "acceptfriend", "renamefriend", "removefriend", "gift", "claimgifts", "sharecode", "myqr"]);
 
+// Actions that start a round. The result and fail pages offer some of them, and those pages stay open when the time is up.
+const KIDS_ROUNDS = new Set(["start", "bonus", "train", "vocab", "blitz", "dialog", "review", "refill", "startmaster", "startplacement", "startleveltest"]);
+
 const kids = () => Object.assign({}, KIDS_DEF, st.kids || {});
 const kidsOn = () => !!(st.kids && st.kids.on && st.kids.pin);
 const kidsFriendsOff = () => kidsOn() && !kids().friends;
@@ -73,6 +76,7 @@ setInterval(() => {
 function kidsGuard(a, ds) {
   if (!kidsOn()) return false;
   if (KIDS_FRIENDS.has(a) && !kids().friends) return true;
+  if (KIDS_ROUNDS.has(a) && kidsLock()) { ui.modal = null; L = null; view = "home"; render(); return true; } // home shows the lock
   if (!KIDS_PROTECTED.has(a) || parentOk()) return false;
   ui.pinFor = { a, ds: Object.assign({}, ds), modal: ui.modal };
   ui.pinMsg = ""; ui.pinForgot = false; ui.modal = "pin"; render();

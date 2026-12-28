@@ -204,16 +204,19 @@ function act(a, ds) {
   }
 }
 function matchClick(side, i) {
-  const m = L.m; if (m.done.has(i)) return;
+  const m = L.m; if (m.done.has(i) || m.hit.has(i)) return;
   if (side === "r" && !listenPaused()) speak(L.cur.pairs[i].t);
   m[side] = m[side] === i ? null : i; m.flash = null; m.okFlash = null;
   if (m.l !== null && m.r !== null) {
     if (m.l === m.r) {
-      const k = m.l; m.okFlash = k; sfx("good"); m.l = m.r = null; render();
+      const k = m.l; m.okFlash = k; m.hit.add(k); sfx("good"); m.l = m.r = null; render();
       srsUpdate("w:" + L.cur.pairs[k].id, true);
       setTimeout(() => { if (!L || L.m !== m) return; m.done.add(k); m.okFlash = null; if (m.done.size === L.cur.pairs.length) { L.checked = true; L.res = { ok: true, given: "" }; L.reported = false; L.done++; L.right++; trackAnswer(L.cur, true); comboHit(L.cur); save(); } render(); }, 260);
       return;
     }
+    // Like any wrong answer, but only the first wrong pair of a task costs a heart and counts as a mistake.
+    if (!m.missed) { m.missed = true; L.mistakes++; trackAnswer(L.cur, false); if (L.kind === "lesson") loseHeart(); }
+    L.combo = 0; srsUpdate("w:" + L.cur.pairs[m.l].id, false); save();
     m.flash = { l: m.l, r: m.r }; sfx("bad"); m.l = m.r = null;
     setTimeout(() => { if (L && L.m === m) { m.flash = null; render(); } }, 450);
   } else sfx("tap");

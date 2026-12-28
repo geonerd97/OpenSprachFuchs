@@ -133,7 +133,7 @@ function nextExercise() {
   if (L.cur && L.cur.type === "dialog") startDialogTurns();
   if (L.cur && L.cur.type === "match") {
     const n = L.cur.pairs.length;
-    L.m = { left: shuffle([...Array(n).keys()]), right: shuffle([...Array(n).keys()]), done: new Set(), l: null, r: null, flash: null, okFlash: null };
+    L.m = { left: shuffle([...Array(n).keys()]), right: shuffle([...Array(n).keys()]), done: new Set(), hit: new Set(), missed: false, l: null, r: null, flash: null, okFlash: null };
   }
   if (L.cur && L.cur.type === "intro") { seenWords()[L.cur.item.id] = 1; L.checked = true; L.res = { ok: true, given: "" }; save(); }
   if (listenPaused() || noVoice()) L.cur = degradeAudio(L.cur);
