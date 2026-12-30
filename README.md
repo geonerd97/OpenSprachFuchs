@@ -19,6 +19,7 @@ OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duo
 ## Funktionen
 
 - **Lernweg** mit 100 Einheiten (1.000 Lektionen) pro Sprache: je 25 Einheiten in den Stufen A1, A2, B1 und B2 (je 10 Lektionen), wählbar über Reiter, dazu Tests zum Überspringen von Einheiten
+- **Bootsführerschein:** SBF Binnen und SBF See als eigene Kurse mit Lernkarten, allen amtlichen Prüfungsfragen ([ELWIS](https://www.elwis.de), Stand 1. August 2023) und Probeprüfungen, auch nur zum Auffrischen
 - **Einstufungstest** für jede Sprache: prüft Stufe für Stufe und empfiehlt, ab welcher du einsteigen kannst
 - **Übungen:**
   - Bilder und Paare zuordnen

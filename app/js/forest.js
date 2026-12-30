@@ -64,8 +64,8 @@ function trailHTML(u, ui_) {
   const kind = treeKind(ui_), d = done(u.id), ls = lessonsFor(u), n = ls.length;
   const bonusReady = d >= n, fin = bonusDone(u.id), bonusId = `${ui_}-b`, bk = bonusKind(ui_), info = GAME_INFO[bk];
   const items = ls.map((lesson, li) => ({ li, lesson, state: li > d ? "locked" : li === d ? "current" : "done" }));
-  items.push({ bonus: true, state: !bonusReady ? "locked" : fin ? "done" : "current" });
-  if (bonusReady && fin) items.push({ master: true, state: "open" });
+  if (!C.quiz) items.push({ bonus: true, state: !bonusReady ? "locked" : fin ? "done" : "current" });
+  if (bonusReady && (fin || C.quiz)) items.push({ master: true, state: "open" });
   let y = 0;
   const pts = items.map((it, i) => { const h = it.state === "current" ? TRAIL_CUR : TRAIL_ROW; const p = [TRAIL_X[Math.min(i, TRAIL_X.length - 1)], y + h / 2]; it.h = h; it.y = y; y += h; return p; });
   const H = y, cur = items.findIndex(it => it.state === "current");
@@ -111,7 +111,8 @@ function groveHTML(u, ui_) {
   const popLesson = ls.findIndex((_, li) => ui.pop === `${ui_}-${li}`);
   const pop = popLesson >= 0 ? `<div class="node-pop gpop" role="dialog">${lessonPopInner(ui_, popLesson, ls[popLesson], "done")}</div>`
     : ui.pop === bonusId ? `<div class="node-pop gpop" role="dialog"><h3>${info.em} ${bk === "story" ? esc(storyFor(u.id).title) : info.name}</h3><p>${info.desc}</p><button class="btn wide" data-act="bonus" data-u="${ui_}">Nochmal spielen</button></div>` : "";
-  return `<div class="grove">${trees}<button class="node gnode bonus-node done" data-act="node" data-id="${bonusId}" data-state="open" aria-label="${esc(u.title)}, Sonderstation, geschafft">${denSVG("done", 30, 34)}</button>
+  const den = C.quiz ? "" : `<button class="node gnode bonus-node done" data-act="node" data-id="${bonusId}" data-state="open" aria-label="${esc(u.title)}, Sonderstation, geschafft">${denSVG("done", 30, 34)}</button>`;
+  return `<div class="grove">${trees}${den}
     <button class="node mnode gmaster" style="--c:${c};--cd:${cd}" data-act="master" data-u="${ui_}" title="Einheit meistern: ${MEDAL_NAMES[t]} (freiwillig)" aria-label="${esc(u.title)}: ${MEDAL_NAMES[t]} ${m >= 3 ? "wiederholen" : "erreichen"}, freiwillig">${I.trophy(18)}</button></div>${pop}`;
 }
 function pathUnitsHTML() {
@@ -122,9 +123,9 @@ function pathUnitsHTML() {
     nth++;
     const open = unitUnlocked(ui_), d = done(u.id), n = lessonsOf(u), complete = open && unitComplete(ui_);
     const medal = masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : "";
-    const sign = `<div class="sign ${open ? "" : "locked"}"><div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} Wörter">Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2></div>
+    const sign = `<div class="sign ${open ? "" : "locked"}"><div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} ${C.quiz ? "Fragen" : "Wörter"}">Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2></div>
       <div class="sign-side">${medal}<small>${open ? `${Math.min(d, n)} von ${n}<br>Lektionen` : ""}</small>
-        ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">Wörter</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Test: Einheiten überspringen">Test</button>`}</div></div>`;
+        ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">${C.quiz ? "Fragen" : "Wörter"}</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Test: Einheiten überspringen">Test</button>`}</div></div>`;
     const body = !open ? `<div class="seeds" aria-hidden="true">${Array.from({ length: n }, () => seedSVG(26, 30)).join("")}</div>`
       : complete ? groveHTML(u, ui_) : trailHTML(u, ui_);
     return `<section class="unit ${open ? "" : "locked"} ${complete ? "complete" : ""}">${sign}${body}</section>`;
@@ -134,7 +135,7 @@ function pathUnitsHTML() {
 /* The word forest of a unit (tab "Üben"): one little tree per word, grown as far as the word sits in memory. */
 function wordForestHTML(mu, mi) {
   const kind = treeKind(mi);
-  return `<div class="wforest" role="img" aria-label="${mu.words.length} Wörter der Einheit nach Lernstand">${mu.words.map(w => `<i title="${esc(w.t)}">${wordTreeSVG(memLevel(w), kind)}</i>`).join("")}</div>`;
+  return `<div class="wforest" role="img" aria-label="${mu.words.length} ${C.quiz ? "Fragen" : "Wörter"} der Einheit nach Lernstand">${mu.words.map(w => `<i title="${esc(C.quiz ? quizPlain(w.de) : w.t)}">${wordTreeSVG(memLevel(w), kind)}</i>`).join("")}</div>`;
 }
 // All trees grown in the current course (one per finished lesson), by unit: the forest in the profile.
 function courseForestHTML() {

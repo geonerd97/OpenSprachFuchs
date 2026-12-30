@@ -31,7 +31,7 @@ const SCRIPT_LESSON = {
     plan: ["spell", "read", "hear", "type", "readRev", "spell", "match", "type", "read", "choice", "hear", "type"] },
 };
 const SCRIPT_PLAN = [SCRIPT_LESSON.signs, SCRIPT_LESSON.signs, SCRIPT_LESSON.read, SCRIPT_LESSON.read, SCRIPT_LESSON.read, SCRIPT_LESSON.final];
-const lessonsFor = u => u.script ? SCRIPT_PLAN : LESSONS;
+const lessonsFor = u => u.plan || (u.script ? SCRIPT_PLAN : LESSONS);
 const REFILL_PLAN = ["choice", "choiceRev", "listenWord", "pic", "type", "match", "choiceRev", "type"];
 const RIGHT_PER_HEART = 6; // practice rounds: +1 heart per 6 right answers
 const VOCAB_PLAN = ["choice", "choiceRev", "type", "match", "listenWord", "pic", "type", "choiceRev", "choice", "type", "listenWord", "match"];
@@ -72,9 +72,9 @@ const bare = w => w.replace(C.art, "");
 /* Text in the language for the page. Right-to-left languages get their own direction, otherwise full stops and word order
    end up on the wrong side of the German layout; for all others the text stays as it is. */
 const rtlAttr = () => C.rtl ? ` dir="rtl" lang="${esc(CODE)}"` : "";
-const tt = x => C.rtl ? `<bdi class="rtl"${rtlAttr()}>${esc(x)}</bdi>` : esc(x);
+const tt = x => C.quiz ? quizText(x) : C.rtl ? `<bdi class="rtl"${rtlAttr()}>${esc(x)}</bdi>` : esc(x);
 // For text that can be German or the language (answers, hints): the first letter decides.
-const mixed = x => C.rtl ? `<bdi dir="auto">${esc(x)}</bdi>` : esc(x);
+const mixed = x => C.quiz ? quizText(x) : C.rtl ? `<bdi dir="auto">${esc(x)}</bdi>` : esc(x);
 
 /* ---------- Exercise generators ---------- */
 // Each item comes once per round, the round's new words (p.focus) up to p.repeat times, taken in turns.

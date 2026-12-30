@@ -55,7 +55,7 @@ function enterLevel(last) {
 }
 const openThrough = last => UNITS.slice(0, last + 1).every((u, i) => unitComplete(i));
 
-const levelNoticeDue = () => UNITS.length > 0 && !cs().levelAsked && courseDone(CODE) === 0;
+const levelNoticeDue = () => !C.quiz && UNITS.length > 0 && !cs().levelAsked && courseDone(CODE) === 0;
 const levelNoticeHTML = () => `<div class="panel notice"><h3>🧭 Schon Vorkenntnisse?</h3>
   <p class="muted">Der Einstufungstest zeigt, ab welcher Stufe du in ${esc(C.name)} einsteigen kannst.</p>
   <button class="btn wide" data-act="leveltest">Einstufungstest</button>

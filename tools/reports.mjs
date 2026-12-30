@@ -43,7 +43,7 @@ const clip = (s, n = 300) => String(s || "").replace(/\s+/g, " ").trim().slice(0
 const INERT = { "`": "'", "|": "/", "<": "‹", ">": "›", "@": "＠", "#": "＃", "[": "［", "]": "］", "*": "∗", "_": "＿", "~": "～", "\\": "∖" };
 export const md = s => clip(s).replace(/[`|<>@#[\]*_~\\]/g, c => INERT[c]).replace(/:\/\//g, ":⁄⁄").replace(/\bwww\./gi, m => m.slice(0, 3) + "·");
 // The exercise types the app sends (ex.type in app/js/main.js "sendreport", generators in exercises.js); anything else is "?".
-export const TYPES = new Set(["choice", "choiceRev", "listenWord", "pic", "bank", "bankRev", "listen", "type", "typeSent", "gap", "match", "speak", "intro", "game", "dialog"]);
+export const TYPES = new Set(["choice", "choiceRev", "listenWord", "pic", "bank", "bankRev", "listen", "type", "typeSent", "gap", "match", "speak", "intro", "game", "dialog", "quiz"]);
 const type = t => (TYPES.has(t) ? t : "?");
 const DAY = d => (/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? d : "?");
 export function issueBody(list) {

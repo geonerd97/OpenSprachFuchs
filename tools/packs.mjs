@@ -20,7 +20,7 @@ const OUT = join(ROOT, "worker", "public", "packs");
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 const TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;  // BCP-47 tag as the app needs it: language, then region/variants
-export const GROUPS = ["main", "dialects"];
+export const GROUPS = ["main", "dialects", "knowledge"];
 // Fields from format 2 on (packs/README.md). Older apps (up to 0.1.6) know only format 1 and never see format-2 packs.
 const FORMAT2 = ["group", "noTyping", "noListen", "speech", "spellings"];
 // Format 3: languages in another script (field script, units that teach its signs). Apps up to 0.3.1 never see them.
@@ -37,12 +37,84 @@ const texts = v => (Array.isArray(v) ? v : [v]);
 const isText = v => typeof v === "string" && v.trim() !== "";
 const isTexts = v => isText(v) || (Array.isArray(v) && v.length > 0 && v.every(isText));
 
+/** Format 4, kind "knowledge": cards with checks and official questions instead of words and sentences. */
+function checkKnowledge(p, file) {
+  const errors = [], warnings = [], ids = new Set(), numbers = new Set();
+  const err = (where, msg) => errors.push(`${file}: ${where}: ${msg}`);
+  if (p.format !== 4) err("format", "muss bei kind \"knowledge\" 4 sein");
+  if (!/^[a-z]{2,3}$/.test(p.code || "")) err("code", "zwei oder drei Kleinbuchstaben");
+  else if (file !== p.code + ".json") err("code", `Dateiname muss ${p.code}.json sein`);
+  if (p.group !== "knowledge") err("group", "muss \"knowledge\" sein");
+  for (const k of ["name", "short", "voice", "note", "source"]) if (!isText(p[k])) err(k, "fehlt");
+  if (!HEX.test(p.color || "")) err("color", "Farbe als #RRGGBB");
+  const stages = p.stages && typeof p.stages === "object" ? p.stages : {}, pics = p.pics || {};
+  if (!Object.keys(stages).length || !Object.values(stages).every(isText)) err("stages", "Objekt Kürzel → Name fehlt");
+  for (const [k, v] of Object.entries(pics)) if (!/^data:image\/(webp|png|jpeg|gif);base64,[A-Za-z0-9+/=]+$/.test(v)) err(`pics ${k}`, "muss ein Bild als data:-URI sein");
+  const uniq = (id, where) => { if (ids.has(id)) err(where, `ID ${id} doppelt`); ids.add(id); };
+  const pic = (x, where) => {
+    for (const k of x.pic === undefined ? [] : [].concat(x.pic)) if (!pics[k]) err(where, `Bild ${k} fehlt in pics`);
+    for (const t of [x.q, ...(Array.isArray(x.a) ? x.a : [])]) for (const m of String(t || "").matchAll(/⟦([^|⟧]*)/g)) if (!pics[m[1]]) err(where, `Bild ${m[1]} fehlt in pics`);
+  };
+  const answers = (a, n, where) => {
+    if (!Array.isArray(a) || !n.includes(a.length) || !a.every(isText)) err(where, `braucht ${n.join(" oder ")} Antworten (die erste ist richtig)`);
+    else if (new Set(a).size !== a.length) err(where, "zwei gleiche Antworten");
+  };
+  if (!Array.isArray(p.units) || !p.units.length) { err("units", "keine Einheiten"); return { errors, warnings }; }
+  for (const [i, u] of p.units.entries()) {
+    const at = `Einheit ${i + 1} (${u.id})`;
+    if (!/^[a-z0-9-]+$/.test(u.id || "")) err(at, "id nur aus a-z, 0-9 und -");
+    uniq("u:" + u.id, at);
+    for (const k of ["title", "desc"]) if (!isText(u[k])) err(at, `${k} fehlt`);
+    if (!stages[u.level]) err(at, "level muss in stages stehen");
+    if (!Array.isArray(u.colors) || u.colors.length !== 2 || !u.colors.every(c => HEX.test(c))) err(at, "colors: zwei Farben #RRGGBB");
+    if (!Array.isArray(u.cards) || !u.cards.length) err(at, "braucht mindestens eine Karte");
+    if (!Array.isArray(u.questions) || u.questions.length < 4) err(at, "braucht mindestens 4 Prüfungsfragen");
+    for (const c of u.cards || []) {
+      const cat = `${at}, Karte ${c.id}`;
+      if (!new RegExp(`^${u.id}\\.k\\d+$`).test(c.id || "")) err(cat, `id muss ${u.id}.kNN sein`);
+      uniq(c.id, cat); pic(c, cat);
+      if (!isText(c.title)) err(cat, "title fehlt");
+      if (!isText(c.text) && !(Array.isArray(c.points) && c.points.length)) err(cat, "braucht text oder points");
+      if (c.points !== undefined && (!Array.isArray(c.points) || !c.points.every(isText))) err(cat, "points muss eine Liste von Texten sein");
+      if (!Array.isArray(c.checks) || !c.checks.length) { err(cat, "braucht mindestens eine Verständnisfrage (checks)"); continue; }
+      for (const q of c.checks) {
+        if (!new RegExp(`^${c.id.replace(".", "\\.")}\\.\\d+$`).test(q.id || "")) err(cat, `Verständnisfrage: id muss ${c.id}.N sein`);
+        uniq(q.id, cat); pic(q, cat);
+        if (!isText(q.q)) err(cat, "Verständnisfrage ohne q");
+        answers(q.a, [2, 3, 4], `${cat}, Frage ${q.id}`);
+      }
+    }
+    const cards = new Set((u.cards || []).map(c => c.id));
+    for (const q of u.questions || []) {
+      const qat = `${at}, Frage ${q.id}`;
+      if (!new RegExp(`^${u.id}\\.q\\d+$`).test(q.id || "")) err(qat, `id muss ${u.id}.qNNN sein`);
+      uniq(q.id, qat); pic(q, qat);
+      if (!isText(q.q)) err(qat, "q fehlt");
+      answers(q.a, [4], qat);
+      if (!Number.isInteger(q.no) || q.no < 1) err(qat, "no (Nummer im amtlichen Katalog) fehlt");
+      else if (numbers.has(q.no)) err(qat, `Nummer ${q.no} doppelt`);
+      numbers.add(q.no);
+      if (!cards.has(q.card)) err(qat, "card muss eine Karte der Einheit sein");
+    }
+  }
+  for (const x of p.exams || []) {
+    const at = `Probeprüfung ${x.id}`;
+    if (!/^[a-z0-9-]+$/.test(x.id || "") || !isText(x.name)) err(at, "id und name fehlen");
+    if (!Array.isArray(x.parts) || !x.parts.length) { err(at, "parts fehlt"); continue; }
+    for (const t of x.parts) if ([...numbers].filter(n => n >= t.from && n <= t.to).length < t.n) err(at, `zu wenig Fragen von ${t.from} bis ${t.to}`);
+    const need = (v, n) => Number.isInteger(v) && v > 0 && v <= n;
+    if (x.pass !== undefined ? !need(x.pass, x.parts.reduce((a, t) => a + t.n, 0)) : !x.parts.every(t => isText(t.name) && need(t.pass, t.n))) err(at, "pass (nötige richtige Antworten) falsch, für die ganze Prüfung oder mit name für jeden Teil");
+  }
+  return { errors, warnings };
+}
+
 /** Returns { errors, warnings } for one pack. */
 export function checkPack(pack, file) {
+  if (pack.kind === "knowledge") return checkKnowledge(pack, file);
   const errors = [], warnings = [];
   const err = (where, msg) => errors.push(`${file}: ${where}: ${msg}`);
   const warn = (where, msg) => warnings.push(`${file}: ${where}: ${msg}`);
-  if (![1, 2, 3].includes(pack.format)) err("format", "muss 1, 2 oder 3 sein");
+  if (![1, 2, 3].includes(pack.format)) err("format", "muss 1, 2 oder 3 sein (4 nur mit kind \"knowledge\")");
   if (pack.script !== undefined) {
     const s = pack.script || {};
     if (pack.format !== 3) err("script", "gibt es erst ab \"format\": 3");
@@ -134,6 +206,7 @@ export function checkPack(pack, file) {
 /** The house format: readable diffs, one word, sentence or dialogue line per line. */
 export function formatPack(p) {
   const j = v => JSON.stringify(v);
+  if (p.kind === "knowledge") return formatKnowledge(p, j);
   const head = ["format", "code", "name", "short", "voice", ...FORMAT2, "script", "color", "note", "articles", "gapSkip"]
     .filter(k => p[k] !== undefined || !(FORMAT2.includes(k) || k === "script")).map(k => `  ${j(k)}: ${j(p[k])}`);
   const obj = (name, o) => `  ${j(name)}: {\n${Object.entries(o || {}).map(([k, v]) => `    ${j(k)}: ${j(v)}`).join(",\n")}\n  }`;
@@ -148,6 +221,14 @@ export function formatPack(p) {
   const stories = p.stories ? `,\n  "stories": [\n${p.stories.map(story).join(",\n")}\n  ]` : "";
   const groups = p.dialogGroups ? `  "dialogGroups": {\n${Object.entries(p.dialogGroups).map(([k, v]) => `    ${j(k)}: ${j(v)}`).join(",\n")}\n  },\n` : "";
   return `{\n${head.join(",\n")},\n${gloss},\n  "units": [\n${p.units.map(unit).join(",\n")}\n  ],\n${groups}  "dialogs": [\n${(p.dialogs || []).map(dialog).join(",\n")}\n  ]${stories}\n}\n`;
+}
+
+function formatKnowledge(p, j) {
+  const head = Object.keys(p).filter(k => k !== "units" && k !== "pics").map(k => `  ${j(k)}: ${j(p[k])},`).join("\n");
+  const card = c => { const { checks, ...rest } = c; return `        ${j(rest).slice(0, -1)}, "checks": [\n${checks.map(q => `          ${j(q)}`).join(",\n")} ]}`; };
+  const unit = u => `    {\n      "id": ${j(u.id)}, "title": ${j(u.title)}, "level": ${j(u.level)}, "colors": ${j(u.colors)},\n      "desc": ${j(u.desc)},\n`
+    + `      "cards": [\n${u.cards.map(card).join(",\n")}\n      ],\n      "questions": [\n${u.questions.map(q => `        ${j(q)}`).join(",\n")}\n      ]\n    }`;
+  return `{\n${head}\n  "units": [\n${p.units.map(unit).join(",\n")}\n  ],\n  "pics": {\n${Object.entries(p.pics || {}).map(([k, v]) => `    ${j(k)}: ${j(v)}`).join(",\n")}\n  }\n}\n`;
 }
 
 function checkAll() {
@@ -168,7 +249,7 @@ function checkAll() {
 /** The index entry of one pack (body = the pack as served). */
 export function indexEntry(p, body) {
   return { code: p.code, name: p.name, short: p.short, color: p.color, note: p.note, group: groupOf(p), format: p.format,
-    units: p.units.length, words: p.units.reduce((a, u) => a + u.words.length, 0),
+    units: p.units.length, words: p.units.reduce((a, u) => a + (u.words || u.questions).length, 0),
     size: Buffer.byteLength(body), sha256: createHash("sha256").update(body).digest("hex") };
 }
 /** index.json: format-1 packs in `packs` (the only list apps up to 0.1.6 read), later formats in `packs2`. */

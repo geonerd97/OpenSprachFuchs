@@ -114,7 +114,7 @@ function lessonFx(before) {
   const heart = app.querySelector(".l-top .stat.heart"), hearts = heart ? parseInt(heart.textContent, 10) : NaN;
   if (sameRound && hearts < seen.hearts) { shakeFx(heart); floatText(heart.getBoundingClientRect(), "💔", { down: true }); }
 
-  if (ex && answered && L.res && !["intro", "match", "dialog", "game"].includes(ex.type)) answerFx(ex, L.res.ok);
+  if (ex && answered && L.res && !["intro", "card", "match", "dialog", "game"].includes(ex.type)) answerFx(ex, L.res.ok);
   if (ex && answered && ["match", "dialog", "game"].includes(ex.type)) burst(app.querySelector(".l-foot .ico") || app.querySelector(".l-foot"), 12);
 
   const msgs = [...app.querySelectorAll(".msg")];
@@ -128,7 +128,7 @@ function lessonFx(before) {
   Object.assign(seen, { round: L, ex, checked: L.checked, pct, hearts, msgs: msgs.length, wrong: wrong.map(e => e.dataset.i), game: g && gameState(g) });
 }
 function answerFx(ex, ok) {
-  const at = ex.type === "choice" || ex.type === "pic" ? app.querySelector(ok ? ".choice.right, .pic.right" : ".choice.wrong, .pic.wrong")
+  const at = ex.type === "choice" || ex.type === "pic" || ex.type === "quiz" ? app.querySelector(ok ? ".choice.right, .pic.right" : ".choice.wrong, .pic.wrong")
     : app.querySelector(ex.type === "gap" ? ".slot" : ex.type === "type" ? "textarea.type" : ".answer");
   if (!ok) { shakeFx(at); return; }
   if (ex.type === "bank" || ex.type === "listen") app.querySelectorAll(".answer .tile").forEach((e, i) => liftFx(e, i * 35));

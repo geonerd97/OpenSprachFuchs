@@ -12,22 +12,35 @@ const list = v => Array.isArray(v) ? v : [v];
 /* Format 2 (packs/README.md) adds dialects: group, noTyping, noListen, speech (another tag for the speech output),
    spellings (the alternatives in t are spellings) and tr (a transcription under the text).
    Format 3 adds languages in another script: script (name, keys, fold), units with script: true that teach the signs,
-   and sign on the words of such a unit. */
-const PACK_FORMAT = 3;
-const PACK_GROUPS = [{ id: "main", title: "Sprachen" }, { id: "dialects", title: "Dialekte" }];
+   and sign on the words of such a unit.
+   Format 4 adds packs that teach a subject instead of a language (kind "knowledge", quiz.js). */
+const PACK_FORMAT = 4;
+const PACK_GROUPS = [{ id: "main", title: "Sprachen" }, { id: "dialects", title: "Dialekte" }, { id: "knowledge", title: "Wissen" }];
 const groupOf = p => PACK_GROUPS.some(g => g.id === p.group) ? p.group : "main";
 /** Index entries (or courses) sorted into PACK_GROUPS; groups without packs are left out. */
 const packGroups = entries => PACK_GROUPS.map(g => Object.assign({}, g, { packs: entries.filter(p => groupOf(p) === g.id) })).filter(g => g.packs.length);
 // Languages written from right to left; the pack needs no field for it, its voice tag says enough.
 const RTL_LANGS = ["ar", "he", "fa", "ur"];
+/* The lessons of a knowledge unit, each with the indexes of its cards or official questions: first the cards in
+   portions, then all questions. Fixed by the pack, because progress counts lessons. */
+const QUIZ_CARDS = 4, QUIZ_QUESTIONS = 10;
+function quizPlan(u) {
+  const parts = (n, size) => { const k = Math.ceil(n / size), all = [...Array(n).keys()]; return Array.from({ length: k }, (_, i) => all.slice(Math.round(i * n / k), Math.round((i + 1) * n / k))); };
+  return [...parts(u.cards.length, QUIZ_CARDS).map(cards => ({ name: "Lernen", cards })),
+    ...parts(u.questions.length, QUIZ_QUESTIONS).map(questions => ({ name: "Prüfungsfragen", questions }))];
+}
+const quizUnit = u => Object.assign({}, u, { plan: quizPlan(u), sentences: [],
+  words: u.questions.map(q => ({ id: q.id, t: q.a[0], de: q.q, a: q.a, no: q.no || 0, pic: q.pic || "", card: q.card || "" })) });
 function courseFromPack(p) {
+  const quiz = p.kind === "knowledge";
   return { code: p.short, name: p.name, rtl: RTL_LANGS.includes(String(p.voice).split("-")[0]), voice: p.voice, speech: p.speech || p.voice, c: p.color, note: p.note, art: new RegExp(p.articles || "(?!)", "i"),
-    script: p.script || null, group: groupOf(p), noTyping: !!p.noTyping, noListen: !!p.noListen, spellings: !!p.spellings,
-    skip: p.gapSkip || [], gloss: p.glossary || {}, glossDe: p.glossaryDe || {}, units: p.units, dialogs: p.dialogs || [], dialogGroups: p.dialogGroups || {}, stories: p.stories || [] };
+    script: p.script || null, group: groupOf(p), noTyping: quiz || !!p.noTyping, noListen: quiz || !!p.noListen, spellings: !!p.spellings,
+    quiz, stages: p.stages || {}, exams: p.exams || [], pics: p.pics || {}, source: p.source || "",
+    skip: p.gapSkip || [], gloss: p.glossary || {}, glossDe: p.glossaryDe || {}, units: quiz ? p.units.map(quizUnit) : p.units, dialogs: p.dialogs || [], dialogGroups: p.dialogGroups || {}, stories: p.stories || [] };
 }
 function validPack(p) {
   return p && Number.isInteger(p.format) && p.format >= 1 && p.format <= PACK_FORMAT && /^[a-z]{2,3}$/.test(p.code) && Array.isArray(p.units) && p.units.length > 0
-    && p.units.every(u => u.id && Array.isArray(u.words) && Array.isArray(u.sentences));
+    && p.units.every(u => u.id && (p.kind === "knowledge" ? Array.isArray(u.cards) && Array.isArray(u.questions) : Array.isArray(u.words) && Array.isArray(u.sentences)));
 }
 function storePacks() {
   try { localStorage.setItem(PACKS_KEY, JSON.stringify(PACK_SHA)); } catch (e) {}
@@ -96,7 +109,7 @@ async function downloadPack(code) {
     if (!entry || !r.ok) throw new Error("pack");
     const text = await r.text();
     if (!entry.sha256 || (await sha256Hex(text)) !== entry.sha256) {
-      packs.busy = ""; packs.error = "Das Sprachpaket kam nicht vollständig oder nicht in der neuesten Fassung an und wurde nicht installiert. Bitte versuch es in ein paar Minuten noch einmal.";
+      packs.busy = ""; packs.error = "Das Paket kam nicht vollständig oder nicht in der neuesten Fassung an und wurde nicht installiert. Bitte versuch es in ein paar Minuten noch einmal.";
       render(); return;
     }
     if (!installPack(text, entry.sha256)) throw new Error("pack");
@@ -112,7 +125,7 @@ async function checkPackUpdates() {
   try { await fetchPackIndex(); } catch (e) { return; }
   // A language the saved progress uses but this device lacks (e.g. after signing in with a key) is fetched right away.
   // (Progress is checked on the saved values: courseDone() counts only units of installed packs and is 0 here.)
-  const used = code => code === st.course || Object.values((st.courses[code] || {}).progress || {}).some(v => v > 0);
+  const used = code => code === st.course || !!(st.courses[code] || {}).mode || Object.values((st.courses[code] || {}).progress || {}).some(v => v > 0);
   for (const code of Object.keys(st.courses)) if (!COURSES[code] && PACK_INDEX.packs.some(p => p.code === code) && used(code)) await downloadPack(code);
   if (view === "home" && !ui.modal) render();
 }
@@ -131,13 +144,14 @@ function addHint(map, key, value) {
 }
 const unitsFor = code => (COURSES[code] && COURSES[code].units) || [];
 const EMPTY_COURSE = { code: "", name: "", voice: "de-DE", speech: "de-DE", c: "#2456E8", note: "", rtl: false, art: /(?!)/, script: null, group: "main", noTyping: false, noListen: false, spellings: false,
-  skip: [], gloss: {}, glossDe: {}, units: [], dialogs: [], stories: [] };
+  quiz: false, stages: {}, exams: [], pics: {}, source: "", skip: [], gloss: {}, glossDe: {}, units: [], dialogs: [], stories: [] };
 
 let C = EMPTY_COURSE, CODE = "", UNITS = [], ALL_WORDS = [], ALL_SENTS = [], KEY_UNIT = {}, SIGNS = [], SAY = {};
 function setCourse(code) {
   if (!COURSES[code]) code = Object.keys(COURSES)[0] || "";
   CODE = code; C = COURSES[code] || EMPTY_COURSE;
-  UNITS = C.units.map(u => ({ id: u.id, title: u.title, level: u.level, desc: u.desc, c: u.colors, script: !!u.script,
+  UNITS = C.quiz ? C.units.map(u => Object.assign({ c: u.colors, script: false }, u, { words: u.words.map(w => Object.assign({ alt: [], tr: "", sign: null }, w)) }))
+    : C.units.map(u => ({ id: u.id, title: u.title, level: u.level, desc: u.desc, c: u.colors, script: !!u.script,
     words: u.words.map(w => ({ id: w.id, t: list(w.t)[0], alt: list(w.t).slice(1), de: w.de, pic: w.pic || "", tr: w.tr || "", sign: w.sign || null })),
     sentences: u.sentences.map(s => ({ id: s.id, t: list(s.t)[0], tAlt: list(s.t).slice(1), de: list(s.de)[0], deAlt: list(s.de).slice(1), tr: s.tr || "" })) }));
   ALL_WORDS = UNITS.flatMap(u => u.words); ALL_SENTS = UNITS.flatMap(u => u.sentences);
@@ -145,7 +159,7 @@ function setCourse(code) {
   for (const w of SIGNS) SAY[w.t] = w.sign.say || w.sign.char;
   // Tap hints: target-language words to German and back, from the vocabulary plus the pack's glossary.
   HINT_T = {}; HINT_DE = {};
-  for (const w of ALL_WORDS) {
+  if (!C.quiz) for (const w of ALL_WORDS) {
     if (w.sign) continue;
     for (const f of [w.t, ...w.alt]) { addHint(HINT_T, f, w.de); addHint(HINT_T, f.replace(C.art, ""), w.de); }
     for (const part of w.de.split("/")) {
@@ -167,5 +181,5 @@ function setCourse(code) {
   for (const [k, v] of Object.entries(back)) if (!HINT_DE[k]) HINT_DE[k] = v;
   for (const [k, v] of Object.entries(C.glossDe)) { delete HINT_DE[cleanKey(k)]; addHint(HINT_DE, k, v); }
   KEY_UNIT = {};
-  for (const u of UNITS) for (const x of [...u.words.map(w => "w:" + w.id), ...u.sentences.map(z => "s:" + z.id)]) KEY_UNIT[x] = u.id;
+  for (const u of UNITS) for (const x of [...u.words.map(w => "w:" + w.id), ...u.sentences.map(z => "s:" + z.id), ...(u.cards || []).flatMap(k => k.checks.map(c => "c:" + c.id))]) KEY_UNIT[x] = u.id;
 }

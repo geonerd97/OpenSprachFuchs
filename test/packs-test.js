@@ -91,7 +91,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
   const ksh = dialect(), kshText = JSON.stringify(ksh);
   const kshEntry = P.indexEntry(ksh, kshText);
   const index = P.makeIndex([P.indexEntry(en, JSON.stringify(en)), kshEntry]);
-  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 4 }));
+  index.packs2.push(Object.assign({}, kshEntry, { code: "zzz", name: "Zukunft", format: 5 }));
   // The index names the checksum of the text served, as tools/packs.mjs does (`listed`: the text the index was made from).
   const sha = t => require("crypto").createHash("sha256").update(t).digest("hex");
   const serve = (pack, listed = pack) => async u => {

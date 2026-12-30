@@ -133,7 +133,7 @@ const cs = (code = CODE) => st.courses[code] || (st.courses[code] = { progress: 
 // Lessons per unit: 10 everywhere (4 before 2026-10-26 and since then 7 in A1, 4 elsewhere; see migrateLessons).
 // Units that teach the signs of another script are shorter.
 const SCRIPT_LESSONS = 6;
-const lessonsOf = u => !u ? 0 : u.script ? SCRIPT_LESSONS : LESSONS_PER_UNIT;
+const lessonsOf = u => !u ? 0 : u.plan ? u.plan.length : u.script ? SCRIPT_LESSONS : LESSONS_PER_UNIT;
 const lessonsTotal = code => unitsFor(code).reduce((a, u) => a + lessonsOf(u), 0);
 /* Saves from before the longer units: a unit whose lessons were all done under the old count stays finished
    (and its bonus station stays as it was), so nobody loses progress or finds the next unit locked again.
@@ -223,15 +223,18 @@ function loseHeart() {
 const done = (id, code) => cs(code).progress[id] || 0;
 // A unit opens when the one before is finished; one that was already started stays open (e.g. after the path was re-sorted).
 // A unit is complete with all its lessons and its bonus station (games.js); only then the next one opens.
-const unitComplete = i => done(UNITS[i].id) >= lessonsOf(UNITS[i]) && bonusDone(UNITS[i].id);
-const unitUnlocked = i => i === 0 || unitComplete(i - 1) || done(UNITS[i].id) > 0;
+const unitComplete = i => done(UNITS[i].id) >= lessonsOf(UNITS[i]) && (C.quiz || bonusDone(UNITS[i].id));
+const unitUnlocked = i => i === 0 || refreshing() || unitComplete(i - 1) || done(UNITS[i].id) > 0;
 /* Levels (GER/CEFR): the path is shown one level at a time, picked in the tabs above it. */
 const LEVEL_NAMES = { A1: "Einstieg", A2: "Grundlagen", B1: "Mittelstufe", B2: "Erweitert", C1: "Fachkundig", C2: "Profi" };
+// Knowledge packs name their own stages.
+const levelName = l => C.stages[l] || LEVEL_NAMES[l] || l;
 const levelsOf = () => [...new Set(UNITS.map(u => u.level))];
 // The level to show: the one picked in the tabs, otherwise the level of the first unfinished, open unit.
 function shownLevel() {
   const levels = levelsOf();
   if (ui.level && levels.includes(ui.level)) return ui.level;
+  if (refreshing()) return levels[0];
   const i = UNITS.findIndex((u, k) => unitUnlocked(k) && !unitComplete(k));
   return i >= 0 ? UNITS[i].level : levels[levels.length - 1] || "A1";
 }
@@ -248,7 +251,7 @@ function srsUpdate(key, ok) {
   e.due = now + (ok ? SRS_DAYS[e.box] * 864e5 : 0);
   all[key] = e;
 }
-const openUnits = () => UNITS.filter((u, i) => unitUnlocked(i) && (done(u.id) > 0 || i === 0));
+const openUnits = () => UNITS.filter((u, i) => unitUnlocked(i) && (refreshing() || done(u.id) > 0 || i === 0));
 function dueWords() { const all = srs(), now = Date.now(); return openUnits().flatMap(u => u.words).filter(w => { const e = all["w:" + w.id]; return e && e.due <= now; }); }
 /* Statistics: one record per day (all courses) and right/wrong counts per unit (per course). */
 function dayRec(d = dayStr()) { const h = st.history || (st.history = {}); return h[d] || (h[d] = { xp: 0, lessons: 0, right: 0, wrong: 0 }); }
@@ -274,6 +277,11 @@ function pruneHistory() {
 }
 const unitsDone = code => unitsFor(code).filter(u => done(u.id, code) >= lessonsOf(u)).length;
 const sureWords = code => Object.values((st.courses[code] || {}).srs || {}).filter(e => e.box >= 3).length;
+// Knowledge packs count for rounds, days and XP, but not where words or languages are counted. st.courses[code].quiz
+// remembers it for courses whose pack is not on this device.
+const isLanguage = code => !((COURSES[code] || {}).quiz || (st.courses[code] || {}).quiz);
+const languages = () => Object.keys(COURSES).filter(isLanguage);
+const sumWords = f => Object.keys(st.courses || {}).filter(isLanguage).reduce((a, c) => a + f(st.courses[c], c), 0);
 const sumCourses = f => Object.keys(st.courses || {}).reduce((a, c) => a + f(st.courses[c], c), 0);
 const learnedDays = () => Object.keys(st.history || {}).filter(learnedOn);
 const bestDay = key => Object.values(st.history || {}).reduce((a, r) => Math.max(a, r[key] || 0), 0);
@@ -292,12 +300,12 @@ const BADGES = [
   { id: "streak30", em: "🏅", name: "30-Tage-Serie", desc: "Einen Monat lang jeden Tag gelernt.", test: () => st.bestStreak >= 30 },
   { id: "unit1", em: "🏁", name: "Erste Einheit", desc: "Eine Einheit komplett abgeschlossen.", test: () => Object.keys(COURSES).some(c => unitsDone(c) >= 1) },
   { id: "a1", em: "🎓", name: "A1 geschafft", desc: "Alle A1-Einheiten einer Sprache abgeschlossen.",
-    test: () => Object.keys(COURSES).some(c => unitsFor(c).filter(u => u.level === "A1").every(u => done(u.id, c) >= lessonsOf(u))) },
+    test: () => languages().some(c => unitsFor(c).filter(u => u.level === "A1").every(u => done(u.id, c) >= lessonsOf(u))) },
   { id: "perfect10", em: "💎", name: "Zehnmal fehlerfrei", desc: "Zehn Lektionen ohne einen Fehler.", test: () => (st.perfect || 0) >= 10 },
   { id: "xp500", em: "⚡", name: "500 XP", desc: "500 Erfahrungspunkte gesammelt.", test: () => st.xp >= 500 },
   { id: "xp2000", em: "⚡", name: "2.000 XP", desc: "2.000 Erfahrungspunkte gesammelt.", test: () => st.xp >= 2000 },
-  { id: "words50", em: "📚", name: "50 Wörter sicher", desc: "50 Vokabeln auf Lernstufe 3 oder höher.", test: () => Object.keys(COURSES).reduce((a, c) => a + sureWords(c), 0) >= 50 },
-  { id: "polyglot", em: "🌍", name: "Sprachentdecker", desc: "In drei Sprachen eine Lektion geschafft.", test: () => Object.keys(st.courses).filter(c => courseDone(c) >= 1).length >= 3 },
+  { id: "words50", em: "📚", name: "50 Wörter sicher", desc: "50 Vokabeln auf Lernstufe 3 oder höher.", test: () => languages().reduce((a, c) => a + sureWords(c), 0) >= 50 },
+  { id: "polyglot", em: "🌍", name: "Sprachentdecker", desc: "In drei Sprachen eine Lektion geschafft.", test: () => Object.keys(st.courses).filter(c => isLanguage(c) && courseDone(c) >= 1).length >= 3 },
   { id: "placement", em: "🚀", name: "Überflieger", desc: "Einen Einstufungstest bestanden.", test: () => !!st.placementPassed },
   { id: "gold", em: "🥇", name: "Goldmeister", desc: "Eine Einheit auf Gold gemeistert.", test: () => Object.values(st.courses).some(c => Object.values(c.mastery || {}).some(v => v >= 3)) },
   { id: "talk", em: "💬", name: "Gesprächig", desc: "Ein Gespräch zu Ende geführt.", test: () => Object.values(st.courses).some(c => Object.keys(c.dialogs || {}).length > 0) },
@@ -311,10 +319,10 @@ const BADGES = [
   { id: "festive", em: "🎊", name: "Festtagsfuchs", desc: "An drei verschiedenen Festtagen gelernt.",
     test: () => new Set(learnedDays().map(k => seasonOn(new Date(k + "T00:00:00"))).filter(Boolean)).size >= 3 },
   { id: "memory100", em: "🐘", name: "Elefantengedächtnis", desc: "100 Vokabeln auf der höchsten Lernstufe.",
-    test: () => sumCourses(c => Object.values(c.srs || {}).filter(e => e.box >= SRS_DAYS.length - 1).length) >= 100 },
+    test: () => sumWords(c => Object.values(c.srs || {}).filter(e => e.box >= SRS_DAYS.length - 1).length) >= 100 },
   { id: "goldlevel", em: "🏆", name: "Goldene Stufe", desc: "Alle Einheiten einer Stufe auf Gold, in einer Hauptsprache.", test: () => mainCourses().some(goldLevel) },
   { id: "alltalks", em: "🎭", name: "Redegewandt", desc: "Alle Gespräche einer Hauptsprache geführt.", test: () => mainCourses().some(allTalks) },
-  { id: "polyglot6", em: "🧳", name: "Weltenbummler", desc: "In sechs Sprachen eine Lektion geschafft.", test: () => Object.keys(st.courses).filter(c => courseDone(c) >= 1).length >= 6 },
+  { id: "polyglot6", em: "🧳", name: "Weltenbummler", desc: "In sechs Sprachen eine Lektion geschafft.", test: () => Object.keys(st.courses).filter(c => isLanguage(c) && courseDone(c) >= 1).length >= 6 },
   { id: "script", em: "🔤", name: "Schriftkundig", desc: "Alle Schrift-Einheiten einer Sprache abgeschlossen.", test: () => Object.keys(COURSES).some(allSigns) },
   { id: "dialect", em: "🥨", name: "Mundart", desc: "Eine Lektion in einem Dialekt geschafft.", test: () => Object.keys(COURSES).some(c => COURSES[c].group === "dialects" && courseDone(c) >= 1) },
   { id: "wardrobe10", em: "👒", name: "Voller Kleiderschrank", desc: "Zehn Teile für den Fuchs gesammelt.", test: () => ((st.avatar || {}).owned || []).length >= 10 },
@@ -334,7 +342,7 @@ const MILE_GEMS = 25;
 const MILES = [
   { id: "xp", em: "⚡", name: "Erfahrung", unit: "XP", steps: [5000, 10000, 25000, 50000, 100000], every: 50000, value: () => st.xp || 0 },
   { id: "rounds", em: "🌲", name: "Ausdauer", unit: "Runden", steps: [100, 250, 500, 1000], every: 500, value: () => st.lessons || 0 },
-  { id: "words", em: "📚", name: "Wortschatz", unit: "sichere Wörter", steps: [100, 250, 500, 1000], every: 500, value: () => sumCourses((c, code) => sureWords(code)) },
+  { id: "words", em: "📚", name: "Wortschatz", unit: "sichere Wörter", steps: [100, 250, 500, 1000], every: 500, value: () => sumWords((c, code) => sureWords(code)) },
   { id: "days", em: "🔥", name: "Lange Serie", unit: "Tage am Stück", steps: [50, 100, 200, 365], every: 365, value: () => st.bestStreak || 0 },
   { id: "weeks", em: "📅", name: "Wochenziele", unit: "Wochen mit erreichtem Ziel", steps: [10, 26, 52], every: 52, value: () => Object.keys(st.weeks || {}).length },
   { id: "perfect", em: "💎", name: "Fehlerfrei", unit: "fehlerfreie Lektionen", steps: [25, 50, 100, 250, 500], every: 250, value: () => st.perfect || 0 },
@@ -376,6 +384,7 @@ function applyDecay(now = Date.now()) {
   if (st.settings.decay === false) return notes;
   for (const code of Object.keys(COURSES)) {
     const c = st.courses[code];
+    if (c && c.mode === "refresh") continue; // the path rests, nothing is forgotten there
     if (!c || !Object.values(c.progress || {}).some(v => v > 0)) continue;
     if (!c.last) { c.last = now; continue; } // saves from before this feature start counting today
     const steps = Math.floor((now - c.last) / (DECAY_DAYS * DAY_MS));
@@ -407,7 +416,7 @@ const QUESTS = [
   { id: "perfect1", text: "1 Lektion fehlerfrei", goal: 1, key: "perfect" },
   { id: "reviews5", text: "5 fällige Vokabeln wiederholen", goal: 5, key: "reviews", when: () => dueWords().length >= 5 },
   { id: "listen5", text: "5 Hörübungen richtig", goal: 5, key: "listenRight", when: () => canListen() },
-  { id: "blitz10", text: "Blitzrunde mit 10 Punkten", goal: 10, key: "blitzBest" },
+  { id: "blitz10", text: "Blitzrunde mit 10 Punkten", goal: 10, key: "blitzBest", when: () => !C.quiz },
   { id: "combo8", text: "8 richtige Antworten in Folge", goal: 8, key: "combo" },
   { id: "xp50", text: "50 XP sammeln", goal: 50, key: "xp" },
 ];
