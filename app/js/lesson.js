@@ -10,6 +10,7 @@ function startLesson(ui_, li) {
   syncHearts();
   if (st.settings.hearts && st.hearts <= 0) { ui.modal = "hearts"; render(); return; }
   const u = UNITS[ui_];
+  if (C.quiz) { startQuizLesson(ui_, li); return; }
   const { pool, fresh } = lessonWords(u.words, newPerLesson(u));
   const p = { words: pool, sentences: u.sentences, used: new Set(), prefer: new Set([...cs().mistakes, ...fresh.map(w => "w:" + w.id)]) };
   Object.assign(p, { focus: new Set(fresh.map(w => "w:" + w.id)), repeat: WORD_REPEAT, count: {} });
@@ -23,6 +24,7 @@ function unitWords(ui_) {
   return pool.length >= 4 ? pool : u.words;
 }
 function startTraining(vocab, refill, unit) {
+  if (C.quiz) { startQuizTraining(unit, refill); return; }
   const open = UNITS.filter((u, i) => unitUnlocked(i) && (done(u.id) > 0 || i === 0));
   const due = dueWords().map(w => "w:" + w.id);
   const words = unit === undefined ? knownOr(open.flatMap(u => u.words)) : unitWords(unit);
@@ -39,6 +41,7 @@ function placementRange(target) {
 }
 function startPlacement(target) {
   const [first] = placementRange(target), units = UNITS.slice(first, target + 1);
+  if (C.quiz) { beginLesson({ kind: "placement", unit: target, queue: quizPlacementQueue(units) }); return; }
   // Lean towards the target unit: it is in the pool twice as often as the ones before it.
   const words = units.flatMap(u => u.words).concat(UNITS[target].words), sentences = units.flatMap(u => u.sentences).concat(UNITS[target].sentences);
   const p = { words, sentences, used: new Set(), prefer: new Set() };
@@ -116,11 +119,13 @@ const masteryOf = id => ((cs().mastery || {})[id]) || 0;
 function startMaster(u) {
   const unit = UNITS[u], replay = masteryOf(unit.id) >= 3, level = Math.min(masteryOf(unit.id), 2);
   const p = { words: unit.words, sentences: unit.sentences, used: new Set(), prefer: new Set() };
-  beginLesson({ kind: "master", unit: u, level, replay, queue: MASTER_PLAN.map(k => generate(k, p)).filter(Boolean) });
+  beginLesson({ kind: "master", unit: u, level, replay, queue: C.quiz ? quizMasterQueue(unit) : MASTER_PLAN.map(k => generate(k, p)).filter(Boolean) });
 }
+// Cards to read: nothing to answer, not counted in the progress bar.
+const isInfo = ex => ex.type === "intro" || ex.type === "card";
 function beginLesson(o) {
   ui.pop = null; ui.modal = null;
-  L = Object.assign(o, { total: o.queue.filter(x => x.type !== "intro").length, done: 0, right: 0, mistakes: 0, startedAt: Date.now(), cur: null, checked: false, res: null,
+  L = Object.assign(o, { total: o.queue.filter(x => !isInfo(x)).length, done: 0, right: 0, mistakes: 0, startedAt: Date.now(), cur: null, checked: false, res: null,
     quiet: !!nextOpts.quiet, before: {}, rated: {}, conf: 1 });
   nextOpts = {};
   if (L.quiet) L.queue = L.queue.map(quietTask);
@@ -136,6 +141,7 @@ function nextExercise() {
     L.m = { left: shuffle([...Array(n).keys()]), right: shuffle([...Array(n).keys()]), done: new Set(), hit: new Set(), missed: false, l: null, r: null, flash: null, okFlash: null };
   }
   if (L.cur && L.cur.type === "intro") { seenWords()[L.cur.item.id] = 1; L.checked = true; L.res = { ok: true, given: "" }; save(); }
+  if (L.cur && L.cur.type === "card") { L.checked = true; L.res = { ok: true, given: "" }; }
   if (listenPaused() || noVoice()) L.cur = degradeAudio(L.cur);
   else if (L.cur && (L.cur.type === "intro" || L.cur.type === "listen" || L.cur.audio)) {
     // Spoken a moment later, but only if the task is still on screen: after a quick "Weiter" or "Beenden" it would
@@ -147,7 +153,7 @@ function nextExercise() {
 function answerReady() {
   const ex = L.cur;
   if (!ex) return false;
-  if (ex.type === "choice" || ex.type === "pic" || ex.type === "gap") return L.sel !== null;
+  if (ex.type === "quiz" || ex.type === "choice" || ex.type === "pic" || ex.type === "gap") return L.sel !== null;
   if (ex.type === "bank" || ex.type === "listen") return L.picked.length > 0;
   if (ex.type === "type") { const t = document.getElementById("typeInput"); return !!(t && t.value.trim()); }
   if (ex.type === "speak") return !!(L.heard && L.heard.length);
@@ -155,7 +161,7 @@ function answerReady() {
 }
 function evaluate(ex) {
   if (ex.type === "speak") return speechMatch(L.heard || [], ex.answers);
-  if (ex.type === "choice" || ex.type === "pic" || ex.type === "gap") return { ok: L.sel === ex.ans };
+  if (ex.type === "quiz" || ex.type === "choice" || ex.type === "pic" || ex.type === "gap") return { ok: L.sel === ex.ans };
   if (ex.type === "bank" || ex.type === "listen") {
     const said = norm(L.picked.map(id => ex.tiles[id].t).join(ex.spell ? "" : " "));
     return { ok: ex.answers.some(a => norm(a) === said) };
@@ -214,7 +220,7 @@ function givenText(ex) {
   if (ex.mode === "read") return ex.opts[L.sel] ? ex.opts[L.sel].tr : "";
   if (ex.type === "choice") return ex.opts[L.sel] ? (ex.rev ? ex.opts[L.sel].de : ex.opts[L.sel].t) : "";
   if (ex.type === "pic") return ex.opts[L.sel] ? ex.opts[L.sel].t : "";
-  if (ex.type === "gap") return ex.opts[L.sel] || "";
+  if (ex.type === "gap" || ex.type === "quiz") return ex.opts[L.sel] || "";
   if (ex.type === "bank" || ex.type === "listen") return L.picked.map(id => ex.tiles[id].t).join(ex.spell ? "" : " ");
   if (ex.type === "type") { const t = document.getElementById("typeInput"); return t ? t.value : ""; }
   if (ex.type === "speak") return (L.heard || [])[0] || "";
@@ -243,6 +249,7 @@ function check(skip) {
   if (!skip && !answerReady()) return;
   const ex = L.cur, res = skip ? { ok: false } : evaluate(ex), c = cs();
   res.given = skip ? "(übersprungen)" : givenText(ex);
+  if (L.kind === "exam") { noteBefore(ex); examAnswer(res.ok); return; }
   if (L.kind === "level") {
     L.checked = true; L.res = res; L.reported = false;
     levelAnswer(res.ok); sfx(res.ok ? "good" : "bad");
@@ -253,7 +260,7 @@ function check(skip) {
   L.checked = true; L.res = res; L.reported = false;
   trackAnswer(ex, res.ok);
   if (res.ok) {
-    L.done++; L.right++; sfx("good"); srsUpdate(ex.key, true); comboHit(ex);
+    L.done++; L.right++; sfx("good"); if (ex.type === "quiz") quizMemory(ex, true); else srsUpdate(ex.key, true); comboHit(ex);
     c.mistakes = c.mistakes.filter(k => k !== ex.key);
     const t = targetOf(ex); if (t && ex.type !== "listen" && !listenPaused()) speak(t);
   } else {
@@ -262,7 +269,7 @@ function check(skip) {
     ex._tries = (ex._tries || 0) + 1;
     if (L.kind === "placement" || L.kind === "master") L.done++; // a test counts every answer once
     else if (ex._tries < 3) {
-      const again = Object.assign({}, ex);
+      const again = ex.type === "quiz" ? againTask(ex) : Object.assign({}, ex);
       if (again.tiles) again.tiles = shuffle(again.tiles.map(t => t.t)).map((t, id) => ({ id, t }));
       L.queue.push(again);
     } else L.done++;
@@ -279,7 +286,7 @@ function memoryResult() {
   const byKey = {};
   for (const w of ALL_WORDS) byKey["w:" + w.id] = w;
   const rows = Object.entries(L.before || {}).map(([k, b]) => { const e = srs()[k], w = byKey[k];
-    return w && { t: w.t, b: Math.max(-1, b), a: e ? e.box : -1 }; }).filter(Boolean);
+    return w && { t: C.quiz ? quizPlain(w.de) : w.t, b: Math.max(-1, b), a: e ? e.box : -1 }; }).filter(Boolean);
   const grown = rows.filter(r => r.a > r.b).sort((x, y) => y.a - x.a);
   return { grown: grown.length, rows: grown.concat(rows.filter(r => r.a <= r.b)).slice(0, 6) };
 }
@@ -377,7 +384,7 @@ function finish() {
   const perfect = L.mistakes === 0, goalBefore = st.dayLessons >= 1;
   clearInterval(blitzTimer);
   const bonusFirst = L.kind === "bonus" && !bonusDone(UNITS[L.unit].id);
-  let xp = L.kind === "bonus" ? (bonusFirst ? BONUS_XP : BONUS_REPLAY_XP) : L.kind === "blitz" ? Math.min(30, L.score) : L.kind === "placement" || L.kind === "master" ? 20 : L.kind === "training" || L.kind === "level" ? 10 : 10 + (perfect ? 5 : 0);
+  let xp = L.kind === "bonus" ? (bonusFirst ? BONUS_XP : BONUS_REPLAY_XP) : L.kind === "blitz" ? Math.min(30, L.score) : L.kind === "placement" || L.kind === "master" || L.kind === "exam" ? 20 : L.kind === "training" || L.kind === "level" ? 10 : 10 + (perfect ? 5 : 0);
   const comboBonus = L.kind === "blitz" ? 0 : L.bonus || 0;
   xp += comboBonus;
   const boosted = Date.now() < (st.boostUntil || 0);
@@ -406,6 +413,7 @@ function finish() {
     master = { title: UNITS[L.unit].title, level: c.mastery[id] };
   }
   if (L.kind === "dialog") { const c = cs(); c.dialogs = c.dialogs || {}; c.dialogs[L.scene.id] = true; dialog = L.scene.title; }
+  const exam = L.kind === "exam" ? examResult() : null;
   let bonus = "";
   if (L.kind === "bonus") { const c = cs(); c.bonus = c.bonus || {}; c.bonus[UNITS[L.unit].id] = true; bonus = bonusTitle(L.game); }
   if (L.kind === "placement") { unlockThrough(L.unit); st.placementPassed = true; }
@@ -442,16 +450,17 @@ function finish() {
   gems += miles.length * MILE_GEMS; st.gems += miles.length * MILE_GEMS;
   const parts = checkAvatarMilestones(); // free parts for the fox (avatar.js), after the progress of this round counts
   save();
-  const right = L.kind === "level" ? L.right : L.done, answered = right + L.mistakes;
+  const right = L.kind === "level" || L.kind === "exam" ? L.right : L.done, answered = right + L.mistakes;
   result = { xp, perfect, acc: Math.round(100 * right / Math.max(1, answered)), secs: Math.round((Date.now() - L.startedAt) / 1000),
-    streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, miles, parts,
+    quizLearn: L.kind === "lesson" && C.quiz && !!UNITS[L.unit].plan[L.lesson].cards, streakUp: st.streak > before ? st.streak : 0, goal: !goalBefore, training: L.kind === "training", vocab: !!L.vocab, badges: fresh, miles, parts,
     placement: L.kind === "placement" ? UNITS[L.unit].title : "", refill: !!L.refill, heartsGained,
     level: L.kind === "level" ? { steps: L.steps, passed: L.step } : null,
-    comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus,
+    comboBonus, bestCombo: L.bestCombo || 0, blitz, quests, gems, boosted, freezeUsed, master, dialog, bonus, exam,
     unitDone: L.kind === "lesson" && done(UNITS[L.unit].id) >= lessonsOf(UNITS[L.unit]) && L.lesson === lessonsOf(UNITS[L.unit]) - 1,
     lesson: L.kind === "lesson" ? { u: L.unit, n: L.lesson + 1 } : null,
     memory: memoryResult(), newDay: weekCount() > weekDaysBefore, weekUp: weekStreak() > weeksBefore ? weekStreak() : 0 };
-  sfx("win"); view = "result"; L = null; render(); confetti(); reportDay(); reportLearningDay();
+  const lost = exam && !exam.passed;
+  sfx(lost ? "bad" : "win"); view = "result"; L = null; render(); if (!lost) confetti(); reportDay(); reportLearningDay();
 }
 
 /* A short burst of confetti; skipped when the viewer prefers reduced motion. */

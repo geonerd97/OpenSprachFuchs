@@ -17,7 +17,7 @@ const KIDS_PROTECTED = new Set(["settings", "kidsettings", "managepacks", "reloa
 const KIDS_FRIENDS = new Set(["addfriend", "doaddfriend", "friend", "acceptfriend", "renamefriend", "removefriend", "gift", "claimgifts", "sharecode", "myqr"]);
 
 // Actions that start a round. The result and fail pages offer some of them, and those pages stay open when the time is up.
-const KIDS_ROUNDS = new Set(["start", "bonus", "train", "vocab", "blitz", "dialog", "review", "refill", "startmaster", "startplacement", "startleveltest"]);
+const KIDS_ROUNDS = new Set(["start", "bonus", "train", "vocab", "blitz", "dialog", "review", "refill", "startmaster", "startplacement", "startleveltest", "quizunit", "exam"]);
 
 const kids = () => Object.assign({}, KIDS_DEF, st.kids || {});
 const kidsOn = () => !!(st.kids && st.kids.on && st.kids.pin);

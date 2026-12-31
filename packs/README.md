@@ -197,6 +197,24 @@ Ein Zeichen: `t` ist die Darstellung in Aufgaben, `de` der Laut (innerhalb der S
 
 **Umschrift an und aus:** In den Einstellungen gibt es dafür den Schalter „Umschrift“; Wortkarten zeigen sie immer.
 
+## Wissen statt Sprache (Format 4)
+
+Pakete mit `"kind": "knowledge"` bringen ein Sachthema bei (z. B. `sbb.json` SBF Binnen, `sbs.json` SBF See). Statt Wörtern und Sätzen hat jede Einheit Karten zum Lernen und Prüfungsfragen. Apps bis 0.3.3 zeigen Format 4 nicht an. Die Pakete stehen in der Gruppe „Wissen“ und stecken wie Dialekte nicht in der APK.
+
+| Feld | Wo | Bedeutung |
+|---|---|---|
+| `kind`, `group` | Kopf | immer `"knowledge"` |
+| `source` | Kopf | Quelle und Stand der Prüfungsfragen, steht unter dem Lernweg |
+| `stages` | Kopf | Abschnitte des Lernwegs, Kürzel → Name; `level` der Einheit ist ein Kürzel davon |
+| `exams` | Kopf | Probeprüfungen: `id`, `name`, `parts` (`from`/`to` = Nummern im Katalog, `n` = Zahl der Fragen, `name` und `pass` = nötige richtige Antworten je Teil) oder ein `pass` für die ganze Prüfung, `note` |
+| `pics` | Kopf | Bilder als `data:`-URI, in Karten und Fragen über `pic` (ein Kürzel oder eine Liste), mitten im Text einer Frage oder Antwort als `⟦kürzel\|Beschreibung⟧` |
+| `cards` | Einheit | `id` (`einheit.k01`), `title`, `text` und/oder `points`, `checks` = eigene Verständnisfragen (`id` `einheit.k01.1`, `q`, `a` mit 2 bis 4 Antworten, `why`) |
+| `questions` | Einheit | amtliche Fragen: `id` (`einheit.q001`), `no` = Nummer im Katalog, `q`, `a` mit 4 Antworten, `card` = Karte, die die Antwort erklärt |
+
+- Die erste Antwort ist immer die richtige, die App mischt.
+- Lektionen einer Einheit (`quizPlan` in `content.js`): erst die Karten in Portionen zu höchstens 4 mit Verständnisfragen, dann alle Prüfungsfragen in Portionen zu höchstens 10. Neue Karten oder Fragen können die Zahl der Lektionen ändern.
+- Amtliche Fragen und Antworten werden wörtlich übernommen, nicht umformuliert.
+
 **`index.json`:** Jeder Eintrag hat `group` und `format`. Pakete mit Format 1 stehen in `packs`, Pakete ab Format 2 in `packs2` (ältere Apps lesen nur `packs`). Die App führt beide Listen zusammen und zeigt sie in der Sprachauswahl nach Gruppen: „Sprachen“, dann „Dialekte“.
 
 **APK:** Gradle baut mit `tools/packs.mjs bundle` einen eigenen Ordner mit eigenem `index.json` für `assets/packs/`. Darin sind alle Pakete der Gruppe `main`, Dialekte nur mit `./gradlew assembleDebug -PbundleDialects=true`. Die Hauptsprachen bleiben damit offline installierbar; Dialekte lädt die App vom Backend. Die Web-App bekommt wie bisher alle Pakete (`build`), lädt aber auch nur, was der Nutzer auswählt.

@@ -141,6 +141,10 @@ function act(a, ds) {
     case "placement": ui.pop = null; ui.pu = +ds.u; ui.modal = "placement"; render(); return;
     case "startplacement": startPlacement(ui.pu); return;
     case "leveltest": ui.pop = null; ui.modal = "leveltest"; render(); return;
+    case "quizmode": setQuizMode(ds.v); sfx("tap"); render(); window.scrollTo(0, 0); return;
+    case "quizunit": startQuizTraining(+ds.u); return;
+    case "quizcards": ui.pop = null; ui.qu = +ds.u; ui.modal = "quizcards"; render(); return;
+    case "exam": startExam(ds.id); return;
     case "startleveltest": startLevelTest(); return;
     case "levelhide": cs().levelAsked = true; save(); render(); return;
     case "enterlevel": enterLevel(+ds.u); act("resultdone", {}); return;
@@ -150,7 +154,7 @@ function act(a, ds) {
     case "sendreport": {
       const ex = L.cur, note = val("reportNote");
       const rep = { course: CODE, pack: (PACK_SHA[CODE] || "").slice(0, 12), unit: ex.type === "match" ? KEY_UNIT["w:" + ex.pairs[0].id] : KEY_UNIT[ex.key] || "", item: ex.key, type: ex.type,
-        task: promptText(ex), expected: correctText(ex), given: L.res.given || "", note: note.trim().slice(0, 500) };
+        task: quizPlain(promptText(ex)), expected: quizPlain(correctText(ex)), given: quizPlain(L.res.given || ""), note: note.trim().slice(0, 500) };
       st.reportQueue = [...(st.reportQueue || []), rep].slice(-20); save(); sendReports();
       L.reported = true; ui.modal = null; render(); return;
     }
@@ -241,7 +245,7 @@ document.addEventListener("keydown", e => {
   if (inText || L.checked) return;
   const ex = L.cur;
   if (ex.type === "dialog" && /^[1-3]$/.test(e.key)) { dialogPick(+e.key - 1); return; }
-  if ((ex.type === "choice" || ex.type === "pic" || ex.type === "gap") && /^[1-9]$/.test(e.key) && +e.key <= ex.opts.length) {
+  if ((ex.type === "choice" || ex.type === "pic" || ex.type === "gap" || ex.type === "quiz") && /^[1-9]$/.test(e.key) && +e.key <= ex.opts.length) {
     if (L.kind === "blitz") { blitzAnswer(+e.key - 1); return; }
     L.sel = +e.key - 1; sfx("tap"); render();
   }

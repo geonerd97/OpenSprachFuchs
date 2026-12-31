@@ -116,7 +116,7 @@ function ring(reached) {
 /* Words due for repetition, from all open units. In the sticky top bar, because the path scrolls to the current lesson. */
 function dueBarHTML() {
   const n = dueWords().length;
-  return n ? `<button class="duebar" data-act="review"><span>${n} ${n === 1 ? "Vokabel" : "Vokabeln"} fällig</span><b>Wiederholen</b></button>` : "";
+  return n ? `<button class="duebar" data-act="review"><span>${n} ${C.quiz ? (n === 1 ? "Frage" : "Fragen") : n === 1 ? "Vokabel" : "Vokabeln"} fällig</span><b>Wiederholen</b></button>` : "";
 }
 function homeHTML() {
   const mistakes = cs().mistakes.length, ws = weekStreak();
@@ -158,11 +158,11 @@ function wordForestPanelHTML() {
   const mi = todayUnit(), mu = UNITS[mi];
   if (!mu) return "";
   const due = unitDue(mu).length, learned = unitLearned(mu), fresh = mu.words.filter(w => !wordKnown(w)).length;
-  return `<div class="panel memory"><div class="mem-head"><h3>Wortwald · ${esc(mu.title)}</h3><button class="linkbtn" data-act="words" data-u="${mi}">Alle Wörter</button></div>
+  return `<div class="panel memory"><div class="mem-head"><h3>${C.quiz ? "Fragenwald" : "Wortwald"} · ${esc(mu.title)}</h3><button class="linkbtn" data-act="words" data-u="${mi}">Alle ${C.quiz ? "Fragen" : "Wörter"}</button></div>
     ${wordForestHTML(mu, mi)}
     <div class="memstats"><span><b>${learned}</b> gelernt</span><span class="${due ? "due" : ""}"><b>${due}</b> zum Wiederholen</span><span><b>${fresh}</b> neu</span></div>
-    <div class="memacts"><button class="btn" data-act="vocab">Vokabeln üben</button>
-      <button class="btn ghost" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · ${cs().blitzBest}` : ""}</button></div></div>`;
+    <div class="memacts"><button class="btn" data-act="vocab">${C.quiz ? "Fragen" : "Vokabeln"} üben</button>
+      ${C.quiz ? "" : `<button class="btn ghost" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · ${cs().blitzBest}` : ""}</button>`}</div></div>`;
 }
 /* The top of the profile: the fox as it is dressed, the key numbers and the forest grown so far. */
 function profileHeadHTML() {
@@ -172,7 +172,7 @@ function profileHeadHTML() {
       <p class="muted">${esc(C.name)} · ${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen</p>
       <button class="btn ghost" data-act="shop">Fuchs anziehen</button></div>
     <div class="pstats"><div><b>${st.xp}</b><small>XP</small></div><div><b>${weekStreak()}</b><small>${weekStreak() === 1 ? "Woche" : "Wochen"}</small></div>
-      <div><b>${words}</b><small>Wörter</small></div><div><b>${badges}</b><small>Abzeichen</small></div></div>
+      <div><b>${words}</b><small>${C.quiz ? "Fragen" : "Wörter"}</small></div><div><b>${badges}</b><small>Abzeichen</small></div></div>
     <div class="panel"><h3>Dein Wald</h3>${courseForestHTML()}</div>`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
@@ -184,10 +184,10 @@ function tabHTML(tab, { mistakes, nextH }) {
       ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
       <button class="btn wide" data-act="train">Gemischt üben</button>
-      <button class="btn ghost wide" data-act="words" data-u="-1">Alle Wörter aller Einheiten</button>
-      <button class="btn ghost wide" data-act="leveltest">Einstufungstest</button>
+      <button class="btn ghost wide" data-act="words" data-u="-1">Alle ${C.quiz ? "Fragen" : "Wörter"} aller Einheiten</button>
+      ${C.quiz ? "" : `<button class="btn ghost wide" data-act="leveltest">Einstufungstest</button>`}
       ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
-    ${dialogsHTML()}`;
+    ${C.quiz ? examPanelHTML() : dialogsHTML()}`;
   if (tab === "friends" && !kidsFriendsOff()) return friendsPanelHTML();
   if (tab === "shop") return `${avatarShopHTML()}<div class="panel"><h3>Shop</h3>${shopHTML()}</div>`;
   if (tab === "profile") return `${profileHeadHTML()}
@@ -203,8 +203,8 @@ function tabHTML(tab, { mistakes, nextH }) {
     ${ui.decay && ui.decay.length ? `<div class="panel" role="status" style="border-color:var(--gold)"><h3>Lange nicht geübt</h3>
       ${ui.decay.map(n => `<p class="muted">${esc((COURSES[n.code] || { name: n.code }).name)}: ${n.lost === 1 ? "eine Lektion" : n.lost + " Lektionen"} zurück</p>`).join("")}
       <button class="btn ghost wide" data-act="dismissdecay">OK</button></div>` : ""}
-    ${levelsHTML()}
-    <div class="path">${pathUnitsHTML()}</div>`;
+    ${C.quiz ? quizPathHTML() : `${levelsHTML()}
+    <div class="path">${pathUnitsHTML()}</div>`}`;
 }
 
 // Transcription of a word or sentence (pack field tr, format 2): a reading aid under the text, e.g. for dialects.
@@ -320,6 +320,8 @@ function exerciseHTML(ex) {
           <div><b lang="${esc(CODE)}">${tt(w.t)}</b>${trHTML(w.tr, true)}<span>${esc(w.de)}</span>${w.alt.length ? `<small>${altHTML(w)}</small>` : ""}</div></div>
         ${z ? `<p class="muted" style="margin:0">${z.form ? `So kommt „${tt(z.form)}“ im Satz vor:` : "So kommt es im Satz vor:"}</p>${bubble(z.t, CODE, z.tr)}<details class="hint"><summary>Übersetzung</summary>${esc(z.de)}</details>` : ""}`;
     }
+    case "card": return cardHTML(ex.card);
+    case "quiz": return quizHTML(ex);
     case "game": return gameHTML();
     case "match": {
       const m = L.m, cls = (side, i) => m.done.has(i) ? "done" : (m.flash && m.flash[side] === i) ? "flash" : (m.okFlash === i) ? "ok" : (m[side] === i ? "sel" : "");
@@ -337,7 +339,7 @@ function footerHTML() {
     ? `<footer class="l-foot ok"><div class="l-foot-in"><div class="fb" role="status"><span class="ico">${I.check(32)}</span><div><h3>Gespräch geschafft!</h3>${L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge</p>` : ""}</div></div>
       <button class="btn good" id="contBtn" data-act="cont">Weiter</button></div></footer>`
     : `<footer class="l-foot"><div class="l-foot-in"><p class="muted" style="margin:0">Wähle die passende Antwort.</p></div></footer>`;
-  if (ex && ex.type === "intro") return `<footer class="l-foot"><div class="l-foot-in"><span></span>
+  if (ex && isInfo(ex)) return `<footer class="l-foot"><div class="l-foot-in"><span></span>
     <button class="btn good" id="contBtn" data-act="cont">Weiter</button></div></footer>`;
   if (L.kind === "blitz") return `<footer class="l-foot ${L.checked ? (L.res.ok ? "ok" : "bad") : ""}"><div class="l-foot-in"><p style="margin:0;font-weight:800">Punkte: ${L.score}
     <span class="muted" style="font-weight:600">· Rekord in ${esc(C.name)}: ${cs().blitzBest || 0}</span></p>
@@ -345,7 +347,7 @@ function footerHTML() {
   if (!L.checked) {
     if (ex.type === "match") return `<footer class="l-foot"><div class="l-foot-in"><p class="muted">Finde die Paare.</p></div></footer>`;
     return `<footer class="l-foot"><div class="l-foot-in"><button class="btn ghost" data-act="skip">${L.kind === "level" ? "Weiß ich nicht" : "Überspringen"}</button>
-      <button class="btn good" id="checkBtn" data-act="check" ${answerReady() ? "" : "disabled"}>Prüfen</button></div></footer>`;
+      <button class="btn good" id="checkBtn" data-act="check" ${answerReady() ? "" : "disabled"}>${L.kind === "exam" ? "Weiter" : "Prüfen"}</button></div></footer>`;
   }
   const r = L.res;
   const praise = pick(["Super!", "Richtig!", "Gut gemacht!", "Genau!", "Klasse!", "Perfekt!"]);
@@ -353,7 +355,7 @@ function footerHTML() {
   const heard = ex.type === "speak" && r.given ? `<p>Verstanden: „${mixed(r.given)}“</p>` : "";
   const combo = r.ok && L.combo >= 3 ? `<p class="combo-note">🔥 ${L.combo} in Folge${L.comboNow ? ` · Combo-Bonus +${L.comboNow} XP` : ""}</p>` : "";
   const why = explainAnswer(ex, r);
-  const whyHTML = why ? `<p class="why"><b>Warum?</b> ${esc(why)}</p>` : "";
+  const whyHTML = ex.type === "quiz" ? quizWhyHTML(ex, r.ok) : why ? `<p class="why"><b>Warum?</b> ${esc(why)}</p>` : "";
   // After a word recalled from memory: how sure? Optional, next to the answer, applied with "Weiter" (rateConfidence in lesson.js).
   const conf = confidenceAsked() ? `<div class="conf" role="group" aria-label="Wie sicher warst du?"><span class="conf-q">Wie sicher?</span>
       ${[[0, "Geraten"], [2, "Sofort gewusst"]].map(([c, n]) => `<button class="chip ${L.conf === c ? "on" : ""}" data-act="conf" data-c="${c}" aria-pressed="${L.conf === c}">${n}</button>`).join("")}
@@ -377,7 +379,7 @@ function lessonHTML() {
       ${bar}
       ${!C.noListen && L.kind !== "blitz" && !(L.cur && L.cur.type === "game") ? `<button class="iconbtn quietbtn ${L.quiet ? "on" : ""}" data-act="quiet" aria-pressed="${L.quiet}"
         title="${L.quiet ? "Ton für diese Lektion wieder einschalten" : "Ton für diese Lektion aus: nur lesen und tippen"}" aria-label="Ohne Ton: nur lesen und tippen">${L.quiet ? I.quiet(22) : I.speaker(22)}<span>${L.quiet ? "Ohne Ton" : ""}</span></button>` : ""}
-      ${L.kind === "level" ? `<span class="stat" style="font-weight:800" title="Stufe im Test">${esc(L.steps[Math.min(L.step, L.steps.length - 1)].tag)}</span>` : `<span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span>`}</div>
+      ${L.kind === "exam" ? `<span class="stat" style="font-weight:800" title="Frage">${Math.min(L.done + 1, L.total)}/${L.total}</span>` : L.kind === "level" ? `<span class="stat" style="font-weight:800" title="Stufe im Test">${esc(L.steps[Math.min(L.step, L.steps.length - 1)].tag)}</span>` : `<span class="stat heart" style="font-weight:800" title="${L.kind === "placement" ? "Erlaubte Fehler" : "Herzen"}">${I.heart(24)}${L.kind === "placement" ? PLACEMENT_MAX - L.mistakes : L.kind === "master" ? Math.max(0, MASTER_ALLOWED[L.level] - L.mistakes + 1) : L.kind === "lesson" ? heartsLabel() : "∞"}</span>`}</div>
     <main class="l-main${changed("ex", L.cur) ? " enter" : ""}">${fromUnitHTML(L.cur)}${exerciseHTML(L.cur)}</main>${changed("foot", L.checked ? L.cur : null) && L.checked ? footerHTML().replace('class="l-foot', 'class="l-foot enter') : footerHTML()}</div>`;
 }
 /* Practice rounds mix the units (interleaving): each task says which unit it comes from. */
@@ -392,12 +394,12 @@ function resultHTML() {
   const line = r.weekUp ? `<strong style="color:var(--flame-ink)">Wochenziel geschafft!</strong> ${r.weekUp} ${r.weekUp === 1 ? "Woche" : "Wochen"} in Folge.`
     : r.newDay ? `Lerntag ${weekCount()} von ${weekGoal()} diese Woche.` : "";
   const head = r.lesson && UNITS[r.lesson.u] ? `<div class="result-tree" aria-hidden="true">${treeSVG(treeKind(r.lesson.u), 150, 166, true)}<span class="rt-fox">${seasonCheerHTML()}${foxFigureHTML(92)}</span></div>`
-    : foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record));
+    : r.exam && !r.exam.passed ? foxSadHTML() : foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record));
   return `<div class="center"><div class="card">${head}
-    <h1>${r.level ? levelTitle(r.level) : r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? "Vokabeln geübt!" : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
+    <h1>${r.exam ? `${esc(r.exam.name)} ${r.exam.passed ? "bestanden!" : "nicht bestanden"}` : r.level ? levelTitle(r.level) : r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? (C.quiz ? "Fragen geübt!" : "Vokabeln geübt!") : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
     ${r.heartsGained ? `<p class="stat heart" style="font-size:1.15rem;justify-content:center;font-weight:800">${I.heart(24)} +${r.heartsGained} ${r.heartsGained === 1 ? "Herz" : "Herzen"}</p>`
       : r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<p class="muted">Für ein Herz braucht es ${RIGHT_PER_HEART} richtige Antworten. Versuch es gleich noch einmal!</p>` : ""}
-    ${r.level ? levelResultHTML(r.level) : ""}
+    ${r.level ? levelResultHTML(r.level) : ""}${r.exam ? examResultHTML(r.exam) : ""}
     ${r.placement ? `<p class="muted" style="font-size:1.05rem">Alle Einheiten bis „${esc(r.placement)}“ sind jetzt freigeschaltet.</p>` : ""}
     ${line ? `<p class="muted" style="font-size:1.05rem">${line}</p>` : ""}
     ${r.blitz ? `<p class="muted" style="font-size:1.05rem">${r.blitz.record ? `<strong style="color:var(--gold-deep)">Neuer Rekord in ${esc(C.name)}!</strong>` : `Dein Rekord in ${esc(C.name)}: ${r.blitz.best}`}</p>` : ""}
@@ -408,7 +410,7 @@ function resultHTML() {
     ${r.badges && r.badges.length ? `<div class="badge-new">${r.badges.map(b => `<span>${b.em} Neues Abzeichen: ${esc(b.name)}</span>`).join("")}</div>` : ""}
     ${r.miles && r.miles.length ? `<div class="badge-new">${r.miles.map(m => `<span>${m.em} Meilenstein: ${esc(m.text)} · +${MILE_GEMS} 💎</span>`).join("")}</div>` : ""}
     ${r.parts && r.parts.length ? `<div class="badge-new">${r.parts.map(it => `<span>🦊 Geschenk für deinen Fuchs: ${esc(it.name)} <button class="linkbtn" data-act="avshow" data-cat="${it.cat}">Anprobieren</button></span>`).join("")}</div>` : ""}
-    ${memoryGrowHTML(r.memory)}
+    ${r.exam || r.quizLearn ? "" : memoryGrowHTML(r.memory)}
     <div class="tiles3"><div class="st" style="--c:var(--gold)"><small>XP</small><b>${I.bolt(20)}<span>+<span data-count="${r.xp}">${r.xp}</span></span></b></div>
       <div class="st" style="--c:var(--good)"><small>Genauigkeit</small><b>${r.acc}&nbsp;%</b></div>
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
@@ -420,7 +422,7 @@ function resultHTML() {
 function memoryGrowHTML(m) {
   if (!m || !m.rows.length) return "";
   const seg = (b, a) => [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < b + 1 ? "was" : i < a + 1 ? "new" : ""}"></i>`).join("");
-  return `<div class="memgrow"><h3>${m.grown ? `${m.grown} ${m.grown === 1 ? "Vokabel" : "Vokabeln"} gelernt` : "Vokabeln"}</h3>
+  return `<div class="memgrow"><h3>${m.grown ? `${m.grown} ${C.quiz ? (m.grown === 1 ? "Frage" : "Fragen") : m.grown === 1 ? "Vokabel" : "Vokabeln"} gelernt` : C.quiz ? "Fragen" : "Vokabeln"}</h3>
     ${m.rows.map(x => `<div class="mrow"><b>${tt(x.t)}</b><span class="segs" aria-label="Lernstufe ${Math.max(0, x.b + 1)} → ${Math.max(0, x.a + 1)} von 6">${seg(x.b, x.a)}</span></div>`).join("")}</div>`;
 }
 /* ---------- The week screen ----------
@@ -472,8 +474,8 @@ function statsHTML() {
   const week = days.slice(7).reduce((a, x) => a + x.r.xp, 0);
   const langs = Object.entries(COURSES).map(([code, c]) => { const s = (st.courses[code] || {}).srs || {}, v = Object.values(s);
     return `<div class="lang" style="--c:${cssColor(c.c)}"><div class="row" style="align-items:center"><span class="code">${esc(c.code)}</span><b>${esc(c.name)}</b></div><dl>
-      <dt>Lektionen</dt><dd>${courseDone(code)} / ${lessonsTotal(code)}</dd><dt>Wörter geübt</dt><dd>${v.filter(e => e.box >= 1).length}</dd>
-      <dt>Wörter sicher</dt><dd>${v.filter(e => e.box >= 3).length}</dd></dl></div>`; }).join("");
+      <dt>Lektionen</dt><dd>${courseDone(code)} / ${lessonsTotal(code)}</dd><dt>${c.quiz ? "Fragen" : "Wörter"} geübt</dt><dd>${v.filter(e => e.box >= 1).length}</dd>
+      <dt>${c.quiz ? "Fragen" : "Wörter"} sicher</dt><dd>${v.filter(e => e.box >= 3).length}</dd></dl></div>`; }).join("");
   const us = cs().unitStats || {};
   const ranked = UNITS.map(u => ({ u, e: us[u.id] })).filter(x => x.e && x.e.r + x.e.w >= 5).map(x => ({ ...x, a: x.e.r / (x.e.r + x.e.w) })).sort((a, b) => b.a - a.a);
   const row = x => `<div class="uacc"><span>${esc(x.u.title)}</span><span class="meter"><i style="width:${Math.round(100 * x.a)}%"></i></span><b>${Math.round(100 * x.a)} %</b></div>`;
@@ -488,7 +490,7 @@ function statsHTML() {
       <div class="kpi"><small>Tage am Stück (Rekord)</small><b>${shownStreak()} (${Math.max(st.bestStreak || 0, shownStreak())})</b></div><div class="kpi"><small>Genauigkeit</small><b>${acc}</b></div></div>
     <section class="chart"><div class="chart-head"><h2>XP der letzten 14 Tage</h2><small>${week} XP in den letzten 7 Tagen · Skala bis ${top} XP</small></div>
       <div class="plot">${bars}</div><div class="xlabels" aria-hidden="true">${xl}</div><p class="chart-note" aria-live="polite">${label(sel)}</p></section>
-    <section style="display:grid;gap:.8rem"><h2>Sprachen</h2><div class="langs">${langs}</div></section>
+    <section style="display:grid;gap:.8rem"><h2>Kurse</h2><div class="langs">${langs}</div></section>
     <section class="panel"><h2>Themen in ${esc(C.name)}</h2>${unitsBlock}</section>
     <section class="panel"><h2>Meilensteine</h2><p class="muted">Jede neue Stufe bringt ${MILE_GEMS} 💎.</p><div class="quests">${milesHTML()}</div></section>
     <section style="display:grid;gap:.8rem"><h2>Abzeichen (${Object.keys(st.badges || {}).length} von ${BADGES.length})</h2><div class="badges">${badges}</div></section></main>`;
@@ -511,16 +513,18 @@ function modalHTML() {
     const all = srs(), whole = ui.wu < 0, units = whole ? openUnits() : [UNITS[ui.wu]];
     const rows = units.flatMap(u => u.words.map(w => ({ w, u }))).map(({ w, u }) => { const e = all["w:" + w.id], box = e ? e.box : -1;
       const dots = [1, 2, 3, 4, 5].map(i => `<i class="${box >= i ? "on" : ""}"></i>`).join("");
-      const q = [w.t, w.de, ...w.alt].join(" ").toLowerCase();
+      const q = quizPlain([w.t, w.de, ...w.alt].join(" ")).toLowerCase();
+      if (C.quiz) return `<div class="wrow quizrow" data-q="${esc(q)}"><span><b>${quizText(w.de)}</b>${quizPic(w.pic)}<small>${quizText(w.t)}</small></span><span class="dots">${dots}</span></div>`;
       return `<div class="wrow" data-q="${esc(q)}"><button class="speak sm" data-act="say" data-t="${esc(w.t)}" aria-label="${esc(w.t)} vorlesen">${I.speaker(16)}</button>
         <span><b>${tt(w.t)}</b>${trHTML(w.tr)}<small>${esc(w.de)}${altHTML(w, " · ")}</small>${whole ? `<small class="unit">${esc(u.title)}</small>` : ""}</span>
         <span class="dots" title="${box < 0 ? "noch nicht geübt" : "Lernstand " + Math.min(box, 5) + " von 5"}">${dots}</span></div>`; }).join("");
-    return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${whole ? `Alle Wörter (${esc(C.name)})` : esc(units[0].title)}</h2>
-      <input id="wordSearch" class="search" type="search" placeholder="Suchen, auf Deutsch oder ${esc(C.name)}" autocomplete="off" aria-label="Wörter durchsuchen">
-      <div class="wlist">${rows || `<p class="muted">Noch keine Einheit freigeschaltet.</p>`}</div><p class="muted" id="wordNone" hidden>Kein Wort gefunden.</p>
+    return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${whole ? `Alle ${C.quiz ? "Fragen" : "Wörter"} (${esc(C.name)})` : esc(units[0].title)}</h2>
+      <input id="wordSearch" class="search" type="search" placeholder="${C.quiz ? "Suchen" : `Suchen, auf Deutsch oder ${esc(C.name)}`}" autocomplete="off" aria-label="Liste durchsuchen">
+      <div class="wlist">${rows || `<p class="muted">Noch keine Einheit freigeschaltet.</p>`}</div><p class="muted" id="wordNone" hidden>Nichts gefunden.</p>
       <button class="btn wide" data-act="closemodal">Schließen</button></div></div>`;
   }
   if (ui.modal === "leveltest") return levelModalHTML();
+  if (ui.modal === "quizcards" && C.quiz && UNITS[ui.qu]) return quizCardsModalHTML(UNITS[ui.qu]);
   if (ui.modal === "placement") {
     const [first, target] = placementRange(ui.pu), a = UNITS[first], b = UNITS[target];
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>Einheiten überspringen</h2>
@@ -554,7 +558,7 @@ function modalHTML() {
   if (ui.modal === "master") {
     const u = UNITS[ui.mu], lvl = Math.min(masteryOf(u.id), 2), replay = masteryOf(u.id) >= 3;
     return `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${MEDALS[lvl + 1]} ${MEDAL_NAMES[lvl + 1]}: ${esc(u.title)}</h2>
-      <p class="muted">12 schwere Aufgaben, ${MASTER_ALLOWED[lvl] === 0 ? "kein Fehler" : `höchstens ${MASTER_ALLOWED[lvl]} Fehler`} erlaubt.</p>
+      <p class="muted">${C.quiz ? `${Math.min(12, u.words.length)} Prüfungsfragen` : "12 schwere Aufgaben"}, ${MASTER_ALLOWED[lvl] === 0 ? "kein Fehler" : `höchstens ${MASTER_ALLOWED[lvl]} Fehler`} erlaubt.</p>
       <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Los geht's</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button></div></div>`;
   }
   if (ui.modal === "buypart") {
@@ -569,10 +573,10 @@ function modalHTML() {
   if (ui.modal === "courses") {
     const items = Object.entries(COURSES).map(([code, c]) => `<button class="course ${code === CODE ? "on" : ""}" data-act="pickcourse" data-c="${esc(code)}" style="--c:${cssColor(c.c)}">
       <span class="code">${esc(c.code)}</span><span><b>${esc(c.name)}</b><small>${courseDone(code)} von ${lessonsTotal(code)} Lektionen</small></span></button>`).join("");
-    return modal("Sprache wählen", `<div class="courses">${items}</div>
-      <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button>`);
+    return modal("Kurs wählen", `<div class="courses">${items}</div>
+      <button class="btn ghost wide" data-act="managepacks">Kurse verwalten</button>`);
   }
-  if (ui.modal === "packs") return modal("Sprachen verwalten", packListHTML());
+  if (ui.modal === "packs") return modal("Kurse verwalten", packListHTML());
   if (ui.modal === "appupdate" && ui.appUpdate) {
     const u = ui.appUpdate, current = APP && window.AndroidBridge.appVersion ? window.AndroidBridge.appVersion() : "";
     return modal(`🦊 Version ${esc(u.version)} ist da`, `<p class="muted">${current ? `Installiert: ${esc(current)}. ` : ""}Dein Fortschritt bleibt erhalten.</p>
@@ -693,7 +697,7 @@ function modalHTML() {
       : `<button class="btn ghost wide" data-act="checkupdate">Jetzt nach Updates suchen</button>`}${ui.updateNote ? `<small class="muted" role="status">${esc(ui.updateNote)}</small>` : ""}</div>` : ""}
     <button class="btn wide" data-act="closemodal">Fertig</button>
     <button class="btn ghost wide" data-act="kidsettings">👧 Kindermodus${kidsOn() ? " (an)" : ""}</button>
-    <button class="btn ghost wide" data-act="managepacks">Sprachen verwalten</button>
+    <button class="btn ghost wide" data-act="managepacks">Kurse verwalten</button>
     <div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="resetcourse">${esc(C.name)} zurücksetzen</button><button class="linkbtn" data-act="reset">Alles zurücksetzen</button></div>
     <p class="muted" style="text-align:center">OpenSprachFuchs ${APP && window.AndroidBridge.appVersion ? esc(window.AndroidBridge.appVersion()) : ""} · <button class="linkbtn" data-act="privacy">Datenschutz</button></p>`);
 }
@@ -740,14 +744,14 @@ const logoHTML = () => `<img class="logo" src="img/logo.webp" alt="" width="34" 
 function levelsHTML() {
   const cur = shownLevel();
   const tabs = levelsOf().map(l => {
-    const idx = UNITS.map((u, i) => i).filter(i => UNITS[i].level === l), fin = idx.filter(i => unitComplete(i)).length;
+    const idx = UNITS.map((u, i) => i).filter(i => UNITS[i].level === l), fin = idx.filter(i => refreshing() ? UNITS[i].words.every(questionSure) : unitComplete(i)).length;
     const locked = !unitUnlocked(idx[0]), all = fin === idx.length;
     return `<button class="level ${l === cur ? "on" : ""} ${locked ? "locked" : ""}" role="tab" aria-selected="${l === cur}" data-act="level" data-l="${esc(l)}"
-      title="${esc(l)}: ${fin} von ${idx.length} Einheiten geschafft" aria-label="${esc(LEVEL_NAMES[l] || l)}, ${fin} von ${idx.length} Einheiten">
-      <b><span>${esc(LEVEL_NAMES[l] || l)}</span>${all ? " ✓" : ""}</b>${locked ? `<span class="lock">${I.lock(12)}</span>` : `<span class="meter"><i style="width:${100 * fin / idx.length}%"></i></span>`}</button>`;
+      title="${esc(C.quiz ? levelName(l) : l)}: ${fin} von ${idx.length} Einheiten geschafft" aria-label="${esc(levelName(l))}, ${fin} von ${idx.length} Einheiten">
+      <b><span>${esc(levelName(l))}</span>${all ? " ✓" : ""}</b>${locked ? `<span class="lock">${I.lock(12)}</span>` : `<span class="meter"><i style="width:${100 * fin / idx.length}%"></i></span>`}</button>`;
   }).join("");
   const first = UNITS.findIndex(u => u.level === cur);
-  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">Noch gesperrt. Mit „Test“ an einer Einheit springst du direkt hierher. <button class="linkbtn" data-act="leveltest">Stufe bestimmen</button></p>` : "";
+  const hint = first > 0 && !unitUnlocked(first) ? `<p class="muted level-hint">Noch gesperrt. Mit „Test“ an einer Einheit springst du direkt hierher.${C.quiz ? "" : ` <button class="linkbtn" data-act="leveltest">Stufe bestimmen</button>`}</p>` : "";
   return `<div class="levels" role="tablist" aria-label="Niveaustufen">${tabs}</div>${hint}`;
 }
 /* Conversations, grouped by category (restaurant, taxi, ...): a row per category with its progress; tapping it shows its dialogues. */
@@ -816,7 +820,7 @@ function langsHTML() {
     fetchPackIndex().catch(() => { packs.error = "Keine Verbindung. Zum Herunterladen braucht es einmal Internet."; })
       .then(() => { packs.loading = false; render(); });
   }
-  return `<div class="center"><div class="card">${brandHTML()}<h1>Welche Sprache möchtest du lernen?</h1>${packListHTML()}</div></div>`;
+  return `<div class="center"><div class="card">${brandHTML()}<h1>Was möchtest du lernen?</h1>${packListHTML()}</div></div>`;
 }
 function noticesHTML() {
   const ups = packUpdates(), out = [];

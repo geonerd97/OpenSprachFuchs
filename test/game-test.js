@@ -11,8 +11,8 @@ const types = {}, noSentence = new Set();
 const fail = (...a) => { errors++; console.log("FEHLER", ...a); };
 
 const g = loadGame();
-const codes = Object.keys(g.COURSES);
-if (codes.length !== packFiles().length) fail("Nicht alle Sprachpakete installiert", codes);
+if (Object.keys(g.COURSES).length !== packFiles().length) fail("Nicht alle Pakete installiert", Object.keys(g.COURSES));
+const codes = Object.keys(g.COURSES).filter(c => !g.COURSES[c].quiz); // knowledge packs: test/quiz-test.js
 // The main languages share one structure (20 dialogues in 4 categories, 16 stories); dialects are smaller.
 // The tiles an answer is built from: words, or single signs in spelling tasks (pack format 3).
 const tileTexts = ex => (ex.spell ? g.signsOf(ex.target) : ex.target.replace(/[.,!?¿¡؟،؛]/g, "").split(" ").filter(Boolean));
