@@ -12,7 +12,7 @@ OpenSprachFuchs ist ein unabhängiges Open-Source-Projekt und hat nichts mit Duo
 
 | Lernweg | Lektion | Gespräch |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/lernweg.webp" width="220" alt="Lernweg als Weg durch den Wald: geschaffte Lektionen sind Bäume, der Fuchs steht an der aktuellen Lektion"> | <img src="docs/screenshots/lektion.webp" width="220" alt="Bildaufgabe mit richtiger Antwort"> | <img src="docs/screenshots/gespraech.webp" width="220" alt="Gespräch im Restaurant auf Italienisch"> |
+| <img src="docs/screenshots/lernweg.webp" width="220" alt="Lernweg mit Waldlandschaft und Weg durch den Wald: geschaffte Lektionen sind Bäume, der Fuchs steht an der aktuellen Lektion"> | <img src="docs/screenshots/lektion.webp" width="220" alt="Vokabelaufgabe mit richtiger Antwort"> | <img src="docs/screenshots/gespraech.webp" width="220" alt="Gespräch im Restaurant auf Italienisch"> |
 | **Geschafft!** | **Üben mit Wortwald** | **Widget** |
 | <img src="docs/screenshots/ergebnis.webp" width="220" alt="Ergebnis einer Lektion mit Baum und Fuchs"> | <img src="docs/screenshots/ueben.webp" width="220" alt="Üben-Tab mit Wortwald und Tagesaufgaben"> | <img src="docs/screenshots/widget.webp" width="220" alt="Widget mit Serie und Tagesziel auf dem Startbildschirm"> |
 

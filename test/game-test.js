@@ -1012,6 +1012,7 @@ g.view = "home";
     g.setCourse("en"); g.st.course = "en"; g.st.settings.hearts = false; g.view = "home"; g.ui.tab = "path"; g.ui.level = null;
     g.st.courses.en = { progress: {}, mistakes: [], bonus: {} };
     const p0 = g.homeHTML();
+    if ((p0.match(/class="hero on-hill hero-unit"/g) || []).length !== 1 || p0.indexOf("hero-unit") > p0.indexOf('class="trail"') || !p0.includes("Weitere Einheiten")) fail("Lernweg beginnt nicht mit der Landschaft der laufenden Einheit");
     if (!p0.includes('class="trail"') || !p0.includes('class="tbubble') || !p0.includes("Lektion 1 · ") || !p0.includes('class="path-fox trail-fox')) fail("Lernweg ohne Waldpfad, Fuchs oder Start");
     if (p0.includes("Gieß") || p0.includes("sagt der Fuchs") || p0.includes("Fuchs sagt")) fail("Lernweg mit verspielten Texten");
     if ((p0.match(/class="node tree-node current/g) || []).length !== 1) fail("Nicht genau eine aktuelle Lektion auf dem Pfad");

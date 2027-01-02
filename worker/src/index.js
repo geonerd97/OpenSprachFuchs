@@ -290,10 +290,10 @@ const assetLinks = env => new Response(JSON.stringify([{ relation: ["delegate_pe
   { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
 const friendPage = env => new Response(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>OpenSprachFuchs – Freundescode</title>
-<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;background:#FEF6E9;color:#15203A;display:grid;place-items:center;min-height:100vh}
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;background:#EEF3E6;color:#1F2A1C;display:grid;place-items:center;min-height:100vh}
 main{max-width:26rem;padding:1.5rem;text-align:center}.code{font:700 1.6rem ui-monospace,monospace;letter-spacing:.08em;margin:.4rem 0 1rem}
-a{display:block;margin:.6rem 0;padding:.8rem;border-radius:14px;background:#2456E8;color:#fff;font-weight:700;text-decoration:none}a.alt{background:#fff;color:#2456E8;border:2px solid #2456E8}
-small{color:#57627B}</style></head><body><main><div style="font-size:3rem">🦊</div>
+a{display:block;margin:.6rem 0;padding:.8rem;border-radius:999px;background:linear-gradient(135deg,#FFC56B,#FF8A2B);color:#2B1606;font-weight:700;text-decoration:none}a.alt{background:#fff;color:#1F2A1C;border:1px solid #C2CDB6}
+small{color:#4E5B47}</style></head><body><main><div style="font-size:3rem">🦊</div>
 <h1 id="t">Lern mit mir auf OpenSprachFuchs!</h1><p>Mein Freundescode:</p><div class="code" id="c">–</div>
 <a id="open" href="#">In der App öffnen</a><a class="alt" id="web" href="/">Im Browser lernen</a><a class="alt" id="apk" href="${RELEASES}">App herunterladen (Android)</a>
 <small>In der App unter „Freunde“ → „Freund hinzufügen“ kannst du den Code auch eintippen. Code und Name stehen nur in diesem Link und werden nicht an den Server geschickt.</small></main>

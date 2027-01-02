@@ -4,7 +4,7 @@
     <color name="bg">#EEF3E6</color>
     <color name="ic_launcher_bg">#FEF6E9</color>
     <!-- Home-screen widget -->
-    <color name="widget_bg">#FEF6E9</color>
-    <color name="widget_text">#15203A</color>
-    <color name="widget_sub">#57627B</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_text">#1F2A1C</color>
+    <color name="widget_sub">#4E5B47</color>
 </resources>

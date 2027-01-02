@@ -190,3 +190,23 @@ Mit dem Wald-Design wechselt die Akzentfarbe von Violett zu Waldgrün; Holz für
 | Dunkel: Ring #E07A2E auf #1D2A23 | 4,97 | ✔ | ✔ |
 
 Im Dunkelmodus sind Knöpfe hellgrün mit dunkler Schrift (wie vorher beim Violett), die Bäume behalten ihre Farben, der Weg wird dunkel („Nachtwald“).
+
+## 7. Waldlicht (2027-01, Version 0.4.0)
+
+Alle Farben, Radien und Schriftgrößen stehen in `app/theme.css`. Die Bedeutungen bleiben: richtig = Blau mit Haken, falsch = Orange mit Kreuz, auch direkt an der Antwort. Der eine Hauptknopf je Ansicht ist ein heller Orange-Verlauf mit dunkler Schrift, alle anderen Knöpfe sind neutral. Das „Waldband“ (Tanne, Blatt, Sonne) zeigt Fortschritt; der Stand steht immer auch als Zahl oder Symbol da. Text auf der Landschaft liegt auf den dunklen vorderen Hügeln und einem dunklen Verlauf.
+
+| Paar | Kontrast | AA Text | AA groß/UI |
+|---|---|---|---|
+| Hauptknopf: #2B1606 auf #FF8A2B (dunkles Ende) | 7,31 | ✔ | ✔ |
+| Landschaft: #FFF7E8 auf Hügel #35703F | 5,57 | ✔ | ✔ |
+| Landschaft klein: #F0E8D2 auf Hügel #1E4A2E | 8,28 | ✔ | ✔ |
+| Herz-Knopf: #FFFFFF auf #D93A40 | 4,54 | ✔ | ✔ |
+| Richtig: #1D4ED8 auf #E1EBFE | 5,59 | ✔ | ✔ |
+| Falsch: #9A3412 auf #FDE9DC | 6,22 | ✔ | ✔ |
+| Gewählt: #FFFFFF auf #2F5D3A | 7,64 | ✔ | ✔ |
+| Dunkel: #F1F3E4 auf #0E1712 | 16,24 | ✔ | ✔ |
+| Dunkel: #A9B8A0 auf #1A2720 | 7,42 | ✔ | ✔ |
+| Dunkel: #A6D36B auf #1A2720 | 8,97 | ✔ | ✔ |
+| Dunkel: Herz-Knopf #10200F auf #F2666B | 5,58 | ✔ | ✔ |
+| Dunkel richtig: #93C5FD auf #172A4A | 7,94 | ✔ | ✔ |
+| Dunkel falsch: #FDBA74 auf #3D2418 | 8,51 | ✔ | ✔ |
