@@ -149,8 +149,6 @@ function kidsModalHTML() {
 }
 function kidsLockHTML(lock) {
   const k = kids();
-  return `<div class="center"><div class="card">${foxSadHTML()}
-    <h1>${lock === "bed" ? "🌙 Schlafenszeit" : "Für heute ist Schluss!"}</h1>
-    <p class="muted">${lock === "bed" ? `Bis ${esc(k.bedTo)} Uhr.` : "Morgen geht es weiter."}</p>
-    <button class="btn ghost wide" data-act="kidsunlock">Eltern: 30 Minuten freigeben</button></div></div>`;
+  return sceneHTML(foxSadHTML(), lock === "bed" ? "🌙 Schlafenszeit" : "Für heute ist Schluss!", `<p class="muted">${lock === "bed" ? `Bis ${esc(k.bedTo)} Uhr.` : "Morgen geht es weiter."}</p>
+    <button class="btn ghost wide" data-act="kidsunlock">Eltern: 30 Minuten freigeben</button>`);
 }

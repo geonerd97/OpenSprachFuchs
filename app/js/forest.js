@@ -12,18 +12,18 @@ const TREE_KINDS = [
 ];
 const treeKind = ui_ => TREE_KINDS[((ui_ % TREE_KINDS.length) + TREE_KINDS.length) % TREE_KINDS.length];
 
+const FIR_ART = `<rect x="35" y="64" width="6" height="15" rx="2" fill="#6B4428"/>
+    <path d="M38 4L54 28Q47 27 44 28L60 48Q51 47 47 48L64 68Q38 62 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#2E6B45"/>
+    <path d="M38 4V64Q24 64 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#4C8C5C"/>`;
+const treeArt = kind => kind.fir ? `${FIR_ART}<path d="M38 4L47 17Q42 15 38 18Q34 15 29 17Z M30 31Q38 27 46 31L50 37Q44 34 38 37Q32 34 26 37Z M23 51Q38 46 53 51L57 56Q47 53 38 56Q29 53 19 56Z" fill="#FFFFFF"/>`
+  : `<path d="M38 78V48M38 62l-8-7M38 58l7-6" stroke="#6B4428" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="38" cy="30" r="23" fill="${kind.c1}"/><circle cx="24" cy="40" r="14" fill="${kind.c1}"/><circle cx="52" cy="40" r="14" fill="${kind.c1}"/>
+    <circle cx="32" cy="25" r="13" fill="${kind.c2}"/><circle cx="21" cy="38" r="7" fill="${kind.c2}"/>`;
 const svgBox = (w, h, inner) => `<svg width="${w}" height="${h}" viewBox="0 0 76 84" aria-hidden="true">${inner}</svg>`;
 function treeSVG(kind, w = 76, h = 84, ground = true) {
-  const g = ground ? `<ellipse cx="38" cy="80" rx="22" ry="4" style="fill:var(--shade)"/>` : "";
-  if (kind.fir) return svgBox(w, h, `${g}<rect x="35" y="64" width="6" height="15" rx="2" fill="#6B4428"/>
-    <path d="M38 4L54 28Q47 27 44 28L60 48Q51 47 47 48L64 68Q38 62 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#2E6B45"/>
-    <path d="M38 4V64Q24 64 12 68L29 48Q25 47 16 48L32 28Q29 27 22 28Z" fill="#4C8C5C"/>
-    <path d="M38 4L47 17Q42 15 38 18Q34 15 29 17Z M30 31Q38 27 46 31L50 37Q44 34 38 37Q32 34 26 37Z M23 51Q38 46 53 51L57 56Q47 53 38 56Q29 53 19 56Z" fill="#FFFFFF"/>${ground ? treeBaubles(kind) : ""}`);
-  return svgBox(w, h, `${g}<path d="M38 78V48M38 62l-8-7M38 58l7-6" stroke="#6B4428" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <circle cx="38" cy="30" r="23" fill="${kind.c1}"/><circle cx="24" cy="40" r="14" fill="${kind.c1}"/><circle cx="52" cy="40" r="14" fill="${kind.c1}"/>
-    <circle cx="32" cy="25" r="13" fill="${kind.c2}"/><circle cx="21" cy="38" r="7" fill="${kind.c2}"/>${ground ? treeBaubles(kind) : ""}`);
+  return svgBox(w, h, `${ground ? `<ellipse cx="38" cy="80" rx="22" ry="4" style="fill:var(--shade)"/>` : ""}${treeArt(kind)}${ground ? treeBaubles(kind) : ""}`);
 }
-const sproutSVG = (w = 76, h = 84) => svgBox(w, h, `<circle cx="38" cy="48" r="33" style="fill:var(--surface);stroke:var(--sprout)" stroke-width="4"/>
+const sproutSVG = (w = 76, h = 84) => svgBox(w, h, `<circle cx="38" cy="48" r="33" style="fill:var(--surface);stroke:var(--energy)" stroke-width="4"/>
   <path d="M38 72V44" stroke="#5E8C3A" stroke-width="5" stroke-linecap="round"/><path d="M38 52c-12 0-16-8-16-14 9 0 16 4 16 14zM38 46c10 0 15-7 15-13-8 0-15 4-15 13z" fill="#7FB04B"/>
   <ellipse cx="38" cy="73" rx="14" ry="4" fill="#A98A63"/>`);
 const seedSVG = (w = 76, h = 84) => svgBox(w, h, `<ellipse cx="38" cy="70" rx="24" ry="11" style="fill:var(--seed)"/><path d="M38 60v-8" style="stroke:var(--seed-2)" stroke-width="3" stroke-linecap="round"/><ellipse cx="38" cy="66" rx="6" ry="4" style="fill:var(--seed-2)"/>`);
@@ -42,17 +42,13 @@ function wordTreeSVG(level, kind) {
 }
 
 /* ---------- The path (tab "Lernweg") ----------
-   One wooden sign per unit. The unit being learned is a winding trail: its lessons as trees in a zigzag, then the den
-   (bonus station) and, once all is done, the trophy (mastery, optional). Finished units shrink to a row of small trees,
-   locked ones to a row of seeds, so a level of 25 units stays short. Positions are fixed numbers, nothing is measured. */
+   The unit being learned comes first: the landscape with its name and the button for the next lesson, below it a winding
+   trail with its lessons as trees in a zigzag, then the den (bonus station) and, once all is done, the trophy (mastery,
+   optional). The other units follow as lines: finished ones with a row of small trees, locked ones with a lock and the
+   test, so a level of 25 units stays short. Positions are fixed numbers, nothing is measured. */
 // The den (after the ten lessons) stands near the edge, so the bubble beside it has room for its longer text.
 const TRAIL_X = [30, 68, 34, 70, 28, 66, 36, 72, 30, 64, 22, 50];
 const TRAIL_ROW = 100, TRAIL_CUR = 136;
-function trailCurve(pts) {
-  let d = `M${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2; d += ` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`; }
-  return d;
-}
 function nodePopHTML(id, x, y, inner) {
   return ui.pop === id ? `<div class="node-pop tpop" role="dialog" style="top:${y + 46}px;left:clamp(8px, calc(${x}% - 115px), calc(100% - 238px))">${inner}</div>` : "";
 }
@@ -69,9 +65,7 @@ function trailHTML(u, ui_) {
   let y = 0;
   const pts = items.map((it, i) => { const h = it.state === "current" ? TRAIL_CUR : TRAIL_ROW; const p = [TRAIL_X[Math.min(i, TRAIL_X.length - 1)], y + h / 2]; it.h = h; it.y = y; y += h; return p; });
   const H = y, cur = items.findIndex(it => it.state === "current");
-  const trail = `<svg class="trail-svg" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${trailCurve(pts)}" class="trail-path" vector-effect="non-scaling-stroke"/>
-    ${cur >= 0 && cur < pts.length - 1 ? `<path d="${trailCurve(pts.slice(cur))}" class="trail-ahead" vector-effect="non-scaling-stroke"/>` : ""}</svg>`;
+  const trail = trailBandSVG(pts, H, cur);
   const nodes = items.map((it, i) => {
     const [x, cy] = pts[i], pos = `left:${x}%;top:${cy}px`;
     if (it.master) {
@@ -115,21 +109,41 @@ function groveHTML(u, ui_) {
   return `<div class="grove">${trees}${den}
     <button class="node mnode gmaster" style="--c:${c};--cd:${cd}" data-act="master" data-u="${ui_}" title="Einheit meistern: ${MEDAL_NAMES[t]} (freiwillig)" aria-label="${esc(u.title)}: ${MEDAL_NAMES[t]} ${m >= 3 ? "wiederholen" : "erreichen"}, freiwillig">${I.trophy(18)}</button></div>${pop}`;
 }
+const medalHTML = u => masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : "";
+/** The unit in the landscape on top of a level: the one of the next lesson, otherwise the first that is open and unfinished. */
+function heroUnit(level) {
+  const s = nextStep();
+  if (s && UNITS[s.u] && UNITS[s.u].level === level) return s.u;
+  return UNITS.findIndex((u, i) => u.level === level && unitUnlocked(i) && !unitComplete(i));
+}
+function unitHeroHTML(u, ui_, nth, perLevel) {
+  const d = Math.min(done(u.id), lessonsOf(u)), n = lessonsOf(u), words = `${u.words.length} ${C.quiz ? "Fragen" : "Wörter"}`;
+  const go = d < n ? `<button class="btn" data-act="start" data-u="${ui_}" data-l="${d}">${I.play(18)} Lektion ${d + 1}</button>`
+    : !C.quiz && !bonusDone(u.id) ? `<button class="btn" data-act="bonus" data-u="${ui_}">${I.play(18)} Sonderstation</button>` : "";
+  return heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${words}">Einheit ${nth} von ${perLevel}</span></span>${medalHTML(u)}</div>
+    <span class="hero-fox" aria-hidden="true">${foxFigureHTML(88)}</span>
+    <h2 class="display">${esc(u.title)}</h2><p class="hero-sub">${d} von ${n} Lektionen · ${words}</p>
+    <div class="hero-acts">${go}<button class="roundbtn" data-act="words" data-u="${ui_}" aria-label="${C.quiz ? "Fragen" : "Wörter"} der Einheit">${I.list(20)}</button></div>`, { seed: .4 + ui_ % 5, cls: "hero-unit" });
+}
+function unitRowHTML(u, ui_, nth, perLevel, open, complete) {
+  const d = Math.min(done(u.id), lessonsOf(u)), n = lessonsOf(u);
+  const state = !open ? "gesperrt" : complete ? `<span class="ok">geschafft ✓</span>` : `${d} von ${n} Lektionen`;
+  return `<div class="sign unit-row"><span class="art ${open ? "plain" : "off"}" aria-hidden="true">${open ? treeSVG(treeKind(ui_), 38, 42, false) : I.lock(20)}</span>
+    <div><h2>${esc(u.title)}</h2><small>Einheit <span>${nth}</span> von ${perLevel} · ${state}</small></div>
+    <div class="sign-side">${medalHTML(u)}${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">${C.quiz ? "Fragen" : "Wörter"}</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Test: Einheiten überspringen">Test</button>`}</div></div>`;
+}
 function pathUnitsHTML() {
-  let nth = 0;
-  const level = shownLevel(), perLevel = UNITS.filter(x => x.level === level).length;
-  return UNITS.map((u, ui_) => {
-    if (u.level !== level) return "";
-    nth++;
-    const open = unitUnlocked(ui_), d = done(u.id), n = lessonsOf(u), complete = open && unitComplete(ui_);
-    const medal = masteryOf(u.id) ? `<span class="medal" title="Meisterschaft: ${MEDAL_NAMES[masteryOf(u.id)]}">${MEDALS[masteryOf(u.id)]}</span>` : "";
-    const sign = `<div class="sign ${open ? "" : "locked"}"><div><div class="eyebrow" title="${esc(C.name)}, ${esc(u.level)}, ${u.words.length} ${C.quiz ? "Fragen" : "Wörter"}">Einheit ${nth} von ${perLevel}</div><h2>${esc(u.title)}</h2></div>
-      <div class="sign-side">${medal}<small>${open ? `${Math.min(d, n)} von ${n}<br>Lektionen` : ""}</small>
-        ${open ? `<button class="wordsbtn" data-act="words" data-u="${ui_}">${C.quiz ? "Fragen" : "Wörter"}</button>` : `<button class="wordsbtn test" data-act="placement" data-u="${ui_}" title="Test: Einheiten überspringen">Test</button>`}</div></div>`;
-    const body = !open ? `<div class="seeds" aria-hidden="true">${Array.from({ length: n }, () => seedSVG(26, 30)).join("")}</div>`
-      : complete ? groveHTML(u, ui_) : trailHTML(u, ui_);
-    return `<section class="unit ${open ? "" : "locked"} ${complete ? "complete" : ""}">${sign}${body}</section>`;
+  const level = shownLevel(), all = UNITS.map((u, i) => i).filter(i => UNITS[i].level === level), top = heroUnit(level);
+  const rows = all.map((ui_, k) => {
+    if (ui_ === top) return "";
+    const u = UNITS[ui_], open = unitUnlocked(ui_), complete = open && unitComplete(ui_);
+    return `<section class="unit ${open ? "" : "locked"} ${complete ? "complete" : ""}">${unitRowHTML(u, ui_, k + 1, all.length, open, complete)}${complete ? groveHTML(u, ui_) : open ? trailHTML(u, ui_) : ""}</section>`;
   }).join("");
+  if (top < 0) return rows;
+  const u = UNITS[top], left = lessonsOf(u) - Math.min(done(u.id), lessonsOf(u));
+  return `<section class="unit">${unitHeroHTML(u, top, all.indexOf(top) + 1, all.length)}
+    ${sectionHTML("Dein Weg", left ? `noch ${left} ${left === 1 ? "Lektion" : "Lektionen"}` : "")}${trailHTML(u, top)}</section>
+    ${sectionHTML("Weitere Einheiten", `${all.length} in ${esc(C.quiz ? levelName(level) : level)}`)}<div class="unit-list">${rows}</div>`;
 }
 
 /* The word forest of a unit (tab "Üben"): one little tree per word, grown as far as the word sits in memory. */

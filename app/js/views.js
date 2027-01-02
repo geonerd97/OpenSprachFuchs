@@ -22,6 +22,10 @@ const I = {
   quiet: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 13.7-5.6M20 12v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M3 3l18 18"/></svg>`,
   tree: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 15c-4.4 0-7-2.3-7-5.5S8 3 12 3s7 3.3 7 6.5-2.6 5.5-7 5.5Z"/></svg>`,
   bag: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,
+  list: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>`,
+  flag: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-3 4.5L18 13H5"/></svg>`,
+  stats: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>`,
+  key: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16.5 6.5l3 3"/></svg>`,
   gem: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 6-10 12L2 9z" fill="#2F7FD0"/><path d="M2 9h20M7 3l5 18M17 3l-5 18" stroke="#BFDDF7" stroke-width="1.2" fill="none"/></svg>`,
   cal: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
   play: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>`,
@@ -113,13 +117,14 @@ function ring(reached) {
     <circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${reached ? 0 : c}" transform="rotate(-90 32 32)"/>
     <g transform="translate(20 20)" style="color:var(--gold)">${reached ? I.check(24) : I.star(24)}</g></svg>`;
 }
-/* Words due for repetition, from all open units. In the sticky top bar, because the path scrolls to the current lesson. */
+/* Words due for repetition, from all open units. Fixed above the tab bar, because the path scrolls to the current lesson. */
 function dueBarHTML() {
   const n = dueWords().length;
-  return n ? `<button class="duebar" data-act="review"><span>${n} ${C.quiz ? (n === 1 ? "Frage" : "Fragen") : n === 1 ? "Vokabel" : "Vokabeln"} fällig</span><b>Wiederholen</b></button>` : "";
+  return n ? `<button class="duebar" data-act="review"><span class="art" aria-hidden="true">${wordTreeSVG(3, TREE_KINDS[0])}</span><span>${n} ${C.quiz ? (n === 1 ? "Frage" : "Fragen") : n === 1 ? "Vokabel" : "Vokabeln"} fällig</span><b>Wiederholen ${I.play(16)}</b></button>` : "";
 }
 function homeHTML() {
   const mistakes = cs().mistakes.length, ws = weekStreak();
+  const due = ui.tab === "path" ? dueBarHTML() : "";
   let nextH = "";
   if (st.settings.hearts && st.hearts < MAX_HEARTS) { const m = Math.ceil((REGEN_MS - (Date.now() - st.heartsTs)) / 60000); nextH = `Nächstes Herz in ${Math.max(1, m)} Min.`; }
   return `<header class="topbar"><div class="topbar-in">
@@ -127,10 +132,10 @@ function homeHTML() {
       <div class="stats">
         <button class="stat week statbtn" data-act="week" title="Diese Woche ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge" aria-label="Woche: ${weekCount()} von ${weekGoal()} Lerntagen, ${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge">${I.cal(18)}${weekCount()}/${weekGoal()}</button>
         <button class="stat gem statbtn" data-act="shop" title="Edelsteine und Shop" aria-label="Shop, ${st.gems} Edelsteine">${I.gem(18)}<span class="n">${st.gems}</span></button>
-        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${ui.tab === "path" ? dueBarHTML() : ""}${garlandHTML()}</header>
-    <main class="home tab-${ui.tab}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
-    <nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
-      <span class="tab-ico" aria-hidden="true">${t.ico(24)}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav>`;
+        <button class="stat heart statbtn" data-act="hearts" title="Herzen" aria-label="Herzen: ${heartsLabel()}">${I.heart(18)}${heartsLabel()}</button></div></div>${garlandHTML()}</header>
+    <main class="home tab-${ui.tab}${due ? " has-due" : ""}${changed("tab", ui.tab) ? " enter" : ""}">${tabHTML(ui.tab, { mistakes, nextH })}</main>
+    <div class="dock">${due}<nav class="tabbar" aria-label="Bereiche"><div class="tabbar-in">${TABS.filter(t => t.id !== "friends" || !kidsFriendsOff()).map(t => `<button class="tab ${ui.tab === t.id ? "on" : ""}" data-act="tab" data-tab="${t.id}" ${ui.tab === t.id ? 'aria-current="page"' : ""}>
+      <span class="tab-ico" aria-hidden="true">${t.ico(24)}</span><span>${t.name}</span>${t.badge() ? `<i class="tab-dot" aria-label="neu"></i>` : ""}</button>`).join("")}</div></nav></div>`;
 }
 /* Home is split into tabs, switched in the bar at the bottom, so no page gets too long. The shop opens from the gems. */
 const TABS = [
@@ -158,46 +163,46 @@ function wordForestPanelHTML() {
   const mi = todayUnit(), mu = UNITS[mi];
   if (!mu) return "";
   const due = unitDue(mu).length, learned = unitLearned(mu), fresh = mu.words.filter(w => !wordKnown(w)).length;
-  return `<div class="panel memory"><div class="mem-head"><h3>${C.quiz ? "Fragenwald" : "Wortwald"} · ${esc(mu.title)}</h3><button class="linkbtn" data-act="words" data-u="${mi}">Alle ${C.quiz ? "Fragen" : "Wörter"}</button></div>
-    ${wordForestHTML(mu, mi)}
+  return heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow">${C.quiz ? "Fragenwald" : "Wortwald"}</span></span><button class="roundbtn" data-act="words" data-u="${mi}" aria-label="Alle ${C.quiz ? "Fragen" : "Wörter"} der Einheit">${I.list(20)}</button></div>
+    ${wordForestHTML(mu, mi)}<h2 class="display">${esc(mu.title)}</h2>
     <div class="memstats"><span><b>${learned}</b> gelernt</span><span class="${due ? "due" : ""}"><b>${due}</b> zum Wiederholen</span><span><b>${fresh}</b> neu</span></div>
     <div class="memacts"><button class="btn" data-act="vocab">${C.quiz ? "Fragen" : "Vokabeln"} üben</button>
-      ${C.quiz ? "" : `<button class="btn ghost" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · ${cs().blitzBest}` : ""}</button>`}</div></div>`;
+      ${C.quiz ? "" : `<button class="btn ghost" data-act="blitz">${I.bolt(18)} Blitzrunde${cs().blitzBest ? ` · ${cs().blitzBest}` : ""}</button>`}</div>`, { seed: 3.6, base: .24, cls: "memory" });
 }
 /* The top of the profile: the fox as it is dressed, the key numbers and the forest grown so far. */
 function profileHeadHTML() {
   const words = Object.keys(cs().srs || {}).length, badges = Object.keys(st.badges || {}).length;
-  return `<div class="profile-head">${foxFigureHTML(112)}
-      <h1>${st.myName ? esc(st.myName) : "Dein Fuchs"}</h1>
-      <p class="muted">${esc(C.name)} · ${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen</p>
-      <button class="btn ghost" data-act="shop">Fuchs anziehen</button></div>
+  return `${heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow">${esc(C.name)}</span></span></div>
+      <div class="profile-head"><div><h1 class="display">${st.myName ? esc(st.myName) : "Dein Fuchs"}</h1>
+      <p class="hero-sub">${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen</p>
+      <button class="btn" data-act="shop">Fuchs anziehen</button></div>${foxFigureHTML(116)}</div>`, { seed: 4.2, base: .24 })}
     <div class="pstats"><div><b>${st.xp}</b><small>XP</small></div><div><b>${weekStreak()}</b><small>${weekStreak() === 1 ? "Woche" : "Wochen"}</small></div>
       <div><b>${words}</b><small>${C.quiz ? "Fragen" : "Wörter"}</small></div><div><b>${badges}</b><small>Abzeichen</small></div></div>
     <div class="panel"><h3>Dein Wald</h3>${courseForestHTML()}</div>`;
 }
 function tabHTML(tab, { mistakes, nextH }) {
-  if (tab === "practice") return `${wordForestPanelHTML()}
+  if (tab === "practice") return `${pageHeadHTML("Üben", esc(C.name))}${wordForestPanelHTML()}
     <div class="panel"><h3>Tagesaufgaben${st.freezes ? ` <small class="muted" style="font-weight:600">· 🧊 ${st.freezes} Serienschutz</small>` : ""}${Date.now() < (st.boostUntil || 0) ? ` <small style="color:var(--gold-deep)">· ⚡ Doppel-XP</small>` : ""}</h3><div class="quests">${todaysQuests().map(q => { const v = Math.min(questValue(q), q.goal), ok = st.quests.claimed.includes(q.id);
       return `<div class="quest ${ok ? "done" : ""}"><span>${esc(q.text)}<small class="reward">+10 XP & 5 💎</small></span><small>${ok ? "✓ erledigt" : `${v} / ${q.goal}`}</small><span class="meter"><i style="width:${100 * v / q.goal}%"></i></span></div>`; }).join("")}</div>
       <p class="muted">3/3: +20 XP, 15 💎 und ${BONUS_HEARTS} Herzen.${st.quests.bonus ? " ✓" : ""}</p></div>
-    <div class="panel"><h3>Üben</h3>${(() => { const n = dueWords().length; return n || mistakes ? `<p class="muted">${n ? `${n} fällig` : ""}${n && mistakes ? " · " : ""}${mistakes ? `${mistakes} ${mistakes === 1 ? "Fehler" : "Fehler"} offen` : ""}</p>` : ""; })()}
-      ${st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Herzen auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}
+    <div class="rows">${sectionHTML("Weiter üben", [dueWords().length ? `${dueWords().length} fällig` : "", mistakes ? `${mistakes} Fehler offen` : ""].filter(Boolean).join(" · "))}
+      ${rowButton('data-act="train"', I.repeat(24), "sun", "Gemischt üben", "fällige Wörter und Fehler aus allen Einheiten")}
+      ${st.settings.hearts && st.hearts < MAX_HEARTS ? rowButton('data-act="refill"', I.heart(24), "heart", "Herzen auffüllen", `${st.hearts} von ${MAX_HEARTS}${nextH ? ` · ${nextH}` : ""}`) : ""}
+      ${rowButton('data-act="words" data-u="-1"', I.list(24), "moss", `Alle ${C.quiz ? "Fragen" : "Wörter"}`, "aus allen offenen Einheiten, mit Suche")}
+      ${C.quiz ? "" : rowButton('data-act="leveltest"', I.flag(24), "wood", "Einstufungstest", "findet die passende Stufe")}
       ${Date.now() < (st.listenOffUntil || 0) ? `<p class="muted">Hören ist bis ${pauseUntilText()} Uhr pausiert. <button class="linkbtn" data-act="resumelisten">Wieder einschalten</button></p>` : ""}
-      <button class="btn wide" data-act="train">Gemischt üben</button>
-      <button class="btn ghost wide" data-act="words" data-u="-1">Alle ${C.quiz ? "Fragen" : "Wörter"} aller Einheiten</button>
-      ${C.quiz ? "" : `<button class="btn ghost wide" data-act="leveltest">Einstufungstest</button>`}
-      ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}${nextH ? `<p class="muted">${nextH}</p>` : ""}</div>
+      ${Date.now() < (st.speakOffUntil || 0) ? `<p class="muted">Sprechen ist bis ${clockText(st.speakOffUntil)} Uhr pausiert. <button class="linkbtn" data-act="resumespeak">Wieder einschalten</button></p>` : ""}</div>
     ${C.quiz ? examPanelHTML() : dialogsHTML()}`;
   if (tab === "friends" && !kidsFriendsOff()) return friendsPanelHTML();
-  if (tab === "shop") return `${avatarShopHTML()}<div class="panel"><h3>Shop</h3>${shopHTML()}</div>`;
+  if (tab === "shop") return `${pageHeadHTML("Shop", `${st.gems} Edelsteine`)}${avatarShopHTML()}<div class="panel"><h3>Helfer</h3>${shopHTML()}</div>`;
   if (tab === "profile") return `${profileHeadHTML()}
     <div class="panel"><h3>Dein Name</h3>
       <div class="row"><input id="myName" class="search" value="${esc(st.myName || "")}" placeholder="z. B. Anna" maxlength="${MAX_MY_NAME}" autocomplete="off" aria-label="Dein Name">
       <button class="btn ghost" data-act="savename">Speichern</button></div>${ui.nameSaved ? `<p class="muted" role="status">Gespeichert.</p>` : ""}</div>
-    <div class="panel"><h3>${esc(C.name)}</h3><p class="muted">${courseDone(CODE)} von ${lessonsTotal(CODE)} Lektionen · ${st.xp} XP</p>
-      <button class="btn wide" data-act="stats">Statistik</button>
-      <button class="btn ghost wide" data-act="account">Konto</button>
-      <button class="btn ghost wide" data-act="settings">${I.gear(18)} Einstellungen</button>
+    <div class="rows">${sectionHTML("Mehr")}
+      ${rowButton('data-act="stats"', I.stats(24), "sun", "Statistik", "XP, Themen, Meilensteine, Abzeichen")}
+      ${rowButton('data-act="account"', I.key(24), "wood", "Konto", "Schlüssel, Sicherung, Abmelden")}
+      ${rowButton('data-act="settings"', I.gear(24), "moss", "Einstellungen", "Ton, Herzen, Darstellung, Kindermodus")}
       ${kidsOn() ? `<p class="muted">👧 Kindermodus an${kidsMinutesLeft() !== null ? ` · noch ${kidsMinutesLeft()} Min.` : ""}</p>` : ""}</div>`;
   return `${noticesHTML()}
     ${ui.decay && ui.decay.length ? `<div class="panel" role="status" style="border-color:var(--gold)"><h3>Lange nicht geübt</h3>
@@ -395,8 +400,8 @@ function resultHTML() {
     : r.newDay ? `Lerntag ${weekCount()} von ${weekGoal()} diese Woche.` : "";
   const head = r.lesson && UNITS[r.lesson.u] ? `<div class="result-tree" aria-hidden="true">${treeSVG(treeKind(r.lesson.u), 150, 166, true)}<span class="rt-fox">${seasonCheerHTML()}${foxFigureHTML(92)}</span></div>`
     : r.exam && !r.exam.passed ? foxSadHTML() : foxCheerHTML(r.perfect || !!r.master || !!(r.blitz && r.blitz.record));
-  return `<div class="center"><div class="card">${head}
-    <h1>${r.exam ? `${esc(r.exam.name)} ${r.exam.passed ? "bestanden!" : "nicht bestanden"}` : r.level ? levelTitle(r.level) : r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? (C.quiz ? "Fragen geübt!" : "Vokabeln geübt!") : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}</h1>
+  const title = `${r.exam ? `${esc(r.exam.name)} ${r.exam.passed ? "bestanden!" : "nicht bestanden"}` : r.level ? levelTitle(r.level) : r.master ? `${MEDALS[r.master.level]} ${MEDAL_NAMES[r.master.level]} für „${esc(r.master.title)}“!` : r.dialog ? "Gespräch geschafft!" : r.bonus ? `${esc(r.bonus)} geschafft!` : r.blitz ? `Blitzrunde: ${r.blitz.score} richtig!` : r.placement ? "Test bestanden!" : r.refill ? "Herzen aufgeladen!" : r.vocab ? (C.quiz ? "Fragen geübt!" : "Vokabeln geübt!") : r.training ? "Training geschafft!" : r.unitDone ? "Einheit abgeschlossen!" : r.lesson ? `Lektion ${r.lesson.n} geschafft${r.perfect ? ", fehlerfrei" : ""}!` : r.perfect ? "Fehlerfrei!" : "Lektion geschafft!"}`;
+  return sceneHTML(head, title, `
     ${r.heartsGained ? `<p class="stat heart" style="font-size:1.15rem;justify-content:center;font-weight:800">${I.heart(24)} +${r.heartsGained} ${r.heartsGained === 1 ? "Herz" : "Herzen"}</p>`
       : r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<p class="muted">Für ein Herz braucht es ${RIGHT_PER_HEART} richtige Antworten. Versuch es gleich noch einmal!</p>` : ""}
     ${r.level ? levelResultHTML(r.level) : ""}${r.exam ? examResultHTML(r.exam) : ""}
@@ -416,7 +421,7 @@ function resultHTML() {
       <div class="st" style="--c:var(--accent)"><small>Zeit</small><b>${fmtTime(r.secs)}</b></div></div>
     ${r.level ? "" : `<button class="btn wide" id="contBtn" data-act="resultdone">Weiter</button>`}
     ${r.blitz ? `<button class="btn gold wide" data-act="blitz">Noch eine Blitzrunde</button>` : ""}
-    ${r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Weiter auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}</div></div>`;
+    ${r.refill && st.settings.hearts && st.hearts < MAX_HEARTS ? `<button class="btn heartbtn wide" data-act="refill">Weiter auffüllen (${st.hearts} von ${MAX_HEARTS})</button>` : ""}`);
 }
 /* Which words grew in this round and when they come back: the spaced repetition made visible. */
 function memoryGrowHTML(m) {
@@ -438,21 +443,18 @@ function streakHTML() {
     : `Noch ${goal - cnt} ${goal - cnt === 1 ? "Lerntag" : "Lerntage"} bis zum Wochenziel.`;
   const pairs = friends.list.filter(f => f.status === "accepted" && pairStreak(f) > 0).sort((a, b) => pairStreak(b) - pairStreak(a));
   const shown = pairs.slice(0, 5);
-  return `<div class="center"><div class="card">
-    <div class="flame-show">
+  return sceneHTML(`<div class="flame-show">
       <span class="flame-ring" aria-hidden="true"></span>
       <span class="flame-big" aria-hidden="true">${I.flame(150)}</span>
       <span class="roll" aria-hidden="true">${n > 1 ? `<i class="old">${n - 1}</i>` : ""}<i class="new">${n}</i></span>
       <span class="spark s1" aria-hidden="true">✨</span><span class="spark s2" aria-hidden="true">⭐</span><span class="spark s3" aria-hidden="true">✨</span>
-    </div>
-    <h1>${up ? `${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge!` : `Lerntag ${cnt} von ${goal} diese Woche`}</h1>
-    <p class="muted" style="font-size:1.05rem">${line}</p>
+    </div>`, `${up ? `${ws} ${ws === 1 ? "Woche" : "Wochen"} in Folge!` : `Lerntag ${cnt} von ${goal} diese Woche`}`, `<p class="muted" style="font-size:1.05rem">${line}</p>
     <div class="wdays big" aria-hidden="true">${days.map((k, i) => `<span class="wd ${learnedOn(k) ? "on" : ""} ${k === today ? "today" : ""}"><i>${learnedOn(k) ? I.check(14) : ""}</i><small>${WEEKDAYS[i]}</small></span>`).join("")}</div>
     ${shown.length ? `<div class="pairs"><h3>Gemeinsam mit Freunden</h3><div class="friends">${shown.map(f => `<div class="friend">
       <span><b>${esc(friendName(f))}</b><small>${friendLearnedToday(f) ? "hat heute auch gelernt ✓" : "heute noch nicht"}</small></span>
       <span class="pair-streak">🔥 ${pairStreak(f)} ${pairStreak(f) === 1 ? "Tag" : "Tage"}</span></div>`).join("")}</div>
       ${pairs.length > shown.length ? `<p class="muted">und ${pairs.length - shown.length} weitere</p>` : ""}</div>` : ""}
-    <button class="btn wide" id="contBtn" data-act="home">Weiter</button></div></div>`;
+    <button class="btn wide" id="contBtn" data-act="home">Weiter</button>`, { seed: 1.1 });
 }
 function milesHTML() {
   return MILES.map(m => {
@@ -467,7 +469,7 @@ function statsHTML() {
   const max = Math.max(10, ...days.map(x => x.r.xp)), top = Math.ceil(max / 10) * 10;
   const wd = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
   const label = x => `${wd[x.d.getDay()]} ${x.d.getDate()}.${x.d.getMonth() + 1}.: ${x.r.xp} XP, ${x.r.lessons} ${x.r.lessons === 1 ? "Lektion" : "Lektionen"}`;
-  const bars = days.map((x, i) => `<button class="barcol ${i === 13 ? "today" : ""} ${ui.bar === i ? "sel" : ""}" data-act="bar" data-i="${i}" aria-label="${label(x)}"><i style="height:${x.r.xp ? Math.max(2, 100 * x.r.xp / top) : 0}%"></i></button>`).join("");
+  const bars = days.map((x, i) => `<button class="barcol ${i === 13 ? "today" : ""} ${(ui.bar ?? 13) === i ? "sel" : ""}" data-act="bar" data-i="${i}" aria-label="${label(x)}"><i style="bottom:${4 + 88 * x.r.xp / top}%"></i></button>`).join("");
   const xl = days.map((x, i) => `<span>${i % 2 === 1 || i === 13 ? (i === 13 ? "heute" : wd[x.d.getDay()]) : ""}</span>`).join("");
   const sum = Object.values(h).reduce((a, r) => ({ right: a.right + r.right, wrong: a.wrong + r.wrong }), { right: 0, wrong: 0 });
   const acc = sum.right + sum.wrong ? Math.round(100 * sum.right / (sum.right + sum.wrong)) + " %" : "–";
@@ -484,27 +486,24 @@ function statsHTML() {
        <h3 style="font-size:1rem">Mehr üben</h3><div class="units-acc">${ranked.slice(-3).reverse().filter(x => !ranked.slice(0, 3).includes(x)).map(row).join("") || `<p class="muted">Alles im grünen Bereich.</p>`}</div>`;
   const badges = BADGES.map(b => `<div class="bdg ${st.badges && st.badges[b.id] ? "" : "off"}"><span class="em" aria-hidden="true">${b.em}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join("");
   const sel = ui.bar != null ? days[ui.bar] : days[13];
-  return `<main class="stats-page"><button class="iconbtn back" data-act="home">← Zurück</button><h1>Statistik</h1>
+  return `<main class="stats-page"><div class="stats-head"><button class="roundbtn" data-act="home" aria-label="Zurück"><span class="back" aria-hidden="true">${I.chev(20)}</span></button><h1>Statistik</h1></div>
+    <section class="chart"><div class="chart-head"><span class="sign"><span class="eyebrow">XP in 7 Tagen</span></span><small>Kurve: 14 Tage, bis ${top} XP</small></div><p class="figure">${week} <small>XP</small></p>
+      <div class="plot">${xpHillsSVG(days.map(x => x.r.xp), top)}${bars}</div><div class="xlabels" aria-hidden="true">${xl}</div><p class="chart-note" aria-live="polite">${label(sel)}</p></section>
     <div class="kpis"><div class="kpi"><small>Gesamt-XP</small><b>${st.xp}</b></div><div class="kpi"><small>Lektionen</small><b>${st.lessons}</b></div>
       <div class="kpi"><small>Wochen-Serie (Rekord)</small><b>${weekStreak()} (${Math.max(st.bestWeeks || 0, weekStreak())})</b></div>
       <div class="kpi"><small>Tage am Stück (Rekord)</small><b>${shownStreak()} (${Math.max(st.bestStreak || 0, shownStreak())})</b></div><div class="kpi"><small>Genauigkeit</small><b>${acc}</b></div></div>
-    <section class="chart"><div class="chart-head"><h2>XP der letzten 14 Tage</h2><small>${week} XP in den letzten 7 Tagen · Skala bis ${top} XP</small></div>
-      <div class="plot">${bars}</div><div class="xlabels" aria-hidden="true">${xl}</div><p class="chart-note" aria-live="polite">${label(sel)}</p></section>
-    <section style="display:grid;gap:.8rem"><h2>Kurse</h2><div class="langs">${langs}</div></section>
-    <section class="panel"><h2>Themen in ${esc(C.name)}</h2>${unitsBlock}</section>
-    <section class="panel"><h2>Meilensteine</h2><p class="muted">Jede neue Stufe bringt ${MILE_GEMS} 💎.</p><div class="quests">${milesHTML()}</div></section>
-    <section style="display:grid;gap:.8rem"><h2>Abzeichen (${Object.keys(st.badges || {}).length} von ${BADGES.length})</h2><div class="badges">${badges}</div></section></main>`;
+    <section class="rows">${sectionHTML("Kurse")}<div class="langs">${langs}</div></section>
+    <section class="rows">${sectionHTML("Themen", esc(C.name))}<div class="panel">${unitsBlock}</div></section>
+    <section class="rows">${sectionHTML("Meilensteine", `je Stufe ${MILE_GEMS} 💎`)}<div class="panel"><div class="quests">${milesHTML()}</div></div></section>
+    <section class="rows">${sectionHTML("Abzeichen", `${Object.keys(st.badges || {}).length} von ${BADGES.length}`)}<div class="badges">${badges}</div></section></main>`;
 }
 function failHTML() {
-  if (ui.fail === "master") return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Noch nicht gemeistert</h1>
-    <p class="muted">Für ${MEDAL_NAMES[ui.ml + 1]} ${MASTER_ALLOWED[ui.ml] === 0 ? "ist kein einziger Fehler" : `sind höchstens ${MASTER_ALLOWED[ui.ml]} Fehler`} erlaubt.</p>
-    <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Noch einmal</button><button class="btn ghost wide" data-act="home">Zurück</button></div></div>`;
-  if (ui.fail === "placement") return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Test nicht bestanden</h1>
-    <p class="muted">${PLACEMENT_MAX} Fehler. Versuch es später noch einmal.</p>
-    <button class="btn wide" data-act="home">Zurück</button></div></div>`;
-  return `<div class="center"><div class="card fail">${foxSadHTML()}<h1>Keine Herzen mehr</h1>
-    <p class="muted">+1 Herz pro ${RIGHT_PER_HEART} richtige Antworten beim Üben.</p>
-    <button class="btn heartbtn wide" data-act="refill">Herzen auffüllen</button><button class="btn ghost wide" data-act="home">Zurück</button></div></div>`;
+  if (ui.fail === "master") return sceneHTML(foxSadHTML(), "Noch nicht gemeistert", `<p class="muted">Für ${MEDAL_NAMES[ui.ml + 1]} ${MASTER_ALLOWED[ui.ml] === 0 ? "ist kein einziger Fehler" : `sind höchstens ${MASTER_ALLOWED[ui.ml]} Fehler`} erlaubt.</p>
+    <button class="btn gold wide" data-act="startmaster" data-u="${ui.mu}">Noch einmal</button><button class="btn ghost wide" data-act="home">Zurück</button>`);
+  if (ui.fail === "placement") return sceneHTML(foxSadHTML(), "Test nicht bestanden", `<p class="muted">${PLACEMENT_MAX} Fehler. Versuch es später noch einmal.</p>
+    <button class="btn wide" data-act="home">Zurück</button>`);
+  return sceneHTML(foxSadHTML(), "Keine Herzen mehr", `<p class="muted">+1 Herz pro ${RIGHT_PER_HEART} richtige Antworten beim Üben.</p>
+    <button class="btn heartbtn wide" data-act="refill">Herzen auffüllen</button><button class="btn ghost wide" data-act="home">Zurück</button>`);
 }
 function modalHTML() {
   if (ui.modal === "pin") return pinModalHTML();
@@ -569,7 +568,7 @@ function modalHTML() {
       ${short > 0 ? `<p class="muted"><b>Dir fehlen noch 💎 ${short}.</b></p>` : ""}
       <button class="btn good wide" data-act="doavbuy" ${short > 0 || ownsPart(it.id) ? "disabled" : ""}>Für 💎 ${it.price} kaufen</button><button class="btn ghost wide" data-act="closemodal">Abbrechen</button>`);
   }
-  if (ui.modal === "shop") return modal("Shop", shopHTML() + `<button class="btn ghost wide" data-act="closemodal">Schließen</button>`);
+  if (ui.modal === "shop") return modal("Shop", `<p class="stat gem">💎 ${st.gems} Edelsteine</p>` + shopHTML() + `<button class="btn ghost wide" data-act="closemodal">Schließen</button>`);
   if (ui.modal === "courses") {
     const items = Object.entries(COURSES).map(([code, c]) => `<button class="course ${code === CODE ? "on" : ""}" data-act="pickcourse" data-c="${esc(code)}" style="--c:${cssColor(c.c)}">
       <span class="code">${esc(c.code)}</span><span><b>${esc(c.name)}</b><small>${courseDone(code)} von ${lessonsTotal(code)} Lektionen</small></span></button>`).join("");
@@ -706,8 +705,7 @@ function modalHTML() {
 function shopHTML() {
   const rows = shopItems().map(it => `<div class="item"><span class="em" aria-hidden="true">${it.em}</span><span><b>${esc(it.name)}</b><small>${esc(it.desc)}</small>${it.note ? `<small>${esc(it.note)}</small>` : ""}</span>
     <button class="btn ${it.can && st.gems >= it.price ? "good" : ""}" data-act="buy" data-id="${it.id}" ${it.can && st.gems >= it.price ? "" : "disabled"}>💎 ${it.price}</button></div>`).join("");
-  return `<p class="stat gem" style="font-size:1.2rem">💎 ${st.gems} Edelsteine</p>
-    ${ui.shopMsg ? `<p role="status" style="margin:0;font-weight:800;color:var(--good)">${esc(ui.shopMsg)}</p>` : ""}
+  return `${ui.shopMsg ? `<p role="status" style="margin:0;font-weight:800;color:var(--good)">${esc(ui.shopMsg)}</p>` : ""}
     <div class="shop">${rows}</div>`;
 }
 /* The fox's wardrobe in the shop tab: a big fox shows what it wears plus what is being tried on (ui.avTry, not saved),
@@ -731,8 +729,8 @@ function avatarShopHTML() {
     bar = `<div class="av-try" role="status"><span><b>Anprobe: ${esc(tryIt.name)}</b><small>${ms ? `Geschenk: ${esc(ms.text)}` : `Kostet 💎 ${tryIt.price}`}</small></span>
       ${ms ? "" : `<button class="btn good" data-act="avbuy" data-id="${tryIt.id}">Kaufen</button>`}<button class="btn ghost" data-act="avtryoff">Zurück</button></div>`;
   }
-  return `<div class="panel avshop"><h3>🦊 Dein Fuchs</h3>
-    <div class="av-stage">${foxFigureHTML(120, shown)}</div>${bar}
+  return `<div class="avshop">${heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow">Dein Fuchs</span></span></div>
+    <div class="av-stage">${foxFigureHTML(132, shown)}</div>${bar}`, { seed: 1.1, base: .3 })}
     ${ui.avMsg ? `<p role="status" style="margin:0;font-weight:800;color:var(--good)">${esc(ui.avMsg)}</p>` : ""}
     <div class="av-cats" role="tablist" aria-label="Kategorien">${cats}</div>
     <div class="av-items">${items}</div>
@@ -765,9 +763,9 @@ function dialogsHTML() {
     const info = groups[g] || { title: list[0].title, em: list[0].em };
     const items = open ? `<div class="dlist">${list.map(d => `<button class="btn ghost wide dlg-item" data-act="dialog" data-id="${esc(d.id)}"><span>${esc(d.em || "")}&nbsp; ${esc(d.title)}<small>${esc(d.desc || "")}</small></span>${doneSet[d.id] ? "✓" : ""}</button>`).join("")}</div>` : "";
     return `<button class="dgroup ${open ? "on" : ""}" data-act="dgroup" data-g="${esc(g)}" aria-expanded="${open}"><span class="em" aria-hidden="true">${esc(info.em || "")}</span>
-      <span><b>${esc(info.title)}</b><small>${fin} / ${list.length} Gespräche${fin === list.length ? " ✓" : ""}</small></span>${I.chev(18)}</button>${items}`;
+      <span><b>${esc(info.title)}</b><small>${fin} von ${list.length}${fin === list.length ? " ✓" : ""}</small></span>${I.chev(18)}</button>${items}`;
   }).join("");
-  return `<div class="panel"><h3>Gespräche</h3>${rows}</div>`;
+  return `<div class="rows">${sectionHTML("Gespräche", `${all.filter(d => doneSet[d.id]).length} von ${all.length}`)}<div class="dgroups">${rows}</div></div>`;
 }
 /* The fox from the logo: beside the next station of the path (hops when tapped), cheering after a round, a bit sad when it did not work out. */
 /* The fox wears the avatar (avatar.js): all its parts are layers inside .fox-av, the box that is animated. */
@@ -778,27 +776,24 @@ const qrBox = () => `<div class="qrbox">${qrSVG(acct.key, 200)}<small class="mut
 const modal = (title, body) => `<div class="scrim" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true"><h2>${title}</h2>${body}</div></div>`;
 const brandHTML = () => `<div class="brand" style="justify-content:center"><span class="brand-mark">${logoHTML()}</span><span class="name">OpenSprachFuchs</span></div>`;
 function welcomeHTML() {
-  return `<div class="center"><div class="card">${brandHTML()}<h1>Sprachen lernen, frei und ohne Werbung</h1>
-    <p class="muted" style="font-size:1.05rem">Kein Name, keine E-Mail, kein Passwort.</p>
+  return sceneHTML(brandHTML(), "Sprachen lernen, frei und ohne Werbung", `<p class="muted" style="font-size:1.05rem">Kein Name, keine E-Mail, kein Passwort.</p>
     <button class="btn wide" data-act="createaccount">Los geht's</button>
     <button class="btn ghost wide" data-act="gosignin">Ich habe schon einen Schlüssel</button>
     <button class="linkbtn" data-act="localonly">Ohne Konto spielen</button>
-    <button class="linkbtn" data-act="privacy">Datenschutz</button></div></div>`;
+    <button class="linkbtn" data-act="privacy">Datenschutz</button>`);
 }
 function newKeyHTML() {
-  return `<div class="center"><div class="card">${brandHTML()}<h1>Dein Schlüssel</h1>
-    <div class="keybox"><b class="key">${esc(acct.key)}</b><button class="btn ghost" data-act="copykey">Kopieren</button></div>
+  return sceneHTML(brandHTML(), "Dein Schlüssel", `<div class="keybox"><b class="key">${esc(acct.key)}</b><button class="btn ghost" data-act="copykey">Kopieren</button></div>
     <p class="muted">Schreib ihn auf. Ohne ihn ist dein Fortschritt auf einem neuen Handy verloren. Gib ihn niemandem.</p>
     ${acct.pending ? `<p class="muted">Wird angelegt, sobald du online bist.</p>` : ""}
-    <button class="btn wide" data-act="keydone">Ich habe ihn notiert</button></div></div>`;
+    <button class="btn wide" data-act="keydone">Ich habe ihn notiert</button>`, { cls: "low" });
 }
 function signInHTML() {
-  return `<div class="center"><div class="card">${brandHTML()}<h1>Mit Schlüssel anmelden</h1>
-    <p class="muted">Ersetzt den Fortschritt auf diesem Gerät.</p>
+  return sceneHTML(brandHTML(), "Mit Schlüssel anmelden", `<p class="muted">Ersetzt den Fortschritt auf diesem Gerät.</p>
     <input id="keyInput" class="search key" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="Schlüssel">
     ${acct.note ? `<p class="muted" role="status">${esc(acct.note)}</p>` : ""}
     <button class="btn wide" data-act="dosignin" ${acct.busy ? "disabled" : ""}>Anmelden</button>
-    <button class="btn ghost wide" data-act="${st.onboarded ? "home" : "welcome"}">Zurück</button></div></div>`;
+    <button class="btn ghost wide" data-act="${st.onboarded ? "home" : "welcome"}">Zurück</button>`, { cls: "low" });
 }
 function packListHTML() {
   if (!PACK_INDEX) return `<p class="muted">${packs.error ? esc(packs.error) : "Lade die Liste der Sprachen …"}</p>
@@ -820,7 +815,7 @@ function langsHTML() {
     fetchPackIndex().catch(() => { packs.error = "Keine Verbindung. Zum Herunterladen braucht es einmal Internet."; })
       .then(() => { packs.loading = false; render(); });
   }
-  return `<div class="center"><div class="card">${brandHTML()}<h1>Was möchtest du lernen?</h1>${packListHTML()}</div></div>`;
+  return sceneHTML(brandHTML(), "Was möchtest du lernen?", packListHTML(), { cls: "low" });
 }
 function noticesHTML() {
   const ups = packUpdates(), out = [];
@@ -844,19 +839,23 @@ function noticesHTML() {
   return out.join("");
 }
 function friendsPanelHTML() {
-  if (acct.status === "none" || acct.status === "gone") return `<div class="panel"><h3>Freunde</h3><p class="muted">Braucht ein Konto.</p>
-    <button class="btn ghost wide" data-act="account">Konto anlegen</button></div>`;
+  if (acct.status === "none" || acct.status === "gone") return `${heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow">Freunde</span></span></div><span class="hero-fox" aria-hidden="true">${foxFigureHTML(88)}</span>
+    <h1 class="display">Zusammen lernen</h1><p class="hero-sub">Gemeinsame Serien und Geschenke. Braucht ein Konto.</p>
+    <div class="hero-acts"><button class="btn" data-act="account">Konto anlegen</button></div>`, { seed: 5.1, base: .24 })}`;
   const rows = friends.list.map(f => {
     const name = esc(friendName(f));
-    if (f.status === "incoming") return `<div class="friend"><span>👋 <b>Anfrage</b><small>Code ${esc(f.code)}</small></span><button class="btn good" data-act="friend" data-id="${f.id}">Ansehen</button></div>`;
-    if (f.status === "outgoing") return `<div class="friend"><span><b>${name}</b><small>wartet auf Antwort</small></span><button class="iconbtn" data-act="friend" data-id="${f.id}" aria-label="Details">…</button></div>`;
+    if (f.status === "incoming") return `<div class="friend"><span class="art plain" aria-hidden="true">👋</span><span><b>Anfrage</b><small>Code ${esc(f.code)}</small></span><button class="btn good" data-act="friend" data-id="${f.id}">Ansehen</button></div>`;
+    if (f.status === "outgoing") return `<div class="friend"><span class="art plain" aria-hidden="true">${esc([...friendName(f)][0] || "?")}</span><span><b>${name}</b><small>wartet auf Antwort</small></span><button class="iconbtn" data-act="friend" data-id="${f.id}" aria-label="Details">…</button></div>`;
     const s = pairStreak(f), me = st.lastDay === dayStr(), them = friendLearnedToday(f);
-    return `<div class="friend"><span><b>${name}</b><small>🔥 ${s} · ${them ? "heute ✓" : "heute noch nicht"}</small></span>
+    return `<div class="friend"><span class="art sun" aria-hidden="true">${esc([...friendName(f)][0] || "?")}</span><span><b>${name}</b><small>🔥 ${s} · ${them ? "heute ✓" : "heute noch nicht"}</small></span>
       ${f.canGift ? `<button class="btn gold" data-act="gift" data-id="${f.id}" title="${GIFT_GEMS} Edelsteine schenken">🎁</button>` : ""}
       <button class="iconbtn" data-act="friend" data-id="${f.id}" aria-label="Details zu ${name}">…</button></div>`;
   }).join("");
-  return `<div class="panel"><h3>Freunde${friends.list.length ? ` <small class="muted" style="font-weight:600">· ${friends.list.filter(f => f.status === "accepted").length} von ${MAX_FRIENDS}</small>` : ""}</h3>
-    ${friends.gifts ? `<button class="btn gold wide" data-act="claimgifts">🎁 ${friends.gifts} ${friends.gifts === 1 ? "Geschenk" : "Geschenke"} öffnen</button>` : ""}
+  const gifts = friends.gifts;
+  return `${heroHTML(`<div class="hero-top"><span class="sign"><span class="eyebrow">${gifts ? "Für dich" : "Freunde"}</span></span></div><span class="hero-fox" aria-hidden="true">${foxFigureHTML(88)}</span>
+    <h1 class="display">${gifts ? `${gifts} ${gifts === 1 ? "Geschenk" : "Geschenke"}` : "Zusammen lernen"}</h1><p class="hero-sub">${gifts ? `je ${GIFT_GEMS} Edelsteine` : "Gemeinsame Serien und jeden Tag ein Geschenk"}</p>
+    ${gifts ? `<div class="hero-acts"><button class="btn" data-act="claimgifts">🎁 Öffnen</button></div>` : ""}`, { seed: 5.1, base: .24 })}
+    <div class="rows">${sectionHTML("Gemeinsame Serien", friends.list.length ? `${friends.list.filter(f => f.status === "accepted").length} von ${MAX_FRIENDS}` : "")}
     ${rows ? `<div class="friends">${rows}</div>` : `<p class="muted">Noch keine Freunde.</p>`}
     ${friends.note && !ui.modal ? `<p class="muted" role="status">${esc(friends.note)}</p>` : ""}
     ${acct.friendCode ? `<button class="btn wide" data-act="myqr">📷 Mein QR-Code</button>` : ""}

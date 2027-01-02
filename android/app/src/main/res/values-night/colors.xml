@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#121C17</color>
-    <color name="widget_bg">#1B263B</color>
-    <color name="widget_text">#E7EBF4</color>
-    <color name="widget_sub">#9AA5BE</color>
+    <color name="bg">#0E1712</color>
+    <color name="widget_bg">#1A2720</color>
+    <color name="widget_text">#F1F3E4</color>
+    <color name="widget_sub">#A9B8A0</color>
 </resources>

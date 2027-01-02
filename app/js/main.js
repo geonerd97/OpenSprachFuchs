@@ -72,7 +72,7 @@ function act(a, ds) {
     case "master": ui.pop = null; ui.mu = +ds.u; ui.modal = "master"; render(); return;
     case "startmaster": ui.modal = null; startMaster(+ds.u); return;
     case "shop": ui.pop = null; ui.shopMsg = ""; ui.avMsg = ""; ui.avTry = null; ui.modal = null; ui.tab = "shop"; view = "home"; render(); window.scrollTo(0, 0); return;
-    case "tab": ui.parentUntil = 0; if (ds.tab === "friends" && kidsFriendsOff()) return; ui.pop = null; ui.shopMsg = ""; ui.tab = ds.tab; if (ds.tab === "friends") loadFriends(); render(); scrollToCurrent(); return;
+    case "tab": ui.parentUntil = 0; if (ds.tab === "friends" && kidsFriendsOff()) return; ui.pop = null; ui.shopMsg = ""; ui.tab = ds.tab; if (ds.tab === "friends") loadFriends(); render(); window.scrollTo(0, 0); return;
     case "buy": if (buy(ds.id)) { sfx("win"); reportDay(); fxSoon(() => boughtFx(ds.id)); } render(); return;
     // The fox's wardrobe (avatar.js, avatarShopHTML in views.js)
     case "avshow": ui.avCat = ds.cat; ui.avTry = null; ui.avMsg = ""; ui.modal = null; ui.tab = "shop"; view = "home"; render(); window.scrollTo(0, 0); return;
@@ -252,7 +252,7 @@ document.addEventListener("keydown", e => {
   if ((ex.type === "bank" || ex.type === "listen") && e.key === "Backspace" && L.picked.length) { e.preventDefault(); L.picked.pop(); render(); }
 });
 /* Small helpers for the views above. */
-/** Back on the path (issue #7): show the current lesson instead of the top, so a long path needs no scrolling back. */
+/** After a round (issue #7): show the current lesson on the trail, where the new tree grows. Start and tab open at the top, where the landscape starts the same lesson. */
 function scrollToCurrent() {
   if (view === "home" && ui.tab === "path" && levelNoticeDue()) { window.scrollTo(0, 0); return; } // a new course: the level test comes first
   const node = view === "home" && ui.tab === "path" && typeof document.querySelector === "function" ? document.querySelector(".node.current") : null;
@@ -275,7 +275,6 @@ function openUrl(url) {
 }
 
 setInterval(() => { if (view === "home" && !ui.modal && !ui.pop && st.settings.hearts && st.hearts < MAX_HEARTS) render(); }, 60000);
-// The trail is measured from the rendered nodes, so it has to be drawn again when the page changes width.
 /* Full screen height for lessons and result pages: the real window height, set from script (dvh/flex on #app broke the fixed tab bar in the Android WebView). */
 const setAppH = () => { if (document.documentElement && document.documentElement.style) document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); };
 setAppH();
@@ -298,7 +297,7 @@ if (!st.onboarded) {
 checkBadges(); checkAvatarMilestones(); syncWeeks(); checkMiles();
 ui.decay = applyDecay();
 syncReminder(); reportDay();
-render(); scrollToCurrent(); appStarted = true; checkVoice();
+render(); window.scrollTo(0, 0); appStarted = true; checkVoice();
 // Friend links (QR code scanned with the camera): the link that started the app is handled once the account is known,
 // later ones arrive through opensprachfuchsLink.
 // In the web app the friend page /f links to the app as /#f/CODE/Name; the hash is removed again right away.
